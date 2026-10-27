@@ -1,0 +1,1058 @@
+id,question,category,source_section
+1,In which months do the academic semesters normally begin?,Academic Calendar,Academic Calendar
+2,How many semesters are there in one academic year?,Academic Calendar,Academic Calendar
+3,Does the academic calendar list May as a normal semester?,Academic Calendar,Academic Calendar
+4,How many normal semesters are there in one academic year?,Academic Calendar,Academic Calendar
+5,What are the three normal semesters at the university?,Academic Calendar,Academic Calendar
+6,Which months do the normal semesters start in?,Academic Calendar,Academic Calendar
+7,Does the university have a January semester?,Academic Calendar,Academic Calendar
+8,Does the university have a May semester?,Academic Calendar,Academic Calendar
+9,Does the university have a September semester?,Academic Calendar,Academic Calendar
+10,How long is the January semester?,Academic Calendar,Academic Calendar
+11,How many weeks does the January semester last in total?,Academic Calendar,Academic Calendar
+12,How many weeks are allocated to lectures and study week in January?,Academic Calendar,Academic Calendar
+13,How many weeks is the January mid-term examination?,Academic Calendar,Academic Calendar
+14,How many weeks is the January final examination?,Academic Calendar,Academic Calendar
+15,How long is the January semester break?,Academic Calendar,Academic Calendar
+16,What is the total duration of the January semester?,Academic Calendar,Academic Calendar
+17,How many weeks does the May semester last?,Academic Calendar,Academic Calendar
+18,How many weeks are allocated to lectures and study week in May?,Academic Calendar,Academic Calendar
+19,How long is the May mid-term examination period?,Academic Calendar,Academic Calendar
+20,How long is the May final examination period?,Academic Calendar,Academic Calendar
+21,How long is the May semester break?,Academic Calendar,Academic Calendar
+22,What is the total duration of the May semester?,Academic Calendar,Academic Calendar
+23,How long is the September semester?,Academic Calendar,Academic Calendar
+24,How many weeks are allocated to lectures and study week in September?,Academic Calendar,Academic Calendar
+25,How long is the September mid-term examination?,Academic Calendar,Academic Calendar
+26,How long is the September final examination?,Academic Calendar,Academic Calendar
+27,How long is the September semester break?,Academic Calendar,Academic Calendar
+28,What is the total duration of the September semester?,Academic Calendar,Academic Calendar
+29,Which normal semesters last 19 weeks in the handbook calendar?,Academic Calendar,Academic Calendar
+30,Which semesters have a total duration of 19 weeks?,Academic Calendar,Academic Calendar
+31,Which semester has a total duration of 12 weeks?,Academic Calendar,Academic Calendar
+32,"Which semester is shorter, January or September?",Academic Calendar,Academic Calendar
+33,"Which semester is shorter, May or September?",Academic Calendar,Academic Calendar
+34,Are January and May semesters the same length?,Academic Calendar,Academic Calendar
+35,How many weeks are in the January semester including the semester break?,Academic Calendar,Academic Calendar
+36,How many weeks are in the May semester including the semester break?,Academic Calendar,Academic Calendar
+37,How many weeks are in the September semester including the semester break?,Academic Calendar,Academic Calendar
+38,How many weeks are there in the academic year according to the handbook?,Academic Calendar,Academic Calendar
+39,What is the overall total number of weeks for the three semesters?,Academic Calendar,Academic Calendar
+43,Does the January semester include a mid-term examination?,Academic Calendar,Academic Calendar
+44,Does the May semester include a mid-term examination?,Academic Calendar,Academic Calendar
+45,Does the September semester include a mid-term examination?,Academic Calendar,Academic Calendar
+46,Does the January semester include a final examination?,Academic Calendar,Academic Calendar
+47,Does the May semester include a final examination?,Academic Calendar,Academic Calendar
+48,Does the September semester include a final examination?,Academic Calendar,Academic Calendar
+49,Does the January semester have a semester break?,Academic Calendar,Academic Calendar
+50,Does the May semester have a semester break?,Academic Calendar,Academic Calendar
+51,Does the September semester have a semester break?,Academic Calendar,Academic Calendar
+52,How many weeks are used for lectures and study week in January?,Academic Calendar,Academic Calendar
+53,How many weeks are used for lectures and study week in May?,Academic Calendar,Academic Calendar
+54,How many weeks are used for lectures and study week in September?,Academic Calendar,Academic Calendar
+55,How many weeks are allocated for the January final term examination?,Academic Calendar,Academic Calendar
+56,How many weeks are allocated for the May final term examination?,Academic Calendar,Academic Calendar
+57,How many weeks are allocated for the September final term examination?,Academic Calendar,Academic Calendar
+58,How many weeks are allocated for the January semester break?,Academic Calendar,Academic Calendar
+59,How many weeks are allocated for the May semester break?,Academic Calendar,Academic Calendar
+60,How many weeks are allocated for the September semester break?,Academic Calendar,Academic Calendar
+61,Does the academic calendar state a total of 50 weeks?,Academic Calendar,Academic Calendar
+62,Is the academic calendar subject to amendment?,Academic Calendar,Academic Calendar
+63,Can the academic schedule be amended according to the handbook?,Academic Calendar,Academic Calendar
+64,What are the entry requirements for City U programs?,Admission / Entry Requirements,Entry Requirement and APEL
+65,Are the entry requirements the same for all programs?,Admission / Entry Requirements,Entry Requirement and APEL
+66,Do entry requirements differ between programs?,Admission / Entry Requirements,Entry Requirement and APEL
+67,Where can I check the exact entry requirements for my program?,Admission / Entry Requirements,Entry Requirement and APEL
+68,Who should I contact if I need help with the entry requirements?,Admission / Entry Requirements,Entry Requirement and APEL
+69,Can I ask a university counsellor about entry requirements before applying?,Admission / Entry Requirements,Entry Requirement and APEL
+70,Do applicants need to meet the entry requirements to be admitted?,Admission / Entry Requirements,Entry Requirement and APEL
+71,Who governs the entry requirements for City U programs?,Admission / Entry Requirements,Entry Requirement and APEL
+72,Are City U entry requirements governed by the Malaysian Ministry of Education?,Admission / Entry Requirements,Entry Requirement and APEL
+73,Does the Malaysian Qualification Agency govern program entry requirements?,Admission / Entry Requirements,Entry Requirement and APEL
+74,Can professional boards affect the entry requirements of a program?,Admission / Entry Requirements,Entry Requirement and APEL
+75,Do professional programs have additional entry requirements?,Admission / Entry Requirements,Entry Requirement and APEL
+76,What entry requirements should I check before applying to a City U programme?,Admission / Entry Requirements,Entry Requirement and APEL
+77,Should I check the university website for the exact entry requirements?,Admission / Entry Requirements,Entry Requirement and APEL
+78,Can a university counsellor help me understand the entry requirements?,Admission / Entry Requirements,Entry Requirement and APEL
+79,What is APEL?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+80,What does APEL stand for?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+81,Is APEL an accepted entry qualification for City U programs?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+82,What does APEL recognize?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+83,Does APEL assess prior learning?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+84,Can APEL recognize learning gained through work experience?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+85,Can APEL recognize learning gained through life experience?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+86,Can APEL recognize formal learning?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+87,Can APEL recognize non-formal learning?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+88,Can APEL recognize informal learning?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+89,Does APEL involve an assessment of experiential learning?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+90,Can APEL assess learning that was not previously assessed?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+91,Can APEL assess learning that was not previously credit rated?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+92,Who conducts the APEL assessment?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+93,Are APEL applications subject to assessment by the MQA?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+94,What does MQA do in the APEL process?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+95,Should applicants seek help before applying for an APEL assessment?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+96,Who can applicants ask for assistance before applying for APEL?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+97,Can I speak to a university counsellor before applying for APEL?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+98,Is APEL available to Malaysian nationals?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+99,Is APEL available to non-Malaysians?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+100,Can a non-Malaysian applicant use APEL according to the handbook?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+101,Is APEL applicable only to Malaysian nationals?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+102,Does APEL provide recognition of prior learning for non-Malaysians?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+103,Does applying for APEL guarantee admission to City U?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+104,Does APEL eligibility guarantee admission?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+105,"If I am eligible for APEL, will I automatically be admitted?",Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+106,Can professional programs have requirements from professional bodies?,Admission / Entry Requirements,Entry Requirement and APEL
+107,Do professional program applicants need to satisfy professional body requirements?,Admission / Entry Requirements,Entry Requirement and APEL
+108,Can the entry requirements for a professional program be different?,Admission / Entry Requirements,Entry Requirement and APEL
+109,What happens if I do not meet the entry requirements?,Admission / Entry Requirements,Entry Requirement and APEL
+110,Are applicants admitted only when they meet the program entry requirements?,Admission / Entry Requirements,Entry Requirement and APEL
+111,Does the university have one entry requirement for every program?,Admission / Entry Requirements,Entry Requirement and APEL
+112,Where should applicants confirm their program's exact requirements?,Admission / Entry Requirements,Entry Requirement and APEL
+113,Can entry requirements be different for different programs?,Admission / Entry Requirements,Entry Requirement and APEL
+114,What programme entry requirements should I confirm before submitting my application?,Admission / Entry Requirements,Entry Requirement and APEL
+115,Can I contact a counsellor about entry requirements before submitting my application?,Admission / Entry Requirements,Entry Requirement and APEL
+116,Is checking the exact program requirements recommended before applying?,Admission / Entry Requirements,Entry Requirement and APEL
+117,Are City U program requirements connected to MQA requirements?,Admission / Entry Requirements,Entry Requirement and APEL
+118,Can the Malaysian Ministry of Education affect program entry requirements?,Admission / Entry Requirements,Entry Requirement and APEL
+119,Can relevant authorities affect professional program entry requirements?,Admission / Entry Requirements,Entry Requirement and APEL
+120,What types of previous learning can APEL consider?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+121,Can schooling be considered as part of APEL learning?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+122,Can training be considered as part of APEL learning?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+123,Can work and life experiences be considered in APEL?,Admission / Entry Requirements,Accreditation of Prior Experiential Learning (APEL) Qualification
+124,When do students need to register their subjects each semester?,Registration,Subject Registration
+125,When do students need to validate their subjects?,Registration,Subject Registration
+126,Do students have to register for subjects every semester?,Registration,Subject Registration
+127,Do students have to validate their subjects every semester?,Registration,Subject Registration
+128,In which week of the semester should students register their subjects?,Registration,Subject Registration
+129,In which week of the semester should students validate their subjects?,Registration,Subject Registration
+130,What is the registration period for subjects?,Registration,Subject Registration
+131,What is the validation period for subjects?,Registration,Subject Registration
+132,How many credit hours can a full-time student normally register for?,Registration,Subject Registration
+133,What is the minimum credit load for a full-time student?,Registration,Subject Registration
+134,What is the maximum credit load for a full-time student?,Registration,Subject Registration
+135,Can a full-time student register for more than 18 credit hours?,Registration,Subject Registration
+136,Who must approve more than 18 credit hours for a full-time student?,Registration,Subject Registration
+137,Do full-time students need Dean approval to register for more than 18 credits?,Registration,Subject Registration
+138,What is the normal credit-hour range for full-time students?,Registration,Subject Registration
+139,How many credits can a part-time student normally register for?,Registration,Subject Registration
+140,What is the minimum credit load for a part-time student?,Registration,Subject Registration
+141,What is the maximum credit load for a part-time student?,Registration,Subject Registration
+142,What is the normal credit-hour range for part-time students?,Registration,Subject Registration
+143,Can a part-time student register for 3 credit hours?,Registration,Subject Registration
+144,Can a part-time student register for 9 credit hours?,Registration,Subject Registration
+145,Are academic honors considered for part-time students?,Registration,Subject Registration
+146,Are academic honors considered for full-time students?,Registration,Subject Registration
+147,Who is eligible to be considered for academic honors based on study status?,Registration,Subject Registration
+148,What happens if a student does not register for subjects during the new semester registration?,Registration,Subject Registration / Late Course Registration
+149,Is there a penalty for failing to register for subjects?,Registration,Subject Registration / Late Course Registration
+150,How much is the penalty for failing to register for subjects during registration?,Registration,Subject Registration / Late Course Registration
+151,What is the penalty amount for failing to register subjects for a new semester?,Registration,Subject Registration / Late Course Registration
+152,When is the RM100 registration penalty charged?,Registration,Subject Registration / Late Course Registration
+153,Is the registration penalty RM100?,Registration,Subject Registration / Late Course Registration
+154,Are the registration rules subject to Senate approval?,Registration,Subject Registration
+155,Are the clauses related to program requirements subject to Senate approval?,Registration,Subject Registration
+156,What is the minimum duration of a Foundation program in semesters?,Registration,Subject Registration
+157,What is the maximum duration of a Foundation program in semesters?,Registration,Subject Registration
+158,How many semesters is the minimum duration for a Diploma?,Registration,Subject Registration
+159,How many semesters is the maximum duration for a Diploma?,Registration,Subject Registration
+160,How many semesters is the minimum duration for a Bachelor program?,Registration,Subject Registration
+161,How many semesters is the maximum duration for a Bachelor program?,Registration,Subject Registration
+162,How many semesters is the minimum duration for a Master program?,Registration,Subject Registration
+163,How many semesters is the maximum duration for a Master program?,Registration,Subject Registration
+164,How many semesters is the minimum duration for a Doctorate program?,Registration,Subject Registration
+165,How many semesters is the maximum duration for a Doctorate program?,Registration,Subject Registration
+166,What is the minimum study duration for Foundation?,Registration,Subject Registration
+167,What is the maximum study duration for Foundation?,Registration,Subject Registration
+168,What is the minimum study duration for Diploma?,Registration,Subject Registration
+169,What is the maximum study duration for Diploma?,Registration,Subject Registration
+170,What is the minimum study duration for Bachelor?,Registration,Subject Registration
+171,What is the maximum study duration for Bachelor?,Registration,Subject Registration
+172,What is the minimum study duration for Master?,Registration,Subject Registration
+173,What is the maximum study duration for Master?,Registration,Subject Registration
+174,What is the minimum study duration for Doctorate?,Registration,Subject Registration
+175,What is the maximum study duration for Doctorate?,Registration,Subject Registration
+176,What is the maximum number of semesters for a Bachelor program?,Registration,Subject Registration
+177,What is the minimum number of semesters for a Bachelor program?,Registration,Subject Registration
+178,What is the maximum number of semesters for a Diploma program?,Registration,Subject Registration
+179,What is the minimum number of semesters for a Diploma program?,Registration,Subject Registration
+180,What is the maximum number of semesters for a Doctorate program?,Registration,Subject Registration
+181,What is the minimum number of semesters for a Doctorate program?,Registration,Subject Registration
+182,Can full-time students register for more credits than the normal maximum with approval?,Registration,Subject Registration
+183,Does the handbook require subject registration and validation in the first week?,Registration,Subject Registration
+184,When can students add or drop subjects?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+185,How many weeks are allowed for adding or dropping subjects?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+186,Can I add a subject during the second week of the semester?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+187,Can I drop a subject during the second week of the semester?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+188,What is the add/drop period?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+189,When does the add/drop period start?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+190,When does the add/drop period end?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+191,What is the last day for adding a subject?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+192,What is the last day for dropping a subject?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+193,Does the add/drop period begin from the date the semester commences?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+194,Can I add a subject after the add/drop period?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+195,Can I drop a subject after the add/drop period?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+196,Is there a penalty for adding a subject after submitting the registration form?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+197,Is there a penalty for dropping a subject after submitting the registration form?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+198,How much is the add/drop penalty per subject after the registration form has been submitted?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+199,What is the RM100 penalty related to adding or dropping subjects?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+200,When is the RM100 penalty for add/drop imposed?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+201,Does the RM100 penalty apply per subject?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+202,What happens if I drop a subject after the add/drop period?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+203,Will I be charged the full course fee if I drop a subject after the add/drop period?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+204,What percentage of the course fee is charged when a subject is dropped after the add/drop period?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+205,Can I withdraw from a subject after the first week?,Add / Drop Subjects,Withdrawing from Subjects / Other Status - W (Withdrawal)
+206,Until when can students withdraw from subjects?,Add / Drop Subjects,Withdrawing from Subjects / Other Status - W (Withdrawal)
+207,When can I withdraw from a subject according to the handbook?,Add / Drop Subjects,Withdrawing from Subjects / Other Status - W (Withdrawal)
+208,What happens to a subject when I withdraw from it?,Add / Drop Subjects,Withdrawing from Subjects / Other Status - W (Withdrawal)
+209,Will a withdrawn subject appear on my academic transcript?,Add / Drop Subjects,Withdrawing from Subjects / Other Status - W (Withdrawal)
+210,What grade or status is recorded for a withdrawn subject?,Add / Drop Subjects,Withdrawing from Subjects / Other Status - W (Withdrawal)
+211,What does W mean on the academic transcript?,Grading,Withdrawing from Subjects / Other Status - W (Withdrawal)
+212,Do I still have to pay the fees for a subject I withdraw from?,Add / Drop Subjects,Withdrawing from Subjects / Other Status - W (Withdrawal)
+213,Are fees still due after withdrawing from a subject?,Add / Drop Subjects,Withdrawing from Subjects / Other Status - W (Withdrawal)
+215,Can I withdraw from a subject during the add/drop period?,Add / Drop Subjects,Withdrawing from Subjects / Other Status - W (Withdrawal)
+217,"If I miss the add/drop period, can I still withdraw from a subject?",Add / Drop Subjects,Withdrawing from Subjects / Other Status - W (Withdrawal)
+218,Does withdrawing from a subject result in a W status on the transcript?,Add / Drop Subjects,Withdrawing from Subjects / Other Status - W (Withdrawal)
+219,Is a withdrawn subject included in the academic transcript?,Add / Drop Subjects,Withdrawing from Subjects / Other Status - W (Withdrawal)
+220,What should I expect on my transcript after withdrawing from a subject?,Add / Drop Subjects,Withdrawing from Subjects / Other Status - W (Withdrawal)
+221,What is the last working day of the add/drop period?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+222,Can I add or drop subjects after the last working day of the add/drop period?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+223,Where is the deadline for adding and dropping subjects defined?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+224,What happens if I try to add a subject after the add/drop deadline?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+225,What happens if I try to drop a subject after the add/drop deadline?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+226,Is an add/drop request made after submitting the registration form charged a penalty?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+227,What per-subject penalty applies to add/drop requests after registration-form submission?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+228,"If I drop a subject late, do I pay the course fee?",Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+229,"If I drop a subject after the add/drop period, do I pay 100% of the course fee?",Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+230,What happens financially when I drop a subject after the add/drop period?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+231,Can I make an add/drop request after submitting the registration form?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+232,What penalty applies to adding or dropping subjects after the registration form is submitted?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+233,Does the handbook mention an add/drop penalty after the registration form is submitted to Registry?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+234,What is the role of the Registry Department in late add/drop?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+235,What does the handbook say about adding or dropping subjects after the registration form is submitted?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+236,Can I drop a subject after the second week?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+237,Can I add a subject during the first two weeks?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+238,Is the second week included in the add/drop period?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+239,How long is the add/drop window according to the Student Handbook?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+240,What should I do if I want to change my registered subjects?,Add / Drop Subjects,Adding and Dropping Subject / Add/Drop of Subjects
+241,Can I withdraw from a subject before the revision week?,Add / Drop Subjects,Withdrawing from Subjects / Other Status - W (Withdrawal)
+242,What fees must I settle when withdrawing from a subject?,Add / Drop Subjects,Withdrawing from Subjects / Other Status - W (Withdrawal)
+244,How are tuition fees charged to students?,Fees & Payment,Tuition Fee
+245,Are tuition fees calculated based on credit hours?,Fees & Payment,Tuition Fee
+246,Are tuition fees charged by semester?,Fees & Payment,Tuition Fee
+247,Do international students have to pay tuition fees in advance?,Fees & Payment,Tuition Fee / Payment Terms
+248,How far in advance must international students pay tuition fees?,Fees & Payment,Tuition Fee / Payment Terms
+249,What currency are tuition fees for international students payable in?,Fees & Payment,Payment Terms
+250,Who is responsible for foreign exchange differences when paying tuition fees?,Fees & Payment,Payment Terms
+251,Who pays bank charges related to foreign currency payments?,Fees & Payment,Payment Terms
+252,Are repeat subjects charged separately?,Fees & Payment,Repeating Subjects / Repeat of Subjects
+253,How are repeat subjects charged?,Fees & Payment,Repeating Subjects / Repeat of Subjects
+254,What tuition fee is charged for a semester beyond the maximum allowable semesters?,Fees & Payment,Tuition Fee
+255,Will I be charged a full semester fee if I exceed the maximum allowable semester?,Fees & Payment,Tuition Fee
+256,What happens if I do not fulfil all graduation requirements within the maximum study period?,Graduation,Deferment of Study / Tuition Fee
+257,Are students charged for subjects outside the offered subject structure?,Fees & Payment,Tuition Fee / Registering Subjects from Other Programmes
+258,How are subjects outside the programme structure charged?,Fees & Payment,Tuition Fee / Registering Subjects from Other Programmes
+259,Are examination results released if I have outstanding tuition fees?,Fees & Payment,Tuition Fee / Students with Outstanding Fee
+260,Will outstanding tuition fees affect the release of my examination results?,Fees & Payment,Tuition Fee / Students with Outstanding Fee
+261,Is a term fee refundable if I withdraw from the semester?,Fees & Payment,Tuition Fee / Refund Policy
+262,When is the term or subject fee not refundable after withdrawal?,Fees & Payment,Tuition Fee / Refund Policy
+263,How is the refund amount calculated after withdrawal?,Fees & Payment,Tuition Fee / Refund Policy
+264,Is the refund based on actual credit hours taken?,Fees & Payment,Tuition Fee / Refund Policy
+265,Are hostel outstanding amounts excluded from the refund calculation?,Fees & Payment,Tuition Fee / Refund Policy
+266,Are miscellaneous fees excluded from the refund calculation?,Fees & Payment,Tuition Fee / Refund Policy
+267,Are penalties or fines excluded from the refund calculation?,Fees & Payment,Tuition Fee / Refund Policy
+268,What are the exceptional circumstances that may allow a full or partial refund?,Fees & Payment,Refunds in Exceptional Circumstances
+269,Can major illness be considered for a tuition fee refund?,Fees & Payment,Refunds in Exceptional Circumstances
+270,Can the death of a close family member be considered for a tuition fee refund?,Fees & Payment,Refunds in Exceptional Circumstances
+271,"Can a political, civil, or natural event in my home country be considered for a refund?",Fees & Payment,Refunds in Exceptional Circumstances
+272,Who decides whether an exceptional refund is approved?,Fees & Payment,Refunds in Exceptional Circumstances
+273,When is a full refund provided because the university does not commence a course?,Fees & Payment,Refunds in Exceptional Circumstances
+274,What happens if the university cannot continue to provide a course after it has started?,Fees & Payment,Refunds in Exceptional Circumstances
+275,Can the university offer an alternative course instead of a refund?,Fees & Payment,Refunds in Exceptional Circumstances
+276,What is the processing fee for international students?,Fees & Payment,Processing Fee
+277,Is the international student processing fee refundable?,Fees & Payment,Processing Fee
+278,"What is the processing fee for Foundation, Diploma, or Bachelor international students?",Fees & Payment,Processing Fee
+279,What is the processing fee for Master or Doctorate international students?,Fees & Payment,Processing Fee
+280,Is there a registration fee at the time of registration?,Fees & Payment,Registration Fee
+281,Are readmitted students charged registration fees?,Fees & Payment,Registration Fee
+282,Are students progressing from Diploma to Bachelor charged registration fees?,Fees & Payment,Registration Fee
+283,Are foreign students charged Foreign Students Charges?,Fees & Payment,Foreign Students Charges
+284,When must international students pay Foreign Students Charges?,Fees & Payment,Foreign Students Charges
+285,Is there a fee for the Intensive English Programme when it is required after the English Placement Test?,Fees & Payment,Intensive English Programme
+286,Who must pay the Intensive English Programme fee?,Fees & Payment,Intensive English Programme
+287,How much is the Intensive English Programme fee?,Fees & Payment,Intensive English Programme
+288,How is the Intensive English Programme fee determined?,Fees & Payment,Intensive English Programme
+289,What is the tuition fee payment deadline for local students?,Fees & Payment,Payment Terms
+290,When is the semester tuition fee due for local students?,Fees & Payment,Payment Terms
+291,When is the application and registration fee due for local students?,Fees & Payment,Payment Terms
+292,When must international students pay the application and registration fee?,Fees & Payment,Tuition Fee / Payment Terms
+293,When must international students pay the annual tuition fee?,Fees & Payment,Tuition Fee / Payment Terms
+294,What is the minimum annual tuition fee stated for foreign students?,Fees & Payment,Tuition Fee / Payment Terms
+295,What happens to annual tuition fees if a foreign student drops the programme after registration without completing the first year?,Fees & Payment,Payment Terms / Refund Policy
+296,Is an international student's annual tuition fee refundable after dropping the programme after registration?,Fees & Payment,Payment Terms / Refund Policy
+297,Can sponsorship replace the student's obligation to pay fees before sponsorship is officially secured?,Fees & Payment,Payment Terms
+298,What should a sponsored student submit to guarantee payment to City U?,Fees & Payment,Payment Terms
+299,What happens if a local student's sponsorship or loan does not cover the total tuition fees?,Fees & Payment,Payment Terms
+300,Over what period can local students settle the difference when sponsorship is insufficient?,Fees & Payment,Payment Terms
+301,Over what period must foreign students settle a tuition fee difference when sponsorship is insufficient?,Fees & Payment,Payment Terms
+302,What is the administrative fee for an approved deferment?,Deferment,Leave of Absence/Deferment
+303,What happens financially if a student does not register for subjects and does not apply for deferment?,Fees & Payment,Leave of Absence/Deferment
+304,What is the passing grade for undergraduate subjects?,Grading,Grading System / Passing Grade for Module
+305,Is grade D considered a passing grade for undergraduate students?,Grading,Grading System / Passing Grade for Module
+306,What grade is considered a fail for an undergraduate subject?,Grading,Grading System / Passing Grade for Module
+307,How are students' numerical marks converted at the end of the semester?,Grading,Performance Evaluation for Undergraduate Program
+308,How is a student's GPA calculated?,Grading,Grade Point
+309,How is a student's CGPA calculated?,Grading,Grade Point
+310,What is the difference between GPA and CGPA?,Grading,Grade Point
+311,Does GPA use the credit hours of subjects taken in the semester?,Grading,Grade Point
+312,Does CGPA include grade points accumulated from all semesters?,Grading,Grade Point
+313,How is the grade point for a subject used in GPA calculation?,Grading,Grade Point
+314,What grade point is assigned to an A?,Grading,Grading System / Passing Grade for Module
+315,What grade point is assigned to an A-?,Grading,Grading System / Passing Grade for Module
+316,What grade point is assigned to a B+?,Grading,Grading System / Passing Grade for Module
+317,What grade point is assigned to a B?,Grading,Grading System / Passing Grade for Module
+318,What grade point is assigned to a B-?,Grading,Grading System / Passing Grade for Module
+319,What grade point is assigned to a C+?,Grading,Grading System / Passing Grade for Module
+320,What grade point is assigned to a C?,Grading,Grading System / Passing Grade for Module
+321,What grade point is assigned to a C-?,Grading,Grading System / Passing Grade for Module
+322,What grade point is assigned to a D?,Grading,Grading System / Passing Grade for Module
+323,What grade point is assigned to an F?,Grading,Grading System / Passing Grade for Module
+324,What marks range corresponds to an A in the undergraduate grading table?,Grading,Grading System / Passing Grade for Module
+325,What marks range corresponds to an A- in the undergraduate grading table?,Grading,Grading System / Passing Grade for Module
+326,What marks range corresponds to a B+ in the undergraduate grading table?,Grading,Grading System / Passing Grade for Module
+327,What marks range corresponds to a B in the undergraduate grading table?,Grading,Grading System / Passing Grade for Module
+328,What marks range corresponds to a B- in the undergraduate grading table?,Grading,Grading System / Passing Grade for Module
+329,What marks range corresponds to a C+ in the undergraduate grading table?,Grading,Grading System / Passing Grade for Module
+330,What marks range corresponds to a C in the undergraduate grading table?,Grading,Grading System / Passing Grade for Module
+331,What marks range corresponds to a C- in the undergraduate grading table?,Grading,Grading System / Passing Grade for Module
+332,What does an F grade mean in the grading system?,Grading,Grading System / Passing Grade for Module
+333,What happens to a student's marks from tests and assignments when the final grade is calculated?,Grading,Performance Evaluation for Undergraduate Program
+334,Are final examinations compulsory for undergraduate students?,Examination,Performance Evaluation for Undergraduate Program
+335,What grade can a student receive if they miss a final examination without a reason?,Examination,Performance Evaluation for Undergraduate Program
+337,What is an I (Incomplete) grade?,Grading,Other Status - I (Incomplete)
+338,When can an I (Incomplete) grade be assigned?,Grading,Other Status - I (Incomplete)
+339,What must a student do after receiving an I grade?,Grading,Other Status - I (Incomplete)
+340,What is a W (Withdrawal) status?,Grading,Withdrawing from Subjects / Other Status - W (Withdrawal)
+341,Is a W status included in GPA calculation?,Grading,Withdrawing from Subjects / Other Status - W (Withdrawal)
+342,When can a student receive a W status for a subject?,Grading,Withdrawing from Subjects / Other Status - W (Withdrawal)
+343,What is satisfactory academic standing?,Grading,Academic Standing
+344,What CGPA is required for satisfactory academic standing?,Grading,Academic Standing
+345,What happens when a student's semester CGPA is below 2.00?,Grading,Academic Standing
+346,What is academic probation?,Grading,Academic Standing
+347,How many credit hours can an undergraduate student on academic probation register for?,Grading,Academic Standing
+348,Which grades are undergraduate probation students advised to repeat to improve their CGPA?,Grading,Academic Standing
+349,What CGPA must a student achieve after the probationary semester to return to satisfactory standing?,Grading,Academic Standing
+350,What happens if a student fails to maintain a CGPA of 2.00 in two consecutive semesters?,Grading,Academic Standing
+351,What may happen to a first-year student whose CGPA is below 1.00?,Grading,Academic Standing
+352,Can a student repeat a subject to improve a grade?,Grading,Repeating Subjects
+353,Does a student need to register and complete a subject to repeat it?,Grading,Repeating Subjects
+354,Are tuition and other fees charged for repeated subjects?,Fees & Payment,Repeating Subjects / Repeat of Subjects
+355,What must an undergraduate student do after receiving an F in a subject?,Grading,Repeating Subjects
+356,What minimum grade must an undergraduate student obtain when repeating a failed subject to meet degree requirements?,Grading,Repeating Subjects
+357,How is CGPA calculated when a student repeats a subject?,Grading,Repeating Subjects
+358,What CGPA is required for the Dean's List award?,Grading,Dean’s List
+359,What is the minimum grade allowed in a current semester subject for the Dean's List?,Grading,Dean’s List
+360,What minimum subject load is required for the Dean's List?,Grading,Dean’s List
+361,How long does a student have to appeal for re-marking after final examination results are announced?,Grading,Appeals for Re-marking of Assessment
+362,Where should a student submit an appeal for re-marking of an assessment?,Grading,Appeals for Re-marking of Assessment
+363,Is the decision after a re-marking review considered final?,Grading,Appeals for Re-marking of Assessment
+364,What is the minimum attendance requirement for students?,Attendance,Attendance
+365,What percentage of classes are students expected to attend?,Attendance,Attendance
+366,Is attendance of at least 85% required?,Attendance,Attendance
+367,Does the 85% attendance requirement apply to all classes?,Attendance,Attendance
+368,What happens if my attendance is below 85%?,Attendance,Attendance
+369,Do students need to provide evidence for an absence?,Attendance,Attendance
+370,What documents can be used to substantiate an absence?,Attendance,Attendance
+371,Can a medical certificate be used to support an absence?,Attendance,Attendance
+372,Can equivalent supporting documents be used for an absence?,Attendance,Attendance
+373,What should I provide if I miss a class?,Attendance,Attendance
+374,Why is attendance important according to the Student Handbook?,Attendance,Attendance
+375,What class attendance requirement applies to international students?,Attendance,Attendance
+376,Does attendance affect student pass conditions?,Visa / Student Pass,Student Pass Renewal
+377,What attendance condition is included in the student pass requirements?,Visa / Student Pass,Student Pass Renewal
+378,Do international students need to maintain satisfactory attendance?,Attendance,Attendance
+379,Can poor attendance affect student pass renewal?,Visa / Student Pass,Student Pass Renewal
+380,Will poor class attendance affect support for student pass renewal?,Visa / Student Pass,Student Pass Renewal
+381,What can prevent student pass renewal according to the handbook?,Visa / Student Pass,Student Pass Renewal
+382,Is satisfactory attendance required for a student pass?,Visa / Student Pass,Student Pass Renewal
+383,What academic and attendance conditions apply to a student pass?,Visa / Student Pass,Student Pass Renewal
+384,Does the university monitor whether students maintain satisfactory attendance?,Attendance,Attendance / Student Pass Renewal
+385,Can an international student's poor attendance affect their visa status?,Visa / Student Pass,Student Pass Renewal
+386,What should an international student do about attendance requirements?,Attendance,Attendance
+387,Does the handbook say that students must remain enrolled while holding a student pass?,Visa / Student Pass,Student Pass Renewal
+388,What are the main conditions for holding a student pass?,Visa / Student Pass,Student Pass Renewal
+389,Is satisfactory attendance one of the student pass conditions?,Visa / Student Pass,Student Pass Renewal
+390,Can poor class attendance result in student pass renewal not being supported?,Visa / Student Pass,Student Pass Renewal
+391,How early should an international student apply to renew the student pass?,Visa / Student Pass,Student Pass Renewal
+392,Does the handbook mention poor attendance in relation to EMGS renewal support?,Visa / Student Pass,Student Pass Renewal
+393,Does the university require supporting documents for absence?,Attendance,Attendance
+394,Are medical certificates accepted as evidence of absence?,Attendance,Attendance
+395,What should I do if I am absent from class for a medical reason?,Attendance,Attendance
+396,Can I be absent without providing supporting documents?,Attendance,Attendance
+397,What does the handbook require when a student is absent?,Attendance,Attendance
+398,Is there a minimum attendance percentage for every student?,Attendance,Attendance
+399,What is the attendance percentage stated in the Student Handbook?,Attendance,Attendance
+400,Can attendance be lower than 85% and still meet the handbook requirement?,Attendance,Attendance
+401,What does 85% attendance mean for my classes?,Attendance,Attendance
+402,How can I make sure I meet the attendance requirement?,Attendance,Attendance
+403,What evidence can I submit when I cannot attend class?,Attendance,Attendance
+404,Does the handbook require medical certificates or equivalent documents for absences?,Attendance,Attendance
+405,Is attendance discussed under the academic rules and regulations?,Attendance,Attendance
+406,Where is the attendance section located in the Student Handbook?,Attendance,Attendance
+407,Where does the handbook set out the class attendance rules?,Attendance,Attendance
+408,What percentage of attendance is expected according to section 17?,Attendance,Attendance
+409,What does the university expect students to do regarding class attendance?,Attendance,Attendance
+410,What should a student do to substantiate an absence?,Attendance,Attendance
+411,Can supporting documents be used instead of a medical certificate for an absence?,Attendance,Attendance
+412,Can an equivalent document be used to justify an absence?,Attendance,Attendance
+413,Does the handbook require evidence for every absence?,Attendance,Attendance
+414,What happens to student pass renewal if there is poor class attendance?,Visa / Student Pass,Student Pass Renewal
+415,Does poor attendance affect EMGS and Malaysian Immigration support for renewal?,Visa / Student Pass,Student Pass Renewal
+416,What attendance issue can cause student pass renewal not to be supported?,Visa / Student Pass,Student Pass Renewal
+417,"If my attendance is poor, can my student pass renewal be affected?",Visa / Student Pass,Student Pass Renewal
+418,Is maintaining satisfactory attendance part of an international student's responsibilities?,Attendance,Attendance
+419,Do international students have to maintain satisfactory attendance in class?,Attendance,Attendance
+420,"What conditions should I monitor, besides the expiry date, while holding a Student Pass?",Visa / Student Pass,Student Pass Renewal
+421,Does the handbook connect attendance with academic progress for student pass conditions?,Visa / Student Pass,Student Pass Renewal
+422,Can I ignore attendance if my grades are good?,Attendance,Attendance
+424,What does the undergraduate assessment policy say about sitting final examinations?,Examination,Performance Evaluation for Undergraduate Program
+425,When are final examinations held according to the Student Handbook?,Examination,Performance Evaluation for Undergraduate Program
+426,Are final examinations held within the allocated examination time?,Examination,Performance Evaluation for Undergraduate Program
+427,What happens if a student does not sit for a final examination without a reason?,Examination,Performance Evaluation for Undergraduate Program
+428,What grade is given when a student misses a final examination without an acceptable reason?,Examination,Performance Evaluation for Undergraduate Program
+429,What happens if a student misses a final examination for a reason accepted by the Dean?,Examination,Performance Evaluation for Undergraduate Program
+430,What does an I (Incomplete) status mean when a student misses a final examination?,Examination,Performance Evaluation for Undergraduate Program
+431,Does a student with an I status need to take a supplementary examination?,Examination,Performance Evaluation for Undergraduate Program
+432,Why would a student need to sit for a supplementary examination?,Examination,Performance Evaluation for Undergraduate Program
+433,How are numerical scores converted at the end of the semester?,Grading,Performance Evaluation for Undergraduate Program
+434,What types of assessment are used to evaluate student performance?,Examination,Performance Evaluation for Undergraduate Program
+435,Does continuous assessment include tests?,Examination,Performance Evaluation for Undergraduate Program
+436,Does continuous assessment include assignments and projects?,Examination,Performance Evaluation for Undergraduate Program
+437,Does continuous assessment include quizzes?,Examination,Performance Evaluation for Undergraduate Program
+438,What is the normal maximum percentage for continuous assessment?,Examination,Performance Evaluation for Undergraduate Program
+439,Can continuous assessment normally be more than 60 percent of the total marks?,Examination,Performance Evaluation for Undergraduate Program
+440,What percentage of the total marks is normally allocated to final examinations?,Examination,Performance Evaluation for Undergraduate Program
+441,Are final examinations normally worth at least 40 percent of the total marks?,Examination,Performance Evaluation for Undergraduate Program
+442,Are final examinations held for each subject taken?,Examination,Performance Evaluation for Undergraduate Program
+443,When are final examinations normally held for each subject?,Examination,Performance Evaluation for Undergraduate Program
+444,Can a final examination be replaced by another form of assessment?,Examination,Performance Evaluation for Undergraduate Program
+445,Can a mini project replace a final examination in certain cases?,Examination,Performance Evaluation for Undergraduate Program
+446,Can a term paper replace a final examination in certain cases?,Examination,Performance Evaluation for Undergraduate Program
+447,Does the handbook allow other forms of assessment instead of a final examination?,Examination,Performance Evaluation for Undergraduate Program
+448,How is practical training assessed?,Examination,Performance Evaluation for Undergraduate Program
+449,Who sets the assessment mode for practical training?,Examination,Performance Evaluation for Undergraduate Program
+450,Does the University approve the assessment modes for practical training?,Examination,Performance Evaluation for Undergraduate Program
+451,How are projects or coursework assessed?,Examination,Performance Evaluation for Undergraduate Program
+452,Are project and coursework assessments conducted throughout the semester?,Examination,Performance Evaluation for Undergraduate Program
+453,Can progress and final projects be part of project-based assessment?,Examination,Performance Evaluation for Undergraduate Program
+454,Can class tests contribute to a student's final grade?,Examination,Performance Evaluation for Undergraduate Program
+455,Can quizzes contribute to a student's final grade?,Examination,Performance Evaluation for Undergraduate Program
+456,Can assignments contribute to a student's final grade?,Examination,Performance Evaluation for Undergraduate Program
+457,Can project reports contribute to a student's performance evaluation?,Examination,Performance Evaluation for Undergraduate Program
+458,Can term papers be used as part of student assessment?,Examination,Performance Evaluation for Undergraduate Program
+459,What should a student do if they cannot continue an examination because they become ill?,Examination,Examination Rules and Regulations
+460,Who should a student report to if they become ill during an examination?,Examination,Examination Rules and Regulations
+461,How early should students be outside the examination hall?,Examination,Examination Rules and Regulations
+462,What should students bring to the examination hall?,Examination,Examination Rules and Regulations
+463,Can a student enter the examination hall after the examination starts?,Examination,Examination Rules and Regulations
+464,Can a student take the exam if they arrive within 30 minutes after it starts?,Examination,Examination Rules and Regulations
+465,Is extra examination time given to students who arrive within the first 30 minutes?,Examination,Examination Rules and Regulations
+466,What happens if a student arrives more than 30 minutes after the examination starts?,Examination,Examination Rules and Regulations
+467,What items are prohibited in the examination hall?,Examination,Examination Rules and Regulations
+468,Can students bring a mobile phone into the examination hall?,Examination,Examination Rules and Regulations
+469,Can students bring a programmable calculator into the examination hall?,Examination,Examination Rules and Regulations
+470,Can students bring food or drinks into the examination hall?,Examination,Examination Rules and Regulations
+471,What identification must students show during an examination?,Examination,Examination Rules and Regulations
+472,What happens if a student does not have a valid Identity Card or passport and Student Card?,Examination,Examination Rules and Regulations
+473,How long before the examination can students read the answer booklet instructions?,Examination,Examination Rules and Regulations
+474,What information must students write on the answer booklet?,Examination,Examination Rules and Regulations
+475,Do students need to complete the examination attendance slip?,Examination,Examination Rules and Regulations
+476,What should a student do if they receive the wrong examination paper?,Examination,Examination Rules and Regulations
+477,Can students answer questions before the invigilator announces the start?,Examination,Examination Rules and Regulations
+478,Can students continue writing after the invigilator announces the end?,Examination,Examination Rules and Regulations
+479,Can students leave the examination hall during the exam?,Examination,Examination Rules and Regulations
+480,When are students not allowed to leave the examination hall?,Examination,Examination Rules and Regulations
+481,Do students need permission from an invigilator to leave temporarily?,Examination,Examination Rules and Regulations
+482,Is communication between students allowed during an examination?,Examination,Examination Rules and Regulations
+483,Can students receive assistance from another person during an examination?,Examination,Examination Rules and Regulations
+484,How can a student apply for deferment of study?,Deferment,Deferment of Study
+485,Does a deferment application have to be submitted in writing?,Deferment,Deferment of Study
+486,When can a student submit a written application for deferment?,Deferment,Deferment of Study / Leave of Absence/Deferment
+487,Can a student apply for deferment immediately during registration week?,Deferment,Deferment of Study / Leave of Absence/Deferment
+488,How long after registration week must a student wait before applying for deferment?,Deferment,Deferment of Study / Leave of Absence/Deferment
+489,What is the maximum deferment allowed at one time?,Deferment,Deferment of Study
+490,Can a student defer study for two consecutive semesters at one time?,Deferment,Deferment of Study
+491,Can a student defer study for more than two consecutive semesters at one time?,Deferment,Deferment of Study
+492,How many semesters is the maximum total deferment of study?,Deferment,Deferment of Study
+493,What is the maximum number of semesters a student can defer during the programme?,Deferment,Deferment of Study
+494,Does the maximum deferment of six semesters apply to the student's whole study period?,Deferment,Deferment of Study
+495,Does deferment increase the time available to complete an undergraduate programme?,Deferment,Deferment of Study
+496,How much additional time can the maximum six-semester deferment carry for an undergraduate programme?,Deferment,Deferment of Study
+497,Are international students allowed to defer their studies without a valid reason?,Deferment,Deferment of Study
+498,Do international students need a valid reason to apply for deferment?,Deferment,Deferment of Study
+499,What special condition applies to international students requesting deferment?,Deferment,Deferment of Study
+500,Can an international student request deferment without giving any reason?,Deferment,Deferment of Study
+501,What should an international student consider before applying for deferment?,Deferment,Deferment of Study
+502,Does the Student Handbook state that deferment can affect programme completion time?,Deferment,Deferment of Study
+503,Is City University responsible for unforeseeable extensions of programme completion time caused by deferment?,Deferment,Deferment of Study
+504,Who is responsible for planning studies after deferment?,Deferment,Deferment of Study
+505,Should students plan their studies around the courses offered after deferment?,Deferment,Deferment of Study
+506,Can deferment make it necessary for a student to adjust their study plan?,Deferment,Deferment of Study
+507,Does the handbook say that deferment is subject to any responsibility from the student?,Deferment,Deferment of Study
+508,Can a student defer for two semesters consecutively?,Deferment,Deferment of Study
+509,What is meant by two consecutive semesters of deferment?,Deferment,Deferment of Study
+510,Can a student use the full two-semester deferment limit at one time?,Deferment,Deferment of Study
+511,Can a student defer again after completing the maximum two consecutive semesters?,Deferment,Deferment of Study
+512,Does the handbook give a maximum total deferment of six semesters?,Deferment,Deferment of Study
+513,How does the six-semester maximum differ from the two-semester maximum at one time?,Deferment,Deferment of Study
+514,Can a student defer more than six semesters in total?,Deferment,Deferment of Study
+515,Does deferment have an effect on the maximum duration of study?,Deferment,Deferment of Study
+516,Does the handbook guarantee that a student can extend study beyond the normal programme duration?,Deferment,Deferment of Study
+517,Does City University guarantee an extension if deferment delays programme completion?,Deferment,Deferment of Study
+518,What should a student do to plan completion after taking deferment?,Deferment,Deferment of Study
+519,Can an international student defer without a valid reason according to the handbook?,Deferment,Deferment of Study
+520,What does the handbook specifically require from international students who want to defer?,Deferment,Deferment of Study
+521,Is a written application required for deferment?,Deferment,Deferment of Study
+522,Where should a student submit a deferment application?,Deferment,Deferment of Study
+523,Does the handbook specify that the application must be submitted to the University?,Deferment,Deferment of Study
+524,Can a student make a deferment request verbally instead of in writing?,Deferment,Deferment of Study
+525,What is the timing requirement for submitting a deferment application?,Deferment,Deferment of Study / Leave of Absence/Deferment
+526,Is deferment available only after two weeks after registration week?,Deferment,Deferment of Study / Leave of Absence/Deferment
+527,Does the deferment rule apply to all students?,Deferment,Deferment of Study
+528,Does the handbook mention a separate deferment condition for international students?,Deferment,Deferment of Study
+529,Is a valid reason required for an international student's deferment request?,Deferment,Deferment of Study
+530,Does the handbook allow an international student to defer for no reason?,Deferment,Deferment of Study
+531,Can deferment be taken for two consecutive semesters at one time?,Deferment,Deferment of Study
+532,Is six semesters the maximum total deferment stated in the handbook?,Deferment,Deferment of Study
+533,Does six semesters of deferment add two years to the time available to complete an undergraduate programme?,Deferment,Deferment of Study
+534,Is the additional two years from deferment guaranteed regardless of course availability?,Deferment,Deferment of Study
+535,Does the handbook say students are responsible for planning their studies after deferment?,Deferment,Deferment of Study
+536,Can unforeseen extension of programme completion be the University's responsibility?,Deferment,Deferment of Study
+537,Does the handbook state that City University is not responsible for unforeseeable extension of programme completion?,Deferment,Deferment of Study
+538,Should students consider which courses are offered when planning after deferment?,Deferment,Deferment of Study
+539,Can deferment affect when a student completes the programme?,Deferment,Deferment of Study
+540,Can a student submit a deferment request before the two-week point after registration week?,Deferment,Deferment of Study / Leave of Absence/Deferment
+541,Can a student submit a deferment request after the required waiting period?,Deferment,Deferment of Study / Leave of Absence/Deferment
+542,How many consecutive semesters can be deferred at one time under the handbook?,Deferment,Deferment of Study
+543,How many total semesters can a student defer under the handbook?,Deferment,Deferment of Study
+544,Can a student apply to change their programme at City U?,Change Programme,Change Program
+545,What does change of programme mean according to the Student Handbook?,Change Programme,Change Program
+546,Can the grades from my previous programme be transferred to my new programme?,Change Programme,Change Program
+547,"When changing programme, will transferred relevant grades count toward my GPA?",Change Programme,Change Program
+548,"When changing programme, will transferred relevant grades count toward my CGPA?",Change Programme,Change Program
+549,Who must approve the transfer of relevant grades to the new programme?,Change Programme,Change Program
+550,"When I change programme, is School approval required to transfer relevant grades?",Change Programme,Change Program
+551,What happens to relevant subjects taken in my previous programme when I change programme?,Change Programme,Change Program
+552,Can all grades from my previous programme automatically move to the new programme?,Change Programme,Change Program
+553,Are only relevant subjects considered when transferring grades to a new programme?,Change Programme,Change Program
+554,"If I change programme, can my previous grades still be used in GPA calculations?",Change Programme,Change Program
+555,"If I change programme, can my previous grades still be used in CGPA calculations?",Change Programme,Change Program
+556,Does the Student Handbook say that grade transfer is automatic after changing programme?,Change Programme,Change Program
+557,Does transferring relevant grades from my previous programme require School approval when changing programme?,Change Programme,Change Program
+558,What is the role of the respective School in transferring grades when changing programme?,Change Programme,Change Program
+559,Can an international student change programme?,Change Programme,Change Program
+561,Does an international student need to file a new application after changing programme?,Change Programme,Change Program
+562,"When changing programme, must an international student submit a complete new application?",Change Programme,Change Program
+563,Does an international student need to reapply for a Student Visa after changing programme?,Change Programme,Change Program
+564,Why does the handbook require international students to reapply for the Student Visa when changing programme?,Change Programme,Change Program
+565,"If I am an international student, can I change programme without reapplying for the Student Visa?",Change Programme,Change Program
+566,Is a new complete application required for international students who change programme?,Change Programme,Change Program
+567,Does the change programme rule apply to international students?,Change Programme,Change Program
+568,What does the handbook say about Student Visa when an international student changes programme?,Change Programme,Change Program
+569,Are Student Visa requirements mentioned in the change programme section?,Change Programme,Change Program
+570,Can a student change programme and keep the same Student Visa according to the handbook?,Change Programme,Change Program
+571,What does the handbook say about previous programme grades after a programme change?,Change Programme,Change Program
+572,Can relevant subjects from the previous programme be transferred to the new programme?,Change Programme,Change Program
+573,Do transferred relevant subjects affect GPA after a programme change?,Change Programme,Change Program
+574,Do transferred relevant subjects affect CGPA after a programme change?,Change Programme,Change Program
+575,"When changing programme, is School approval needed before relevant grades are counted in GPA and CGPA?",Change Programme,Change Program
+576,What is the condition for previous-programme grades to count in GPA and CGPA?,Change Programme,Change Program
+577,Can a student request transfer of relevant grades when changing programme?,Change Programme,Change Program
+578,Does the handbook allow grades from a previous programme to be transferred?,Change Programme,Change Program
+579,Does the handbook state that all previous subjects will transfer to the new programme?,Change Programme,Change Program
+580,Does the handbook specify that only relevant subjects may have their grades transferred?,Change Programme,Change Program
+582,Does an international student have to submit a new complete application for the new programme?,Change Programme,Change Program
+583,Does an international student have to reapply for a Student Visa after a programme change?,Change Programme,Change Program
+584,Can a programme change affect how previous grades are counted?,Change Programme,Change Program
+585,Who decides whether relevant previous grades can be transferred after a programme change?,Change Programme,Change Program
+586,Is the respective School responsible for approving grade transfer when changing programme?,Change Programme,Change Program
+587,Are previous-programme grades counted in GPA only after School approval?,Change Programme,Change Program
+588,Are previous-programme grades counted in CGPA only after School approval?,Change Programme,Change Program
+589,What happens to relevant previous-programme grades if the School does not approve the transfer?,Change Programme,Change Program
+590,Does the handbook guarantee transfer of previous grades after changing programme?,Change Programme,Change Program
+591,Does the handbook say that grade transfer after changing programme is subject to approval?,Change Programme,Change Program
+592,Is grade transfer to a new programme subject to approval from the respective School?,Change Programme,Change Program
+593,Can an international student change programme without filing a new complete application?,Change Programme,Change Program
+594,Can an international student change programme without reapplying for a Student Visa?,Change Programme,Change Program
+597,Does changing programme automatically mean every previous grade is transferred?,Change Programme,Change Program
+598,Does changing programme automatically mean every previous subject is counted in GPA?,Change Programme,Change Program
+599,Does changing programme automatically mean every previous subject is counted in CGPA?,Change Programme,Change Program
+604,How do I renew my Student Pass?,Visa / Student Pass,Student Pass Renewal
+605,What is a Student Pass?,Visa / Student Pass,Student Pass Renewal
+606,Who issues the Student Pass according to the Student Handbook?,Visa / Student Pass,Student Pass Renewal
+607,Why do international students need a Student Pass?,Visa / Student Pass,Student Pass Renewal
+608,How long may a Student Pass renewal application take?,Visa / Student Pass,Student Pass Renewal
+609,When should I apply to renew my Student Pass?,Visa / Student Pass,Student Pass Renewal
+610,How long is the Student Pass normally valid after the first approval?,Visa / Student Pass,Student Pass Renewal
+611,What must I do when my Student Pass is due to expire?,Visa / Student Pass,Student Pass Renewal
+612,What academic progress must I maintain for Student Pass renewal?,Visa / Student Pass,Student Pass Renewal
+613,What attendance requirement is mentioned for Student Pass renewal?,Visa / Student Pass,Student Pass Renewal
+614,What academic requirement is mentioned for Student Pass renewal?,Visa / Student Pass,Student Pass Renewal
+615,What GPA is required for Student Pass renewal?,Visa / Student Pass,Student Pass Renewal
+616,What happens if my undergraduate CGPA is below 2.00?,Grading,Academic Standing
+617,How can unsatisfactory academic progress affect my Student Pass renewal?,Visa / Student Pass,Student Pass Renewal
+618,What attendance level is required for Student Pass renewal according to the handbook?,Visa / Student Pass,Student Pass Renewal
+619,What must international students maintain to renew their Student Pass?,Visa / Student Pass,Student Pass Renewal
+620,Does satisfactory academic progress affect Student Pass renewal?,Visa / Student Pass,Student Pass Renewal
+621,Does satisfactory attendance affect Student Pass renewal?,Visa / Student Pass,Student Pass Renewal
+622,Must I remain enrolled in a registered course for Student Pass renewal?,Visa / Student Pass,Student Pass Renewal
+623,What conditions must a student meet for Student Pass renewal?,Visa / Student Pass,Student Pass Renewal
+624,Can poor class attendance affect Student Pass renewal?,Visa / Student Pass,Student Pass Renewal
+625,Can a low GPA affect Student Pass renewal?,Visa / Student Pass,Student Pass Renewal
+626,What happens to Student Pass renewal if my GPA is below 2.00?,Visa / Student Pass,Student Pass Renewal
+627,Does the Student Handbook mention valid Student Pass requirements?,Visa / Student Pass,Student Pass Renewal
+628,Why is it important to keep a valid Student Pass?,Visa / Student Pass,Student Pass Renewal
+629,What should I do before my Student Pass expires?,Visa / Student Pass,Student Pass Renewal
+630,Can a Student Pass expire while I am still studying?,Visa / Student Pass,Student Pass Renewal
+631,What does the handbook say about the expiry date of the Student Pass?,Visa / Student Pass,Student Pass Renewal
+632,Who is responsible for understanding and complying with Student Pass conditions?,Visa / Student Pass,Student Pass Renewal
+633,What should I maintain while holding a Student Pass?,Visa / Student Pass,Student Pass Renewal
+634,Does the Student Pass allow an international student to study in Malaysia?,Visa / Student Pass,Student Pass Renewal
+635,Is the Student Pass connected to my enrolment status?,Visa / Student Pass,Student Pass Renewal
+636,Does remaining enrolled affect Student Pass conditions?,Visa / Student Pass,Student Pass Renewal
+637,Can I renew my Student Pass if I am not making satisfactory academic progress?,Visa / Student Pass,Student Pass Renewal
+638,Can I renew my Student Pass if my attendance is poor?,Visa / Student Pass,Student Pass Renewal
+639,Can I renew my Student Pass if I am no longer enrolled?,Visa / Student Pass,Student Pass Renewal
+643,What information does the handbook provide about Student Pass validity?,Visa / Student Pass,Student Pass Renewal
+644,How long is the first Student Pass normally valid?,Visa / Student Pass,Student Pass Renewal
+645,What should I do when the first Student Pass expires?,Visa / Student Pass,Student Pass Renewal
+646,Is Student Pass renewal automatic?,Visa / Student Pass,Student Pass Renewal
+647,Do international students need to apply for Student Pass renewal?,Visa / Student Pass,Student Pass Renewal
+648,Can the Student Pass renewal process take several weeks?,Visa / Student Pass,Student Pass Renewal
+649,What academic conditions are linked to Student Pass renewal?,Visa / Student Pass,Student Pass Renewal
+650,What attendance conditions are linked to Student Pass renewal?,Visa / Student Pass,Student Pass Renewal
+651,What enrolment condition is linked to Student Pass renewal?,Visa / Student Pass,Student Pass Renewal
+652,What should an international student understand about Student Pass conditions?,Visa / Student Pass,Student Pass Renewal
+653,Can immigration requirements affect my Student Pass?,Visa / Student Pass,Student Pass Renewal
+654,Who issues the Student Pass for study in Malaysia?,Visa / Student Pass,Student Pass Renewal
+655,What does a Student Pass enable an international student to do?,Visa / Student Pass,Student Pass Renewal
+656,Why must an international student keep a valid Student Pass throughout the course?,Visa / Student Pass,Student Pass Renewal
+657,Can a Student Pass become invalid if a student does not remain enrolled?,Visa / Student Pass,Student Pass Renewal
+658,Does the handbook require satisfactory attendance while holding a Student Pass?,Visa / Student Pass,Student Pass Renewal
+659,Does the handbook require satisfactory academic progress while holding a Student Pass?,Visa / Student Pass,Student Pass Renewal
+660,Does the handbook require enrolment in a registered course while holding a Student Pass?,Visa / Student Pass,Student Pass Renewal
+661,What are the three main conditions listed for Student Pass renewal?,Visa / Student Pass,Student Pass Renewal
+662,What is the main purpose of Student Pass renewal?,Visa / Student Pass,Student Pass Renewal
+663,Can an international student keep a valid Student Pass throughout the period of study?,Visa / Student Pass,Student Pass Renewal
+664,Does City U offer scholarships to eligible students?,Scholarship,Scholarship
+665,Who may receive a scholarship from City U?,Scholarship,Scholarship
+666,Does the university have discretion when awarding scholarships?,Scholarship,Scholarship
+667,What types of scholarships can the university award?,Scholarship,Scholarship
+668,"Can a scholarship be full, partial, or merit-based?",Scholarship,Scholarship
+669,What fees does a City U scholarship cover?,Scholarship,Scholarship / Types of International Scholarship
+670,Does a scholarship cover tuition fees only?,Scholarship,Scholarship / Types of International Scholarship
+671,Are other fees covered by the scholarship?,Scholarship,Scholarship / Types of International Scholarship
+672,Who is responsible for fees other than tuition under a scholarship?,Scholarship,Scholarship / Types of International Scholarship
+673,Can the university revoke a scholarship?,Scholarship,Scholarship
+674,When can the university revoke a scholarship?,Scholarship,Scholarship
+675,What happens if a scholarship holder fails to complete the programme?,Scholarship,Scholarship
+676,Do scholarship holders have to comply with the scholarship agreement?,Scholarship,Scholarship
+677,Can scholarship holders deal directly with sponsoring bodies?,Scholarship,Scholarship
+678,Where should sponsorship arrangements be directed for vetting?,Scholarship,Scholarship
+679,Which university departments handle sponsorship vetting?,Scholarship,Scholarship
+680,What is the full scholarship promotion for Foundation Programs?,Scholarship,Full Scholarship Promotion
+681,How much tuition fee rebate is offered under the full scholarship promotion?,Scholarship,Full Scholarship Promotion
+682,How long is the 100% tuition fee rebate for the Foundation scholarship?,Scholarship,Full Scholarship Promotion
+683,Which Foundation Programs are included in the full scholarship promotion?,Scholarship,Full Scholarship Promotion
+684,What form must applicants complete for the full scholarship promotion?,Scholarship,Full Scholarship Promotion
+685,How many SPM credits are required for the full Foundation scholarship promotion?,Scholarship,Full Scholarship Promotion
+686,What happens to a Foundation scholarship applicant who gets fewer than 3 SPM credits?,Scholarship,Full Scholarship Promotion
+687,Does the Foundation Program have to lead to a City U Bachelor Program?,Scholarship,Full Scholarship Promotion
+688,Is the Foundation scholarship transferable to another person?,Scholarship,Full Scholarship Promotion
+689,Can the Foundation scholarship be exchanged for cash?,Scholarship,Full Scholarship Promotion
+690,Are successful Foundation scholarship applicants still required to pay other fees?,Scholarship,Scholarship / Types of International Scholarship
+691,What happens if a Foundation scholarship student does not continue to a Degree Program?,Scholarship,Full Scholarship Promotion
+692,What flat amount may be charged if a Foundation scholarship student does not continue to a Degree Program?,Scholarship,Full Scholarship Promotion
+693,Are international scholarships valid for every intake?,Scholarship,Types of International Scholarship
+694,For which intake are international scholarships valid?,Scholarship,Types of International Scholarship
+696,What fees does the Scholarship by Country cover?,Scholarship,Scholarship / Types of International Scholarship
+697,Does the Scholarship by Country cover the application fee?,Scholarship,Scholarship / Types of International Scholarship
+698,Does the Scholarship by Country cover the registration fee?,Scholarship,Scholarship / Types of International Scholarship
+699,Does the Scholarship by Country cover miscellaneous fees?,Scholarship,Scholarship / Types of International Scholarship
+700,What CGPA must a student maintain for the Scholarship by Country?,Scholarship,Types of International Scholarship
+701,What attendance level must be maintained for the Scholarship by Country?,Scholarship,Types of International Scholarship
+702,How many contribution hours are required for the Scholarship by Country?,Scholarship,Types of International Scholarship
+704,What fees does the Corporate Scholarship cover?,Scholarship,Scholarship / Types of International Scholarship
+705,Does the Corporate Scholarship cover application or registration fees?,Scholarship,Scholarship / Types of International Scholarship
+706,What CGPA must be maintained for the Corporate Scholarship?,Scholarship,Types of International Scholarship
+707,What attendance must be maintained for the Corporate Scholarship?,Scholarship,Types of International Scholarship
+708,How many contribution hours are required for the Corporate Scholarship?,Scholarship,Types of International Scholarship
+710,What fees does the Merit Scholarship cover?,Scholarship,Scholarship / Types of International Scholarship
+711,"Does the Merit Scholarship cover application, registration, or miscellaneous fees?",Scholarship,Scholarship / Types of International Scholarship
+712,What CGPA must be maintained for the Merit Scholarship?,Scholarship,Types of International Scholarship
+713,What attendance must be maintained for the Merit Scholarship?,Scholarship,Types of International Scholarship
+714,How many contribution hours are required for the Merit Scholarship?,Scholarship,Types of International Scholarship
+715,How often must a student apply for the scholarship concerned?,Scholarship,Types of International Scholarship
+716,Is the scholarship applicable to a long semester only?,Scholarship,Types of International Scholarship
+717,Do Scholarship by Country students need to assist the faculty or university?,Scholarship,Types of International Scholarship
+718,Do Corporate Scholarship students need to assist the faculty or university?,Scholarship,Types of International Scholarship
+719,Do Merit Scholarship students need to assist the faculty or university?,Scholarship,Types of International Scholarship
+720,Do the international scholarship types require more than 85% attendance?,Scholarship,Types of International Scholarship
+721,Do the international scholarship types require a minimum CGPA of 3.20?,Scholarship,Types of International Scholarship
+722,Are contribution hours required for the international scholarship types?,Scholarship,Types of International Scholarship
+724,How can an undergraduate student qualify for graduation at City U?,Graduation,Graduating
+725,What is the minimum credit requirement for undergraduate graduation?,Graduation,Graduating
+726,What minimum CGPA is required for an undergraduate student to graduate?,Graduation,Graduating
+727,Does a student need to fulfil programme-specific requirements before graduation?,Graduation,Graduating
+728,Does an undergraduate student need to apply for graduation?,Graduation,Graduating
+729,Who must approve an undergraduate student's graduation application?,Graduation,Graduating
+730,Must all financial obligations to the university be paid before graduation?,Graduation,Graduating
+731,Can a student graduate while having outstanding financial obligations?,Graduation,Graduating
+732,Can a student graduate while there is a pending disciplinary action?,Graduation,Graduating
+733,What happens if an undergraduate student has a pending disciplinary action?,Graduation,Graduating
+734,What are the main requirements for undergraduate graduation?,Graduation,Graduating
+735,Does completing the minimum credits alone guarantee graduation?,Graduation,Graduating
+736,Is a CGPA of 2.00 enough for undergraduate graduation if other requirements are incomplete?,Graduation,Graduating
+737,Does the university require programme-specific requirements for graduation?,Graduation,Graduating
+738,Does the student need university approval after applying for graduation?,Graduation,Graduating
+739,Must a student clear all university financial obligations before being awarded a degree?,Graduation,Graduating
+740,Must a student be free from pending disciplinary action to graduate?,Graduation,Graduating
+741,What does the Student Handbook say about postgraduate graduation requirements?,Graduation,Graduating
+742,Are postgraduate graduation requirements linked to the relevant Programme Standards?,Graduation,Graduating
+743,What is required for a postgraduate degree by research under Structure I?,Graduation,Graduating
+744,Must a Structure I postgraduate student pass a dissertation or thesis examination?,Graduation,Graduating
+745,Must a Structure I postgraduate student pass a Viva-Voce examination?,Graduation,Graduating
+746,Does a Structure I postgraduate student need to pay all due fees?,Graduation,Graduating
+747,Must a Structure I postgraduate student fulfil other university requirements?,Graduation,Graduating
+748,What is required for a postgraduate degree under Structure II?,Graduation,Graduating
+749,What final CGPA is required for Structure II postgraduate graduation?,Graduation,Graduating
+750,Must a Structure II student pass the Dissertation Examination?,Graduation,Graduating
+751,Must a Structure II student pay all necessary fees?,Graduation,Graduating
+752,Must a Structure II student fulfil other university requirements?,Graduation,Graduating
+753,What is required for a postgraduate degree under Structure III?,Graduation,Graduating
+754,What final CGPA is required for Structure III postgraduate graduation?,Graduation,Graduating
+755,Must a Structure III student pay all due fees?,Graduation,Graduating
+756,Must a Structure III student fulfil other university requirements?,Graduation,Graduating
+757,"Who confers a Certificate, Diploma, Bachelor, Master’s, or Doctoral degree?",Graduation,Award of Degree
+758,Who recommends a student for the award of a degree?,Graduation,Award of Degree
+759,When does the Senate confer a degree?,Graduation,Award of Degree
+760,Does the School Board Committee recommend students for degree conferral?,Graduation,Award of Degree
+761,Does a student receive a degree before all graduation requirements are fulfilled?,Graduation,Award of Degree
+762,When does the university notify students that they have fulfilled graduation requirements?,Graduation,Award of Degree
+763,When must students apply for degree graduation?,Graduation,Award of Degree
+764,What happens if a student submits a late graduation application?,Graduation,Award of Degree
+765,Can late graduation application delay degree conferral?,Graduation,Award of Degree
+766,What is the degree classification for a CGPA of 3.70 or higher?,Graduation,Award of Degree - Degree Classification
+767,What degree classification corresponds to a CGPA of 3.00?,Graduation,Award of Degree - Degree Classification
+768,What degree classification corresponds to a CGPA of 2.30?,Graduation,Award of Degree - Degree Classification
+769,What degree classification corresponds to a CGPA of 2.00?,Graduation,Award of Degree - Degree Classification
+770,What happens to a student with a CGPA of 0 according to the degree classification table?,Graduation,Award of Degree - Degree Classification
+771,What is the minimum CGPA shown for Third Class?,Graduation,Award of Degree - Degree Classification
+772,"What CGPA is associated with Second Class Honours, Upper Division?",Graduation,Award of Degree - Degree Classification
+773,"What CGPA is associated with Second Class Honours, Lower Division?",Graduation,Award of Degree - Degree Classification
+774,What CGPA is associated with First Class Honours?,Graduation,Award of Degree - Degree Classification
+775,Does the degree classification depend on cumulative GPA?,Graduation,Award of Degree - Degree Classification
+776,Can an undergraduate student graduate with a CGPA below 2.00?,Graduation,Graduating
+777,Can a postgraduate Structure II student graduate with a final CGPA below 3.00?,Graduation,Graduating
+778,Can a postgraduate Structure III student graduate without achieving a final CGPA of at least 3.00?,Graduation,Graduating
+779,Does the postgraduate Structure I requirement include a Viva-Voce examination?,Graduation,Graduating
+780,Does the handbook distinguish graduation requirements between undergraduate and postgraduate students?,Graduation,Graduating
+781,Are all financial obligations required to be settled before degree conferral?,Graduation,Graduating
+782,Does the handbook require students to apply within set dates for degree graduation?,Graduation,Award of Degree
+783,Does the handbook require degree graduation applications to be submitted within the university's set dates?,Graduation,Award of Degree
+784,Can students from another institution apply for credit transfer at City U?,Credit Transfer,Credit Transfer
+785,Who may be considered for credit transfer at City U?,Credit Transfer,Credit Transfer
+786,Is credit transfer considered automatically or only upon application?,Credit Transfer,Credit Transfer
+787,What happens after a credit transfer is approved?,Credit Transfer,Credit Transfer
+788,Are accepted transfer courses required to be taken again?,Credit Transfer,Credit Transfer
+789,Do exempted courses transferred from another institution receive grades under the academic credit transfer policy?,Credit Transfer,Credit Transfer
+790,Do courses transferred from another institution affect CGPA under the academic credit transfer policy?,Credit Transfer,Credit Transfer
+791,Do transferred courses count toward graduation requirements?,Credit Transfer,Credit Transfer
+792,Can credit transfer shorten a student's duration of study?,Credit Transfer,Credit Transfer
+793,How is the maximum completion time recalculated after credit transfer?,Credit Transfer,Credit Transfer
+794,Can a Diploma holder apply for credit transfer when pursuing a Bachelor's degree?,Credit Transfer,Credit Transfer
+795,What is meant by vertical credit transfer?,Credit Transfer,Credit Transfer
+796,Can a Diploma or Degree holder apply for lateral credit transfer?,Credit Transfer,Credit Transfer
+797,What is meant by lateral credit transfer?,Credit Transfer,Credit Transfer
+798,What is the maximum credit transfer allowed from Diploma to Bachelor's degree?,Credit Transfer,Credit Transfer
+799,What minimum grade is required for a 1% to 30% vertical credit transfer?,Credit Transfer,Credit Transfer
+800,What minimum grade is required for a 31% to 50% vertical credit transfer?,Credit Transfer,Credit Transfer
+801,What is the maximum percentage for vertical credit transfer?,Credit Transfer,Credit Transfer
+802,Does vertical credit transfer depend on subject-to-subject mapping?,Credit Transfer,Credit Transfer
+803,What is the minimum grade requirement for credit transfer under the general requirements?,Credit Transfer,Credit Transfer
+804,Can a transferred course have a lower credit value than the City U course?,Credit Transfer,Credit Transfer
+805,What credit value is required for a course to be considered for transfer?,Credit Transfer,Credit Transfer
+806,How equivalent must the curriculum be for credit transfer?,Credit Transfer,Credit Transfer
+807,What percentage of curriculum equivalence is required for credit transfer?,Credit Transfer,Credit Transfer
+808,Must transferred courses come from an accredited program?,Credit Transfer,Credit Transfer
+809,Can courses from a program with Provisional Accreditation be considered for credit transfer?,Credit Transfer,Credit Transfer
+810,Can courses recognized by a relevant authority in another country be considered for credit transfer?,Credit Transfer,Credit Transfer
+811,When can a student request credit transfer?,Credit Transfer,Credit Transfer
+812,Can a student apply for credit transfer during the first semester of study?,Credit Transfer,Credit Transfer
+813,"For credit transfer, where should certified transcripts from the previous institution be submitted?",Credit Transfer,Credit Transfer
+814,Are certified copies of transcripts required for credit transfer?,Credit Transfer,Credit Transfer
+815,Can City U request course descriptions for credit transfer?,Credit Transfer,Credit Transfer
+816,Can City U request a syllabus for credit transfer?,Credit Transfer,Credit Transfer
+817,Can an academic catalogue be required for credit transfer?,Credit Transfer,Credit Transfer
+818,"Why might City U request course descriptions, syllabi, or an academic catalogue?",Credit Transfer,Credit Transfer
+819,Is there a maximum limit for lateral credit transfer?,Credit Transfer,Credit Transfer
+820,What requirement applies to lateral credit transfer when there is no maximum limit?,Credit Transfer,Credit Transfer
+821,What grades are accepted for lateral credit transfer?,Credit Transfer,Credit Transfer
+822,Is a C grade acceptable for lateral credit transfer?,Credit Transfer,Credit Transfer
+823,Do lateral transfer courses need to correspond in time and content to City U courses?,Credit Transfer,Credit Transfer
+824,Can a student with a dismissal status receive credit transfer?,Credit Transfer,Credit Transfer
+825,Can City U award credit for a course already taken at City U?,Credit Transfer,Credit Transfer
+826,What happens if a student completed a course at another institution that was previously taken at City U?,Credit Transfer,Credit Transfer
+827,Can City U test a student's aptitude for transferred coursework?,Credit Transfer,Credit Transfer
+828,Can City U disallow credit if a student cannot demonstrate acceptable aptitude?,Credit Transfer,Credit Transfer
+829,How recent must the result of a transferred subject be?,Credit Transfer,Credit Transfer
+830,Is there a five-year limit for transferred course results?,Credit Transfer,Credit Transfer
+831,Is there an administration fee for students granted credit transfer?,Credit Transfer,Credit Transfer
+832,Who determines the rate of the credit transfer administration fee?,Credit Transfer,Credit Transfer
+833,Does credit transfer include the grade obtained for the course in the financial handbook definition?,Credit Transfer,Credit Transfer Fee
+834,Can students changing their course of study be considered for credit transfer in special situations?,Change Programme,Credit Transfer Fee
+835,Who must be satisfied with the credit transfer conditions for a student changing course of study?,Change Programme,Credit Transfer Fee
+836,How often can a credit transfer application be submitted during the study?,Credit Transfer,Credit Transfer Fee
+837,What is the latest deadline for submitting a credit transfer application under the financial handbook?,Credit Transfer,Credit Transfer Fee
+838,Where can students obtain the credit transfer application form?,Credit Transfer,Credit Transfer Fee
+839,Where must the credit transfer application form be submitted?,Credit Transfer,Credit Transfer Fee
+840,What processing fee is charged per subject for an internal transfer course?,Credit Transfer,Credit Transfer Fee
+841,What processing fee is charged per subject for an external transfer course?,Credit Transfer,Credit Transfer Fee
+842,Are credit transfer processing fees refundable?,Credit Transfer,Credit Transfer Fee
+843,What documents are required with a credit transfer application under the financial handbook?,Credit Transfer,Credit Transfer Fee
+844,What is credit exemption at City U?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+845,What does credit exemption allow a student to avoid doing?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+846,Is credit exemption based on courses taken before admission to City U?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+847,Does credit exemption require approval by the Senate?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+848,Who can apply for credit exemption?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+849,Are First-Year students eligible to apply for credit exemption?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+850,In which semester do First-Year students apply for credit exemption?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+851,Where can students obtain the credit exemption application form?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+852,Where must the credit exemption application be submitted?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+853,How many times can a student submit a credit exemption application during the study?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+854,What is the deadline for submitting a credit exemption application?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+855,Is the credit exemption application submitted by the second Friday of Semester 2?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+856,Is there a processing fee for a credit exemption application?,Credit Exemption,Credit Exemption Fee
+857,How much is the processing fee per subject for credit exemption?,Credit Exemption,Credit Exemption Fee
+858,Is the RM50 processing fee per subject for credit exemption refundable?,Credit Exemption,Credit Exemption Fee
+859,What documents must be submitted with a credit exemption application?,Credit Exemption,Credit Exemption Fee
+860,Is the syllabus required for a credit exemption application?,Credit Exemption,Credit Exemption Fee
+861,Is the marking system required for a credit exemption application?,Credit Exemption,Credit Exemption Fee
+862,Is a copy of the related certificate required for credit exemption?,Credit Exemption,Credit Exemption Fee
+863,Can a diploma be submitted as the qualification document for credit exemption?,Credit Exemption,Credit Exemption Fee
+864,Can a degree be submitted as the qualification document for credit exemption?,Credit Exemption,Credit Exemption Fee
+865,Why does the student need to provide the syllabus for credit exemption?,Credit Exemption,Credit Exemption Fee
+866,Why is the marking system requested for a credit exemption application?,Credit Exemption,Credit Exemption Fee
+867,"For credit exemption, must I submit one copy of the related certificate, diploma, or degree?",Credit Exemption,Credit Exemption Fee
+868,What happens after a credit exemption application is approved?,Credit Exemption,Credit Exemption Fee
+869,Does the student need to pay a credit exemption fee after approval?,Credit Exemption,Credit Exemption Fee
+870,What happens if the student does not pay the credit exemption fee after approval?,Credit Exemption,Credit Exemption Fee
+871,Will the credit exemption be adjusted in the transcript without payment?,Credit Exemption,Credit Exemption Fee
+872,How is the credit exemption fee calculated?,Credit Exemption,Credit Exemption Fee
+873,Is the credit exemption fee 40% of the subject fee or exam fee?,Credit Exemption,Credit Exemption Fee
+874,Which fee is used when calculating the credit exemption fee if the subject fee and exam fee are different?,Credit Exemption,Credit Exemption Fee
+875,Is the credit exemption fee refundable?,Credit Exemption,Credit Exemption Fee
+876,Should a student enrol in a subject while waiting for the credit exemption result?,Credit Exemption,Credit Exemption Fee
+877,Why is a student advised not to enrol in a subject claimed for credit exemption?,Credit Exemption,Credit Exemption Fee
+878,What happens if a student enrols in a subject before the credit exemption result is known?,Credit Exemption,Credit Exemption Fee
+879,Is there a refund for a course that is eventually exempted?,Credit Exemption,Credit Exemption Fee
+880,Can a student drop an exempted subject if they are currently taking it?,Credit Exemption,Credit Exemption Fee
+881,Can a student withdraw from an exempted subject if they are currently taking it?,Credit Exemption,Credit Exemption Fee
+882,Does the student have discretion to drop or withdraw an exempted subject?,Credit Exemption,Credit Exemption Fee
+883,Can the credit exemption fee policy change over time?,Credit Exemption,Credit Exemption Fee
+884,Which credit exemption fee policy applies to a student's application?,Credit Exemption,Credit Exemption Fee
+885,Is credit exemption related to subjects required for an academic course?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+886,Does credit exemption exempt a student from registering for a subject?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+887,Does credit exemption exempt a student from taking a subject?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+888,Can previous academic courses be used as the basis for credit exemption?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+889,Does the previous course need to have been taken before admission to the degree program?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+890,Is the credit exemption form obtained from the Admission Office?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+891,Is the completed credit exemption form submitted to the Faculty?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+892,Is the processing fee paid for each subject claimed for credit exemption?,Credit Exemption,Credit Exemption Fee
+893,What is the difference between the credit exemption processing fee and the credit exemption fee?,Credit Exemption,Credit Exemption Fee
+894,When is the processing fee paid for a credit exemption application?,Credit Exemption,Credit Exemption Fee
+895,When is the credit exemption fee paid?,Credit Exemption,Credit Exemption Fee
+896,Does the final credit exemption fee depend on the subject fee and exam fee?,Credit Exemption,Credit Exemption Fee
+897,What happens to the transcript if the credit exemption fee is not paid?,Credit Exemption,Credit Exemption Fee
+898,Should a student wait for the application result before enrolling in a claimed subject?,Credit Exemption,Credit Exemption Fee
+899,"If a student has already enrolled in an exempted subject, is the course fee refunded?",Credit Exemption,Credit Exemption Fee
+900,What can a student do if an enrolled subject is later granted credit exemption?,Credit Exemption,Credit Exemption Fee
+901,Is the credit exemption assessed according to the policy in force when the claim is submitted?,Credit Exemption,Credit Exemption Fee
+902,Can the credit exemption application be submitted only once throughout the latest study?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+903,Does credit exemption apply to courses taken before the student was accepted for admission?,Credit Exemption,Credit Exemption / Credit Exemption Fee
+904,What must a student do if they want to withdraw from studies at City U?,Withdrawal,Withdrawal from the University
+905,Who should receive a student's written withdrawal request?,Withdrawal,Withdrawal from the University
+906,Must a withdrawal request be submitted in writing?,Withdrawal,Withdrawal from the University
+907,Why does City U require a written withdrawal request?,Withdrawal,Withdrawal from the University
+908,What academic obligations should be settled before a student leaves City U?,Withdrawal,Withdrawal from the University
+909,What financial obligations should be settled before a student leaves City U?,Withdrawal,Withdrawal from the University
+910,Is returning the student ID card compulsory when submitting the withdrawal form?,Withdrawal,Withdrawal from the University
+911,Who should receive the student's ID card when the withdrawal form is submitted?,Withdrawal,Withdrawal from the University
+912,When must the student return the ID card?,Withdrawal,Withdrawal from the University
+913,What form must a student complete when withdrawing from City U?,Withdrawal,Withdrawal from the University
+914,What happens to academic and financial obligations when a student withdraws?,Withdrawal,Withdrawal from the University
+915,Can a student withdraw without submitting a written request to the Registrar?,Withdrawal,Withdrawal from the University
+916,What office or person is responsible for receiving the written withdrawal request?,Withdrawal,Withdrawal from the University
+917,Is the withdrawal procedure intended to ensure obligations are settled before leaving City U?,Withdrawal,Withdrawal from the University
+918,Can a student keep the ID card after submitting the withdrawal form?,Withdrawal,Withdrawal from the University
+919,What does the handbook say about returning the ID card during withdrawal?,Withdrawal,Withdrawal from the University
+920,Can a student who withdrew from City U apply for re-admission?,Withdrawal,Withdrawal from the University / Re-admission
+921,What conditions are stated for re-admission after withdrawal?,Withdrawal,Withdrawal from the University / Re-admission
+922,How long can the withdrawal period be for a student seeking re-admission?,Withdrawal,Withdrawal from the University / Re-admission
+923,Can a student in the final year of study duration apply for re-admission after withdrawal?,Withdrawal,Withdrawal from the University / Re-admission
+924,Who must approve an application for re-admission after withdrawal?,Withdrawal,Withdrawal from the University / Re-admission
+925,Who must endorse an application for re-admission after withdrawal?,Withdrawal,Withdrawal from the University / Re-admission
+926,Is Senate endorsement required for re-admission after withdrawal?,Withdrawal,Withdrawal from the University / Re-admission
+927,Is Faculty or Centre approval required for re-admission after withdrawal?,Withdrawal,Withdrawal from the University / Re-admission
+928,What re-activation charge applies to students who are granted re-admission after withdrawal?,Withdrawal,Withdrawal from the University / Re-admission
+929,How much is the re-activation charge for university re-admission?,Withdrawal,Withdrawal from the University / Re-admission
+930,Can a student apply for re-admission more than once after academic suspension or termination?,Withdrawal,Readmission from Academic Suspension / Re-admission
+931,How is re-admission after suspension or termination treated?,Withdrawal,Readmission from Academic Suspension / Re-admission
+932,Can students suspended for academic reasons apply for re-admission?,Withdrawal,Readmission from Academic Suspension / Re-admission
+933,Can students terminated for academic reasons apply for re-admission?,Withdrawal,Readmission from Academic Suspension / Re-admission
+934,Can students suspended for disciplinary issues apply for re-admission?,Withdrawal,Readmission from Academic Suspension / Re-admission
+935,Can students terminated for disciplinary issues apply for re-admission?,Withdrawal,Readmission from Academic Suspension / Re-admission
+936,Is re-admission after suspension or termination considered on a case-by-case basis?,Withdrawal,Readmission from Academic Suspension / Re-admission
+937,How many times is re-admission granted after suspension or termination?,Withdrawal,Readmission from Academic Suspension / Re-admission
+938,What happens to tuition or subject fees when a written withdrawal is made two weeks after the term begins?,Fees & Payment,Tuition Fee / Refund Policy
+939,Is the term fee refundable if written withdrawal is made more than two weeks after the semester begins?,Fees & Payment,Tuition Fee / Refund Policy
+940,How is the total fee recomputed after a written withdrawal?,Fees & Payment,Tuition Fee / Refund Policy
+941,Is the refund calculation based on actual credit hours taken?,Fees & Payment,Tuition Fee / Refund Policy
+942,Does the refund calculation use the higher of the term fee charged or actual credit hours taken?,Fees & Payment,Tuition Fee / Refund Policy
+944,Are miscellaneous fee charges excluded from the refund calculation?,Fees & Payment,Tuition Fee / Refund Policy
+946,Are registration fees refundable after a student officially withdraws?,Fees & Payment,Refund Policy / Non-refundable Fees
+947,Are international student charges refundable after official withdrawal?,Fees & Payment,Refund Policy / Non-refundable Fees
+948,Can a student appeal for a refund of part of the tuition fee after official withdrawal?,Fees & Payment,Refund Policy
+949,Who decides the amount refundable after a withdrawal appeal?,Fees & Payment,Refund Policy
+950,Is the refund amount after withdrawal determined at the University's sole discretion?,Fees & Payment,Refund Policy
+951,Does withdrawal from individual subjects automatically create grounds for a fee refund?,Fees & Payment,Refund Policy
+952,Where must a refund application be submitted?,Fees & Payment,Refund Policy
+953,How long does a student have to submit a refund application after the event causing the refund?,Fees & Payment,Refund Policy
+954,Will a refund application submitted 366 days or later be considered?,Fees & Payment,Refund Policy
+955,Are foreign students who have not completed their first year entitled to an annual tuition refund if they drop after registration?,Fees & Payment,Payment Terms / Refund Policy
+956,What happens to the annual tuition fee for a foreign student who drops the program after registration without completing the first year?,Fees & Payment,Payment Terms / Refund Policy
+957,Do officially withdrawn students receive a refund of the registration fee?,Fees & Payment,Refund Policy / Non-refundable Fees
+958,Do officially withdrawn students receive a refund of international student charges?,Fees & Payment,Refund Policy / Non-refundable Fees
+959,Can a withdrawn student appeal for part of the tuition fee?,Fees & Payment,Refund Policy
+960,Are withdrawal-related refunds based on the University's refund policy?,Fees & Payment,Refund Policy
+962,What must a student do with the hostel when they cease studies through withdrawal?,Hostel,Cessation of Studies (Graduating/Withdrawal)
+963,Is a Hostel Exit form required when a student withdraws?,Hostel,Cessation of Studies (Graduating/Withdrawal)
+964,What are the three categories of disciplinary offences at City U?,Disciplinary,Disciplinary Procedures - Offence Categories
+965,What is a Category 1 disciplinary offence?,Disciplinary,Disciplinary Procedures - Offence Categories
+966,What is a Category 2 disciplinary offence?,Disciplinary,Disciplinary Procedures - Offence Categories
+967,What is a Category 3 disciplinary offence?,Disciplinary,Disciplinary Procedures - Offence Categories
+968,Who may amend the list of disciplinary offences and actions?,Disciplinary,Disciplinary Action
+969,How are breaches of disciplinary rules dealt with?,Disciplinary,Disciplinary Action
+970,Which department administers fines or penalties for listed offences?,Disciplinary,Disciplinary Action
+971,Can serious criminal offences on campus be referred to the laws of the country?,Disciplinary,Disciplinary Action
+972,Can disciplinary actions be combined for a student who breaches the rules?,Disciplinary,Disciplinary Action
+973,Who is the final authority in matters of conduct and discipline?,Disciplinary,Disciplinary Action
+974,Can a student receive more than one disciplinary action?,Disciplinary,Disciplinary Action
+975,What penalties can be imposed on a student found guilty of a disciplinary offence?,Disciplinary,Disciplinary Action
+976,Can a student receive a reprimand for a disciplinary offence?,Disciplinary,Disciplinary Action
+977,What maximum fine is listed under the general disciplinary action rules?,Disciplinary,Disciplinary Action
+978,Can a student be suspended from University facilities?,Disciplinary,Disciplinary Action
+979,Can a student be excluded from part of the University?,Disciplinary,Disciplinary Action
+980,Can a student be suspended from the University?,Disciplinary,Disciplinary Action
+981,Can a student be expelled from the University?,Disciplinary,Disciplinary Action
+982,Can legal action be taken where deemed appropriate?,Disciplinary,Disciplinary Action
+983,What happens if a student is required to attend disciplinary proceedings?,Disciplinary,Attendance to the Disciplinary Proceedings
+984,Who can require a student to attend disciplinary proceedings?,Disciplinary,Attendance to the Disciplinary Proceedings
+985,Can a student be required to attend a disciplinary room?,Disciplinary,Attendance to the Disciplinary Proceedings
+986,Can the requirement to attend disciplinary proceedings be made orally?,Disciplinary,Attendance to the Disciplinary Proceedings
+987,Can the requirement to attend disciplinary proceedings be made in writing?,Disciplinary,Attendance to the Disciplinary Proceedings
+988,What happens if a student fails to attend before the disciplinary authority?,Disciplinary,Consequences for Non-attendance
+989,Does failure to attend disciplinary proceedings cause immediate suspension?,Disciplinary,Consequences for Non-attendance
+990,Can a suspended student remain on campus after failing to attend disciplinary proceedings?,Disciplinary,Consequences for Non-attendance
+991,When can the suspension for failure to attend disciplinary proceedings end?,Disciplinary,Consequences for Non-attendance
+992,How does a student plead guilty to a disciplinary offence?,Disciplinary,Plea of Guilty
+993,Must an admission of an offence be made in writing?,Disciplinary,Plea of Guilty
+994,Where is a written admission of an offence forwarded?,Disciplinary,Plea of Guilty
+995,What happens after a student pleads guilty?,Disciplinary,Plea of Guilty
+996,Can a student make a plea for lenient punishment after pleading guilty?,Disciplinary,Plea of Guilty
+997,What happens if a student pleads not guilty?,Disciplinary,Trial Proceedings
+998,What happens if a student refuses to plead?,Disciplinary,Trial Proceedings
+999,What happens if a student does not admit the facts of the case?,Disciplinary,Trial Proceedings
+1000,Can a student question witnesses during disciplinary proceedings?,Disciplinary,Trial Proceedings
+1001,Can a student inspect documents or other articles used as evidence?,Disciplinary,Trial Proceedings
+1002,Can a student give evidence in their defence?,Disciplinary,Student’s Evidence
+1003,Can a student call witnesses in their defence?,Disciplinary,Student’s Evidence
+1004,Can a student produce documents or other materials in their defence?,Disciplinary,Student’s Evidence
+1005,Does the Student Affairs and Alumni Department send a trial report after a student is found guilty?,Disciplinary,Trial Report
+1006,Who may receive a disciplinary trial report?,Disciplinary,Trial Report
+1007,Can a scholarship sponsor receive a disciplinary trial report?,Disciplinary,Trial Report
+1008,Can a student appeal a disciplinary action?,Disciplinary,Appeal
+1009,How long does a student have to submit a written appeal to the Disciplinary Panel?,Disciplinary,Appeal
+1010,To whom is a disciplinary appeal submitted?,Disciplinary,Appeal
+1011,Can a student appeal a decision of the Disciplinary Committee to the Chairman of the University?,Disciplinary,Appeal
+1012,How long does a student have to appeal a Disciplinary Committee decision?,Disciplinary,Appeal
+1013,Is the Chairman's decision on a disciplinary appeal final?,Disciplinary,Appeal
+1014,What happens to fees when a student is expelled from the University?,Fees & Payment,Appeal - Expulsion Fee Note
+1015,How must disciplinary fines be paid?,Disciplinary,Payment of Fines
+1016,When must a disciplinary fine be paid?,Disciplinary,Payment of Fines
+1017,What can happen if a student fails to pay a disciplinary fine on time?,Disciplinary,Payment of Fines
+1018,Can the University withhold a student's transcript for an unpaid fine?,Disciplinary,Payment of Fines
+1019,Can the University refuse registration for a new semester because of an unpaid fine?,Disciplinary,Payment of Fines
+1020,Can graduation clearance be withheld because of an unpaid fine?,Disciplinary,Payment of Fines
+1021,Can failure to pay a fine result in suspension from the University?,Disciplinary,Payment of Fines
+1022,What is an academic offence?,Disciplinary,Academic Offences
+1023,Does plagiarism include paraphrasing without appropriate citation?,Disciplinary,Academic Offences
+1024,What are the requirements for hostel placement at City U?,Hostel,Hostel Placement
+1025,Who can be given a hostel at City U?,Hostel,Hostel Placement
+1026,Do only registered students receive hostel accommodation?,Hostel,Hostel Placement
+1027,Must students obey the rules for hostel allocation?,Hostel,Hostel Placement
+1028,Can a student choose any hostel room?,Hostel,Hostel Placement
+1029,Must each student stay in the room allocated to them?,Hostel,Hostel Placement
+1030,Can students switch hostels without approval?,Hostel,Hostel Placement
+1031,Who must approve a change of hostel?,Hostel,Hostel Placement
+1032,Can City U move students to another hostel location when necessary?,Hostel,Hostel Placement
+1033,Who should be appointed to head matters within a student hostel unit?,Hostel,Hostel Placement
+1034,What facilities are allocated to each student in the hostel?,Hostel,Facilities
+1035,What does the hostel facilities passage say about shared furniture?,Hostel,Facilities
+1036,Who pays for damage caused by a student's negligence to electrical appliances?,Hostel,Facilities
+1037,Who bears the cost of damage to a hostel unit after students check in?,Hostel,Facilities
+1038,What are the hostel cleanliness requirements?,Hostel,Cleanliness
+1039,How often must students clean their hostel unit?,Hostel,Cleanliness
+1040,On which days is the hostel duty roster cleaning required?,Hostel,Cleanliness
+1041,What happens if students fail to follow the hostel cleaning rules?,Hostel,Cleanliness
+1042,Can disciplinary action be taken against all residents of a unit for cleanliness problems?,Hostel,Cleanliness
+1043,Can students drill holes or put graffiti on hostel walls?,Hostel,Cleanliness
+1044,Can students throw waste at the hostel unit entrance or stairs?,Hostel,Cleanliness
+1045,Where should hostel waste be placed?,Hostel,Cleanliness
+1046,Can students throw objects out of hostel windows or verandas?,Hostel,Cleanliness
+1047,Can students put sanitary towels or other objects into toilet bowls?,Hostel,Cleanliness
+1048,Who pays for repair costs caused by blockages in the hostel?,Hostel,Cleanliness
+1049,How often must rubbish be placed in the common rubbish bin?,Hostel,Cleanliness
+1050,Can the hostel management conduct cleanliness spot-checks?,Hostel,Cleanliness
+1051,Who is responsible for the security of a student's personal belongings?,Hostel,Students’ Personal Belongings
+1052,Who should a student report a lost personal belonging to?,Hostel,Students’ Personal Belongings
+1053,What are the hostel hours from Monday to Friday?,Hostel,Discipline - Hostel Time
+1054,What are the hostel hours on Saturday and Sunday?,Hostel,Discipline - Hostel Time
+1055,Does a student need approval to return to the hostel after hostel time?,Hostel,Discipline - Hostel Time
+1056,What should a student do if an emergency requires returning to the hostel late?,Hostel,Discipline - Hostel Time
+1057,Is supporting documentation required for a late return caused by an emergency?,Hostel,Discipline - Hostel Time
+1058,Where must students register before leaving the hostel on weekends and public holidays?,Hostel,Discipline - Hostel Time
+1059,Why must students register before leaving the hostel premises?,Hostel,Discipline - Hostel Time
+1060,Are students allowed to make noise that disturbs other hostel units?,Hostel,Discipline - Prohibited Conduct
+1061,Are students allowed to bully or disturb other hostel residents?,Hostel,Discipline - Prohibited Conduct
+1062,Are students allowed to keep animals or pets in the hostel?,Hostel,Discipline - Prohibited Conduct
+1063,Can students smoke inside a hostel unit?,Hostel,Discipline - Prohibited Conduct
+1064,Can students leave the hostel or stay overnight outside without permission?,Hostel,Discipline - Prohibited Conduct
+1065,Can female students enter or stay in a male student's hostel unit?,Hostel,Discipline - Prohibited Conduct
+1066,Can male students enter or stay in a female student's hostel unit?,Hostel,Discipline - Prohibited Conduct
+1067,Are indecent gestures or behaviour prohibited in the hostel?,Hostel,Discipline - Prohibited Conduct
+1068,Can students renovate or relocate electrical items without permission?,Hostel,Discipline - Prohibited Conduct
+1069,"Are alcohol, drugs and gambling activities prohibited in or around the hostel?",Hostel,Discipline - Prohibited Conduct
+1070,Can students operate businesses in the hostel grounds?,Hostel,Discipline - Prohibited Conduct
+1071,Can hostel residents distribute political pamphlets or organize signature rallies without City U approval?,Hostel,Discipline - Prohibited Conduct
+1072,"Can students keep weapons, dangerous explosives or firecrackers in the hostel?",Hostel,Discipline - Prohibited Conduct
+1073,Are students prohibited from causing harm to themselves or other residents?,Hostel,Discipline - Prohibited Conduct
+1074,Can students possess or view pornographic materials in the hostel?,Hostel,Discipline - Prohibited Conduct
+1075,Can a non-resident student live in a hostel unit without written approval?,Hostel,Discipline - Prohibited Conduct
+1076,"Are stealing, robbing and extorting hostel residents prohibited?",Hostel,Discipline - Prohibited Conduct
+1077,Are fights and being an accomplice in a fight prohibited in the hostel?,Hostel,Discipline - Prohibited Conduct
+1078,What are the three categories of hostel offences?,Hostel,Hostel Offences
+1079,What is considered a minor hostel offence?,Hostel,Hostel Offences
+1080,What can happen when a minor hostel offence is repeated?,Hostel,Hostel Offences
+1081,What is considered a serious hostel offence?,Hostel,Hostel Offences
+1082,What can happen to a student convicted of a serious hostel offence?,Hostel,Hostel Offences
+1083,What is considered a major hostel offence?,Hostel,Hostel Offences

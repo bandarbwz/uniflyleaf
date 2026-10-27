@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "python": "3.12.12",
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "nltk": "3.10.4",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.3",
+    "pytest": "9.1.1",
+    "ruff": "0.17.3",
+    "ipykernel": "7.4.0",
+    "python-docx": "1.2.0",
+    "pypdf": "6.21.3"
+  },
+  "nltk_resources": [
+    "wordnet",
+    "omw-1.4",
+    "punkt_tab",
+    "averaged_perceptron_tagger_eng"
+  ],
+  "tokenization_pos_and_lemmatization_checks": "passed",
+  "model_training_performed": false
+}

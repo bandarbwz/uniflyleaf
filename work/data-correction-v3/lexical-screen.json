@@ -1,0 +1,145 @@
+[
+  {
+    "a": "64",
+    "b": "71",
+    "score": 0.833,
+    "qa": "What are the entry requirements for City U programs?",
+    "qb": "Who governs the entry requirements for City U programs?",
+    "fa": "Programme-specific admission eligibility and checking requirements",
+    "fb": "Admission regulators and professional bodies",
+    "disposition": "keep_distinct",
+    "reason": "Admission criteria versus the authority governing them; distinct requested facts."
+  },
+  {
+    "a": "486",
+    "b": "522",
+    "score": 0.8,
+    "qa": "When can a student submit a written application for deferment?",
+    "qb": "Where should a student submit a deferment application?",
+    "fa": "Deferment timing source difference",
+    "fb": "Written deferment application and recipient",
+    "disposition": "keep_distinct",
+    "reason": "When to submit versus where to submit; different facts. Preserve interrogatives."
+  },
+  {
+    "a": "852",
+    "b": "859",
+    "score": 0.8,
+    "qa": "Where must the credit exemption application be submitted?",
+    "qb": "What documents must be submitted with a credit exemption application?",
+    "fa": "Credit-exemption application eligibility and procedure",
+    "fb": "Credit-exemption supporting documents",
+    "disposition": "keep_distinct",
+    "reason": "Application recipient versus required supporting documents; different facts."
+  },
+  {
+    "a": "10",
+    "b": "15",
+    "score": 0.75,
+    "qa": "How long is the January semester?",
+    "qb": "How long is the January semester break?",
+    "fa": "Semester duration table and comparisons",
+    "fb": "Semester-break allocation",
+    "disposition": "keep_distinct",
+    "reason": "Whole semester duration versus the break component; not equivalent."
+  },
+  {
+    "a": "23",
+    "b": "27",
+    "score": 0.75,
+    "qa": "How long is the September semester?",
+    "qb": "How long is the September semester break?",
+    "fa": "Semester duration table and comparisons",
+    "fb": "Semester-break allocation",
+    "disposition": "keep_distinct",
+    "reason": "Whole semester duration versus the break component; not equivalent."
+  },
+  {
+    "a": "221",
+    "b": "222",
+    "score": 0.75,
+    "qa": "What is the last working day of the add/drop period?",
+    "qb": "Can I add or drop subjects after the last working day of the add/drop period?",
+    "fa": "Add/drop timing and late requests",
+    "fb": "Add/drop penalties and late-drop course fees",
+    "disposition": "keep_distinct",
+    "reason": "End of standard window versus permission/conditions for an exception after it."
+  },
+  {
+    "a": "35",
+    "b": "58",
+    "score": 0.714,
+    "qa": "How many weeks are in the January semester including the semester break?",
+    "qb": "How many weeks are allocated for the January semester break?",
+    "fa": "Semester duration table and comparisons",
+    "fb": "Semester-break allocation",
+    "disposition": "keep_distinct",
+    "reason": "Total duration including the break versus break duration alone."
+  },
+  {
+    "a": "36",
+    "b": "59",
+    "score": 0.714,
+    "qa": "How many weeks are in the May semester including the semester break?",
+    "qb": "How many weeks are allocated for the May semester break?",
+    "fa": "Semester duration table and comparisons",
+    "fb": "Semester-break allocation",
+    "disposition": "keep_distinct",
+    "reason": "Total duration including the break versus break duration alone."
+  },
+  {
+    "a": "37",
+    "b": "60",
+    "score": 0.714,
+    "qa": "How many weeks are in the September semester including the semester break?",
+    "qb": "How many weeks are allocated for the September semester break?",
+    "fa": "Semester duration table and comparisons",
+    "fb": "Semester-break allocation",
+    "disposition": "keep_distinct",
+    "reason": "Total duration including the break versus break duration alone."
+  },
+  {
+    "a": "607",
+    "b": "647",
+    "score": 0.714,
+    "qa": "Why do international students need a Student Pass?",
+    "qb": "Do international students need to apply for Student Pass renewal?",
+    "fa": "Student-pass purpose and issuer",
+    "fb": "Student-pass renewal timing and application",
+    "disposition": "keep_distinct",
+    "reason": "Purpose of the pass versus the requirement to apply for renewal."
+  },
+  {
+    "a": "604",
+    "b": "605",
+    "score": 0.667,
+    "qa": "How do I renew my Student Pass?",
+    "qb": "What is a Student Pass?",
+    "fa": "Student-pass renewal timing and application",
+    "fb": "Student-pass purpose and issuer",
+    "disposition": "keep_distinct",
+    "reason": "Renewal procedure versus definition/purpose of the pass."
+  },
+  {
+    "a": "894",
+    "b": "895",
+    "score": 0.667,
+    "qa": "When is the processing fee paid for a credit exemption application?",
+    "qb": "When is the credit exemption fee paid?",
+    "fa": "Credit-exemption processing fee",
+    "fb": "Credit-exemption approval fee and transcript adjustment",
+    "disposition": "keep_distinct",
+    "reason": "Processing fee at application versus separate exemption fee after approval."
+  },
+  {
+    "a": "995",
+    "b": "997",
+    "score": 0.667,
+    "qa": "What happens after a student pleads guilty?",
+    "qb": "What happens if a student pleads not guilty?",
+    "fa": "Disciplinary guilty plea",
+    "fb": "Disciplinary contested trial and inspection",
+    "disposition": "keep_distinct",
+    "reason": "Guilty versus not-guilty plea; negation changes the procedure."
+  }
+]

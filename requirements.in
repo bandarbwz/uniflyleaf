@@ -1,0 +1,16 @@
+# Local NLP development and reference-inspection environment.
+# Exact resolved versions are recorded in requirements.txt after installation.
+numpy>=1.26,<3
+pandas>=2.2,<4
+scipy>=1.13,<2
+scikit-learn>=1.5,<2
+matplotlib>=3.9,<4
+seaborn>=0.13,<1
+nltk>=3.9,<4
+joblib>=1.4,<2
+PyYAML>=6,<7
+pytest>=8,<10
+ruff>=0.8,<1
+ipykernel>=6,<8
+python-docx>=1.1,<2
+pypdf>=5,<7

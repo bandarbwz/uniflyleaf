@@ -1,0 +1,98 @@
+{
+  "preserved_files": [
+    {
+      "path": "references/GROUP ASSIGNMENT - NLP.docx",
+      "sha256": "8f6d0882af29895043623e97c62a2a5025d05bc9790f2fd598ba51337f342bf9"
+    },
+    {
+      "path": "references/FOIT_HOP_contacts.png",
+      "sha256": "901d51c2157954b7f7ba3287408f811e6c1ec05fe0b5687796276f2bcfd74e2e"
+    },
+    {
+      "path": "references/131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+      "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8"
+    },
+    {
+      "path": "references/student_inquiries_dataset.csv",
+      "sha256": "764f851c9e76bdedbd0f056f7c19637e8074c41820fcd2123afed2ed3c9baaef"
+    },
+    {
+      "path": "references/README.md",
+      "sha256": "52f4224a9e776484eb37bbd6eac131ebf61dc35fdf0334ee75470c4c3d0bc8fa"
+    },
+    {
+      "path": "references/FOIT_add_drop_subject_request.png",
+      "sha256": "bc2e4ca7772c071f23a218a81e88a20065c2f29b980b0d34abffe524fae61983"
+    },
+    {
+      "path": "data/review/corrections_v1.csv",
+      "sha256": "2edb20983279c158a9c8ba4f029076694323727564dd0f6e1dd9b0c3d2702760"
+    },
+    {
+      "path": "data/review/corrections_v3.csv",
+      "sha256": "3f375d3479c910c04554a4cc861691f58b20d51f726853c798558607ff0d4f2d"
+    },
+    {
+      "path": "data/review/corrections_v2.csv",
+      "sha256": "5366dad16f298366e460f786977e3f314879323aa7e9531e2c5aeef128f926a0"
+    },
+    {
+      "path": "data/review/paraphrase_review_v2.csv",
+      "sha256": "bccd584ef58e6f88c04c5d0104361e5e93911ae48f8198df7adb522c5debfb10"
+    },
+    {
+      "path": "data/review/answerability_review_v2.csv",
+      "sha256": "180bb63b13a564c905c98304f6652f58b75928cb18f2a2eec7db4fbd3f5b3f28"
+    },
+    {
+      "path": "data/review/semantic_groups_v3.csv",
+      "sha256": "44f13567c77d3ce9874540874f8ec49d2d2ffae5d1fe88e38f3cc7034f20e643"
+    },
+    {
+      "path": "data/review/record_review_v3.csv",
+      "sha256": "74c636461ba452a4d5dc3edcbcb25eac665f36540d9cddaaa58008197a19563d"
+    },
+    {
+      "path": "data/processed/student_inquiries_v1.csv",
+      "sha256": "e4d7918dd96753b8398b267871bdddcf79eb6399016180a194a74e4b68e9d4cd"
+    },
+    {
+      "path": "data/processed/student_inquiries_v3.csv",
+      "sha256": "a3e301320d1bfafdc20ed5470d1fbdbc4d5592b72ba67218342fcddf8bea9c03"
+    },
+    {
+      "path": "data/processed/student_inquiries_v2.csv",
+      "sha256": "97dd863990a26260f00c69303728819bd909d9c5e7065fb4e9679a597af16e03"
+    },
+    {
+      "path": "data/processed/student_inquiries_core_v3.csv",
+      "sha256": "62741f4c5d41f71de1bf22fff94c95b417b1a266765ac580b265001a376ead8c"
+    },
+    {
+      "path": "data/splits/v3/test.csv",
+      "sha256": "9903524ed9269117ddc08e68c5f1e78c8f0aa426fcf32544223236e101bbcc07"
+    },
+    {
+      "path": "data/splits/v3/split-summary.json",
+      "sha256": "edfd31f982a9fe473c4b9cff42d169494da1bd1105a2f76e30f1d6a58be6012c"
+    },
+    {
+      "path": "data/splits/v3/README.md",
+      "sha256": "ca0cc5b9c7d8c25458c357ed1441b5847182a00c916eaa380213256ad9e8b828"
+    },
+    {
+      "path": "data/splits/v3/manifest.csv",
+      "sha256": "65694901cea5d1f86bb4fad0fd9fc58d5a60f3a6d21cf5c50907a59bd4792ee5"
+    },
+    {
+      "path": "data/splits/v3/validation.json",
+      "sha256": "632c8e3767d0bb8c444fbbd6fb03bcabf720b80e265bbb5dfb224c2a00ea9b7a"
+    },
+    {
+      "path": "data/splits/v3/train.csv",
+      "sha256": "acb8c06ac48a6eb0c9a04b97ce1b032946beeb3e903f927de38fd7750c84d40f"
+    }
+  ],
+  "data_and_references_byte_identical": true,
+  "original_workspace_modified": false
+}

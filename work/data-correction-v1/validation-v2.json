@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "records": 1080,
+  "categories": 18,
+  "modified_records": 56,
+  "field_edits": 59,
+  "field_counts": {
+    "question": 19,
+    "category": 39,
+    "source_section": 1
+  },
+  "category_counts": {
+    "Academic Calendar": 63,
+    "Add / Drop Subjects": 60,
+    "Admission / Entry Requirements": 60,
+    "Attendance": 40,
+    "Change Programme": 60,
+    "Credit Exemption": 60,
+    "Credit Transfer": 60,
+    "Deferment": 60,
+    "Disciplinary": 60,
+    "Examination": 61,
+    "Fees & Payment": 81,
+    "Grading": 59,
+    "Graduation": 60,
+    "Hostel": 60,
+    "Registration": 60,
+    "Scholarship": 60,
+    "Visa / Student Pass": 79,
+    "Withdrawal": 37
+  },
+  "output_sha256": "97dd863990a26260f00c69303728819bd909d9c5e7065fb4e9679a597af16e03",
+  "original_and_v1_unchanged": true,
+  "ledger_replay_matches": true,
+  "training_ready": false
+}

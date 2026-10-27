@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "train_rows": 843,
+  "test_rows": 214,
+  "train_groups": 111,
+  "test_groups": 46,
+  "categories_in_each_partition": 18,
+  "id_overlap": 0,
+  "split_group_overlap": 0,
+  "family_overlap": 0,
+  "exact_question_overlap": 0,
+  "all_core_records_used_once": true,
+  "auxiliary_records_included": 0,
+  "saved_rows_equal_source_rows": true,
+  "hash_checks_passed": true,
+  "training_performed": false
+}

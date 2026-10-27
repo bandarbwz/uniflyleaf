@@ -1,0 +1,1058 @@
+id,category,split_group,partition
+1,Academic Calendar,F001,train
+2,Academic Calendar,F001,train
+3,Academic Calendar,F001,train
+4,Academic Calendar,F001,train
+5,Academic Calendar,F001,train
+6,Academic Calendar,F001,train
+7,Academic Calendar,F001,train
+8,Academic Calendar,F001,train
+9,Academic Calendar,F001,train
+10,Academic Calendar,F002,train
+11,Academic Calendar,F002,train
+12,Academic Calendar,F003,train
+13,Academic Calendar,F004,train
+14,Academic Calendar,F005,train
+15,Academic Calendar,F006,test
+16,Academic Calendar,F002,train
+17,Academic Calendar,F002,train
+18,Academic Calendar,F003,train
+19,Academic Calendar,F004,train
+20,Academic Calendar,F005,train
+21,Academic Calendar,F006,test
+22,Academic Calendar,F002,train
+23,Academic Calendar,F002,train
+24,Academic Calendar,F003,train
+25,Academic Calendar,F004,train
+26,Academic Calendar,F005,train
+27,Academic Calendar,F006,test
+28,Academic Calendar,F002,train
+29,Academic Calendar,F002,train
+30,Academic Calendar,F002,train
+31,Academic Calendar,F002,train
+32,Academic Calendar,F002,train
+33,Academic Calendar,F002,train
+34,Academic Calendar,F002,train
+35,Academic Calendar,F002,train
+36,Academic Calendar,F002,train
+37,Academic Calendar,F002,train
+38,Academic Calendar,F002,train
+39,Academic Calendar,F002,train
+43,Academic Calendar,F004,train
+44,Academic Calendar,F004,train
+45,Academic Calendar,F004,train
+46,Academic Calendar,F005,train
+47,Academic Calendar,F005,train
+48,Academic Calendar,F005,train
+49,Academic Calendar,F006,test
+50,Academic Calendar,F006,test
+51,Academic Calendar,F006,test
+52,Academic Calendar,F003,train
+53,Academic Calendar,F003,train
+54,Academic Calendar,F003,train
+55,Academic Calendar,F005,train
+56,Academic Calendar,F005,train
+57,Academic Calendar,F005,train
+58,Academic Calendar,F006,test
+59,Academic Calendar,F006,test
+60,Academic Calendar,F006,test
+61,Academic Calendar,F002,train
+62,Academic Calendar,F008,test
+63,Academic Calendar,F008,test
+64,Admission / Entry Requirements,F009,train
+65,Admission / Entry Requirements,F009,train
+66,Admission / Entry Requirements,F009,train
+67,Admission / Entry Requirements,F009,train
+68,Admission / Entry Requirements,F009,train
+69,Admission / Entry Requirements,F009,train
+70,Admission / Entry Requirements,F009,train
+71,Admission / Entry Requirements,F010,test
+72,Admission / Entry Requirements,F010,test
+73,Admission / Entry Requirements,F010,test
+74,Admission / Entry Requirements,F010,test
+75,Admission / Entry Requirements,F009,train
+76,Admission / Entry Requirements,F009,train
+77,Admission / Entry Requirements,F009,train
+78,Admission / Entry Requirements,F009,train
+79,Admission / Entry Requirements,F011,train
+80,Admission / Entry Requirements,F011,train
+81,Admission / Entry Requirements,F011,train
+82,Admission / Entry Requirements,F011,train
+83,Admission / Entry Requirements,F011,train
+84,Admission / Entry Requirements,F011,train
+85,Admission / Entry Requirements,F011,train
+86,Admission / Entry Requirements,F011,train
+87,Admission / Entry Requirements,F011,train
+88,Admission / Entry Requirements,F011,train
+89,Admission / Entry Requirements,F011,train
+90,Admission / Entry Requirements,F011,train
+91,Admission / Entry Requirements,F011,train
+92,Admission / Entry Requirements,F012,train
+93,Admission / Entry Requirements,F012,train
+94,Admission / Entry Requirements,F012,train
+95,Admission / Entry Requirements,F012,train
+96,Admission / Entry Requirements,F012,train
+97,Admission / Entry Requirements,F012,train
+98,Admission / Entry Requirements,F013,train
+99,Admission / Entry Requirements,F013,train
+100,Admission / Entry Requirements,F013,train
+101,Admission / Entry Requirements,F013,train
+102,Admission / Entry Requirements,F013,train
+103,Admission / Entry Requirements,F014,test
+104,Admission / Entry Requirements,F014,test
+105,Admission / Entry Requirements,F014,test
+106,Admission / Entry Requirements,F010,test
+107,Admission / Entry Requirements,F010,test
+108,Admission / Entry Requirements,F009,train
+109,Admission / Entry Requirements,F009,train
+110,Admission / Entry Requirements,F009,train
+111,Admission / Entry Requirements,F009,train
+112,Admission / Entry Requirements,F009,train
+113,Admission / Entry Requirements,F009,train
+114,Admission / Entry Requirements,F009,train
+115,Admission / Entry Requirements,F009,train
+116,Admission / Entry Requirements,F009,train
+117,Admission / Entry Requirements,F010,test
+118,Admission / Entry Requirements,F010,test
+119,Admission / Entry Requirements,F010,test
+120,Admission / Entry Requirements,F011,train
+121,Admission / Entry Requirements,F011,train
+122,Admission / Entry Requirements,F011,train
+123,Admission / Entry Requirements,F011,train
+124,Registration,F015,test
+125,Registration,F015,test
+126,Registration,F015,test
+127,Registration,F015,test
+128,Registration,F015,test
+129,Registration,F015,test
+130,Registration,F015,test
+131,Registration,F015,test
+132,Registration,F016,train
+133,Registration,F016,train
+134,Registration,F016,train
+135,Registration,F016,train
+136,Registration,F016,train
+137,Registration,F016,train
+138,Registration,F016,train
+139,Registration,F016,train
+140,Registration,F016,train
+141,Registration,F016,train
+142,Registration,F016,train
+143,Registration,F016,train
+144,Registration,F016,train
+145,Registration,F017,test
+146,Registration,F017,test
+147,Registration,F017,test
+148,Registration,F018,train
+149,Registration,F018,train
+150,Registration,F018,train
+151,Registration,F018,train
+152,Registration,F018,train
+153,Registration,F018,train
+154,Registration,F019,train
+155,Registration,F019,train
+156,Registration,F020,train
+157,Registration,F020,train
+158,Registration,F020,train
+159,Registration,F020,train
+160,Registration,F020,train
+161,Registration,F020,train
+162,Registration,F020,train
+163,Registration,F020,train
+164,Registration,F020,train
+165,Registration,F020,train
+166,Registration,F020,train
+167,Registration,F020,train
+168,Registration,F020,train
+169,Registration,F020,train
+170,Registration,F020,train
+171,Registration,F020,train
+172,Registration,F020,train
+173,Registration,F020,train
+174,Registration,F020,train
+175,Registration,F020,train
+176,Registration,F020,train
+177,Registration,F020,train
+178,Registration,F020,train
+179,Registration,F020,train
+180,Registration,F020,train
+181,Registration,F020,train
+182,Registration,F016,train
+183,Registration,F015,test
+184,Add / Drop Subjects,F021,train
+185,Add / Drop Subjects,F021,train
+186,Add / Drop Subjects,F021,train
+187,Add / Drop Subjects,F021,train
+188,Add / Drop Subjects,F021,train
+189,Add / Drop Subjects,F021,train
+190,Add / Drop Subjects,F021,train
+191,Add / Drop Subjects,F021,train
+192,Add / Drop Subjects,F021,train
+193,Add / Drop Subjects,F021,train
+194,Add / Drop Subjects,F022,train
+195,Add / Drop Subjects,F022,train
+196,Add / Drop Subjects,F022,train
+197,Add / Drop Subjects,F022,train
+198,Add / Drop Subjects,F022,train
+199,Add / Drop Subjects,F022,train
+200,Add / Drop Subjects,F022,train
+201,Add / Drop Subjects,F022,train
+202,Add / Drop Subjects,F022,train
+203,Add / Drop Subjects,F022,train
+204,Add / Drop Subjects,F022,train
+205,Add / Drop Subjects,F023,test
+206,Add / Drop Subjects,F023,test
+207,Add / Drop Subjects,F023,test
+208,Add / Drop Subjects,F023,test
+209,Add / Drop Subjects,F023,test
+210,Add / Drop Subjects,F023,test
+211,Grading,F023,test
+212,Add / Drop Subjects,F023,test
+213,Add / Drop Subjects,F023,test
+215,Add / Drop Subjects,F023,test
+217,Add / Drop Subjects,F023,test
+218,Add / Drop Subjects,F023,test
+219,Add / Drop Subjects,F023,test
+220,Add / Drop Subjects,F023,test
+221,Add / Drop Subjects,F021,train
+222,Add / Drop Subjects,F022,train
+223,Add / Drop Subjects,F021,train
+224,Add / Drop Subjects,F022,train
+225,Add / Drop Subjects,F022,train
+226,Add / Drop Subjects,F022,train
+227,Add / Drop Subjects,F022,train
+228,Add / Drop Subjects,F022,train
+229,Add / Drop Subjects,F022,train
+230,Add / Drop Subjects,F022,train
+231,Add / Drop Subjects,F022,train
+232,Add / Drop Subjects,F022,train
+233,Add / Drop Subjects,F022,train
+234,Add / Drop Subjects,F022,train
+235,Add / Drop Subjects,F022,train
+236,Add / Drop Subjects,F021,train
+237,Add / Drop Subjects,F021,train
+238,Add / Drop Subjects,F021,train
+239,Add / Drop Subjects,F021,train
+240,Add / Drop Subjects,F021,train
+241,Add / Drop Subjects,F023,test
+242,Add / Drop Subjects,F023,test
+244,Fees & Payment,F025,train
+245,Fees & Payment,F025,train
+246,Fees & Payment,F025,train
+247,Fees & Payment,F026,train
+248,Fees & Payment,F026,train
+249,Fees & Payment,F027,train
+250,Fees & Payment,F027,train
+251,Fees & Payment,F027,train
+252,Fees & Payment,F028,train
+253,Fees & Payment,F028,train
+254,Fees & Payment,F029,train
+255,Fees & Payment,F029,train
+256,Graduation,F030,test
+257,Fees & Payment,F031,train
+258,Fees & Payment,F031,train
+259,Fees & Payment,F032,train
+260,Fees & Payment,F032,train
+261,Fees & Payment,F033,train
+262,Fees & Payment,F033,train
+263,Fees & Payment,F033,train
+264,Fees & Payment,F033,train
+265,Fees & Payment,F033,train
+266,Fees & Payment,F033,train
+267,Fees & Payment,F033,train
+268,Fees & Payment,F034,test
+269,Fees & Payment,F034,test
+270,Fees & Payment,F034,test
+271,Fees & Payment,F034,test
+272,Fees & Payment,F034,test
+273,Fees & Payment,F035,test
+274,Fees & Payment,F035,test
+275,Fees & Payment,F035,test
+276,Fees & Payment,F036,train
+277,Fees & Payment,F036,train
+278,Fees & Payment,F036,train
+279,Fees & Payment,F036,train
+280,Fees & Payment,F037,train
+281,Fees & Payment,F037,train
+282,Fees & Payment,F037,train
+283,Fees & Payment,F038,train
+284,Fees & Payment,F038,train
+285,Fees & Payment,F039,train
+286,Fees & Payment,F039,train
+287,Fees & Payment,F039,train
+288,Fees & Payment,F039,train
+289,Fees & Payment,F040,train
+290,Fees & Payment,F040,train
+291,Fees & Payment,F040,train
+292,Fees & Payment,F026,train
+293,Fees & Payment,F026,train
+294,Fees & Payment,F026,train
+295,Fees & Payment,F041,train
+296,Fees & Payment,F041,train
+297,Fees & Payment,F042,test
+298,Fees & Payment,F042,test
+299,Fees & Payment,F043,train
+300,Fees & Payment,F043,train
+301,Fees & Payment,F043,train
+302,Deferment,F044,test
+303,Fees & Payment,F045,test
+304,Grading,F046,train
+305,Grading,F046,train
+306,Grading,F046,train
+307,Grading,F047,test
+308,Grading,F048,train
+309,Grading,F048,train
+310,Grading,F048,train
+311,Grading,F048,train
+312,Grading,F048,train
+313,Grading,F048,train
+314,Grading,F046,train
+315,Grading,F046,train
+316,Grading,F046,train
+317,Grading,F046,train
+318,Grading,F046,train
+319,Grading,F046,train
+320,Grading,F046,train
+321,Grading,F046,train
+322,Grading,F046,train
+323,Grading,F046,train
+324,Grading,F046,train
+325,Grading,F046,train
+326,Grading,F046,train
+327,Grading,F046,train
+328,Grading,F046,train
+329,Grading,F046,train
+330,Grading,F046,train
+331,Grading,F046,train
+332,Grading,F046,train
+333,Grading,F047,test
+334,Examination,F049,test
+335,Examination,F049,test
+337,Grading,F050,train
+338,Grading,F050,train
+339,Grading,F050,train
+340,Grading,F023,test
+341,Grading,F023,test
+342,Grading,F023,test
+343,Grading,F051,train
+344,Grading,F051,train
+345,Grading,F051,train
+346,Grading,F051,train
+347,Grading,F051,train
+348,Grading,F051,train
+349,Grading,F051,train
+350,Grading,F052,test
+351,Grading,F052,test
+352,Grading,F053,train
+353,Grading,F053,train
+354,Fees & Payment,F028,train
+355,Grading,F053,train
+356,Grading,F053,train
+357,Grading,F053,train
+358,Grading,F054,test
+359,Grading,F054,test
+360,Grading,F054,test
+361,Grading,F055,train
+362,Grading,F055,train
+363,Grading,F055,train
+364,Attendance,F056,train
+365,Attendance,F056,train
+366,Attendance,F056,train
+367,Attendance,F056,train
+368,Attendance,F057,test
+369,Attendance,F061,train
+370,Attendance,F061,train
+371,Attendance,F061,train
+372,Attendance,F061,train
+373,Attendance,F061,train
+374,Attendance,F058,test
+375,Attendance,F056,train
+376,Visa / Student Pass,F063,train
+377,Visa / Student Pass,F063,train
+378,Attendance,F056,train
+379,Visa / Student Pass,F063,train
+380,Visa / Student Pass,F063,train
+381,Visa / Student Pass,F063,train
+382,Visa / Student Pass,F063,train
+383,Visa / Student Pass,F063,train
+384,Attendance,F059,test
+385,Visa / Student Pass,F063,train
+386,Attendance,F056,train
+387,Visa / Student Pass,F063,train
+388,Visa / Student Pass,F063,train
+389,Visa / Student Pass,F063,train
+390,Visa / Student Pass,F063,train
+391,Visa / Student Pass,F064,test
+392,Visa / Student Pass,F063,train
+393,Attendance,F061,train
+394,Attendance,F061,train
+395,Attendance,F061,train
+396,Attendance,F061,train
+397,Attendance,F061,train
+398,Attendance,F056,train
+399,Attendance,F056,train
+400,Attendance,F056,train
+401,Attendance,F056,train
+402,Attendance,F056,train
+403,Attendance,F061,train
+404,Attendance,F061,train
+405,Attendance,F060,test
+406,Attendance,F060,test
+407,Attendance,F060,test
+408,Attendance,F056,train
+409,Attendance,F056,train
+410,Attendance,F061,train
+411,Attendance,F061,train
+412,Attendance,F061,train
+413,Attendance,F061,train
+414,Visa / Student Pass,F063,train
+415,Visa / Student Pass,F063,train
+416,Visa / Student Pass,F063,train
+417,Visa / Student Pass,F063,train
+418,Attendance,F056,train
+419,Attendance,F056,train
+420,Visa / Student Pass,F063,train
+421,Visa / Student Pass,F063,train
+422,Attendance,F056,train
+424,Examination,F049,test
+425,Examination,F068,train
+426,Examination,F068,train
+427,Examination,F049,test
+428,Examination,F049,test
+429,Examination,F049,test
+430,Examination,F049,test
+431,Examination,F049,test
+432,Examination,F049,test
+433,Grading,F047,test
+434,Examination,F069,train
+435,Examination,F069,train
+436,Examination,F069,train
+437,Examination,F069,train
+438,Examination,F069,train
+439,Examination,F069,train
+440,Examination,F069,train
+441,Examination,F069,train
+442,Examination,F068,train
+443,Examination,F068,train
+444,Examination,F070,train
+445,Examination,F070,train
+446,Examination,F070,train
+447,Examination,F070,train
+448,Examination,F071,train
+449,Examination,F071,train
+450,Examination,F071,train
+451,Examination,F072,test
+452,Examination,F072,test
+453,Examination,F072,test
+454,Examination,F069,train
+455,Examination,F069,train
+456,Examination,F069,train
+457,Examination,F069,train
+458,Examination,F069,train
+459,Examination,F073,train
+460,Examination,F073,train
+461,Examination,F074,train
+462,Examination,F075,train
+463,Examination,F074,train
+464,Examination,F074,train
+465,Examination,F074,train
+466,Examination,F074,train
+467,Examination,F076,train
+468,Examination,F076,train
+469,Examination,F076,train
+470,Examination,F076,train
+471,Examination,F075,train
+472,Examination,F075,train
+473,Examination,F077,train
+474,Examination,F077,train
+475,Examination,F077,train
+476,Examination,F078,train
+477,Examination,F079,train
+478,Examination,F079,train
+479,Examination,F080,train
+480,Examination,F080,train
+481,Examination,F080,train
+482,Examination,F081,train
+483,Examination,F081,train
+484,Deferment,F082,train
+485,Deferment,F082,train
+486,Deferment,F083,train
+487,Deferment,F083,train
+488,Deferment,F083,train
+489,Deferment,F084,train
+490,Deferment,F084,train
+491,Deferment,F084,train
+492,Deferment,F084,train
+493,Deferment,F084,train
+494,Deferment,F084,train
+495,Deferment,F085,train
+496,Deferment,F085,train
+497,Deferment,F086,test
+498,Deferment,F086,test
+499,Deferment,F086,test
+500,Deferment,F086,test
+501,Deferment,F086,test
+502,Deferment,F085,train
+503,Deferment,F085,train
+504,Deferment,F085,train
+505,Deferment,F085,train
+506,Deferment,F085,train
+507,Deferment,F085,train
+508,Deferment,F084,train
+509,Deferment,F084,train
+510,Deferment,F084,train
+511,Deferment,F084,train
+512,Deferment,F084,train
+513,Deferment,F084,train
+514,Deferment,F084,train
+515,Deferment,F085,train
+516,Deferment,F085,train
+517,Deferment,F085,train
+518,Deferment,F085,train
+519,Deferment,F086,test
+520,Deferment,F086,test
+521,Deferment,F082,train
+522,Deferment,F082,train
+523,Deferment,F082,train
+524,Deferment,F082,train
+525,Deferment,F083,train
+526,Deferment,F083,train
+527,Deferment,F082,train
+528,Deferment,F086,test
+529,Deferment,F086,test
+530,Deferment,F086,test
+531,Deferment,F084,train
+532,Deferment,F084,train
+533,Deferment,F085,train
+534,Deferment,F085,train
+535,Deferment,F085,train
+536,Deferment,F085,train
+537,Deferment,F085,train
+538,Deferment,F085,train
+539,Deferment,F085,train
+540,Deferment,F083,train
+541,Deferment,F083,train
+542,Deferment,F084,train
+543,Deferment,F084,train
+544,Change Programme,F087,test
+545,Change Programme,F087,test
+546,Change Programme,F088,train
+547,Change Programme,F088,train
+548,Change Programme,F088,train
+549,Change Programme,F088,train
+550,Change Programme,F088,train
+551,Change Programme,F088,train
+552,Change Programme,F088,train
+553,Change Programme,F088,train
+554,Change Programme,F088,train
+555,Change Programme,F088,train
+556,Change Programme,F088,train
+557,Change Programme,F088,train
+558,Change Programme,F088,train
+559,Change Programme,F087,test
+561,Change Programme,F089,train
+562,Change Programme,F089,train
+563,Change Programme,F090,test
+564,Change Programme,F090,test
+565,Change Programme,F090,test
+566,Change Programme,F089,train
+567,Change Programme,F087,test
+568,Change Programme,F090,test
+569,Change Programme,F090,test
+570,Change Programme,F090,test
+571,Change Programme,F088,train
+572,Change Programme,F088,train
+573,Change Programme,F088,train
+574,Change Programme,F088,train
+575,Change Programme,F088,train
+576,Change Programme,F088,train
+577,Change Programme,F088,train
+578,Change Programme,F088,train
+579,Change Programme,F088,train
+580,Change Programme,F088,train
+582,Change Programme,F089,train
+583,Change Programme,F090,test
+584,Change Programme,F088,train
+585,Change Programme,F088,train
+586,Change Programme,F088,train
+587,Change Programme,F088,train
+588,Change Programme,F088,train
+589,Change Programme,F088,train
+590,Change Programme,F088,train
+591,Change Programme,F088,train
+592,Change Programme,F088,train
+593,Change Programme,F089,train
+594,Change Programme,F090,test
+597,Change Programme,F088,train
+598,Change Programme,F088,train
+599,Change Programme,F088,train
+604,Visa / Student Pass,F064,test
+605,Visa / Student Pass,F065,test
+606,Visa / Student Pass,F065,test
+607,Visa / Student Pass,F065,test
+608,Visa / Student Pass,F064,test
+609,Visa / Student Pass,F064,test
+610,Visa / Student Pass,F066,train
+611,Visa / Student Pass,F064,test
+612,Visa / Student Pass,F063,train
+613,Visa / Student Pass,F063,train
+614,Visa / Student Pass,F063,train
+615,Visa / Student Pass,F063,train
+616,Grading,F051,train
+617,Visa / Student Pass,F063,train
+618,Visa / Student Pass,F063,train
+619,Visa / Student Pass,F063,train
+620,Visa / Student Pass,F063,train
+621,Visa / Student Pass,F063,train
+622,Visa / Student Pass,F063,train
+623,Visa / Student Pass,F063,train
+624,Visa / Student Pass,F063,train
+625,Visa / Student Pass,F063,train
+626,Visa / Student Pass,F063,train
+627,Visa / Student Pass,F063,train
+628,Visa / Student Pass,F066,train
+629,Visa / Student Pass,F064,test
+630,Visa / Student Pass,F066,train
+631,Visa / Student Pass,F066,train
+632,Visa / Student Pass,F063,train
+633,Visa / Student Pass,F063,train
+634,Visa / Student Pass,F065,test
+635,Visa / Student Pass,F063,train
+636,Visa / Student Pass,F063,train
+637,Visa / Student Pass,F063,train
+638,Visa / Student Pass,F063,train
+639,Visa / Student Pass,F063,train
+643,Visa / Student Pass,F066,train
+644,Visa / Student Pass,F066,train
+645,Visa / Student Pass,F064,test
+646,Visa / Student Pass,F064,test
+647,Visa / Student Pass,F064,test
+648,Visa / Student Pass,F064,test
+649,Visa / Student Pass,F063,train
+650,Visa / Student Pass,F063,train
+651,Visa / Student Pass,F063,train
+652,Visa / Student Pass,F063,train
+653,Visa / Student Pass,F063,train
+654,Visa / Student Pass,F065,test
+655,Visa / Student Pass,F065,test
+656,Visa / Student Pass,F066,train
+657,Visa / Student Pass,F063,train
+658,Visa / Student Pass,F063,train
+659,Visa / Student Pass,F063,train
+660,Visa / Student Pass,F063,train
+661,Visa / Student Pass,F063,train
+662,Visa / Student Pass,F066,train
+663,Visa / Student Pass,F066,train
+664,Scholarship,F093,train
+665,Scholarship,F093,train
+666,Scholarship,F093,train
+667,Scholarship,F093,train
+668,Scholarship,F093,train
+669,Scholarship,F094,train
+670,Scholarship,F094,train
+671,Scholarship,F094,train
+672,Scholarship,F094,train
+673,Scholarship,F095,test
+674,Scholarship,F095,test
+675,Scholarship,F095,test
+676,Scholarship,F095,test
+677,Scholarship,F096,train
+678,Scholarship,F096,train
+679,Scholarship,F096,train
+680,Scholarship,F097,train
+681,Scholarship,F097,train
+682,Scholarship,F097,train
+683,Scholarship,F097,train
+684,Scholarship,F098,train
+685,Scholarship,F098,train
+686,Scholarship,F098,train
+687,Scholarship,F097,train
+688,Scholarship,F099,train
+689,Scholarship,F099,train
+690,Scholarship,F094,train
+691,Scholarship,F097,train
+692,Scholarship,F097,train
+693,Scholarship,F100,train
+694,Scholarship,F100,train
+696,Scholarship,F094,train
+697,Scholarship,F094,train
+698,Scholarship,F094,train
+699,Scholarship,F094,train
+700,Scholarship,F102,train
+701,Scholarship,F103,train
+702,Scholarship,F104,test
+704,Scholarship,F094,train
+705,Scholarship,F094,train
+706,Scholarship,F102,train
+707,Scholarship,F103,train
+708,Scholarship,F104,test
+710,Scholarship,F094,train
+711,Scholarship,F094,train
+712,Scholarship,F102,train
+713,Scholarship,F103,train
+714,Scholarship,F104,test
+715,Scholarship,F105,train
+716,Scholarship,F105,train
+717,Scholarship,F104,test
+718,Scholarship,F104,test
+719,Scholarship,F104,test
+720,Scholarship,F103,train
+721,Scholarship,F102,train
+722,Scholarship,F104,test
+724,Graduation,F106,train
+725,Graduation,F106,train
+726,Graduation,F106,train
+727,Graduation,F106,train
+728,Graduation,F106,train
+729,Graduation,F106,train
+730,Graduation,F106,train
+731,Graduation,F106,train
+732,Graduation,F106,train
+733,Graduation,F106,train
+734,Graduation,F106,train
+735,Graduation,F106,train
+736,Graduation,F106,train
+737,Graduation,F106,train
+738,Graduation,F106,train
+739,Graduation,F106,train
+740,Graduation,F106,train
+741,Graduation,F107,train
+742,Graduation,F107,train
+743,Graduation,F107,train
+744,Graduation,F107,train
+745,Graduation,F107,train
+746,Graduation,F107,train
+747,Graduation,F107,train
+748,Graduation,F107,train
+749,Graduation,F107,train
+750,Graduation,F107,train
+751,Graduation,F107,train
+752,Graduation,F107,train
+753,Graduation,F107,train
+754,Graduation,F107,train
+755,Graduation,F107,train
+756,Graduation,F107,train
+757,Graduation,F108,test
+758,Graduation,F108,test
+759,Graduation,F108,test
+760,Graduation,F108,test
+761,Graduation,F108,test
+762,Graduation,F109,test
+763,Graduation,F109,test
+764,Graduation,F109,test
+765,Graduation,F109,test
+766,Graduation,F110,train
+767,Graduation,F110,train
+768,Graduation,F110,train
+769,Graduation,F110,train
+770,Graduation,F110,train
+771,Graduation,F110,train
+772,Graduation,F110,train
+773,Graduation,F110,train
+774,Graduation,F110,train
+775,Graduation,F110,train
+776,Graduation,F106,train
+777,Graduation,F107,train
+778,Graduation,F107,train
+779,Graduation,F107,train
+780,Graduation,F107,train
+781,Graduation,F106,train
+782,Graduation,F109,test
+783,Graduation,F109,test
+784,Credit Transfer,F111,test
+785,Credit Transfer,F111,test
+786,Credit Transfer,F111,test
+787,Credit Transfer,F111,test
+788,Credit Transfer,F111,test
+789,Credit Transfer,F111,test
+790,Credit Transfer,F111,test
+791,Credit Transfer,F111,test
+792,Credit Transfer,F111,test
+793,Credit Transfer,F111,test
+794,Credit Transfer,F112,train
+795,Credit Transfer,F112,train
+796,Credit Transfer,F112,train
+797,Credit Transfer,F112,train
+798,Credit Transfer,F113,train
+799,Credit Transfer,F113,train
+800,Credit Transfer,F113,train
+801,Credit Transfer,F113,train
+802,Credit Transfer,F113,train
+803,Credit Transfer,F114,train
+804,Credit Transfer,F114,train
+805,Credit Transfer,F114,train
+806,Credit Transfer,F114,train
+807,Credit Transfer,F114,train
+808,Credit Transfer,F114,train
+809,Credit Transfer,F114,train
+810,Credit Transfer,F114,train
+811,Credit Transfer,F115,test
+812,Credit Transfer,F115,test
+813,Credit Transfer,F116,train
+814,Credit Transfer,F116,train
+815,Credit Transfer,F116,train
+816,Credit Transfer,F116,train
+817,Credit Transfer,F116,train
+818,Credit Transfer,F116,train
+819,Credit Transfer,F117,train
+820,Credit Transfer,F117,train
+821,Credit Transfer,F117,train
+822,Credit Transfer,F117,train
+823,Credit Transfer,F117,train
+824,Credit Transfer,F117,train
+825,Credit Transfer,F118,train
+826,Credit Transfer,F118,train
+827,Credit Transfer,F119,train
+828,Credit Transfer,F119,train
+829,Credit Transfer,F120,train
+830,Credit Transfer,F120,train
+831,Credit Transfer,F121,train
+832,Credit Transfer,F121,train
+833,Credit Transfer,F088,train
+834,Change Programme,F088,train
+835,Change Programme,F088,train
+836,Credit Transfer,F123,train
+837,Credit Transfer,F123,train
+838,Credit Transfer,F123,train
+839,Credit Transfer,F123,train
+840,Credit Transfer,F124,train
+841,Credit Transfer,F124,train
+842,Credit Transfer,F124,train
+843,Credit Transfer,F123,train
+844,Credit Exemption,F125,train
+845,Credit Exemption,F125,train
+846,Credit Exemption,F125,train
+847,Credit Exemption,F125,train
+848,Credit Exemption,F123,train
+849,Credit Exemption,F123,train
+850,Credit Exemption,F123,train
+851,Credit Exemption,F123,train
+852,Credit Exemption,F123,train
+853,Credit Exemption,F123,train
+854,Credit Exemption,F123,train
+855,Credit Exemption,F123,train
+856,Credit Exemption,F127,train
+857,Credit Exemption,F127,train
+858,Credit Exemption,F127,train
+859,Credit Exemption,F128,train
+860,Credit Exemption,F128,train
+861,Credit Exemption,F128,train
+862,Credit Exemption,F128,train
+863,Credit Exemption,F128,train
+864,Credit Exemption,F128,train
+865,Credit Exemption,F128,train
+866,Credit Exemption,F128,train
+867,Credit Exemption,F128,train
+868,Credit Exemption,F129,train
+869,Credit Exemption,F129,train
+870,Credit Exemption,F129,train
+871,Credit Exemption,F129,train
+872,Credit Exemption,F129,train
+873,Credit Exemption,F129,train
+874,Credit Exemption,F129,train
+875,Credit Exemption,F129,train
+876,Credit Exemption,F130,test
+877,Credit Exemption,F130,test
+878,Credit Exemption,F130,test
+879,Credit Exemption,F130,test
+880,Credit Exemption,F130,test
+881,Credit Exemption,F130,test
+882,Credit Exemption,F130,test
+883,Credit Exemption,F131,test
+884,Credit Exemption,F131,test
+885,Credit Exemption,F125,train
+886,Credit Exemption,F125,train
+887,Credit Exemption,F125,train
+888,Credit Exemption,F125,train
+889,Credit Exemption,F125,train
+890,Credit Exemption,F123,train
+891,Credit Exemption,F123,train
+892,Credit Exemption,F127,train
+893,Credit Exemption,F129,train
+894,Credit Exemption,F127,train
+895,Credit Exemption,F129,train
+896,Credit Exemption,F129,train
+897,Credit Exemption,F129,train
+898,Credit Exemption,F130,test
+899,Credit Exemption,F130,test
+900,Credit Exemption,F130,test
+901,Credit Exemption,F131,test
+902,Credit Exemption,F123,train
+903,Credit Exemption,F125,train
+904,Withdrawal,F132,train
+905,Withdrawal,F132,train
+906,Withdrawal,F132,train
+907,Withdrawal,F132,train
+908,Withdrawal,F132,train
+909,Withdrawal,F132,train
+910,Withdrawal,F133,test
+911,Withdrawal,F133,test
+912,Withdrawal,F133,test
+913,Withdrawal,F132,train
+914,Withdrawal,F132,train
+915,Withdrawal,F132,train
+916,Withdrawal,F132,train
+917,Withdrawal,F132,train
+918,Withdrawal,F133,test
+919,Withdrawal,F133,test
+920,Withdrawal,F134,train
+921,Withdrawal,F134,train
+922,Withdrawal,F134,train
+923,Withdrawal,F134,train
+924,Withdrawal,F134,train
+925,Withdrawal,F134,train
+926,Withdrawal,F134,train
+927,Withdrawal,F134,train
+928,Withdrawal,F135,test
+929,Withdrawal,F135,test
+930,Withdrawal,F136,train
+931,Withdrawal,F136,train
+932,Withdrawal,F136,train
+933,Withdrawal,F136,train
+934,Withdrawal,F136,train
+935,Withdrawal,F136,train
+936,Withdrawal,F136,train
+937,Withdrawal,F136,train
+938,Fees & Payment,F033,train
+939,Fees & Payment,F033,train
+940,Fees & Payment,F033,train
+941,Fees & Payment,F033,train
+942,Fees & Payment,F033,train
+944,Fees & Payment,F033,train
+946,Fees & Payment,F137,train
+947,Fees & Payment,F137,train
+948,Fees & Payment,F138,train
+949,Fees & Payment,F138,train
+950,Fees & Payment,F138,train
+951,Fees & Payment,F139,test
+952,Fees & Payment,F140,test
+953,Fees & Payment,F140,test
+954,Fees & Payment,F140,test
+955,Fees & Payment,F041,train
+956,Fees & Payment,F041,train
+957,Fees & Payment,F137,train
+958,Fees & Payment,F137,train
+959,Fees & Payment,F138,train
+960,Fees & Payment,F138,train
+962,Hostel,F142,test
+963,Hostel,F142,test
+964,Disciplinary,F143,train
+965,Disciplinary,F143,train
+966,Disciplinary,F143,train
+967,Disciplinary,F143,train
+968,Disciplinary,F144,train
+969,Disciplinary,F144,train
+970,Disciplinary,F144,train
+971,Disciplinary,F145,test
+972,Disciplinary,F146,train
+973,Disciplinary,F144,train
+974,Disciplinary,F146,train
+975,Disciplinary,F146,train
+976,Disciplinary,F146,train
+977,Disciplinary,F146,train
+978,Disciplinary,F146,train
+979,Disciplinary,F146,train
+980,Disciplinary,F146,train
+981,Disciplinary,F146,train
+982,Disciplinary,F146,train
+983,Disciplinary,F147,train
+984,Disciplinary,F147,train
+985,Disciplinary,F147,train
+986,Disciplinary,F147,train
+987,Disciplinary,F147,train
+988,Disciplinary,F148,train
+989,Disciplinary,F148,train
+990,Disciplinary,F148,train
+991,Disciplinary,F148,train
+992,Disciplinary,F149,train
+993,Disciplinary,F149,train
+994,Disciplinary,F149,train
+995,Disciplinary,F149,train
+996,Disciplinary,F149,train
+997,Disciplinary,F150,test
+998,Disciplinary,F150,test
+999,Disciplinary,F150,test
+1000,Disciplinary,F150,test
+1001,Disciplinary,F150,test
+1002,Disciplinary,F151,train
+1003,Disciplinary,F151,train
+1004,Disciplinary,F151,train
+1005,Disciplinary,F152,train
+1006,Disciplinary,F152,train
+1007,Disciplinary,F152,train
+1008,Disciplinary,F153,test
+1009,Disciplinary,F153,test
+1010,Disciplinary,F153,test
+1011,Disciplinary,F153,test
+1012,Disciplinary,F153,test
+1013,Disciplinary,F153,test
+1014,Fees & Payment,F154,test
+1015,Disciplinary,F155,train
+1016,Disciplinary,F155,train
+1017,Disciplinary,F155,train
+1018,Disciplinary,F155,train
+1019,Disciplinary,F155,train
+1020,Disciplinary,F155,train
+1021,Disciplinary,F155,train
+1022,Disciplinary,F156,train
+1023,Disciplinary,F156,train
+1024,Hostel,F157,train
+1025,Hostel,F157,train
+1026,Hostel,F157,train
+1027,Hostel,F157,train
+1028,Hostel,F157,train
+1029,Hostel,F157,train
+1030,Hostel,F158,train
+1031,Hostel,F158,train
+1032,Hostel,F158,train
+1033,Hostel,F158,train
+1034,Hostel,F159,train
+1035,Hostel,F159,train
+1036,Hostel,F160,test
+1037,Hostel,F160,test
+1038,Hostel,F161,train
+1039,Hostel,F161,train
+1040,Hostel,F161,train
+1041,Hostel,F161,train
+1042,Hostel,F161,train
+1043,Hostel,F162,test
+1044,Hostel,F162,test
+1045,Hostel,F162,test
+1046,Hostel,F162,test
+1047,Hostel,F162,test
+1048,Hostel,F162,test
+1049,Hostel,F162,test
+1050,Hostel,F162,test
+1051,Hostel,F163,train
+1052,Hostel,F163,train
+1053,Hostel,F164,train
+1054,Hostel,F164,train
+1055,Hostel,F164,train
+1056,Hostel,F164,train
+1057,Hostel,F164,train
+1058,Hostel,F165,train
+1059,Hostel,F165,train
+1060,Hostel,F166,train
+1061,Hostel,F166,train
+1062,Hostel,F166,train
+1063,Hostel,F166,train
+1064,Hostel,F166,train
+1065,Hostel,F166,train
+1066,Hostel,F166,train
+1067,Hostel,F166,train
+1068,Hostel,F166,train
+1069,Hostel,F166,train
+1070,Hostel,F166,train
+1071,Hostel,F166,train
+1072,Hostel,F166,train
+1073,Hostel,F166,train
+1074,Hostel,F166,train
+1075,Hostel,F166,train
+1076,Hostel,F166,train
+1077,Hostel,F166,train
+1078,Hostel,F167,train
+1079,Hostel,F167,train
+1080,Hostel,F167,train
+1081,Hostel,F167,train
+1082,Hostel,F167,train
+1083,Hostel,F167,train

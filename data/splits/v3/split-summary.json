@@ -1,0 +1,208 @@
+{
+  "version": "core-v3-holdout-1",
+  "seed": 42,
+  "algorithm": "Metadata-only constrained group stratification; seeded multistart local search",
+  "rng": "xorshift32",
+  "restarts": 128,
+  "max_steps_per_restart": 60,
+  "random_swap_candidates_per_step": 400,
+  "objective": "Sum over classes of (test fraction - 0.2)^2 + 2*(overall test fraction - 0.2)^2; penalty 100 per missing test group or shortfall below two train groups per class.",
+  "optimisation_uses": [
+    "category counts",
+    "split_group membership"
+  ],
+  "optimisation_does_not_use": [
+    "question text",
+    "model performance"
+  ],
+  "global_optimum_claimed": false,
+  "target_test_fraction": 0.2,
+  "actual_test_fraction": 0.20245979186376536,
+  "rows": {
+    "total": 1057,
+    "train": 843,
+    "test": 214
+  },
+  "groups": {
+    "total": 157,
+    "train": 111,
+    "test": 46
+  },
+  "categories": 18,
+  "objective_value": 0.008481170330736967,
+  "class_distribution": [
+    {
+      "category": "Academic Calendar",
+      "total": 60,
+      "train": 49,
+      "test": 11,
+      "test_fraction": 0.18333333333333332,
+      "train_groups": 5,
+      "test_groups": 2
+    },
+    {
+      "category": "Add / Drop Subjects",
+      "total": 56,
+      "train": 41,
+      "test": 15,
+      "test_fraction": 0.26785714285714285,
+      "train_groups": 2,
+      "test_groups": 1
+    },
+    {
+      "category": "Admission / Entry Requirements",
+      "total": 60,
+      "train": 48,
+      "test": 12,
+      "test_fraction": 0.2,
+      "train_groups": 4,
+      "test_groups": 2
+    },
+    {
+      "category": "Attendance",
+      "total": 39,
+      "train": 33,
+      "test": 6,
+      "test_fraction": 0.15384615384615385,
+      "train_groups": 2,
+      "test_groups": 4
+    },
+    {
+      "category": "Change Programme",
+      "total": 54,
+      "train": 42,
+      "test": 12,
+      "test_fraction": 0.2222222222222222,
+      "train_groups": 2,
+      "test_groups": 2
+    },
+    {
+      "category": "Credit Exemption",
+      "total": 60,
+      "train": 47,
+      "test": 13,
+      "test_fraction": 0.21666666666666667,
+      "train_groups": 5,
+      "test_groups": 2
+    },
+    {
+      "category": "Credit Transfer",
+      "total": 58,
+      "train": 46,
+      "test": 12,
+      "test_fraction": 0.20689655172413793,
+      "train_groups": 12,
+      "test_groups": 2
+    },
+    {
+      "category": "Deferment",
+      "total": 61,
+      "train": 50,
+      "test": 11,
+      "test_fraction": 0.18032786885245902,
+      "train_groups": 4,
+      "test_groups": 2
+    },
+    {
+      "category": "Disciplinary",
+      "total": 59,
+      "train": 47,
+      "test": 12,
+      "test_fraction": 0.2033898305084746,
+      "train_groups": 10,
+      "test_groups": 3
+    },
+    {
+      "category": "Examination",
+      "total": 61,
+      "train": 49,
+      "test": 12,
+      "test_fraction": 0.19672131147540983,
+      "train_groups": 13,
+      "test_groups": 2
+    },
+    {
+      "category": "Fees & Payment",
+      "total": 81,
+      "train": 65,
+      "test": 16,
+      "test_fraction": 0.19753086419753085,
+      "train_groups": 17,
+      "test_groups": 7
+    },
+    {
+      "category": "Grading",
+      "total": 59,
+      "train": 47,
+      "test": 12,
+      "test_fraction": 0.2033898305084746,
+      "train_groups": 6,
+      "test_groups": 4
+    },
+    {
+      "category": "Graduation",
+      "total": 61,
+      "train": 49,
+      "test": 12,
+      "test_fraction": 0.19672131147540983,
+      "train_groups": 3,
+      "test_groups": 3
+    },
+    {
+      "category": "Hostel",
+      "total": 62,
+      "train": 50,
+      "test": 12,
+      "test_fraction": 0.1935483870967742,
+      "train_groups": 9,
+      "test_groups": 3
+    },
+    {
+      "category": "Registration",
+      "total": 60,
+      "train": 48,
+      "test": 12,
+      "test_fraction": 0.2,
+      "train_groups": 4,
+      "test_groups": 2
+    },
+    {
+      "category": "Scholarship",
+      "total": 56,
+      "train": 45,
+      "test": 11,
+      "test_fraction": 0.19642857142857142,
+      "train_groups": 10,
+      "test_groups": 2
+    },
+    {
+      "category": "Visa / Student Pass",
+      "total": 76,
+      "train": 60,
+      "test": 16,
+      "test_fraction": 0.21052631578947367,
+      "train_groups": 2,
+      "test_groups": 2
+    },
+    {
+      "category": "Withdrawal",
+      "total": 34,
+      "train": 27,
+      "test": 7,
+      "test_fraction": 0.20588235294117646,
+      "train_groups": 3,
+      "test_groups": 2
+    }
+  ],
+  "input_sha256": "62741f4c5d41f71de1bf22fff94c95b417b1a266765ac580b265001a376ead8c",
+  "review_sha256": "74c636461ba452a4d5dc3edcbcb25eac665f36540d9cddaaa58008197a19563d",
+  "builder_sha256": "1b9c80c1abf6f83bd7d7a34d55fc97a1e458cc3229a446d2d491c3ba569808a2",
+  "output_sha256": {
+    "train.csv": "acb8c06ac48a6eb0c9a04b97ce1b032946beeb3e903f927de38fd7750c84d40f",
+    "test.csv": "9903524ed9269117ddc08e68c5f1e78c8f0aa426fcf32544223236e101bbcc07",
+    "manifest.csv": "65694901cea5d1f86bb4fad0fd9fc58d5a60f3a6d21cf5c50907a59bd4792ee5"
+  },
+  "frozen": true,
+  "training_performed": false,
+  "validation_folds_assigned": false
+}
