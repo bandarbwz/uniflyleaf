@@ -1,0 +1,9 @@
+{
+  "team": "devbandar",
+  "plan": "hobby",
+  "unauthenticated_status": 302,
+  "model_file_url_status": 404,
+  "protection_expected": "Vercel authentication on all deployments",
+  "passed": true,
+  "paid_plan_enabled": false
+}

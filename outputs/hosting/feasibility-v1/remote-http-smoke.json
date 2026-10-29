@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "deployment_id": "dpl_4FVNCGYSMJxk7vy8XvuzB1x3rp4B",
+  "url": "https://university-student-assistant-ppu4ll9dj-devbandar.vercel.app/api/classify",
+  "target": "staging",
+  "region": "sin1",
+  "cases": [
+    {
+      "case": "student-pass",
+      "http_status": 200,
+      "response": {
+        "status": "classification_only",
+        "model_version": "nlp-v3",
+        "category": "Visa / Student Pass",
+        "classification_probability": null,
+        "processed_text": "how do i renew my student pass?",
+        "answer": null,
+        "sources": [],
+        "warning": "No validated out-of-domain rejection or handbook answering. Legacy evaluation is exploratory. SVM margins are not probabilities.",
+        "runtime": {
+          "model_initialization_request": true,
+          "handler_ms": 8076.211,
+          "process_peak_rss_mib": 638.2,
+          "scope": "Process peak RSS and adapter time; not platform allocation or full cold start."
+        }
+      },
+      "cli_round_trip_ms": 11371.903
+    },
+    {
+      "case": "fees",
+      "http_status": 200,
+      "response": {
+        "status": "classification_only",
+        "model_version": "nlp-v3",
+        "category": "Fees & Payment",
+        "classification_probability": null,
+        "processed_text": "how can i pay my tuition fees?",
+        "answer": null,
+        "sources": [],
+        "warning": "No validated out-of-domain rejection or handbook answering. Legacy evaluation is exploratory. SVM margins are not probabilities.",
+        "runtime": {
+          "model_initialization_request": false,
+          "handler_ms": 20.946,
+          "process_peak_rss_mib": 638.2,
+          "scope": "Process peak RSS and adapter time; not platform allocation or full cold start."
+        }
+      },
+      "cli_round_trip_ms": 1234.552
+    },
+    {
+      "case": "hostel",
+      "http_status": 200,
+      "response": {
+        "status": "classification_only",
+        "model_version": "nlp-v3",
+        "category": "Hostel",
+        "classification_probability": null,
+        "processed_text": "what are the hostel visitor rules?",
+        "answer": null,
+        "sources": [],
+        "warning": "No validated out-of-domain rejection or handbook answering. Legacy evaluation is exploratory. SVM margins are not probabilities.",
+        "runtime": {
+          "model_initialization_request": false,
+          "handler_ms": 20.348,
+          "process_peak_rss_mib": 638.2,
+          "scope": "Process peak RSS and adapter time; not platform allocation or full cold start."
+        }
+      },
+      "cli_round_trip_ms": 1602.123
+    },
+    {
+      "case": "blank",
+      "http_status": 400,
+      "response": {
+        "error": "Question must contain 1\u20134,000 characters."
+      },
+      "cli_round_trip_ms": 1435.452
+    },
+    {
+      "case": "unexpected-field",
+      "http_status": 400,
+      "response": {
+        "error": "JSON must contain only a question field."
+      },
+      "cli_round_trip_ms": 1373.041
+    }
+  ],
+  "limitations": "Small bounded smoke test; CLI timing includes authentication/process/network overhead. Not a load test or a production cold-start benchmark."
+}

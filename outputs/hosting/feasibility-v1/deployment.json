@@ -1,0 +1,39 @@
+{
+  "status": "READY",
+  "team_id": "team_yxU53L8uciADOJjfp98kJrOG",
+  "project_id": "prj_YjXq1rvp0jdDbnXlvCYQPyFvpuXQ",
+  "deployment_id": "dpl_4FVNCGYSMJxk7vy8XvuzB1x3rp4B",
+  "url": "https://university-student-assistant-ppu4ll9dj-devbandar.vercel.app",
+  "target": "staging",
+  "region": "sin1",
+  "verified_plan": "hobby",
+  "sso_protection": "all",
+  "large_functions_beta": true,
+  "preview_large_functions_env": "1",
+  "base_git_commit": "96a7dc706d55f9b802e0178b30e3b04b56eb8857",
+  "backend_changes_committed": false,
+  "model_version": "nlp-v3",
+  "model_sha256": "5c004a57d898c86d2a72bad8980a258e1212e26de2f0a0350911ed5a9b91da2f",
+  "test_count": 56,
+  "pre_bytecode_cpu_bundle_mb": 2202.98,
+  "previous_failed_deployments": [
+    {
+      "id": "dpl_8va9Y6vPFnPhmGSXaobpGWwXdHm2",
+      "cause": "Named handler alias was not detected",
+      "target": "production",
+      "ready": false
+    },
+    {
+      "id": "dpl_DAjCypfJsvHPctHAkDseXi4MEvPh",
+      "cause": "GPU dependencies: 5476.15 MB exceeded bundle limit"
+    },
+    {
+      "id": "dpl_8FmGKydErmrfjDGR8of4EGK38m9v",
+      "cause": "Binary regex import failed in custom build interpreter"
+    },
+    {
+      "id": "dpl_AjFZfZae1L4rAwe9eGW4FTeL4MRb",
+      "cause": "CPU bundle 2202.98 MB exceeded standard 500 MB limit"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # University Student Assistant
 
+**Hosting update — 29 October 2026:** The approved Vercel feasibility experiment is complete: a protected staging API runs the unchanged v3 classifier on Hobby in sin1, using the Large Functions beta. Real POST classification and invalid-input checks passed; all 56 tests passed. This is a classification-only hosting check, not a complete backend or a public release. Handbook answers, accounts, persistence, quotas and feedback remain next. See [hosting evidence](docs/hosting-feasibility-v1.md). Earlier deployment-pending statements below are historical.
+
 A handbook-based university inquiry project for the NLP group assignment. The assessed core is classical text classification with TF-IDF, Logistic Regression, and LinearSVC. The planned product adds reference-based answers and a Python backend, followed by a Next.js/Three.js website on Vercel.
 
 ## Current status

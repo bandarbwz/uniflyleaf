@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "fluid": true,
+  "regions": [
+    "sin1"
+  ],
+  "functions": {
+    "api/classify.py": {
+      "maxDuration": 60
+    }
+  },
+  "buildCommand": "python build_assets.py",
+  "outputDirectory": "public"
+}
