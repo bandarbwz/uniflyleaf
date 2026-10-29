@@ -1,0 +1,22 @@
+{
+  "run_id": "nlp-v3",
+  "seed": 42,
+  "models": ["logistic_regression", "linear_svc", "rbf_svc"],
+  "C": [0.1, 1.0, 10.0, 100.0],
+  "class_weights": [null, "balanced"],
+  "lexical_weights": [0.0, 0.5, 1.0, 2.0],
+  "maximum_candidates": 96,
+  "selection": "Highest mean grouped CV macro F1, then mean accuracy, lower fold SD, lower C, earlier fixed index.",
+  "encoder": "Pinned all-MiniLM-L6-v2, frozen CPU, 384 dimensions, normalized, 256 wordpieces; reject rather than truncate.",
+  "lexical": "Optional v2 word/character TF-IDF, fitted within folds. Normalize each block and their weighted concatenation.",
+  "folds_source": "artifacts/nlp-v1/validation-folds.json",
+  "champion": "Raw classifier selected before legacy comparison. Sigmoid full-pipeline grouped calibrated companion saved separately, never used to choose the champion.",
+  "accuracy_target": 0.9,
+  "macro_f1_target": 0.9,
+  "target_operator": ">",
+  "test_policy": "One post-freeze comparison on the already observed 214-row holdout is exploratory only. No fresh independent test is available.",
+  "data_changes": "None: no relabeling, augmentation, partition changes, or test-derived rules.",
+  "assignment": "Additional semantic experiment; preserve mandatory TF-IDF and classical baseline deliverables.",
+  "resource_policy": "Separate local environment, pinned public encoder, no paid API or question upload.",
+  "answer_generation": false
+}

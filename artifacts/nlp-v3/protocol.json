@@ -1,0 +1,713 @@
+{
+  "run_id": "nlp-v3",
+  "seed": 42,
+  "models": [
+    "logistic_regression",
+    "linear_svc",
+    "rbf_svc"
+  ],
+  "C": [
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "class_weights": [
+    null,
+    "balanced"
+  ],
+  "lexical_weights": [
+    0.0,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "maximum_candidates": 96,
+  "selection": "Highest mean grouped CV macro F1, then mean accuracy, lower fold SD, lower C, earlier fixed index.",
+  "encoder": "Pinned all-MiniLM-L6-v2, frozen CPU, 384 dimensions, normalized, 256 wordpieces; reject rather than truncate.",
+  "lexical": "Optional v2 word/character TF-IDF, fitted within folds. Normalize each block and their weighted concatenation.",
+  "folds_source": "artifacts/nlp-v1/validation-folds.json",
+  "champion": "Raw classifier selected before legacy comparison. Sigmoid full-pipeline grouped calibrated companion saved separately, never used to choose the champion.",
+  "accuracy_target": 0.9,
+  "macro_f1_target": 0.9,
+  "target_operator": ">",
+  "test_policy": "One post-freeze comparison on the already observed 214-row holdout is exploratory only. No fresh independent test is available.",
+  "data_changes": "None: no relabeling, augmentation, partition changes, or test-derived rules.",
+  "assignment": "Additional semantic experiment; preserve mandatory TF-IDF and classical baseline deliverables.",
+  "resource_policy": "Separate local environment, pinned public encoder, no paid API or question upload.",
+  "answer_generation": false,
+  "candidates": [
+    {
+      "candidate_id": 0,
+      "model": "logistic_regression",
+      "lexical_weight": 0.0,
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 1,
+      "model": "logistic_regression",
+      "lexical_weight": 0.0,
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 2,
+      "model": "logistic_regression",
+      "lexical_weight": 0.0,
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 3,
+      "model": "logistic_regression",
+      "lexical_weight": 0.0,
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 4,
+      "model": "logistic_regression",
+      "lexical_weight": 0.0,
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 5,
+      "model": "logistic_regression",
+      "lexical_weight": 0.0,
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 6,
+      "model": "logistic_regression",
+      "lexical_weight": 0.0,
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 7,
+      "model": "logistic_regression",
+      "lexical_weight": 0.0,
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 8,
+      "model": "logistic_regression",
+      "lexical_weight": 0.5,
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 9,
+      "model": "logistic_regression",
+      "lexical_weight": 0.5,
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 10,
+      "model": "logistic_regression",
+      "lexical_weight": 0.5,
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 11,
+      "model": "logistic_regression",
+      "lexical_weight": 0.5,
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 12,
+      "model": "logistic_regression",
+      "lexical_weight": 0.5,
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 13,
+      "model": "logistic_regression",
+      "lexical_weight": 0.5,
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 14,
+      "model": "logistic_regression",
+      "lexical_weight": 0.5,
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 15,
+      "model": "logistic_regression",
+      "lexical_weight": 0.5,
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 16,
+      "model": "logistic_regression",
+      "lexical_weight": 1.0,
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 17,
+      "model": "logistic_regression",
+      "lexical_weight": 1.0,
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 18,
+      "model": "logistic_regression",
+      "lexical_weight": 1.0,
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 19,
+      "model": "logistic_regression",
+      "lexical_weight": 1.0,
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 20,
+      "model": "logistic_regression",
+      "lexical_weight": 1.0,
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 21,
+      "model": "logistic_regression",
+      "lexical_weight": 1.0,
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 22,
+      "model": "logistic_regression",
+      "lexical_weight": 1.0,
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 23,
+      "model": "logistic_regression",
+      "lexical_weight": 1.0,
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 24,
+      "model": "logistic_regression",
+      "lexical_weight": 2.0,
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 25,
+      "model": "logistic_regression",
+      "lexical_weight": 2.0,
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 26,
+      "model": "logistic_regression",
+      "lexical_weight": 2.0,
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 27,
+      "model": "logistic_regression",
+      "lexical_weight": 2.0,
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 28,
+      "model": "logistic_regression",
+      "lexical_weight": 2.0,
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 29,
+      "model": "logistic_regression",
+      "lexical_weight": 2.0,
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 30,
+      "model": "logistic_regression",
+      "lexical_weight": 2.0,
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 31,
+      "model": "logistic_regression",
+      "lexical_weight": 2.0,
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 32,
+      "model": "linear_svc",
+      "lexical_weight": 0.0,
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 33,
+      "model": "linear_svc",
+      "lexical_weight": 0.0,
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 34,
+      "model": "linear_svc",
+      "lexical_weight": 0.0,
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 35,
+      "model": "linear_svc",
+      "lexical_weight": 0.0,
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 36,
+      "model": "linear_svc",
+      "lexical_weight": 0.0,
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 37,
+      "model": "linear_svc",
+      "lexical_weight": 0.0,
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 38,
+      "model": "linear_svc",
+      "lexical_weight": 0.0,
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 39,
+      "model": "linear_svc",
+      "lexical_weight": 0.0,
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 40,
+      "model": "linear_svc",
+      "lexical_weight": 0.5,
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 41,
+      "model": "linear_svc",
+      "lexical_weight": 0.5,
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 42,
+      "model": "linear_svc",
+      "lexical_weight": 0.5,
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 43,
+      "model": "linear_svc",
+      "lexical_weight": 0.5,
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 44,
+      "model": "linear_svc",
+      "lexical_weight": 0.5,
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 45,
+      "model": "linear_svc",
+      "lexical_weight": 0.5,
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 46,
+      "model": "linear_svc",
+      "lexical_weight": 0.5,
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 47,
+      "model": "linear_svc",
+      "lexical_weight": 0.5,
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 48,
+      "model": "linear_svc",
+      "lexical_weight": 1.0,
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 49,
+      "model": "linear_svc",
+      "lexical_weight": 1.0,
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 50,
+      "model": "linear_svc",
+      "lexical_weight": 1.0,
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 51,
+      "model": "linear_svc",
+      "lexical_weight": 1.0,
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 52,
+      "model": "linear_svc",
+      "lexical_weight": 1.0,
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 53,
+      "model": "linear_svc",
+      "lexical_weight": 1.0,
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 54,
+      "model": "linear_svc",
+      "lexical_weight": 1.0,
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 55,
+      "model": "linear_svc",
+      "lexical_weight": 1.0,
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 56,
+      "model": "linear_svc",
+      "lexical_weight": 2.0,
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 57,
+      "model": "linear_svc",
+      "lexical_weight": 2.0,
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 58,
+      "model": "linear_svc",
+      "lexical_weight": 2.0,
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 59,
+      "model": "linear_svc",
+      "lexical_weight": 2.0,
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 60,
+      "model": "linear_svc",
+      "lexical_weight": 2.0,
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 61,
+      "model": "linear_svc",
+      "lexical_weight": 2.0,
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 62,
+      "model": "linear_svc",
+      "lexical_weight": 2.0,
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 63,
+      "model": "linear_svc",
+      "lexical_weight": 2.0,
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 64,
+      "model": "rbf_svc",
+      "lexical_weight": 0.0,
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 65,
+      "model": "rbf_svc",
+      "lexical_weight": 0.0,
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 66,
+      "model": "rbf_svc",
+      "lexical_weight": 0.0,
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 67,
+      "model": "rbf_svc",
+      "lexical_weight": 0.0,
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 68,
+      "model": "rbf_svc",
+      "lexical_weight": 0.0,
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 69,
+      "model": "rbf_svc",
+      "lexical_weight": 0.0,
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 70,
+      "model": "rbf_svc",
+      "lexical_weight": 0.0,
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 71,
+      "model": "rbf_svc",
+      "lexical_weight": 0.0,
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 72,
+      "model": "rbf_svc",
+      "lexical_weight": 0.5,
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 73,
+      "model": "rbf_svc",
+      "lexical_weight": 0.5,
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 74,
+      "model": "rbf_svc",
+      "lexical_weight": 0.5,
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 75,
+      "model": "rbf_svc",
+      "lexical_weight": 0.5,
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 76,
+      "model": "rbf_svc",
+      "lexical_weight": 0.5,
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 77,
+      "model": "rbf_svc",
+      "lexical_weight": 0.5,
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 78,
+      "model": "rbf_svc",
+      "lexical_weight": 0.5,
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 79,
+      "model": "rbf_svc",
+      "lexical_weight": 0.5,
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 80,
+      "model": "rbf_svc",
+      "lexical_weight": 1.0,
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 81,
+      "model": "rbf_svc",
+      "lexical_weight": 1.0,
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 82,
+      "model": "rbf_svc",
+      "lexical_weight": 1.0,
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 83,
+      "model": "rbf_svc",
+      "lexical_weight": 1.0,
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 84,
+      "model": "rbf_svc",
+      "lexical_weight": 1.0,
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 85,
+      "model": "rbf_svc",
+      "lexical_weight": 1.0,
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 86,
+      "model": "rbf_svc",
+      "lexical_weight": 1.0,
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 87,
+      "model": "rbf_svc",
+      "lexical_weight": 1.0,
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 88,
+      "model": "rbf_svc",
+      "lexical_weight": 2.0,
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 89,
+      "model": "rbf_svc",
+      "lexical_weight": 2.0,
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 90,
+      "model": "rbf_svc",
+      "lexical_weight": 2.0,
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 91,
+      "model": "rbf_svc",
+      "lexical_weight": 2.0,
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 92,
+      "model": "rbf_svc",
+      "lexical_weight": 2.0,
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 93,
+      "model": "rbf_svc",
+      "lexical_weight": 2.0,
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 94,
+      "model": "rbf_svc",
+      "lexical_weight": 2.0,
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 95,
+      "model": "rbf_svc",
+      "lexical_weight": 2.0,
+      "class_weight": "balanced",
+      "C": 100.0
+    }
+  ]
+}

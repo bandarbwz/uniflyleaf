@@ -19,3 +19,6 @@ node_modules/
 *.joblib
 *.pkl
 .cache/
+
+# Separate optional semantic-model experiment environment.
+.venv-semantic/

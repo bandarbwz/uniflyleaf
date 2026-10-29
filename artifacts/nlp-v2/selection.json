@@ -1,0 +1,86 @@
+{
+  "best_by_model": {
+    "logistic_regression": {
+      "candidate_id": 85,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 0.1,
+      "macro_f1_mean": 0.666781491563261,
+      "macro_f1_std": 0.02259752719537328,
+      "macro_f1_folds": [
+        0.6441839643678878,
+        0.6893790187586344
+      ],
+      "accuracy_mean": 0.7022886154608188,
+      "accuracy_folds": [
+        0.6729857819905213,
+        0.7315914489311164
+      ],
+      "seconds": 0.16753154108300805
+    },
+    "linear_svc": {
+      "candidate_id": 175,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 0.1,
+      "macro_f1_mean": 0.6736102596224487,
+      "macro_f1_std": 0.0340025423109121,
+      "macro_f1_folds": [
+        0.6396077173115365,
+        0.7076128019333607
+      ],
+      "accuracy_mean": 0.7117813601107721,
+      "accuracy_folds": [
+        0.6800947867298578,
+        0.7434679334916865
+      ],
+      "seconds": 0.18029112508520484
+    }
+  },
+  "winner": {
+    "candidate_id": 175,
+    "model": "linear_svc",
+    "representation": {
+      "kind": "hybrid",
+      "normalization": "safe_lemma",
+      "word_range": [
+        1,
+        2
+      ],
+      "char_weight": 1.0
+    },
+    "class_weight": "balanced",
+    "C": 0.1,
+    "macro_f1_mean": 0.6736102596224487,
+    "macro_f1_std": 0.0340025423109121,
+    "macro_f1_folds": [
+      0.6396077173115365,
+      0.7076128019333607
+    ],
+    "accuracy_mean": 0.7117813601107721,
+    "accuracy_folds": [
+      0.6800947867298578,
+      0.7434679334916865
+    ],
+    "seconds": 0.18029112508520484
+  },
+  "selection_data": "training-only grouped CV"
+}

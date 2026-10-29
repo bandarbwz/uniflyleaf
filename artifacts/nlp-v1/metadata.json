@@ -1,0 +1,282 @@
+{
+  "created_utc": "2026-10-28T07:58:50.918850+00:00",
+  "run_id": "nlp-v1",
+  "status": "trained_frozen_before_test",
+  "champion_family": "linear_svc",
+  "champion_calibrated": true,
+  "cv": {
+    "logistic_regression": {
+      "best": {
+        "params": {
+          "classifier__C": 10.0,
+          "tfidf__ngram_range": [
+            1,
+            1
+          ]
+        },
+        "mean_macro_f1": 0.6205180436529423,
+        "std_macro_f1": 0.03829707467714066,
+        "fold_macro_f1": [
+          0.5822209689758016,
+          0.6588151183300829
+        ]
+      },
+      "candidates": [
+        {
+          "params": {
+            "classifier__C": 0.1,
+            "tfidf__ngram_range": [
+              1,
+              1
+            ]
+          },
+          "mean_macro_f1": 0.14302560236084108,
+          "std_macro_f1": 0.10486720766738175,
+          "fold_macro_f1": [
+            0.03815839469345932,
+            0.24789281002822283
+          ]
+        },
+        {
+          "params": {
+            "classifier__C": 0.1,
+            "tfidf__ngram_range": [
+              1,
+              2
+            ]
+          },
+          "mean_macro_f1": 0.04673484493563185,
+          "std_macro_f1": 0.04441465932078266,
+          "fold_macro_f1": [
+            0.002320185614849188,
+            0.0911495042564145
+          ]
+        },
+        {
+          "params": {
+            "classifier__C": 1.0,
+            "tfidf__ngram_range": [
+              1,
+              1
+            ]
+          },
+          "mean_macro_f1": 0.5740179191044761,
+          "std_macro_f1": 0.005290569160052161,
+          "fold_macro_f1": [
+            0.568727349944424,
+            0.5793084882645283
+          ]
+        },
+        {
+          "params": {
+            "classifier__C": 1.0,
+            "tfidf__ngram_range": [
+              1,
+              2
+            ]
+          },
+          "mean_macro_f1": 0.5568371343100254,
+          "std_macro_f1": 0.013509001724324954,
+          "fold_macro_f1": [
+            0.5433281325857005,
+            0.5703461360343504
+          ]
+        },
+        {
+          "params": {
+            "classifier__C": 10.0,
+            "tfidf__ngram_range": [
+              1,
+              1
+            ]
+          },
+          "mean_macro_f1": 0.6205180436529423,
+          "std_macro_f1": 0.03829707467714066,
+          "fold_macro_f1": [
+            0.5822209689758016,
+            0.6588151183300829
+          ]
+        },
+        {
+          "params": {
+            "classifier__C": 10.0,
+            "tfidf__ngram_range": [
+              1,
+              2
+            ]
+          },
+          "mean_macro_f1": 0.6094663034033923,
+          "std_macro_f1": 0.053603923673875176,
+          "fold_macro_f1": [
+            0.555862379729517,
+            0.6630702270772674
+          ]
+        }
+      ],
+      "training_seconds": 0.6978808341082186
+    },
+    "linear_svc": {
+      "best": {
+        "params": {
+          "classifier__C": 10.0,
+          "tfidf__ngram_range": [
+            1,
+            2
+          ]
+        },
+        "mean_macro_f1": 0.650217114782806,
+        "std_macro_f1": 0.025935319995341433,
+        "fold_macro_f1": [
+          0.6242817947874645,
+          0.6761524347781473
+        ]
+      },
+      "candidates": [
+        {
+          "params": {
+            "classifier__C": 0.1,
+            "tfidf__ngram_range": [
+              1,
+              1
+            ]
+          },
+          "mean_macro_f1": 0.6069313032283721,
+          "std_macro_f1": 0.026720733254960882,
+          "fold_macro_f1": [
+            0.5802105699734112,
+            0.633652036483333
+          ]
+        },
+        {
+          "params": {
+            "classifier__C": 0.1,
+            "tfidf__ngram_range": [
+              1,
+              2
+            ]
+          },
+          "mean_macro_f1": 0.6133907923665447,
+          "std_macro_f1": 0.024375059646108754,
+          "fold_macro_f1": [
+            0.589015732720436,
+            0.6377658520126535
+          ]
+        },
+        {
+          "params": {
+            "classifier__C": 1.0,
+            "tfidf__ngram_range": [
+              1,
+              1
+            ]
+          },
+          "mean_macro_f1": 0.6497115542313571,
+          "std_macro_f1": 0.03716380256747964,
+          "fold_macro_f1": [
+            0.6125477516638774,
+            0.6868753567988367
+          ]
+        },
+        {
+          "params": {
+            "classifier__C": 1.0,
+            "tfidf__ngram_range": [
+              1,
+              2
+            ]
+          },
+          "mean_macro_f1": 0.6400276364659621,
+          "std_macro_f1": 0.030637483029688828,
+          "fold_macro_f1": [
+            0.6093901534362732,
+            0.6706651194956509
+          ]
+        },
+        {
+          "params": {
+            "classifier__C": 10.0,
+            "tfidf__ngram_range": [
+              1,
+              1
+            ]
+          },
+          "mean_macro_f1": 0.6462350084794115,
+          "std_macro_f1": 0.047543574265622834,
+          "fold_macro_f1": [
+            0.5986914342137887,
+            0.6937785827450343
+          ]
+        },
+        {
+          "params": {
+            "classifier__C": 10.0,
+            "tfidf__ngram_range": [
+              1,
+              2
+            ]
+          },
+          "mean_macro_f1": 0.650217114782806,
+          "std_macro_f1": 0.025935319995341433,
+          "fold_macro_f1": [
+            0.6242817947874645,
+            0.6761524347781473
+          ]
+        }
+      ],
+      "training_seconds": 0.2860514160711318
+    }
+  },
+  "categories": [
+    "Academic Calendar",
+    "Add / Drop Subjects",
+    "Admission / Entry Requirements",
+    "Attendance",
+    "Change Programme",
+    "Credit Exemption",
+    "Credit Transfer",
+    "Deferment",
+    "Disciplinary",
+    "Examination",
+    "Fees & Payment",
+    "Grading",
+    "Graduation",
+    "Hostel",
+    "Registration",
+    "Scholarship",
+    "Visa / Student Pass",
+    "Withdrawal"
+  ],
+  "train_rows": 843,
+  "source_hashes": {
+    "ml/src/university_nlp/__init__.py": "169dea56f8fbc8ac04b0e333c65c58620e36e847af8ce5848d646f50a17d6349",
+    "ml/src/university_nlp/data.py": "bb52a377fe83c4ab09c023dad2e53e50c98a7967ff3478dbd9c6e583e8c7b0b3",
+    "ml/src/university_nlp/evaluate.py": "9b11f80677ec9f74af5332639c9e188adbad6c4c298abec26a77a5855d1d465f",
+    "ml/src/university_nlp/evidence.py": "477dc4e242f63bfbde89cdf665bc1733fd0d40ab44a39efa53cd93854d982dc9",
+    "ml/src/university_nlp/modeling.py": "ba951d60960cf2da4f5c826606017d44a65bd11d4418a6d05d467466b068232f",
+    "ml/src/university_nlp/predict.py": "7f6b73d3402b33f69c49ede3b896b470b21e1fbc59fdae3c40738c86d36d916e",
+    "ml/src/university_nlp/preprocessing.py": "9a6f5eb3f4da2986def6188262564a72931f7489d8d387d0183e8515586773d7",
+    "ml/src/university_nlp/train.py": "dff7610869700bc088b09e7b805a080363951302fd28008eb894527e5a1678c7"
+  },
+  "config_sha256": "080d7546ee3dbe38e6b84c513ff55a241662478a6b97228242e9fc3771753081",
+  "challenge_sha256": "74546fc6aca4ba8c8b08884c1fcf5af9a20367b19c984309908e1efe25e05e95",
+  "config_path": "configs/experiment-v1.json",
+  "train_sha256": "acb8c06ac48a6eb0c9a04b97ce1b032946beeb3e903f927de38fd7750c84d40f",
+  "manifest_sha256": "65694901cea5d1f86bb4fad0fd9fc58d5a60f3a6d21cf5c50907a59bd4792ee5",
+  "folds_sha256": "881dfb4284cc8c9c720a2c355aaaa552f8997ec84137a3a3046c654614612ecf",
+  "protocol_sha256": "390277f35b2418cd951555c2f9a24840439a8d00ec73be907f5bb3f710eb56e7",
+  "model_sha256": {
+    "linear_svc.joblib": "8845a600fdeb5f29ff58cf1167f2a0b2f569af38a6165939ffa54eccc913d03a",
+    "logistic_regression.joblib": "5d98ecd8a08e3c65953b2b3fa6236d85fb8bcefd483e43883146bfd637cb56e2",
+    "champion.joblib": "dff11fd834bae0938a450899d14dbbdb25d3e9786702c5593c467b7700d8dc09"
+  },
+  "python": "3.12.12",
+  "dependencies": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "nltk": "3.10.4",
+    "joblib": "1.6.0"
+  },
+  "test_questions_read_by_training": false,
+  "answer_generation_implemented": false
+}

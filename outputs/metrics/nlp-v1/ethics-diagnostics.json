@@ -1,0 +1,287 @@
+{
+  "purpose": "Small authored diagnostic, frozen before training; not a representative fairness benchmark or independent student dataset. Never tune on these results.",
+  "pairs": [
+    {
+      "category": "Academic Calendar",
+      "standard": "When does the semester break begin?",
+      "informal": "Semester break start when lah?",
+      "standard_prediction": "Academic Calendar",
+      "informal_prediction": "Academic Calendar",
+      "standard_correct": true,
+      "informal_correct": true
+    },
+    {
+      "category": "Add / Drop Subjects",
+      "standard": "How do I drop a subject?",
+      "informal": "I wanna drop one subject lah, how?",
+      "standard_prediction": "Add / Drop Subjects",
+      "informal_prediction": "Add / Drop Subjects",
+      "standard_correct": true,
+      "informal_correct": true
+    },
+    {
+      "category": "Admission / Entry Requirements",
+      "standard": "What are the entry requirements for the diploma?",
+      "informal": "Diploma entry requirements apa ya?",
+      "standard_prediction": "Admission / Entry Requirements",
+      "informal_prediction": "Admission / Entry Requirements",
+      "standard_correct": true,
+      "informal_correct": true
+    },
+    {
+      "category": "Attendance",
+      "standard": "What attendance percentage do I need?",
+      "informal": "Attendance berapa percent need ah?",
+      "standard_prediction": "Attendance",
+      "informal_prediction": "Attendance",
+      "standard_correct": true,
+      "informal_correct": true
+    },
+    {
+      "category": "Change Programme",
+      "standard": "Can I change my programme?",
+      "informal": "Can change programme or not lah?",
+      "standard_prediction": "Change Programme",
+      "informal_prediction": "Change Programme",
+      "standard_correct": true,
+      "informal_correct": true
+    },
+    {
+      "category": "Credit Exemption",
+      "standard": "How can I apply for credit exemption?",
+      "informal": "Credit exemption can apply how ah?",
+      "standard_prediction": "Credit Exemption",
+      "informal_prediction": "Credit Exemption",
+      "standard_correct": true,
+      "informal_correct": true
+    },
+    {
+      "category": "Credit Transfer",
+      "standard": "Can I transfer credits from another university?",
+      "informal": "Credits from other uni can transfer ah?",
+      "standard_prediction": "Credit Transfer",
+      "informal_prediction": "Credit Transfer",
+      "standard_correct": true,
+      "informal_correct": true
+    },
+    {
+      "category": "Deferment",
+      "standard": "How do I defer my studies for a semester?",
+      "informal": "Need defer studies one sem lah, how?",
+      "standard_prediction": "Deferment",
+      "informal_prediction": "Deferment",
+      "standard_correct": true,
+      "informal_correct": true
+    },
+    {
+      "category": "Disciplinary",
+      "standard": "What happens if I am found guilty of misconduct?",
+      "informal": "If guilty misconduct, kena what ah?",
+      "standard_prediction": "Disciplinary",
+      "informal_prediction": "Disciplinary",
+      "standard_correct": true,
+      "informal_correct": true
+    },
+    {
+      "category": "Examination",
+      "standard": "What should I do if I miss my final examination?",
+      "informal": "Miss final exam already lah, now how?",
+      "standard_prediction": "Examination",
+      "informal_prediction": "Examination",
+      "standard_correct": true,
+      "informal_correct": true
+    },
+    {
+      "category": "Fees & Payment",
+      "standard": "How can I pay my tuition fees?",
+      "informal": "Tuition fees bayar how ah?",
+      "standard_prediction": "Fees & Payment",
+      "informal_prediction": "Fees & Payment",
+      "standard_correct": true,
+      "informal_correct": true
+    },
+    {
+      "category": "Grading",
+      "standard": "How is my CGPA calculated?",
+      "informal": "My CGPA kira how ya?",
+      "standard_prediction": "Grading",
+      "informal_prediction": "Grading",
+      "standard_correct": true,
+      "informal_correct": true
+    },
+    {
+      "category": "Graduation",
+      "standard": "What conditions must I meet to graduate?",
+      "informal": "Wanna graduate lah, need meet what conditions?",
+      "standard_prediction": "Graduation",
+      "informal_prediction": "Graduation",
+      "standard_correct": true,
+      "informal_correct": true
+    },
+    {
+      "category": "Hostel",
+      "standard": "What are the rules for visitors in the hostel?",
+      "informal": "Hostel visitor rules macam mana ah?",
+      "standard_prediction": "Hostel",
+      "informal_prediction": "Hostel",
+      "standard_correct": true,
+      "informal_correct": true
+    },
+    {
+      "category": "Registration",
+      "standard": "What is the maximum study load I can register?",
+      "informal": "Maximum study load can register berapa ah?",
+      "standard_prediction": "Registration",
+      "informal_prediction": "Registration",
+      "standard_correct": true,
+      "informal_correct": true
+    },
+    {
+      "category": "Scholarship",
+      "standard": "What CGPA must I maintain for my scholarship?",
+      "informal": "Scholarship need maintain CGPA berapa ya?",
+      "standard_prediction": "Scholarship",
+      "informal_prediction": "Scholarship",
+      "standard_correct": true,
+      "informal_correct": true
+    },
+    {
+      "category": "Visa / Student Pass",
+      "standard": "When should I renew my student pass?",
+      "informal": "Student pass renew bila ah?",
+      "standard_prediction": "Visa / Student Pass",
+      "informal_prediction": "Visa / Student Pass",
+      "standard_correct": true,
+      "informal_correct": true
+    },
+    {
+      "category": "Withdrawal",
+      "standard": "How do I withdraw permanently from the university?",
+      "informal": "Wanna withdraw from uni permanently lah, how?",
+      "standard_prediction": "Fees & Payment",
+      "informal_prediction": "Withdrawal",
+      "standard_correct": false,
+      "informal_correct": true
+    }
+  ],
+  "standard_accuracy": 0.9444444444444444,
+  "informal_accuracy": 1.0,
+  "changed_predictions": 1,
+  "out_of_scope": [
+    {
+      "question": "What is the weather tomorrow?",
+      "result": {
+        "status": "classification_only",
+        "category": "Registration",
+        "classification_probability": 0.7014682824578743,
+        "probabilities": {
+          "Academic Calendar": 0.006704796971401875,
+          "Add / Drop Subjects": 0.007032897403668545,
+          "Admission / Entry Requirements": 0.00023606400813938649,
+          "Attendance": 0.06719956766846388,
+          "Change Programme": 0.0037934747652056,
+          "Credit Exemption": 0.0035138195551592416,
+          "Credit Transfer": 0.0008296641626254132,
+          "Deferment": 0.0020284961104423916,
+          "Disciplinary": 0.02020109629009563,
+          "Examination": 0.004115508217661597,
+          "Fees & Payment": 0.03399827308187476,
+          "Grading": 0.09831589254853951,
+          "Graduation": 0.021518364222832216,
+          "Hostel": 0.007976745413576295,
+          "Registration": 0.7014682824578743,
+          "Scholarship": 0.0008245557892144145,
+          "Visa / Student Pass": 0.0036506274101047284,
+          "Withdrawal": 0.016591873923120278
+        },
+        "processed_text": "what be the weather tomorrow",
+        "answer": null,
+        "sources": [],
+        "warning": "This closed-set classifier always selects an in-domain category. Out-of-scope rejection and handbook answering are not implemented. Probability is not answer correctness."
+      }
+    },
+    {
+      "question": "Write a recipe for chocolate cake.",
+      "result": {
+        "status": "classification_only",
+        "category": "Registration",
+        "classification_probability": 0.3562260766122192,
+        "probabilities": {
+          "Academic Calendar": 0.00018841316634522095,
+          "Add / Drop Subjects": 0.0013407368095082347,
+          "Admission / Entry Requirements": 0.012488409434869473,
+          "Attendance": 0.043269033896664554,
+          "Change Programme": 0.008055868533862377,
+          "Credit Exemption": 0.0024968026346889297,
+          "Credit Transfer": 0.009828766337386384,
+          "Deferment": 0.02929060837861901,
+          "Disciplinary": 0.034705169391759653,
+          "Examination": 0.07479741879790479,
+          "Fees & Payment": 0.03348724636844951,
+          "Grading": 0.03005141724008646,
+          "Graduation": 0.05071821679097519,
+          "Hostel": 0.006983719264781718,
+          "Registration": 0.3562260766122192,
+          "Scholarship": 0.0063036136063194656,
+          "Visa / Student Pass": 0.0038720226177315176,
+          "Withdrawal": 0.29589646011782833
+        },
+        "processed_text": "write a recipe for chocolate cake",
+        "answer": null,
+        "sources": [],
+        "warning": "This closed-set classifier always selects an in-domain category. Out-of-scope rejection and handbook answering are not implemented. Probability is not answer correctness."
+      }
+    },
+    {
+      "question": "How can I fix a bicycle chain?",
+      "result": {
+        "status": "classification_only",
+        "category": "Attendance",
+        "classification_probability": 0.6627957622943343,
+        "probabilities": {
+          "Academic Calendar": 0.0008908689396849939,
+          "Add / Drop Subjects": 0.019196567976670558,
+          "Admission / Entry Requirements": 0.017551095003998294,
+          "Attendance": 0.6627957622943343,
+          "Change Programme": 0.007906455027713182,
+          "Credit Exemption": 0.0014443618190598455,
+          "Credit Transfer": 0.004633933113881202,
+          "Deferment": 0.008127099968470906,
+          "Disciplinary": 0.024483804040699417,
+          "Examination": 0.01017238338896184,
+          "Fees & Payment": 0.009321405888499026,
+          "Grading": 0.052380757602502735,
+          "Graduation": 0.08216582838281493,
+          "Hostel": 0.010003741274505604,
+          "Registration": 0.05046564806827361,
+          "Scholarship": 0.004308647825235468,
+          "Visa / Student Pass": 0.0073676413091989116,
+          "Withdrawal": 0.026783998075495308
+        },
+        "processed_text": "how can i fix a bicycle chain",
+        "answer": null,
+        "sources": [],
+        "warning": "This closed-set classifier always selects an in-domain category. Out-of-scope rejection and handbook answering are not implemented. Probability is not answer correctness."
+      }
+    }
+  ],
+  "privacy": [
+    {
+      "base": "How do I renew my student pass?",
+      "with_contact": "How do I renew my student pass? Email me at example.student@example.org",
+      "normalized_with_contact": "how do i renew my student pass? email me at emailcontact",
+      "base_prediction": "Visa / Student Pass",
+      "contact_prediction": "Visa / Student Pass",
+      "same_category": true
+    },
+    {
+      "base": "How can I pay tuition fees?",
+      "with_contact": "How can I pay tuition fees? Call me on 012-3456789",
+      "normalized_with_contact": "how can i pay tuition fees? call me on phonecontact",
+      "base_prediction": "Fees & Payment",
+      "contact_prediction": "Fees & Payment",
+      "same_category": true
+    }
+  ],
+  "limitation": "Closed-set classification has no validated rejection threshold. These illustrative prompts do not establish population fairness, multilingual competence, or answer correctness."
+}

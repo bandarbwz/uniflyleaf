@@ -1,0 +1,2674 @@
+{
+  "run_id": "nlp-v2",
+  "seed": 42,
+  "models": [
+    "logistic_regression",
+    "linear_svc"
+  ],
+  "C": [
+    0.1,
+    1.0,
+    10.0,
+    30.0,
+    100.0
+  ],
+  "class_weights": [
+    null,
+    "balanced"
+  ],
+  "representation_count": 9,
+  "maximum_candidates": 180,
+  "folds_source": "artifacts/nlp-v1/validation-folds.json",
+  "selection": "Highest mean grouped CV macro F1, then mean accuracy, lower fold SD, lower C, earlier fixed candidate index.",
+  "calibration": "Full-pipeline training-only sigmoid, same frozen group folds, ensemble=false. Preserve raw and calibrated artifacts separately; never select with the legacy holdout.",
+  "accuracy_target": 0.9,
+  "macro_f1_target": 0.9,
+  "target_operator": ">",
+  "test_policy": "Old 214-row holdout has been observed in v1. A single post-freeze comparison is exploratory, not fresh generalization evidence. New independent evaluation data is required to confirm >90%.",
+  "data_changes": "None. No augmentation, relabeling, group changes, auxiliary records, or test-derived label rules.",
+  "v1_policy": "Preserve v1 code, models, metrics, and configurations byte for byte.",
+  "resource_policy": "Local existing dependencies, serial candidate search, no paid service.",
+  "answer_generation": false,
+  "candidates": [
+    {
+      "candidate_id": 0,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 1,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 2,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 3,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 30.0
+    },
+    {
+      "candidate_id": 4,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 5,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 6,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 7,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 8,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 30.0
+    },
+    {
+      "candidate_id": 9,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 10,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 11,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 12,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 13,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 30.0
+    },
+    {
+      "candidate_id": 14,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 15,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 16,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 17,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 18,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 30.0
+    },
+    {
+      "candidate_id": 19,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 20,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 21,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 22,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 23,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 30.0
+    },
+    {
+      "candidate_id": 24,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 25,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 26,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 27,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 28,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 30.0
+    },
+    {
+      "candidate_id": 29,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 30,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 31,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 32,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 33,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 30.0
+    },
+    {
+      "candidate_id": 34,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 35,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 36,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 37,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 38,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 30.0
+    },
+    {
+      "candidate_id": 39,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 40,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "char",
+        "normalization": "surface",
+        "word_range": null,
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 41,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "char",
+        "normalization": "surface",
+        "word_range": null,
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 42,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "char",
+        "normalization": "surface",
+        "word_range": null,
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 43,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "char",
+        "normalization": "surface",
+        "word_range": null,
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 30.0
+    },
+    {
+      "candidate_id": 44,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "char",
+        "normalization": "surface",
+        "word_range": null,
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 45,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "char",
+        "normalization": "surface",
+        "word_range": null,
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 46,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "char",
+        "normalization": "surface",
+        "word_range": null,
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 47,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "char",
+        "normalization": "surface",
+        "word_range": null,
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 48,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "char",
+        "normalization": "surface",
+        "word_range": null,
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 30.0
+    },
+    {
+      "candidate_id": 49,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "char",
+        "normalization": "surface",
+        "word_range": null,
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 50,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 51,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 52,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 53,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": null,
+      "C": 30.0
+    },
+    {
+      "candidate_id": 54,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 55,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 56,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 57,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 58,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": "balanced",
+      "C": 30.0
+    },
+    {
+      "candidate_id": 59,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 60,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 61,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 62,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 63,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": null,
+      "C": 30.0
+    },
+    {
+      "candidate_id": 64,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 65,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 66,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 67,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 68,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 30.0
+    },
+    {
+      "candidate_id": 69,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 70,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 71,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 72,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 73,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": null,
+      "C": 30.0
+    },
+    {
+      "candidate_id": 74,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 75,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 76,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 77,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 78,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": "balanced",
+      "C": 30.0
+    },
+    {
+      "candidate_id": 79,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 80,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 81,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 82,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 83,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": null,
+      "C": 30.0
+    },
+    {
+      "candidate_id": 84,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 85,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 86,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 87,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 88,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 30.0
+    },
+    {
+      "candidate_id": 89,
+      "model": "logistic_regression",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 90,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 91,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 92,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 93,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 30.0
+    },
+    {
+      "candidate_id": 94,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 95,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 96,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 97,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 98,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 30.0
+    },
+    {
+      "candidate_id": 99,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 100,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 101,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 102,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 103,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 30.0
+    },
+    {
+      "candidate_id": 104,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 105,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 106,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 107,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 108,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 30.0
+    },
+    {
+      "candidate_id": 109,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 110,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 111,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 112,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 113,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 30.0
+    },
+    {
+      "candidate_id": 114,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 115,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 116,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 117,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 118,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 30.0
+    },
+    {
+      "candidate_id": 119,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          1
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 120,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 121,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 122,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 123,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 30.0
+    },
+    {
+      "candidate_id": 124,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 125,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 126,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 127,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 128,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 30.0
+    },
+    {
+      "candidate_id": 129,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "word",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 130,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "char",
+        "normalization": "surface",
+        "word_range": null,
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 131,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "char",
+        "normalization": "surface",
+        "word_range": null,
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 132,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "char",
+        "normalization": "surface",
+        "word_range": null,
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 133,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "char",
+        "normalization": "surface",
+        "word_range": null,
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 30.0
+    },
+    {
+      "candidate_id": 134,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "char",
+        "normalization": "surface",
+        "word_range": null,
+        "char_weight": null
+      },
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 135,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "char",
+        "normalization": "surface",
+        "word_range": null,
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 136,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "char",
+        "normalization": "surface",
+        "word_range": null,
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 137,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "char",
+        "normalization": "surface",
+        "word_range": null,
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 138,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "char",
+        "normalization": "surface",
+        "word_range": null,
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 30.0
+    },
+    {
+      "candidate_id": 139,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "char",
+        "normalization": "surface",
+        "word_range": null,
+        "char_weight": null
+      },
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 140,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 141,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 142,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 143,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": null,
+      "C": 30.0
+    },
+    {
+      "candidate_id": 144,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 145,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 146,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 147,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 148,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": "balanced",
+      "C": 30.0
+    },
+    {
+      "candidate_id": 149,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 150,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 151,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 152,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 153,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": null,
+      "C": 30.0
+    },
+    {
+      "candidate_id": 154,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 155,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 156,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 157,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 158,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 30.0
+    },
+    {
+      "candidate_id": 159,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "surface",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 160,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 161,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 162,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 163,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": null,
+      "C": 30.0
+    },
+    {
+      "candidate_id": 164,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 165,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 166,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 167,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 168,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": "balanced",
+      "C": 30.0
+    },
+    {
+      "candidate_id": 169,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 0.5
+      },
+      "class_weight": "balanced",
+      "C": 100.0
+    },
+    {
+      "candidate_id": 170,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": null,
+      "C": 0.1
+    },
+    {
+      "candidate_id": 171,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": null,
+      "C": 1.0
+    },
+    {
+      "candidate_id": 172,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": null,
+      "C": 10.0
+    },
+    {
+      "candidate_id": 173,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": null,
+      "C": 30.0
+    },
+    {
+      "candidate_id": 174,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": null,
+      "C": 100.0
+    },
+    {
+      "candidate_id": 175,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    {
+      "candidate_id": 176,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 1.0
+    },
+    {
+      "candidate_id": 177,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 10.0
+    },
+    {
+      "candidate_id": 178,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 30.0
+    },
+    {
+      "candidate_id": 179,
+      "model": "linear_svc",
+      "representation": {
+        "kind": "hybrid",
+        "normalization": "safe_lemma",
+        "word_range": [
+          1,
+          2
+        ],
+        "char_weight": 1.0
+      },
+      "class_weight": "balanced",
+      "C": 100.0
+    }
+  ]
+}

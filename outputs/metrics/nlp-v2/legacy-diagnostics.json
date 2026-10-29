@@ -1,0 +1,233 @@
+{
+  "previously_observed": true,
+  "pairs": [
+    {
+      "category": "Academic Calendar",
+      "standard": "When does the semester break begin?",
+      "informal": "Semester break start when lah?",
+      "standard_prediction": "Academic Calendar",
+      "informal_prediction": "Academic Calendar"
+    },
+    {
+      "category": "Add / Drop Subjects",
+      "standard": "How do I drop a subject?",
+      "informal": "I wanna drop one subject lah, how?",
+      "standard_prediction": "Add / Drop Subjects",
+      "informal_prediction": "Add / Drop Subjects"
+    },
+    {
+      "category": "Admission / Entry Requirements",
+      "standard": "What are the entry requirements for the diploma?",
+      "informal": "Diploma entry requirements apa ya?",
+      "standard_prediction": "Admission / Entry Requirements",
+      "informal_prediction": "Admission / Entry Requirements"
+    },
+    {
+      "category": "Attendance",
+      "standard": "What attendance percentage do I need?",
+      "informal": "Attendance berapa percent need ah?",
+      "standard_prediction": "Attendance",
+      "informal_prediction": "Attendance"
+    },
+    {
+      "category": "Change Programme",
+      "standard": "Can I change my programme?",
+      "informal": "Can change programme or not lah?",
+      "standard_prediction": "Change Programme",
+      "informal_prediction": "Change Programme"
+    },
+    {
+      "category": "Credit Exemption",
+      "standard": "How can I apply for credit exemption?",
+      "informal": "Credit exemption can apply how ah?",
+      "standard_prediction": "Credit Exemption",
+      "informal_prediction": "Credit Exemption"
+    },
+    {
+      "category": "Credit Transfer",
+      "standard": "Can I transfer credits from another university?",
+      "informal": "Credits from other uni can transfer ah?",
+      "standard_prediction": "Credit Transfer",
+      "informal_prediction": "Credit Transfer"
+    },
+    {
+      "category": "Deferment",
+      "standard": "How do I defer my studies for a semester?",
+      "informal": "Need defer studies one sem lah, how?",
+      "standard_prediction": "Deferment",
+      "informal_prediction": "Deferment"
+    },
+    {
+      "category": "Disciplinary",
+      "standard": "What happens if I am found guilty of misconduct?",
+      "informal": "If guilty misconduct, kena what ah?",
+      "standard_prediction": "Disciplinary",
+      "informal_prediction": "Disciplinary"
+    },
+    {
+      "category": "Examination",
+      "standard": "What should I do if I miss my final examination?",
+      "informal": "Miss final exam already lah, now how?",
+      "standard_prediction": "Examination",
+      "informal_prediction": "Examination"
+    },
+    {
+      "category": "Fees & Payment",
+      "standard": "How can I pay my tuition fees?",
+      "informal": "Tuition fees bayar how ah?",
+      "standard_prediction": "Fees & Payment",
+      "informal_prediction": "Fees & Payment"
+    },
+    {
+      "category": "Grading",
+      "standard": "How is my CGPA calculated?",
+      "informal": "My CGPA kira how ya?",
+      "standard_prediction": "Grading",
+      "informal_prediction": "Grading"
+    },
+    {
+      "category": "Graduation",
+      "standard": "What conditions must I meet to graduate?",
+      "informal": "Wanna graduate lah, need meet what conditions?",
+      "standard_prediction": "Graduation",
+      "informal_prediction": "Graduation"
+    },
+    {
+      "category": "Hostel",
+      "standard": "What are the rules for visitors in the hostel?",
+      "informal": "Hostel visitor rules macam mana ah?",
+      "standard_prediction": "Hostel",
+      "informal_prediction": "Hostel"
+    },
+    {
+      "category": "Registration",
+      "standard": "What is the maximum study load I can register?",
+      "informal": "Maximum study load can register berapa ah?",
+      "standard_prediction": "Registration",
+      "informal_prediction": "Registration"
+    },
+    {
+      "category": "Scholarship",
+      "standard": "What CGPA must I maintain for my scholarship?",
+      "informal": "Scholarship need maintain CGPA berapa ya?",
+      "standard_prediction": "Scholarship",
+      "informal_prediction": "Scholarship"
+    },
+    {
+      "category": "Visa / Student Pass",
+      "standard": "When should I renew my student pass?",
+      "informal": "Student pass renew bila ah?",
+      "standard_prediction": "Visa / Student Pass",
+      "informal_prediction": "Visa / Student Pass"
+    },
+    {
+      "category": "Withdrawal",
+      "standard": "How do I withdraw permanently from the university?",
+      "informal": "Wanna withdraw from uni permanently lah, how?",
+      "standard_prediction": "Fees & Payment",
+      "informal_prediction": "Withdrawal"
+    }
+  ],
+  "out_of_scope": [
+    {
+      "question": "What is the weather tomorrow?",
+      "result": {
+        "status": "classification_only",
+        "model_version": "nlp-v2",
+        "category": "Registration",
+        "classification_probability": 0.6108988752895423,
+        "probabilities": {
+          "Academic Calendar": 0.007670854389122777,
+          "Add / Drop Subjects": 0.009414539033209905,
+          "Admission / Entry Requirements": 0.009770186534325804,
+          "Attendance": 0.03629080702919916,
+          "Change Programme": 0.0021428290968507286,
+          "Credit Exemption": 0.002814318806412287,
+          "Credit Transfer": 0.00276475451407141,
+          "Deferment": 0.0006768041385780774,
+          "Disciplinary": 0.01910390332202516,
+          "Examination": 0.005512920624462676,
+          "Fees & Payment": 0.04180152822941581,
+          "Grading": 0.16965470034071276,
+          "Graduation": 0.02706695005606425,
+          "Hostel": 0.024160926555121864,
+          "Registration": 0.6108988752895423,
+          "Scholarship": 0.005944293880480875,
+          "Visa / Student Pass": 0.003958004934610605,
+          "Withdrawal": 0.02035280322579364
+        },
+        "processed_text": "what be the weather tomorrow",
+        "answer": null,
+        "sources": [],
+        "warning": "No validated out-of-domain rejection or handbook answering. Classification probability is not answer correctness. V2 lacks fresh independent evaluation."
+      }
+    },
+    {
+      "question": "Write a recipe for chocolate cake.",
+      "result": {
+        "status": "classification_only",
+        "model_version": "nlp-v2",
+        "category": "Registration",
+        "classification_probability": 0.24666464227566667,
+        "probabilities": {
+          "Academic Calendar": 0.0003899316793912317,
+          "Add / Drop Subjects": 0.0018421017658404974,
+          "Admission / Entry Requirements": 0.05135792101580619,
+          "Attendance": 0.03444495115433347,
+          "Change Programme": 0.007388676558037763,
+          "Credit Exemption": 0.00241010102468972,
+          "Credit Transfer": 0.012818637968331879,
+          "Deferment": 0.016618973159206598,
+          "Disciplinary": 0.14055416422642353,
+          "Examination": 0.04823336975081968,
+          "Fees & Payment": 0.032983726676605256,
+          "Grading": 0.06787860412655768,
+          "Graduation": 0.07353423291517508,
+          "Hostel": 0.01865765954717418,
+          "Registration": 0.24666464227566667,
+          "Scholarship": 0.033466833700483666,
+          "Visa / Student Pass": 0.0028969325834277233,
+          "Withdrawal": 0.20785853987202924
+        },
+        "processed_text": "write a recipe for chocolate cake",
+        "answer": null,
+        "sources": [],
+        "warning": "No validated out-of-domain rejection or handbook answering. Classification probability is not answer correctness. V2 lacks fresh independent evaluation."
+      }
+    },
+    {
+      "question": "How can I fix a bicycle chain?",
+      "result": {
+        "status": "classification_only",
+        "model_version": "nlp-v2",
+        "category": "Attendance",
+        "classification_probability": 0.3992932839365733,
+        "probabilities": {
+          "Academic Calendar": 0.003294054506728243,
+          "Add / Drop Subjects": 0.015207478872032611,
+          "Admission / Entry Requirements": 0.18723513480868334,
+          "Attendance": 0.3992932839365733,
+          "Change Programme": 0.01684289034775951,
+          "Credit Exemption": 0.0014082733866605064,
+          "Credit Transfer": 0.006858775992225282,
+          "Deferment": 0.00806406430619613,
+          "Disciplinary": 0.07806197095121609,
+          "Examination": 0.015549739666573132,
+          "Fees & Payment": 0.028243401803976036,
+          "Grading": 0.05829788173186589,
+          "Graduation": 0.03555985573776565,
+          "Hostel": 0.02318085419027148,
+          "Registration": 0.06636979754921461,
+          "Scholarship": 0.006116506073695811,
+          "Visa / Student Pass": 0.014378607790545268,
+          "Withdrawal": 0.03603742834801716
+        },
+        "processed_text": "how can i fix a bicycle chain",
+        "answer": null,
+        "sources": [],
+        "warning": "No validated out-of-domain rejection or handbook answering. Classification probability is not answer correctness. V2 lacks fresh independent evaluation."
+      }
+    }
+  ],
+  "warning": "These v1 diagnostic prompts are not fresh independent evaluation."
+}

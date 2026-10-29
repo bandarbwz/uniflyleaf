@@ -1,0 +1,102 @@
+{
+  "run_id": "nlp-v3",
+  "created_utc": "2026-10-29T04:17:07.940680+00:00",
+  "selected_candidate": {
+    "candidate_id": 44,
+    "model": "linear_svc",
+    "lexical_weight": 0.5,
+    "class_weight": "balanced",
+    "C": 0.1,
+    "macro_f1_mean": 0.7192464157288664,
+    "macro_f1_std": 0.008310089977735635,
+    "macro_f1_folds": [
+      0.7109363257511307,
+      0.727556505706602
+    ],
+    "accuracy_mean": 0.7485393612590199,
+    "accuracy_folds": [
+      0.7298578199052133,
+      0.7672209026128266
+    ],
+    "seconds": 0.34292120789177716
+  },
+  "champion_family": "linear_svc",
+  "champion_calibrated": false,
+  "categories": [
+    "Academic Calendar",
+    "Add / Drop Subjects",
+    "Admission / Entry Requirements",
+    "Attendance",
+    "Change Programme",
+    "Credit Exemption",
+    "Credit Transfer",
+    "Deferment",
+    "Disciplinary",
+    "Examination",
+    "Fees & Payment",
+    "Grading",
+    "Graduation",
+    "Hostel",
+    "Registration",
+    "Scholarship",
+    "Visa / Student Pass",
+    "Withdrawal"
+  ],
+  "train_rows": 843,
+  "candidate_count": 96,
+  "config_path": "configs/experiment-v3.json",
+  "config_sha256": "69250feef354340f52c66acdc6adc8fdf308caea8f12ed695dea77a72214668e",
+  "encoder_manifest_sha256": "eb197cd7084da8d9709d1c63e2e3f1f6be285a62e32b551eb6b663132b125897",
+  "source_hashes": {
+    "ml/src/university_nlp/__init__.py": "169dea56f8fbc8ac04b0e333c65c58620e36e847af8ce5848d646f50a17d6349",
+    "ml/src/university_nlp/data.py": "bb52a377fe83c4ab09c023dad2e53e50c98a7967ff3478dbd9c6e583e8c7b0b3",
+    "ml/src/university_nlp/evaluate.py": "9b11f80677ec9f74af5332639c9e188adbad6c4c298abec26a77a5855d1d465f",
+    "ml/src/university_nlp/evaluate_v2.py": "6a8287573736d5fd8ab1286d3453c0a4e71f972b47ccb2d1bdd1d3835afed739",
+    "ml/src/university_nlp/evaluate_v3.py": "0ffbb9cf9a1c23ca78c3d9b28a414e74725eaa6ca49c98d74b1656c7534fa482",
+    "ml/src/university_nlp/evidence.py": "477dc4e242f63bfbde89cdf665bc1733fd0d40ab44a39efa53cd93854d982dc9",
+    "ml/src/university_nlp/modeling.py": "ba951d60960cf2da4f5c826606017d44a65bd11d4418a6d05d467466b068232f",
+    "ml/src/university_nlp/modeling_v2.py": "2742057ab45e926beda4f207ea589d6b660be57874bd718743f53a8578905d48",
+    "ml/src/university_nlp/modeling_v3.py": "8a95e9790a91991a560cb6a249554b438d25239f98732ab49454f77292f46ec0",
+    "ml/src/university_nlp/predict.py": "7f6b73d3402b33f69c49ede3b896b470b21e1fbc59fdae3c40738c86d36d916e",
+    "ml/src/university_nlp/predict_v2.py": "1fe3c3c0d084c4cb7059adf6c3c827f30d64d31d4cdc8f8fac25e79c46fd30d3",
+    "ml/src/university_nlp/predict_v3.py": "e44524f7bd1c8b529bedfbab7674b78bda414568cc7ce51a930b4ef4113ea5c9",
+    "ml/src/university_nlp/preprocessing.py": "9a6f5eb3f4da2986def6188262564a72931f7489d8d387d0183e8515586773d7",
+    "ml/src/university_nlp/preprocessing_v2.py": "a3014b54375abf525b1297c86c4a74c33b275c450ff1b6de3e8ad8a9a01fef80",
+    "ml/src/university_nlp/train.py": "dff7610869700bc088b09e7b805a080363951302fd28008eb894527e5a1678c7",
+    "ml/src/university_nlp/train_v2.py": "d7357f2408cc5b5796f3d5640a34fa640f28b5316d454c83737f71b78d457571",
+    "ml/src/university_nlp/train_v3.py": "1da7f8f9c58d3d72c7b9aadb38f3e438dc9c638f06bab508f13ae5cc3d4ed753"
+  },
+  "model_sha256": {
+    "linear_svc.joblib": "5c004a57d898c86d2a72bad8980a258e1212e26de2f0a0350911ed5a9b91da2f",
+    "calibrated-companion.joblib": "38615231d6d805d558a19430214aeffe86f0d583f861683cd49e70411a7f5d50",
+    "logistic_regression.joblib": "083d744d864d8bbbf25e197fdb18e259dd9513ab3e5433637acaeb567530610e",
+    "rbf_svc.joblib": "1a4aae39389d69c391d11a261041e659ea00ae785abf2ea20906eaf5a47886f2",
+    "champion.joblib": "5c004a57d898c86d2a72bad8980a258e1212e26de2f0a0350911ed5a9b91da2f"
+  },
+  "evidence_hashes": {
+    "cv-results.json": "c6cc6eac692cc91c3bcd049ee64e5d5c5043960c06dd0ce18a3b6759af5afbfa",
+    "training-oof.json": "0761eea07b59c42ff3298422286a28afeff0df8b010a89c5b0f1ec3f93205ec6",
+    "preservation-hashes.json": "76ccefa0210f82c58454b209365ee818c34adc0137edadfd1d4c211d4b95a1ab",
+    "validation-folds.json": "881dfb4284cc8c9c720a2c355aaaa552f8997ec84137a3a3046c654614612ecf",
+    "selection.json": "e96443cc35201a15a07e02d20771550dd39404b80d69f8cd3c4312dcae2018be",
+    "protocol.json": "6c8a18406f5fe30b97bbc37e20b7d8c8cb38959f38f04d9cbda909baf94886e7",
+    "training-input-audit.json": "25c5e148c767e2cf9d62d33afdaf960a4d767888bca14fd67e3f3ea51148768f"
+  },
+  "dependency_lock_sha256": "d1f56d42dba45e6a910d27ad306365bb60a967b3bbf65bf7a2318505c6ec5ee1",
+  "dependencies": {
+    "sentence-transformers": "6.2.0",
+    "transformers": "5.21.0",
+    "torch": "2.15.0",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "nltk": "3.10.4",
+    "joblib": "1.6.0",
+    "huggingface-hub": "2.3.0",
+    "safetensors": "0.8.0"
+  },
+  "old_test_previously_observed": true,
+  "test_questions_used_in_this_search": false,
+  "fresh_independent_test_available": false,
+  "answer_generation_implemented": false
+}

@@ -1,5 +1,7 @@
 # University Inquiry Assistant Architecture
 
+**Current experiment update — 29 October 2026:** The approved MiniLM v3 experiment is complete (96 configurations). The >90% target was not reached. Training-selected LinearSVC scored 78.97% accuracy / 78.15% macro F1 on the previously observed 214-row holdout; RBF SVM scored 81.31% / 81.15% but was not selected by training validation. These are exploratory figures, not fresh independent evaluation. Data, groups, references and v1/v2 evidence remain unchanged. The separate local semantic environment and encoder are ready; handbook answering and application/deployment work remain unfinished. See [v3 results](nlp-results-v3.md) and [protocol](nlp-v3-protocol.md). Earlier status statements below are historical.
+
 Status: backend-first architecture remains a plan. Full classification-data correction is complete in version 3; model training and application implementation have not started. Updated: 27 October 2026.
 
 Data partition update: the [frozen version 3 split](../data/splits/v3/README.md) is complete with 843 training and 214 test questions. All 18 categories are represented on both sides and group isolation passed independent checks. Future ML code must consume this saved split. This step did not create or run a model, backend, or frontend; earlier partition-pending statements below are historical.

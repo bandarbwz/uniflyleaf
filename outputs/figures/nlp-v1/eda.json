@@ -1,0 +1,506 @@
+{
+  "partition": "train",
+  "rows": 843,
+  "class_counts": {
+    "Academic Calendar": 49,
+    "Add / Drop Subjects": 41,
+    "Admission / Entry Requirements": 48,
+    "Attendance": 33,
+    "Change Programme": 42,
+    "Credit Exemption": 47,
+    "Credit Transfer": 46,
+    "Deferment": 50,
+    "Disciplinary": 47,
+    "Examination": 49,
+    "Fees & Payment": 65,
+    "Grading": 47,
+    "Graduation": 49,
+    "Hostel": 50,
+    "Registration": 48,
+    "Scholarship": 45,
+    "Visa / Student Pass": 60,
+    "Withdrawal": 27
+  },
+  "noise": {
+    "url": {
+      "count": 0,
+      "example_ids": []
+    },
+    "html": {
+      "count": 0,
+      "example_ids": []
+    },
+    "contraction": {
+      "count": 25,
+      "example_ids": [
+        "112",
+        "296",
+        "299",
+        "308",
+        "309"
+      ]
+    },
+    "chat_abbreviation": {
+      "count": 31,
+      "example_ids": [
+        "64",
+        "76",
+        "81",
+        "664",
+        "665"
+      ]
+    },
+    "repeated_whitespace": {
+      "count": 0,
+      "example_ids": []
+    },
+    "digits": {
+      "count": 49,
+      "example_ids": [
+        "29",
+        "30",
+        "31",
+        "61",
+        "135"
+      ]
+    },
+    "non_ascii": {
+      "count": 0,
+      "example_ids": []
+    },
+    "negation": {
+      "count": 34,
+      "example_ids": [
+        "90",
+        "91",
+        "109",
+        "148",
+        "262"
+      ]
+    },
+    "symbols": {
+      "count": 14,
+      "example_ids": [
+        "229",
+        "316",
+        "319",
+        "326",
+        "329"
+      ]
+    }
+  },
+  "raw_examples": [
+    {
+      "raw": "In which months do the academic semesters normally begin?",
+      "normalized": "in which months do the academic semesters normally begin?",
+      "words": [
+        "in",
+        "which",
+        "months",
+        "do",
+        "the",
+        "academic",
+        "semesters",
+        "normally",
+        "begin"
+      ],
+      "stems": [
+        "in",
+        "which",
+        "month",
+        "do",
+        "the",
+        "academ",
+        "semest",
+        "normal",
+        "begin"
+      ],
+      "lemmas": [
+        "in",
+        "which",
+        "month",
+        "do",
+        "the",
+        "academic",
+        "semester",
+        "normally",
+        "begin"
+      ],
+      "id": "1"
+    },
+    {
+      "raw": "How many semesters are there in one academic year?",
+      "normalized": "how many semesters are there in one academic year?",
+      "words": [
+        "how",
+        "many",
+        "semesters",
+        "are",
+        "there",
+        "in",
+        "one",
+        "academic",
+        "year"
+      ],
+      "stems": [
+        "how",
+        "mani",
+        "semest",
+        "are",
+        "there",
+        "in",
+        "one",
+        "academ",
+        "year"
+      ],
+      "lemmas": [
+        "how",
+        "many",
+        "semester",
+        "be",
+        "there",
+        "in",
+        "one",
+        "academic",
+        "year"
+      ],
+      "id": "2"
+    },
+    {
+      "raw": "Does the academic calendar list May as a normal semester?",
+      "normalized": "does the academic calendar list may as a normal semester?",
+      "words": [
+        "does",
+        "the",
+        "academic",
+        "calendar",
+        "list",
+        "may",
+        "as",
+        "a",
+        "normal",
+        "semester"
+      ],
+      "stems": [
+        "doe",
+        "the",
+        "academ",
+        "calendar",
+        "list",
+        "may",
+        "as",
+        "a",
+        "normal",
+        "semest"
+      ],
+      "lemmas": [
+        "do",
+        "the",
+        "academic",
+        "calendar",
+        "list",
+        "may",
+        "a",
+        "a",
+        "normal",
+        "semester"
+      ],
+      "id": "3"
+    },
+    {
+      "raw": "How many normal semesters are there in one academic year?",
+      "normalized": "how many normal semesters are there in one academic year?",
+      "words": [
+        "how",
+        "many",
+        "normal",
+        "semesters",
+        "are",
+        "there",
+        "in",
+        "one",
+        "academic",
+        "year"
+      ],
+      "stems": [
+        "how",
+        "mani",
+        "normal",
+        "semest",
+        "are",
+        "there",
+        "in",
+        "one",
+        "academ",
+        "year"
+      ],
+      "lemmas": [
+        "how",
+        "many",
+        "normal",
+        "semester",
+        "be",
+        "there",
+        "in",
+        "one",
+        "academic",
+        "year"
+      ],
+      "id": "4"
+    },
+    {
+      "raw": "What are the three normal semesters at the university?",
+      "normalized": "what are the three normal semesters at the university?",
+      "words": [
+        "what",
+        "are",
+        "the",
+        "three",
+        "normal",
+        "semesters",
+        "at",
+        "the",
+        "university"
+      ],
+      "stems": [
+        "what",
+        "are",
+        "the",
+        "three",
+        "normal",
+        "semest",
+        "at",
+        "the",
+        "univers"
+      ],
+      "lemmas": [
+        "what",
+        "be",
+        "the",
+        "three",
+        "normal",
+        "semester",
+        "at",
+        "the",
+        "university"
+      ],
+      "id": "5"
+    },
+    {
+      "raw": "Which months do the normal semesters start in?",
+      "normalized": "which months do the normal semesters start in?",
+      "words": [
+        "which",
+        "months",
+        "do",
+        "the",
+        "normal",
+        "semesters",
+        "start",
+        "in"
+      ],
+      "stems": [
+        "which",
+        "month",
+        "do",
+        "the",
+        "normal",
+        "semest",
+        "start",
+        "in"
+      ],
+      "lemmas": [
+        "which",
+        "month",
+        "do",
+        "the",
+        "normal",
+        "semester",
+        "start",
+        "in"
+      ],
+      "id": "6"
+    },
+    {
+      "raw": "Does the university have a January semester?",
+      "normalized": "does the university have a january semester?",
+      "words": [
+        "does",
+        "the",
+        "university",
+        "have",
+        "a",
+        "january",
+        "semester"
+      ],
+      "stems": [
+        "doe",
+        "the",
+        "univers",
+        "have",
+        "a",
+        "januari",
+        "semest"
+      ],
+      "lemmas": [
+        "do",
+        "the",
+        "university",
+        "have",
+        "a",
+        "january",
+        "semester"
+      ],
+      "id": "7"
+    },
+    {
+      "raw": "Does the university have a May semester?",
+      "normalized": "does the university have a may semester?",
+      "words": [
+        "does",
+        "the",
+        "university",
+        "have",
+        "a",
+        "may",
+        "semester"
+      ],
+      "stems": [
+        "doe",
+        "the",
+        "univers",
+        "have",
+        "a",
+        "may",
+        "semest"
+      ],
+      "lemmas": [
+        "do",
+        "the",
+        "university",
+        "have",
+        "a",
+        "may",
+        "semester"
+      ],
+      "id": "8"
+    }
+  ],
+  "synthetic_normalization_examples": [
+    {
+      "raw": "Students are studying and studies should not be cancelled.",
+      "normalized": "students are studying and studies should not be cancelled.",
+      "words": [
+        "students",
+        "are",
+        "studying",
+        "and",
+        "studies",
+        "should",
+        "not",
+        "be",
+        "cancelled"
+      ],
+      "stems": [
+        "student",
+        "are",
+        "studi",
+        "and",
+        "studi",
+        "should",
+        "not",
+        "be",
+        "cancel"
+      ],
+      "lemmas": [
+        "student",
+        "be",
+        "study",
+        "and",
+        "study",
+        "should",
+        "not",
+        "be",
+        "cancel"
+      ]
+    },
+    {
+      "raw": "I can't graduate with CGPA 2.00? Attendance >= 85% and grade B+.",
+      "normalized": "i can not graduate with cgpa 2.00? attendance >= 85% and grade b+.",
+      "words": [
+        "i",
+        "can",
+        "not",
+        "graduate",
+        "with",
+        "cgpa",
+        "2.00",
+        "attendance",
+        ">=",
+        "85%",
+        "and",
+        "grade",
+        "b+"
+      ],
+      "stems": [
+        "i",
+        "can",
+        "not",
+        "graduat",
+        "with",
+        "cgpa",
+        "2.00",
+        "attend",
+        ">=",
+        "85%",
+        "and",
+        "grade",
+        "b+"
+      ],
+      "lemmas": [
+        "i",
+        "can",
+        "not",
+        "graduate",
+        "with",
+        "cgpa",
+        "2.00",
+        "attendance",
+        ">=",
+        "85%",
+        "and",
+        "grade",
+        "b+"
+      ]
+    },
+    {
+      "raw": "<p>Pls help</p> visit https://example.org for BIT4453 info.",
+      "normalized": "please help visit for bit4453 info.",
+      "words": [
+        "please",
+        "help",
+        "visit",
+        "for",
+        "bit4453",
+        "info"
+      ],
+      "stems": [
+        "pleas",
+        "help",
+        "visit",
+        "for",
+        "bit4453",
+        "info"
+      ],
+      "lemmas": [
+        "please",
+        "help",
+        "visit",
+        "for",
+        "bit4453",
+        "info"
+      ]
+    }
+  ],
+  "limitations": "Curated generated questions are not representative real student chat. Noise counts do not detect all typos or slang."
+}

@@ -1,0 +1,35 @@
+{
+  "run_id": "nlp-v1",
+  "seed": 42,
+  "models": [
+    "logistic_regression",
+    "linear_svc"
+  ],
+  "C": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "ngram_ranges": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "selection": "Highest mean grouped CV macro F1; exact configuration ties use lower fold SD, then lower C, then unigrams; model ties use lower fold SD, then logistic regression.",
+  "folds": 2,
+  "normalization": "Regex + word tokens + POS-aware WordNet lemmatization; all stopwords retained",
+  "calibration": "If SVC wins, training-only sigmoid calibration of the entire pipeline using the same precomputed group folds, ensemble=false. Report calibrated final model separately.",
+  "calibration_limitation": "Hyperparameters and calibrator reuse the two training folds; no independent calibration-selection estimate is claimed. Test remains unused until all fitting is complete.",
+  "classification_target_macro_f1": 0.8,
+  "warm_local_latency_target_p95_ms": 100,
+  "targets_are_project_benchmarks_not_assignment_pass_marks": true,
+  "answering": "Not implemented; classification does not establish answer correctness",
+  "fallback_threshold": null,
+  "privacy": "Mask recognizable emails and Malaysian mobile numbers; other identifiers may remain",
+  "test_policy": "Separate one-time evaluation command, after all selection and calibration are saved; no test-led retuning"
+}

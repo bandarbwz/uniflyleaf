@@ -1,0 +1,2570 @@
+[
+  {
+    "id": "15",
+    "question": "How long is the January semester break?",
+    "true_category": "Academic Calendar",
+    "predictions": {
+      "logistic_regression": "Academic Calendar",
+      "linear_svc": "Academic Calendar",
+      "champion": "Academic Calendar"
+    },
+    "source_page": "5",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "21",
+    "question": "How long is the May semester break?",
+    "true_category": "Academic Calendar",
+    "predictions": {
+      "logistic_regression": "Academic Calendar",
+      "linear_svc": "Academic Calendar",
+      "champion": "Academic Calendar"
+    },
+    "source_page": "5",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "27",
+    "question": "How long is the September semester break?",
+    "true_category": "Academic Calendar",
+    "predictions": {
+      "logistic_regression": "Academic Calendar",
+      "linear_svc": "Academic Calendar",
+      "champion": "Academic Calendar"
+    },
+    "source_page": "5",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "49",
+    "question": "Does the January semester have a semester break?",
+    "true_category": "Academic Calendar",
+    "predictions": {
+      "logistic_regression": "Academic Calendar",
+      "linear_svc": "Academic Calendar",
+      "champion": "Academic Calendar"
+    },
+    "source_page": "5",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "50",
+    "question": "Does the May semester have a semester break?",
+    "true_category": "Academic Calendar",
+    "predictions": {
+      "logistic_regression": "Academic Calendar",
+      "linear_svc": "Academic Calendar",
+      "champion": "Academic Calendar"
+    },
+    "source_page": "5",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "51",
+    "question": "Does the September semester have a semester break?",
+    "true_category": "Academic Calendar",
+    "predictions": {
+      "logistic_regression": "Academic Calendar",
+      "linear_svc": "Academic Calendar",
+      "champion": "Academic Calendar"
+    },
+    "source_page": "5",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "58",
+    "question": "How many weeks are allocated for the January semester break?",
+    "true_category": "Academic Calendar",
+    "predictions": {
+      "logistic_regression": "Academic Calendar",
+      "linear_svc": "Academic Calendar",
+      "champion": "Academic Calendar"
+    },
+    "source_page": "5",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "59",
+    "question": "How many weeks are allocated for the May semester break?",
+    "true_category": "Academic Calendar",
+    "predictions": {
+      "logistic_regression": "Academic Calendar",
+      "linear_svc": "Academic Calendar",
+      "champion": "Academic Calendar"
+    },
+    "source_page": "5",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "60",
+    "question": "How many weeks are allocated for the September semester break?",
+    "true_category": "Academic Calendar",
+    "predictions": {
+      "logistic_regression": "Academic Calendar",
+      "linear_svc": "Academic Calendar",
+      "champion": "Academic Calendar"
+    },
+    "source_page": "5",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "62",
+    "question": "Is the academic calendar subject to amendment?",
+    "true_category": "Academic Calendar",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Academic Calendar",
+      "champion": "Academic Calendar"
+    },
+    "source_page": "5",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "63",
+    "question": "Can the academic schedule be amended according to the handbook?",
+    "true_category": "Academic Calendar",
+    "predictions": {
+      "logistic_regression": "Disciplinary",
+      "linear_svc": "Academic Calendar",
+      "champion": "Attendance"
+    },
+    "source_page": "5",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "71",
+    "question": "Who governs the entry requirements for City U programs?",
+    "true_category": "Admission / Entry Requirements",
+    "predictions": {
+      "logistic_regression": "Admission / Entry Requirements",
+      "linear_svc": "Admission / Entry Requirements",
+      "champion": "Admission / Entry Requirements"
+    },
+    "source_page": "5;6",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "72",
+    "question": "Are City U entry requirements governed by the Malaysian Ministry of Education?",
+    "true_category": "Admission / Entry Requirements",
+    "predictions": {
+      "logistic_regression": "Admission / Entry Requirements",
+      "linear_svc": "Admission / Entry Requirements",
+      "champion": "Admission / Entry Requirements"
+    },
+    "source_page": "5;6",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "73",
+    "question": "Does the Malaysian Qualification Agency govern program entry requirements?",
+    "true_category": "Admission / Entry Requirements",
+    "predictions": {
+      "logistic_regression": "Admission / Entry Requirements",
+      "linear_svc": "Admission / Entry Requirements",
+      "champion": "Admission / Entry Requirements"
+    },
+    "source_page": "5;6",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "74",
+    "question": "Can professional boards affect the entry requirements of a program?",
+    "true_category": "Admission / Entry Requirements",
+    "predictions": {
+      "logistic_regression": "Admission / Entry Requirements",
+      "linear_svc": "Admission / Entry Requirements",
+      "champion": "Admission / Entry Requirements"
+    },
+    "source_page": "5;6",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "103",
+    "question": "Does applying for APEL guarantee admission to City U?",
+    "true_category": "Admission / Entry Requirements",
+    "predictions": {
+      "logistic_regression": "Admission / Entry Requirements",
+      "linear_svc": "Admission / Entry Requirements",
+      "champion": "Admission / Entry Requirements"
+    },
+    "source_page": "6",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "104",
+    "question": "Does APEL eligibility guarantee admission?",
+    "true_category": "Admission / Entry Requirements",
+    "predictions": {
+      "logistic_regression": "Admission / Entry Requirements",
+      "linear_svc": "Admission / Entry Requirements",
+      "champion": "Admission / Entry Requirements"
+    },
+    "source_page": "6",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "105",
+    "question": "If I am eligible for APEL, will I automatically be admitted?",
+    "true_category": "Admission / Entry Requirements",
+    "predictions": {
+      "logistic_regression": "Admission / Entry Requirements",
+      "linear_svc": "Admission / Entry Requirements",
+      "champion": "Admission / Entry Requirements"
+    },
+    "source_page": "6",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "106",
+    "question": "Can professional programs have requirements from professional bodies?",
+    "true_category": "Admission / Entry Requirements",
+    "predictions": {
+      "logistic_regression": "Admission / Entry Requirements",
+      "linear_svc": "Admission / Entry Requirements",
+      "champion": "Admission / Entry Requirements"
+    },
+    "source_page": "5;6",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "107",
+    "question": "Do professional program applicants need to satisfy professional body requirements?",
+    "true_category": "Admission / Entry Requirements",
+    "predictions": {
+      "logistic_regression": "Admission / Entry Requirements",
+      "linear_svc": "Admission / Entry Requirements",
+      "champion": "Admission / Entry Requirements"
+    },
+    "source_page": "5;6",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "117",
+    "question": "Are City U program requirements connected to MQA requirements?",
+    "true_category": "Admission / Entry Requirements",
+    "predictions": {
+      "logistic_regression": "Admission / Entry Requirements",
+      "linear_svc": "Admission / Entry Requirements",
+      "champion": "Admission / Entry Requirements"
+    },
+    "source_page": "5;6",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "118",
+    "question": "Can the Malaysian Ministry of Education affect program entry requirements?",
+    "true_category": "Admission / Entry Requirements",
+    "predictions": {
+      "logistic_regression": "Admission / Entry Requirements",
+      "linear_svc": "Admission / Entry Requirements",
+      "champion": "Admission / Entry Requirements"
+    },
+    "source_page": "5;6",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "119",
+    "question": "Can relevant authorities affect professional program entry requirements?",
+    "true_category": "Admission / Entry Requirements",
+    "predictions": {
+      "logistic_regression": "Admission / Entry Requirements",
+      "linear_svc": "Admission / Entry Requirements",
+      "champion": "Admission / Entry Requirements"
+    },
+    "source_page": "5;6",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "124",
+    "question": "When do students need to register their subjects each semester?",
+    "true_category": "Registration",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Registration",
+      "champion": "Registration"
+    },
+    "source_page": "7",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "125",
+    "question": "When do students need to validate their subjects?",
+    "true_category": "Registration",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "7",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "126",
+    "question": "Do students have to register for subjects every semester?",
+    "true_category": "Registration",
+    "predictions": {
+      "logistic_regression": "Registration",
+      "linear_svc": "Registration",
+      "champion": "Registration"
+    },
+    "source_page": "7",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "127",
+    "question": "Do students have to validate their subjects every semester?",
+    "true_category": "Registration",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Grading",
+      "champion": "Grading"
+    },
+    "source_page": "7",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "128",
+    "question": "In which week of the semester should students register their subjects?",
+    "true_category": "Registration",
+    "predictions": {
+      "logistic_regression": "Academic Calendar",
+      "linear_svc": "Academic Calendar",
+      "champion": "Registration"
+    },
+    "source_page": "7",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "129",
+    "question": "In which week of the semester should students validate their subjects?",
+    "true_category": "Registration",
+    "predictions": {
+      "logistic_regression": "Academic Calendar",
+      "linear_svc": "Academic Calendar",
+      "champion": "Academic Calendar"
+    },
+    "source_page": "7",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "130",
+    "question": "What is the registration period for subjects?",
+    "true_category": "Registration",
+    "predictions": {
+      "logistic_regression": "Registration",
+      "linear_svc": "Registration",
+      "champion": "Registration"
+    },
+    "source_page": "7",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "131",
+    "question": "What is the validation period for subjects?",
+    "true_category": "Registration",
+    "predictions": {
+      "logistic_regression": "Add / Drop Subjects",
+      "linear_svc": "Registration",
+      "champion": "Registration"
+    },
+    "source_page": "7",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "145",
+    "question": "Are academic honors considered for part-time students?",
+    "true_category": "Registration",
+    "predictions": {
+      "logistic_regression": "Registration",
+      "linear_svc": "Registration",
+      "champion": "Registration"
+    },
+    "source_page": "7",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "146",
+    "question": "Are academic honors considered for full-time students?",
+    "true_category": "Registration",
+    "predictions": {
+      "logistic_regression": "Registration",
+      "linear_svc": "Registration",
+      "champion": "Registration"
+    },
+    "source_page": "7",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "147",
+    "question": "Who is eligible to be considered for academic honors based on study status?",
+    "true_category": "Registration",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "7",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "183",
+    "question": "Does the handbook require subject registration and validation in the first week?",
+    "true_category": "Registration",
+    "predictions": {
+      "logistic_regression": "Academic Calendar",
+      "linear_svc": "Add / Drop Subjects",
+      "champion": "Attendance"
+    },
+    "source_page": "7",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "205",
+    "question": "Can I withdraw from a subject after the first week?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Add / Drop Subjects",
+      "linear_svc": "Add / Drop Subjects",
+      "champion": "Add / Drop Subjects"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "source_difference"
+  },
+  {
+    "id": "206",
+    "question": "Until when can students withdraw from subjects?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Withdrawal",
+      "linear_svc": "Withdrawal",
+      "champion": "Withdrawal"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "source_difference"
+  },
+  {
+    "id": "207",
+    "question": "When can I withdraw from a subject according to the handbook?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Add / Drop Subjects",
+      "linear_svc": "Add / Drop Subjects",
+      "champion": "Add / Drop Subjects"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "source_difference"
+  },
+  {
+    "id": "208",
+    "question": "What happens to a subject when I withdraw from it?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Withdrawal",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "209",
+    "question": "Will a withdrawn subject appear on my academic transcript?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "210",
+    "question": "What grade or status is recorded for a withdrawn subject?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Grading",
+      "champion": "Grading"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "211",
+    "question": "What does W mean on the academic transcript?",
+    "true_category": "Grading",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Academic Calendar",
+      "champion": "Grading"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "212",
+    "question": "Do I still have to pay the fees for a subject I withdraw from?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "213",
+    "question": "Are fees still due after withdrawing from a subject?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "215",
+    "question": "Can I withdraw from a subject during the add/drop period?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Add / Drop Subjects",
+      "linear_svc": "Add / Drop Subjects",
+      "champion": "Add / Drop Subjects"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "source_difference"
+  },
+  {
+    "id": "217",
+    "question": "If I miss the add/drop period, can I still withdraw from a subject?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Add / Drop Subjects",
+      "linear_svc": "Add / Drop Subjects",
+      "champion": "Add / Drop Subjects"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "source_difference"
+  },
+  {
+    "id": "218",
+    "question": "Does withdrawing from a subject result in a W status on the transcript?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Disciplinary",
+      "linear_svc": "Withdrawal",
+      "champion": "Grading"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "219",
+    "question": "Is a withdrawn subject included in the academic transcript?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Grading",
+      "champion": "Grading"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "220",
+    "question": "What should I expect on my transcript after withdrawing from a subject?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Add / Drop Subjects",
+      "linear_svc": "Attendance",
+      "champion": "Attendance"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "241",
+    "question": "Can I withdraw from a subject before the revision week?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Add / Drop Subjects",
+      "linear_svc": "Add / Drop Subjects",
+      "champion": "Add / Drop Subjects"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "source_difference"
+  },
+  {
+    "id": "242",
+    "question": "What fees must I settle when withdrawing from a subject?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Withdrawal",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "256",
+    "question": "What happens if I do not fulfil all graduation requirements within the maximum study period?",
+    "true_category": "Graduation",
+    "predictions": {
+      "logistic_regression": "Graduation",
+      "linear_svc": "Graduation",
+      "champion": "Graduation"
+    },
+    "source_page": "6;16;28",
+    "answerability_status": "source_difference"
+  },
+  {
+    "id": "268",
+    "question": "What are the exceptional circumstances that may allow a full or partial refund?",
+    "true_category": "Fees & Payment",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "32",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "269",
+    "question": "Can major illness be considered for a tuition fee refund?",
+    "true_category": "Fees & Payment",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "32",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "270",
+    "question": "Can the death of a close family member be considered for a tuition fee refund?",
+    "true_category": "Fees & Payment",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "32",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "271",
+    "question": "Can a political, civil, or natural event in my home country be considered for a refund?",
+    "true_category": "Fees & Payment",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "32",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "272",
+    "question": "Who decides whether an exceptional refund is approved?",
+    "true_category": "Fees & Payment",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "32",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "273",
+    "question": "When is a full refund provided because the university does not commence a course?",
+    "true_category": "Fees & Payment",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "32;33",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "274",
+    "question": "What happens if the university cannot continue to provide a course after it has started?",
+    "true_category": "Fees & Payment",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Credit Transfer",
+      "champion": "Credit Transfer"
+    },
+    "source_page": "32;33",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "275",
+    "question": "Can the university offer an alternative course instead of a refund?",
+    "true_category": "Fees & Payment",
+    "predictions": {
+      "logistic_regression": "Disciplinary",
+      "linear_svc": "Credit Transfer",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "32;33",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "297",
+    "question": "Can sponsorship replace the student's obligation to pay fees before sponsorship is officially secured?",
+    "true_category": "Fees & Payment",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "29",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "298",
+    "question": "What should a sponsored student submit to guarantee payment to City U?",
+    "true_category": "Fees & Payment",
+    "predictions": {
+      "logistic_regression": "Withdrawal",
+      "linear_svc": "Deferment",
+      "champion": "Attendance"
+    },
+    "source_page": "29",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "302",
+    "question": "What is the administrative fee for an approved deferment?",
+    "true_category": "Deferment",
+    "predictions": {
+      "logistic_regression": "Deferment",
+      "linear_svc": "Deferment",
+      "champion": "Deferment"
+    },
+    "source_page": "34",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "303",
+    "question": "What happens financially if a student does not register for subjects and does not apply for deferment?",
+    "true_category": "Fees & Payment",
+    "predictions": {
+      "logistic_regression": "Deferment",
+      "linear_svc": "Registration",
+      "champion": "Registration"
+    },
+    "source_page": "34",
+    "answerability_status": "source_wording"
+  },
+  {
+    "id": "307",
+    "question": "How are students' numerical marks converted at the end of the semester?",
+    "true_category": "Grading",
+    "predictions": {
+      "logistic_regression": "Academic Calendar",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "8",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "333",
+    "question": "What happens to a student's marks from tests and assignments when the final grade is calculated?",
+    "true_category": "Grading",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "8",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "334",
+    "question": "Are final examinations compulsory for undergraduate students?",
+    "true_category": "Examination",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "8",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "335",
+    "question": "What grade can a student receive if they miss a final examination without a reason?",
+    "true_category": "Examination",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "8",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "340",
+    "question": "What is a W (Withdrawal) status?",
+    "true_category": "Grading",
+    "predictions": {
+      "logistic_regression": "Withdrawal",
+      "linear_svc": "Withdrawal",
+      "champion": "Grading"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "341",
+    "question": "Is a W status included in GPA calculation?",
+    "true_category": "Grading",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Grading",
+      "champion": "Grading"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "342",
+    "question": "When can a student receive a W status for a subject?",
+    "true_category": "Grading",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Disciplinary",
+      "champion": "Disciplinary"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "source_difference"
+  },
+  {
+    "id": "350",
+    "question": "What happens if a student fails to maintain a CGPA of 2.00 in two consecutive semesters?",
+    "true_category": "Grading",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Deferment",
+      "champion": "Graduation"
+    },
+    "source_page": "11",
+    "answerability_status": "needs_context"
+  },
+  {
+    "id": "351",
+    "question": "What may happen to a first-year student whose CGPA is below 1.00?",
+    "true_category": "Grading",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Grading",
+      "champion": "Grading"
+    },
+    "source_page": "11",
+    "answerability_status": "needs_context"
+  },
+  {
+    "id": "358",
+    "question": "What CGPA is required for the Dean's List award?",
+    "true_category": "Grading",
+    "predictions": {
+      "logistic_regression": "Graduation",
+      "linear_svc": "Graduation",
+      "champion": "Graduation"
+    },
+    "source_page": "14",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "359",
+    "question": "What is the minimum grade allowed in a current semester subject for the Dean's List?",
+    "true_category": "Grading",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Registration",
+      "champion": "Registration"
+    },
+    "source_page": "14",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "360",
+    "question": "What minimum subject load is required for the Dean's List?",
+    "true_category": "Grading",
+    "predictions": {
+      "logistic_regression": "Registration",
+      "linear_svc": "Registration",
+      "champion": "Registration"
+    },
+    "source_page": "14",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "368",
+    "question": "What happens if my attendance is below 85%?",
+    "true_category": "Attendance",
+    "predictions": {
+      "logistic_regression": "Attendance",
+      "linear_svc": "Attendance",
+      "champion": "Attendance"
+    },
+    "source_page": "16",
+    "answerability_status": "unsupported_detail"
+  },
+  {
+    "id": "374",
+    "question": "Why is attendance important according to the Student Handbook?",
+    "true_category": "Attendance",
+    "predictions": {
+      "logistic_regression": "Attendance",
+      "linear_svc": "Attendance",
+      "champion": "Attendance"
+    },
+    "source_page": "16",
+    "answerability_status": "unsupported_reason"
+  },
+  {
+    "id": "384",
+    "question": "Does the university monitor whether students maintain satisfactory attendance?",
+    "true_category": "Attendance",
+    "predictions": {
+      "logistic_regression": "Attendance",
+      "linear_svc": "Attendance",
+      "champion": "Attendance"
+    },
+    "source_page": "16;17",
+    "answerability_status": "unsupported_detail"
+  },
+  {
+    "id": "391",
+    "question": "How early should an international student apply to renew the student pass?",
+    "true_category": "Visa / Student Pass",
+    "predictions": {
+      "logistic_regression": "Visa / Student Pass",
+      "linear_svc": "Visa / Student Pass",
+      "champion": "Visa / Student Pass"
+    },
+    "source_page": "17;18",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "405",
+    "question": "Is attendance discussed under the academic rules and regulations?",
+    "true_category": "Attendance",
+    "predictions": {
+      "logistic_regression": "Attendance",
+      "linear_svc": "Attendance",
+      "champion": "Attendance"
+    },
+    "source_page": "16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "406",
+    "question": "Where is the attendance section located in the Student Handbook?",
+    "true_category": "Attendance",
+    "predictions": {
+      "logistic_regression": "Attendance",
+      "linear_svc": "Attendance",
+      "champion": "Attendance"
+    },
+    "source_page": "16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "407",
+    "question": "Where does the handbook set out the class attendance rules?",
+    "true_category": "Attendance",
+    "predictions": {
+      "logistic_regression": "Attendance",
+      "linear_svc": "Attendance",
+      "champion": "Attendance"
+    },
+    "source_page": "16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "424",
+    "question": "What does the undergraduate assessment policy say about sitting final examinations?",
+    "true_category": "Examination",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "8",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "427",
+    "question": "What happens if a student does not sit for a final examination without a reason?",
+    "true_category": "Examination",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "8",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "428",
+    "question": "What grade is given when a student misses a final examination without an acceptable reason?",
+    "true_category": "Examination",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Grading",
+      "champion": "Grading"
+    },
+    "source_page": "8",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "429",
+    "question": "What happens if a student misses a final examination for a reason accepted by the Dean?",
+    "true_category": "Examination",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "8",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "430",
+    "question": "What does an I (Incomplete) status mean when a student misses a final examination?",
+    "true_category": "Examination",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Grading",
+      "champion": "Grading"
+    },
+    "source_page": "8",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "431",
+    "question": "Does a student with an I status need to take a supplementary examination?",
+    "true_category": "Examination",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Grading",
+      "champion": "Grading"
+    },
+    "source_page": "8",
+    "answerability_status": "needs_context"
+  },
+  {
+    "id": "432",
+    "question": "Why would a student need to sit for a supplementary examination?",
+    "true_category": "Examination",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "8",
+    "answerability_status": "needs_context"
+  },
+  {
+    "id": "433",
+    "question": "How are numerical scores converted at the end of the semester?",
+    "true_category": "Grading",
+    "predictions": {
+      "logistic_regression": "Academic Calendar",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "8",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "451",
+    "question": "How are projects or coursework assessed?",
+    "true_category": "Examination",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "8",
+    "answerability_status": "needs_context"
+  },
+  {
+    "id": "452",
+    "question": "Are project and coursework assessments conducted throughout the semester?",
+    "true_category": "Examination",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "8",
+    "answerability_status": "needs_context"
+  },
+  {
+    "id": "453",
+    "question": "Can progress and final projects be part of project-based assessment?",
+    "true_category": "Examination",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "8",
+    "answerability_status": "needs_context"
+  },
+  {
+    "id": "497",
+    "question": "Are international students allowed to defer their studies without a valid reason?",
+    "true_category": "Deferment",
+    "predictions": {
+      "logistic_regression": "Deferment",
+      "linear_svc": "Deferment",
+      "champion": "Deferment"
+    },
+    "source_page": "6;16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "498",
+    "question": "Do international students need a valid reason to apply for deferment?",
+    "true_category": "Deferment",
+    "predictions": {
+      "logistic_regression": "Deferment",
+      "linear_svc": "Deferment",
+      "champion": "Deferment"
+    },
+    "source_page": "6;16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "499",
+    "question": "What special condition applies to international students requesting deferment?",
+    "true_category": "Deferment",
+    "predictions": {
+      "logistic_regression": "Deferment",
+      "linear_svc": "Deferment",
+      "champion": "Deferment"
+    },
+    "source_page": "6;16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "500",
+    "question": "Can an international student request deferment without giving any reason?",
+    "true_category": "Deferment",
+    "predictions": {
+      "logistic_regression": "Deferment",
+      "linear_svc": "Deferment",
+      "champion": "Deferment"
+    },
+    "source_page": "6;16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "501",
+    "question": "What should an international student consider before applying for deferment?",
+    "true_category": "Deferment",
+    "predictions": {
+      "logistic_regression": "Deferment",
+      "linear_svc": "Deferment",
+      "champion": "Deferment"
+    },
+    "source_page": "6;16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "519",
+    "question": "Can an international student defer without a valid reason according to the handbook?",
+    "true_category": "Deferment",
+    "predictions": {
+      "logistic_regression": "Deferment",
+      "linear_svc": "Deferment",
+      "champion": "Deferment"
+    },
+    "source_page": "6;16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "520",
+    "question": "What does the handbook specifically require from international students who want to defer?",
+    "true_category": "Deferment",
+    "predictions": {
+      "logistic_regression": "Deferment",
+      "linear_svc": "Deferment",
+      "champion": "Attendance"
+    },
+    "source_page": "6;16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "528",
+    "question": "Does the handbook mention a separate deferment condition for international students?",
+    "true_category": "Deferment",
+    "predictions": {
+      "logistic_regression": "Deferment",
+      "linear_svc": "Deferment",
+      "champion": "Deferment"
+    },
+    "source_page": "6;16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "529",
+    "question": "Is a valid reason required for an international student's deferment request?",
+    "true_category": "Deferment",
+    "predictions": {
+      "logistic_regression": "Deferment",
+      "linear_svc": "Deferment",
+      "champion": "Deferment"
+    },
+    "source_page": "6;16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "530",
+    "question": "Does the handbook allow an international student to defer for no reason?",
+    "true_category": "Deferment",
+    "predictions": {
+      "logistic_regression": "Deferment",
+      "linear_svc": "Deferment",
+      "champion": "Attendance"
+    },
+    "source_page": "6;16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "544",
+    "question": "Can a student apply to change their programme at City U?",
+    "true_category": "Change Programme",
+    "predictions": {
+      "logistic_regression": "Change Programme",
+      "linear_svc": "Change Programme",
+      "champion": "Change Programme"
+    },
+    "source_page": "16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "545",
+    "question": "What does change of programme mean according to the Student Handbook?",
+    "true_category": "Change Programme",
+    "predictions": {
+      "logistic_regression": "Change Programme",
+      "linear_svc": "Change Programme",
+      "champion": "Change Programme"
+    },
+    "source_page": "16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "559",
+    "question": "Can an international student change programme?",
+    "true_category": "Change Programme",
+    "predictions": {
+      "logistic_regression": "Change Programme",
+      "linear_svc": "Change Programme",
+      "champion": "Change Programme"
+    },
+    "source_page": "16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "563",
+    "question": "Does an international student need to reapply for a Student Visa after changing programme?",
+    "true_category": "Change Programme",
+    "predictions": {
+      "logistic_regression": "Change Programme",
+      "linear_svc": "Change Programme",
+      "champion": "Change Programme"
+    },
+    "source_page": "16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "564",
+    "question": "Why does the handbook require international students to reapply for the Student Visa when changing programme?",
+    "true_category": "Change Programme",
+    "predictions": {
+      "logistic_regression": "Change Programme",
+      "linear_svc": "Change Programme",
+      "champion": "Change Programme"
+    },
+    "source_page": "16",
+    "answerability_status": "unsupported_reason"
+  },
+  {
+    "id": "565",
+    "question": "If I am an international student, can I change programme without reapplying for the Student Visa?",
+    "true_category": "Change Programme",
+    "predictions": {
+      "logistic_regression": "Change Programme",
+      "linear_svc": "Change Programme",
+      "champion": "Change Programme"
+    },
+    "source_page": "16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "567",
+    "question": "Does the change programme rule apply to international students?",
+    "true_category": "Change Programme",
+    "predictions": {
+      "logistic_regression": "Change Programme",
+      "linear_svc": "Change Programme",
+      "champion": "Change Programme"
+    },
+    "source_page": "16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "568",
+    "question": "What does the handbook say about Student Visa when an international student changes programme?",
+    "true_category": "Change Programme",
+    "predictions": {
+      "logistic_regression": "Change Programme",
+      "linear_svc": "Change Programme",
+      "champion": "Change Programme"
+    },
+    "source_page": "16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "569",
+    "question": "Are Student Visa requirements mentioned in the change programme section?",
+    "true_category": "Change Programme",
+    "predictions": {
+      "logistic_regression": "Change Programme",
+      "linear_svc": "Change Programme",
+      "champion": "Change Programme"
+    },
+    "source_page": "16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "570",
+    "question": "Can a student change programme and keep the same Student Visa according to the handbook?",
+    "true_category": "Change Programme",
+    "predictions": {
+      "logistic_regression": "Change Programme",
+      "linear_svc": "Change Programme",
+      "champion": "Change Programme"
+    },
+    "source_page": "16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "583",
+    "question": "Does an international student have to reapply for a Student Visa after a programme change?",
+    "true_category": "Change Programme",
+    "predictions": {
+      "logistic_regression": "Change Programme",
+      "linear_svc": "Change Programme",
+      "champion": "Change Programme"
+    },
+    "source_page": "16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "594",
+    "question": "Can an international student change programme without reapplying for a Student Visa?",
+    "true_category": "Change Programme",
+    "predictions": {
+      "logistic_regression": "Change Programme",
+      "linear_svc": "Change Programme",
+      "champion": "Change Programme"
+    },
+    "source_page": "16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "604",
+    "question": "How do I renew my Student Pass?",
+    "true_category": "Visa / Student Pass",
+    "predictions": {
+      "logistic_regression": "Visa / Student Pass",
+      "linear_svc": "Visa / Student Pass",
+      "champion": "Visa / Student Pass"
+    },
+    "source_page": "17;18",
+    "answerability_status": "needs_external_detail"
+  },
+  {
+    "id": "605",
+    "question": "What is a Student Pass?",
+    "true_category": "Visa / Student Pass",
+    "predictions": {
+      "logistic_regression": "Visa / Student Pass",
+      "linear_svc": "Visa / Student Pass",
+      "champion": "Visa / Student Pass"
+    },
+    "source_page": "17",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "606",
+    "question": "Who issues the Student Pass according to the Student Handbook?",
+    "true_category": "Visa / Student Pass",
+    "predictions": {
+      "logistic_regression": "Visa / Student Pass",
+      "linear_svc": "Visa / Student Pass",
+      "champion": "Visa / Student Pass"
+    },
+    "source_page": "17",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "607",
+    "question": "Why do international students need a Student Pass?",
+    "true_category": "Visa / Student Pass",
+    "predictions": {
+      "logistic_regression": "Visa / Student Pass",
+      "linear_svc": "Visa / Student Pass",
+      "champion": "Visa / Student Pass"
+    },
+    "source_page": "17",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "608",
+    "question": "How long may a Student Pass renewal application take?",
+    "true_category": "Visa / Student Pass",
+    "predictions": {
+      "logistic_regression": "Visa / Student Pass",
+      "linear_svc": "Visa / Student Pass",
+      "champion": "Visa / Student Pass"
+    },
+    "source_page": "17;18",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "609",
+    "question": "When should I apply to renew my Student Pass?",
+    "true_category": "Visa / Student Pass",
+    "predictions": {
+      "logistic_regression": "Visa / Student Pass",
+      "linear_svc": "Visa / Student Pass",
+      "champion": "Visa / Student Pass"
+    },
+    "source_page": "17;18",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "611",
+    "question": "What must I do when my Student Pass is due to expire?",
+    "true_category": "Visa / Student Pass",
+    "predictions": {
+      "logistic_regression": "Visa / Student Pass",
+      "linear_svc": "Visa / Student Pass",
+      "champion": "Visa / Student Pass"
+    },
+    "source_page": "17;18",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "629",
+    "question": "What should I do before my Student Pass expires?",
+    "true_category": "Visa / Student Pass",
+    "predictions": {
+      "logistic_regression": "Visa / Student Pass",
+      "linear_svc": "Visa / Student Pass",
+      "champion": "Visa / Student Pass"
+    },
+    "source_page": "17;18",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "634",
+    "question": "Does the Student Pass allow an international student to study in Malaysia?",
+    "true_category": "Visa / Student Pass",
+    "predictions": {
+      "logistic_regression": "Visa / Student Pass",
+      "linear_svc": "Visa / Student Pass",
+      "champion": "Visa / Student Pass"
+    },
+    "source_page": "17",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "645",
+    "question": "What should I do when the first Student Pass expires?",
+    "true_category": "Visa / Student Pass",
+    "predictions": {
+      "logistic_regression": "Visa / Student Pass",
+      "linear_svc": "Visa / Student Pass",
+      "champion": "Visa / Student Pass"
+    },
+    "source_page": "17;18",
+    "answerability_status": "needs_external_detail"
+  },
+  {
+    "id": "646",
+    "question": "Is Student Pass renewal automatic?",
+    "true_category": "Visa / Student Pass",
+    "predictions": {
+      "logistic_regression": "Visa / Student Pass",
+      "linear_svc": "Visa / Student Pass",
+      "champion": "Visa / Student Pass"
+    },
+    "source_page": "17;18",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "647",
+    "question": "Do international students need to apply for Student Pass renewal?",
+    "true_category": "Visa / Student Pass",
+    "predictions": {
+      "logistic_regression": "Visa / Student Pass",
+      "linear_svc": "Visa / Student Pass",
+      "champion": "Visa / Student Pass"
+    },
+    "source_page": "17;18",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "648",
+    "question": "Can the Student Pass renewal process take several weeks?",
+    "true_category": "Visa / Student Pass",
+    "predictions": {
+      "logistic_regression": "Visa / Student Pass",
+      "linear_svc": "Visa / Student Pass",
+      "champion": "Visa / Student Pass"
+    },
+    "source_page": "17;18",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "654",
+    "question": "Who issues the Student Pass for study in Malaysia?",
+    "true_category": "Visa / Student Pass",
+    "predictions": {
+      "logistic_regression": "Visa / Student Pass",
+      "linear_svc": "Visa / Student Pass",
+      "champion": "Visa / Student Pass"
+    },
+    "source_page": "17",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "655",
+    "question": "What does a Student Pass enable an international student to do?",
+    "true_category": "Visa / Student Pass",
+    "predictions": {
+      "logistic_regression": "Visa / Student Pass",
+      "linear_svc": "Visa / Student Pass",
+      "champion": "Visa / Student Pass"
+    },
+    "source_page": "17",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "673",
+    "question": "Can the university revoke a scholarship?",
+    "true_category": "Scholarship",
+    "predictions": {
+      "logistic_regression": "Scholarship",
+      "linear_svc": "Scholarship",
+      "champion": "Scholarship"
+    },
+    "source_page": "40",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "674",
+    "question": "When can the university revoke a scholarship?",
+    "true_category": "Scholarship",
+    "predictions": {
+      "logistic_regression": "Scholarship",
+      "linear_svc": "Scholarship",
+      "champion": "Scholarship"
+    },
+    "source_page": "40",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "675",
+    "question": "What happens if a scholarship holder fails to complete the programme?",
+    "true_category": "Scholarship",
+    "predictions": {
+      "logistic_regression": "Scholarship",
+      "linear_svc": "Scholarship",
+      "champion": "Scholarship"
+    },
+    "source_page": "40",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "676",
+    "question": "Do scholarship holders have to comply with the scholarship agreement?",
+    "true_category": "Scholarship",
+    "predictions": {
+      "logistic_regression": "Scholarship",
+      "linear_svc": "Scholarship",
+      "champion": "Scholarship"
+    },
+    "source_page": "40",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "702",
+    "question": "How many contribution hours are required for the Scholarship by Country?",
+    "true_category": "Scholarship",
+    "predictions": {
+      "logistic_regression": "Scholarship",
+      "linear_svc": "Scholarship",
+      "champion": "Scholarship"
+    },
+    "source_page": "41",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "708",
+    "question": "How many contribution hours are required for the Corporate Scholarship?",
+    "true_category": "Scholarship",
+    "predictions": {
+      "logistic_regression": "Scholarship",
+      "linear_svc": "Scholarship",
+      "champion": "Scholarship"
+    },
+    "source_page": "41",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "714",
+    "question": "How many contribution hours are required for the Merit Scholarship?",
+    "true_category": "Scholarship",
+    "predictions": {
+      "logistic_regression": "Scholarship",
+      "linear_svc": "Scholarship",
+      "champion": "Scholarship"
+    },
+    "source_page": "41",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "717",
+    "question": "Do Scholarship by Country students need to assist the faculty or university?",
+    "true_category": "Scholarship",
+    "predictions": {
+      "logistic_regression": "Scholarship",
+      "linear_svc": "Scholarship",
+      "champion": "Scholarship"
+    },
+    "source_page": "41",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "718",
+    "question": "Do Corporate Scholarship students need to assist the faculty or university?",
+    "true_category": "Scholarship",
+    "predictions": {
+      "logistic_regression": "Scholarship",
+      "linear_svc": "Scholarship",
+      "champion": "Scholarship"
+    },
+    "source_page": "41",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "719",
+    "question": "Do Merit Scholarship students need to assist the faculty or university?",
+    "true_category": "Scholarship",
+    "predictions": {
+      "logistic_regression": "Scholarship",
+      "linear_svc": "Scholarship",
+      "champion": "Scholarship"
+    },
+    "source_page": "41",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "722",
+    "question": "Are contribution hours required for the international scholarship types?",
+    "true_category": "Scholarship",
+    "predictions": {
+      "logistic_regression": "Scholarship",
+      "linear_svc": "Scholarship",
+      "champion": "Scholarship"
+    },
+    "source_page": "41",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "757",
+    "question": "Who confers a Certificate, Diploma, Bachelor, Master’s, or Doctoral degree?",
+    "true_category": "Graduation",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Graduation"
+    },
+    "source_page": "19",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "758",
+    "question": "Who recommends a student for the award of a degree?",
+    "true_category": "Graduation",
+    "predictions": {
+      "logistic_regression": "Graduation",
+      "linear_svc": "Scholarship",
+      "champion": "Graduation"
+    },
+    "source_page": "19",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "759",
+    "question": "When does the Senate confer a degree?",
+    "true_category": "Graduation",
+    "predictions": {
+      "logistic_regression": "Graduation",
+      "linear_svc": "Graduation",
+      "champion": "Graduation"
+    },
+    "source_page": "19",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "760",
+    "question": "Does the School Board Committee recommend students for degree conferral?",
+    "true_category": "Graduation",
+    "predictions": {
+      "logistic_regression": "Graduation",
+      "linear_svc": "Graduation",
+      "champion": "Graduation"
+    },
+    "source_page": "19",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "761",
+    "question": "Does a student receive a degree before all graduation requirements are fulfilled?",
+    "true_category": "Graduation",
+    "predictions": {
+      "logistic_regression": "Graduation",
+      "linear_svc": "Graduation",
+      "champion": "Graduation"
+    },
+    "source_page": "19",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "762",
+    "question": "When does the university notify students that they have fulfilled graduation requirements?",
+    "true_category": "Graduation",
+    "predictions": {
+      "logistic_regression": "Graduation",
+      "linear_svc": "Graduation",
+      "champion": "Graduation"
+    },
+    "source_page": "19",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "763",
+    "question": "When must students apply for degree graduation?",
+    "true_category": "Graduation",
+    "predictions": {
+      "logistic_regression": "Graduation",
+      "linear_svc": "Graduation",
+      "champion": "Graduation"
+    },
+    "source_page": "19",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "764",
+    "question": "What happens if a student submits a late graduation application?",
+    "true_category": "Graduation",
+    "predictions": {
+      "logistic_regression": "Graduation",
+      "linear_svc": "Graduation",
+      "champion": "Graduation"
+    },
+    "source_page": "19",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "765",
+    "question": "Can late graduation application delay degree conferral?",
+    "true_category": "Graduation",
+    "predictions": {
+      "logistic_regression": "Graduation",
+      "linear_svc": "Graduation",
+      "champion": "Graduation"
+    },
+    "source_page": "19",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "782",
+    "question": "Does the handbook require students to apply within set dates for degree graduation?",
+    "true_category": "Graduation",
+    "predictions": {
+      "logistic_regression": "Graduation",
+      "linear_svc": "Graduation",
+      "champion": "Graduation"
+    },
+    "source_page": "19",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "783",
+    "question": "Does the handbook require degree graduation applications to be submitted within the university's set dates?",
+    "true_category": "Graduation",
+    "predictions": {
+      "logistic_regression": "Graduation",
+      "linear_svc": "Graduation",
+      "champion": "Graduation"
+    },
+    "source_page": "19",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "784",
+    "question": "Can students from another institution apply for credit transfer at City U?",
+    "true_category": "Credit Transfer",
+    "predictions": {
+      "logistic_regression": "Credit Transfer",
+      "linear_svc": "Credit Transfer",
+      "champion": "Credit Transfer"
+    },
+    "source_page": "14",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "785",
+    "question": "Who may be considered for credit transfer at City U?",
+    "true_category": "Credit Transfer",
+    "predictions": {
+      "logistic_regression": "Credit Transfer",
+      "linear_svc": "Credit Transfer",
+      "champion": "Credit Transfer"
+    },
+    "source_page": "14",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "786",
+    "question": "Is credit transfer considered automatically or only upon application?",
+    "true_category": "Credit Transfer",
+    "predictions": {
+      "logistic_regression": "Credit Transfer",
+      "linear_svc": "Credit Transfer",
+      "champion": "Credit Transfer"
+    },
+    "source_page": "14",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "787",
+    "question": "What happens after a credit transfer is approved?",
+    "true_category": "Credit Transfer",
+    "predictions": {
+      "logistic_regression": "Credit Transfer",
+      "linear_svc": "Credit Transfer",
+      "champion": "Credit Transfer"
+    },
+    "source_page": "14",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "788",
+    "question": "Are accepted transfer courses required to be taken again?",
+    "true_category": "Credit Transfer",
+    "predictions": {
+      "logistic_regression": "Credit Transfer",
+      "linear_svc": "Credit Transfer",
+      "champion": "Credit Transfer"
+    },
+    "source_page": "14",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "789",
+    "question": "Do exempted courses transferred from another institution receive grades under the academic credit transfer policy?",
+    "true_category": "Credit Transfer",
+    "predictions": {
+      "logistic_regression": "Credit Transfer",
+      "linear_svc": "Credit Transfer",
+      "champion": "Credit Transfer"
+    },
+    "source_page": "14",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "790",
+    "question": "Do courses transferred from another institution affect CGPA under the academic credit transfer policy?",
+    "true_category": "Credit Transfer",
+    "predictions": {
+      "logistic_regression": "Credit Transfer",
+      "linear_svc": "Credit Transfer",
+      "champion": "Credit Transfer"
+    },
+    "source_page": "14",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "791",
+    "question": "Do transferred courses count toward graduation requirements?",
+    "true_category": "Credit Transfer",
+    "predictions": {
+      "logistic_regression": "Credit Transfer",
+      "linear_svc": "Credit Transfer",
+      "champion": "Graduation"
+    },
+    "source_page": "14",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "792",
+    "question": "Can credit transfer shorten a student's duration of study?",
+    "true_category": "Credit Transfer",
+    "predictions": {
+      "logistic_regression": "Credit Transfer",
+      "linear_svc": "Credit Transfer",
+      "champion": "Credit Transfer"
+    },
+    "source_page": "14",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "793",
+    "question": "How is the maximum completion time recalculated after credit transfer?",
+    "true_category": "Credit Transfer",
+    "predictions": {
+      "logistic_regression": "Credit Transfer",
+      "linear_svc": "Credit Transfer",
+      "champion": "Credit Transfer"
+    },
+    "source_page": "14",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "811",
+    "question": "When can a student request credit transfer?",
+    "true_category": "Credit Transfer",
+    "predictions": {
+      "logistic_regression": "Credit Transfer",
+      "linear_svc": "Credit Transfer",
+      "champion": "Credit Transfer"
+    },
+    "source_page": "15",
+    "answerability_status": "source_difference"
+  },
+  {
+    "id": "812",
+    "question": "Can a student apply for credit transfer during the first semester of study?",
+    "true_category": "Credit Transfer",
+    "predictions": {
+      "logistic_regression": "Credit Transfer",
+      "linear_svc": "Credit Transfer",
+      "champion": "Credit Transfer"
+    },
+    "source_page": "15",
+    "answerability_status": "source_difference"
+  },
+  {
+    "id": "876",
+    "question": "Should a student enrol in a subject while waiting for the credit exemption result?",
+    "true_category": "Credit Exemption",
+    "predictions": {
+      "logistic_regression": "Credit Exemption",
+      "linear_svc": "Credit Exemption",
+      "champion": "Credit Exemption"
+    },
+    "source_page": "35",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "877",
+    "question": "Why is a student advised not to enrol in a subject claimed for credit exemption?",
+    "true_category": "Credit Exemption",
+    "predictions": {
+      "logistic_regression": "Credit Exemption",
+      "linear_svc": "Credit Exemption",
+      "champion": "Credit Exemption"
+    },
+    "source_page": "35",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "878",
+    "question": "What happens if a student enrols in a subject before the credit exemption result is known?",
+    "true_category": "Credit Exemption",
+    "predictions": {
+      "logistic_regression": "Credit Exemption",
+      "linear_svc": "Credit Exemption",
+      "champion": "Credit Exemption"
+    },
+    "source_page": "35",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "879",
+    "question": "Is there a refund for a course that is eventually exempted?",
+    "true_category": "Credit Exemption",
+    "predictions": {
+      "logistic_regression": "Credit Transfer",
+      "linear_svc": "Credit Transfer",
+      "champion": "Credit Transfer"
+    },
+    "source_page": "35",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "880",
+    "question": "Can a student drop an exempted subject if they are currently taking it?",
+    "true_category": "Credit Exemption",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "35",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "881",
+    "question": "Can a student withdraw from an exempted subject if they are currently taking it?",
+    "true_category": "Credit Exemption",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Withdrawal",
+      "champion": "Examination"
+    },
+    "source_page": "35",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "882",
+    "question": "Does the student have discretion to drop or withdraw an exempted subject?",
+    "true_category": "Credit Exemption",
+    "predictions": {
+      "logistic_regression": "Add / Drop Subjects",
+      "linear_svc": "Add / Drop Subjects",
+      "champion": "Add / Drop Subjects"
+    },
+    "source_page": "35",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "883",
+    "question": "Can the credit exemption fee policy change over time?",
+    "true_category": "Credit Exemption",
+    "predictions": {
+      "logistic_regression": "Credit Exemption",
+      "linear_svc": "Credit Exemption",
+      "champion": "Credit Exemption"
+    },
+    "source_page": "35",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "884",
+    "question": "Which credit exemption fee policy applies to a student's application?",
+    "true_category": "Credit Exemption",
+    "predictions": {
+      "logistic_regression": "Credit Exemption",
+      "linear_svc": "Credit Exemption",
+      "champion": "Credit Exemption"
+    },
+    "source_page": "35",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "898",
+    "question": "Should a student wait for the application result before enrolling in a claimed subject?",
+    "true_category": "Credit Exemption",
+    "predictions": {
+      "logistic_regression": "Deferment",
+      "linear_svc": "Deferment",
+      "champion": "Deferment"
+    },
+    "source_page": "35",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "899",
+    "question": "If a student has already enrolled in an exempted subject, is the course fee refunded?",
+    "true_category": "Credit Exemption",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "35",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "900",
+    "question": "What can a student do if an enrolled subject is later granted credit exemption?",
+    "true_category": "Credit Exemption",
+    "predictions": {
+      "logistic_regression": "Credit Exemption",
+      "linear_svc": "Credit Exemption",
+      "champion": "Credit Exemption"
+    },
+    "source_page": "35",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "901",
+    "question": "Is the credit exemption assessed according to the policy in force when the claim is submitted?",
+    "true_category": "Credit Exemption",
+    "predictions": {
+      "logistic_regression": "Credit Exemption",
+      "linear_svc": "Credit Exemption",
+      "champion": "Credit Exemption"
+    },
+    "source_page": "35",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "910",
+    "question": "Is returning the student ID card compulsory when submitting the withdrawal form?",
+    "true_category": "Withdrawal",
+    "predictions": {
+      "logistic_regression": "Withdrawal",
+      "linear_svc": "Withdrawal",
+      "champion": "Examination"
+    },
+    "source_page": "19",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "911",
+    "question": "Who should receive the student's ID card when the withdrawal form is submitted?",
+    "true_category": "Withdrawal",
+    "predictions": {
+      "logistic_regression": "Withdrawal",
+      "linear_svc": "Withdrawal",
+      "champion": "Examination"
+    },
+    "source_page": "19",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "912",
+    "question": "When must the student return the ID card?",
+    "true_category": "Withdrawal",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "19",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "918",
+    "question": "Can a student keep the ID card after submitting the withdrawal form?",
+    "true_category": "Withdrawal",
+    "predictions": {
+      "logistic_regression": "Withdrawal",
+      "linear_svc": "Withdrawal",
+      "champion": "Withdrawal"
+    },
+    "source_page": "19",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "919",
+    "question": "What does the handbook say about returning the ID card during withdrawal?",
+    "true_category": "Withdrawal",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "19",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "928",
+    "question": "What re-activation charge applies to students who are granted re-admission after withdrawal?",
+    "true_category": "Withdrawal",
+    "predictions": {
+      "logistic_regression": "Withdrawal",
+      "linear_svc": "Withdrawal",
+      "champion": "Withdrawal"
+    },
+    "source_page": "19;20",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "929",
+    "question": "How much is the re-activation charge for university re-admission?",
+    "true_category": "Withdrawal",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "19;20",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "951",
+    "question": "Does withdrawal from individual subjects automatically create grounds for a fee refund?",
+    "true_category": "Fees & Payment",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "30",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "952",
+    "question": "Where must a refund application be submitted?",
+    "true_category": "Fees & Payment",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "30;32",
+    "answerability_status": "supported_with_scope"
+  },
+  {
+    "id": "953",
+    "question": "How long does a student have to submit a refund application after the event causing the refund?",
+    "true_category": "Fees & Payment",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "30;32",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "954",
+    "question": "Will a refund application submitted 366 days or later be considered?",
+    "true_category": "Fees & Payment",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "30;32",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "962",
+    "question": "What must a student do with the hostel when they cease studies through withdrawal?",
+    "true_category": "Hostel",
+    "predictions": {
+      "logistic_regression": "Hostel",
+      "linear_svc": "Hostel",
+      "champion": "Hostel"
+    },
+    "source_page": "57",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "963",
+    "question": "Is a Hostel Exit form required when a student withdraws?",
+    "true_category": "Hostel",
+    "predictions": {
+      "logistic_regression": "Hostel",
+      "linear_svc": "Hostel",
+      "champion": "Hostel"
+    },
+    "source_page": "57",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "971",
+    "question": "Can serious criminal offences on campus be referred to the laws of the country?",
+    "true_category": "Disciplinary",
+    "predictions": {
+      "logistic_regression": "Disciplinary",
+      "linear_svc": "Disciplinary",
+      "champion": "Disciplinary"
+    },
+    "source_page": "43",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "997",
+    "question": "What happens if a student pleads not guilty?",
+    "true_category": "Disciplinary",
+    "predictions": {
+      "logistic_regression": "Disciplinary",
+      "linear_svc": "Disciplinary",
+      "champion": "Disciplinary"
+    },
+    "source_page": "44",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "998",
+    "question": "What happens if a student refuses to plead?",
+    "true_category": "Disciplinary",
+    "predictions": {
+      "logistic_regression": "Disciplinary",
+      "linear_svc": "Disciplinary",
+      "champion": "Disciplinary"
+    },
+    "source_page": "44",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "999",
+    "question": "What happens if a student does not admit the facts of the case?",
+    "true_category": "Disciplinary",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "44",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1000",
+    "question": "Can a student question witnesses during disciplinary proceedings?",
+    "true_category": "Disciplinary",
+    "predictions": {
+      "logistic_regression": "Disciplinary",
+      "linear_svc": "Disciplinary",
+      "champion": "Disciplinary"
+    },
+    "source_page": "44",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1001",
+    "question": "Can a student inspect documents or other articles used as evidence?",
+    "true_category": "Disciplinary",
+    "predictions": {
+      "logistic_regression": "Attendance",
+      "linear_svc": "Disciplinary",
+      "champion": "Disciplinary"
+    },
+    "source_page": "44",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1008",
+    "question": "Can a student appeal a disciplinary action?",
+    "true_category": "Disciplinary",
+    "predictions": {
+      "logistic_regression": "Disciplinary",
+      "linear_svc": "Disciplinary",
+      "champion": "Disciplinary"
+    },
+    "source_page": "44;45",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1009",
+    "question": "How long does a student have to submit a written appeal to the Disciplinary Panel?",
+    "true_category": "Disciplinary",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Grading",
+      "champion": "Grading"
+    },
+    "source_page": "44;45",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1010",
+    "question": "To whom is a disciplinary appeal submitted?",
+    "true_category": "Disciplinary",
+    "predictions": {
+      "logistic_regression": "Disciplinary",
+      "linear_svc": "Disciplinary",
+      "champion": "Disciplinary"
+    },
+    "source_page": "44;45",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1011",
+    "question": "Can a student appeal a decision of the Disciplinary Committee to the Chairman of the University?",
+    "true_category": "Disciplinary",
+    "predictions": {
+      "logistic_regression": "Disciplinary",
+      "linear_svc": "Disciplinary",
+      "champion": "Disciplinary"
+    },
+    "source_page": "44;45",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1012",
+    "question": "How long does a student have to appeal a Disciplinary Committee decision?",
+    "true_category": "Disciplinary",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Grading",
+      "champion": "Grading"
+    },
+    "source_page": "44;45",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1013",
+    "question": "Is the Chairman's decision on a disciplinary appeal final?",
+    "true_category": "Disciplinary",
+    "predictions": {
+      "logistic_regression": "Disciplinary",
+      "linear_svc": "Disciplinary",
+      "champion": "Disciplinary"
+    },
+    "source_page": "44;45",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1014",
+    "question": "What happens to fees when a student is expelled from the University?",
+    "true_category": "Fees & Payment",
+    "predictions": {
+      "logistic_regression": "Disciplinary",
+      "linear_svc": "Disciplinary",
+      "champion": "Disciplinary"
+    },
+    "source_page": "45",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1036",
+    "question": "Who pays for damage caused by a student's negligence to electrical appliances?",
+    "true_category": "Hostel",
+    "predictions": {
+      "logistic_regression": "Hostel",
+      "linear_svc": "Hostel",
+      "champion": "Hostel"
+    },
+    "source_page": "52",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1037",
+    "question": "Who bears the cost of damage to a hostel unit after students check in?",
+    "true_category": "Hostel",
+    "predictions": {
+      "logistic_regression": "Hostel",
+      "linear_svc": "Hostel",
+      "champion": "Hostel"
+    },
+    "source_page": "52",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1043",
+    "question": "Can students drill holes or put graffiti on hostel walls?",
+    "true_category": "Hostel",
+    "predictions": {
+      "logistic_regression": "Hostel",
+      "linear_svc": "Hostel",
+      "champion": "Hostel"
+    },
+    "source_page": "52",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1044",
+    "question": "Can students throw waste at the hostel unit entrance or stairs?",
+    "true_category": "Hostel",
+    "predictions": {
+      "logistic_regression": "Hostel",
+      "linear_svc": "Hostel",
+      "champion": "Hostel"
+    },
+    "source_page": "52",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1045",
+    "question": "Where should hostel waste be placed?",
+    "true_category": "Hostel",
+    "predictions": {
+      "logistic_regression": "Hostel",
+      "linear_svc": "Hostel",
+      "champion": "Hostel"
+    },
+    "source_page": "52",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1046",
+    "question": "Can students throw objects out of hostel windows or verandas?",
+    "true_category": "Hostel",
+    "predictions": {
+      "logistic_regression": "Hostel",
+      "linear_svc": "Hostel",
+      "champion": "Hostel"
+    },
+    "source_page": "52",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1047",
+    "question": "Can students put sanitary towels or other objects into toilet bowls?",
+    "true_category": "Hostel",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Hostel",
+      "champion": "Hostel"
+    },
+    "source_page": "52",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1048",
+    "question": "Who pays for repair costs caused by blockages in the hostel?",
+    "true_category": "Hostel",
+    "predictions": {
+      "logistic_regression": "Hostel",
+      "linear_svc": "Hostel",
+      "champion": "Hostel"
+    },
+    "source_page": "52",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1049",
+    "question": "How often must rubbish be placed in the common rubbish bin?",
+    "true_category": "Hostel",
+    "predictions": {
+      "logistic_regression": "Academic Calendar",
+      "linear_svc": "Hostel",
+      "champion": "Hostel"
+    },
+    "source_page": "52",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1050",
+    "question": "Can the hostel management conduct cleanliness spot-checks?",
+    "true_category": "Hostel",
+    "predictions": {
+      "logistic_regression": "Hostel",
+      "linear_svc": "Hostel",
+      "champion": "Hostel"
+    },
+    "source_page": "52",
+    "answerability_status": "supported_in_supplied_handbook"
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "winner": {
+    "candidate_id": 44,
+    "model": "linear_svc",
+    "lexical_weight": 0.5,
+    "class_weight": "balanced",
+    "C": 0.1,
+    "macro_f1_mean": 0.7192464157288664,
+    "macro_f1_std": 0.008310089977735635,
+    "macro_f1_folds": [
+      0.7109363257511307,
+      0.727556505706602
+    ],
+    "accuracy_mean": 0.7485393612590199,
+    "accuracy_folds": [
+      0.7298578199052133,
+      0.7672209026128266
+    ],
+    "seconds": 0.34292120789177716
+  },
+  "best_by_model": {
+    "logistic_regression": {
+      "candidate_id": 20,
+      "model": "logistic_regression",
+      "lexical_weight": 1.0,
+      "class_weight": "balanced",
+      "C": 0.1,
+      "macro_f1_mean": 0.7172350892772159,
+      "macro_f1_std": 0.006110456103542272,
+      "macro_f1_folds": [
+        0.7233455453807581,
+        0.7111246331736736
+      ],
+      "accuracy_mean": 0.7461499926827346,
+      "accuracy_folds": [
+        0.7417061611374408,
+        0.7505938242280285
+      ],
+      "seconds": 0.27421433315612376
+    },
+    "linear_svc": {
+      "candidate_id": 44,
+      "model": "linear_svc",
+      "lexical_weight": 0.5,
+      "class_weight": "balanced",
+      "C": 0.1,
+      "macro_f1_mean": 0.7192464157288664,
+      "macro_f1_std": 0.008310089977735635,
+      "macro_f1_folds": [
+        0.7109363257511307,
+        0.727556505706602
+      ],
+      "accuracy_mean": 0.7485393612590199,
+      "accuracy_folds": [
+        0.7298578199052133,
+        0.7672209026128266
+      ],
+      "seconds": 0.34292120789177716
+    },
+    "rbf_svc": {
+      "candidate_id": 77,
+      "model": "rbf_svc",
+      "lexical_weight": 0.5,
+      "class_weight": "balanced",
+      "C": 1.0,
+      "macro_f1_mean": 0.622302400736435,
+      "macro_f1_std": 0.05072762592361879,
+      "macro_f1_folds": [
+        0.5715747748128162,
+        0.6730300266600537
+      ],
+      "accuracy_mean": 0.6845273609438147,
+      "accuracy_folds": [
+        0.6279620853080569,
+        0.7410926365795725
+      ],
+      "seconds": 1.297325458144769
+    }
+  },
+  "selection_data": "training-only grouped CV",
+  "champion_policy": "Raw selected classifier; calibrated companion is separate."
+}

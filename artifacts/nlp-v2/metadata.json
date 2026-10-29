@@ -1,0 +1,97 @@
+{
+  "run_id": "nlp-v2",
+  "created_utc": "2026-10-28T08:28:38.231766+00:00",
+  "status": "selected_on_training_frozen_before_exploratory_legacy_comparison",
+  "champion_family": "linear_svc",
+  "champion_calibrated": true,
+  "selected_candidate": {
+    "candidate_id": 175,
+    "model": "linear_svc",
+    "representation": {
+      "kind": "hybrid",
+      "normalization": "safe_lemma",
+      "word_range": [
+        1,
+        2
+      ],
+      "char_weight": 1.0
+    },
+    "class_weight": "balanced",
+    "C": 0.1,
+    "macro_f1_mean": 0.6736102596224487,
+    "macro_f1_std": 0.0340025423109121,
+    "macro_f1_folds": [
+      0.6396077173115365,
+      0.7076128019333607
+    ],
+    "accuracy_mean": 0.7117813601107721,
+    "accuracy_folds": [
+      0.6800947867298578,
+      0.7434679334916865
+    ],
+    "seconds": 0.18029112508520484
+  },
+  "categories": [
+    "Academic Calendar",
+    "Add / Drop Subjects",
+    "Admission / Entry Requirements",
+    "Attendance",
+    "Change Programme",
+    "Credit Exemption",
+    "Credit Transfer",
+    "Deferment",
+    "Disciplinary",
+    "Examination",
+    "Fees & Payment",
+    "Grading",
+    "Graduation",
+    "Hostel",
+    "Registration",
+    "Scholarship",
+    "Visa / Student Pass",
+    "Withdrawal"
+  ],
+  "train_rows": 843,
+  "candidate_count": 180,
+  "config_path": "configs/experiment-v2.json",
+  "config_sha256": "7b28f8a95f5df57c59b0be90fec47041db90a475958171f82db0e6019300361f",
+  "source_hashes": {
+    "ml/src/university_nlp/__init__.py": "169dea56f8fbc8ac04b0e333c65c58620e36e847af8ce5848d646f50a17d6349",
+    "ml/src/university_nlp/data.py": "bb52a377fe83c4ab09c023dad2e53e50c98a7967ff3478dbd9c6e583e8c7b0b3",
+    "ml/src/university_nlp/evaluate.py": "9b11f80677ec9f74af5332639c9e188adbad6c4c298abec26a77a5855d1d465f",
+    "ml/src/university_nlp/evaluate_v2.py": "6a8287573736d5fd8ab1286d3453c0a4e71f972b47ccb2d1bdd1d3835afed739",
+    "ml/src/university_nlp/evidence.py": "477dc4e242f63bfbde89cdf665bc1733fd0d40ab44a39efa53cd93854d982dc9",
+    "ml/src/university_nlp/modeling.py": "ba951d60960cf2da4f5c826606017d44a65bd11d4418a6d05d467466b068232f",
+    "ml/src/university_nlp/modeling_v2.py": "2742057ab45e926beda4f207ea589d6b660be57874bd718743f53a8578905d48",
+    "ml/src/university_nlp/predict.py": "7f6b73d3402b33f69c49ede3b896b470b21e1fbc59fdae3c40738c86d36d916e",
+    "ml/src/university_nlp/predict_v2.py": "1fe3c3c0d084c4cb7059adf6c3c827f30d64d31d4cdc8f8fac25e79c46fd30d3",
+    "ml/src/university_nlp/preprocessing.py": "9a6f5eb3f4da2986def6188262564a72931f7489d8d387d0183e8515586773d7",
+    "ml/src/university_nlp/preprocessing_v2.py": "a3014b54375abf525b1297c86c4a74c33b275c450ff1b6de3e8ad8a9a01fef80",
+    "ml/src/university_nlp/train.py": "dff7610869700bc088b09e7b805a080363951302fd28008eb894527e5a1678c7",
+    "ml/src/university_nlp/train_v2.py": "d7357f2408cc5b5796f3d5640a34fa640f28b5316d454c83737f71b78d457571"
+  },
+  "model_sha256": {
+    "linear_svc.joblib": "4be6d66e7eb100f585bacabe534d3495131cc183d2e110002a3604f597f21178",
+    "logistic_regression.joblib": "465f3c5c81db061c238f4afcfae1c0fbe9af47652d5f78be8bafd58defa43265",
+    "champion.joblib": "d966ae46137ac435e7667de40515254eac1ebd6893b706e52510ebd05d75ebcd"
+  },
+  "evidence_hashes": {
+    "cv-results.json": "e46d8448337e2e0620b03d1aa77d3292b8af7efcc391fe08001a2af4b8835d20",
+    "training-oof.json": "c89592808ce8d4c78c07e40e0a70917f9336ebf7290cea9f0988e1a0cf66d40a",
+    "preservation-hashes.json": "8d590567e2259420aa6ecc4ac3241fea69d130a6926ab68533acf1d25144fb98",
+    "validation-folds.json": "881dfb4284cc8c9c720a2c355aaaa552f8997ec84137a3a3046c654614612ecf",
+    "selection.json": "16f9bca5a0e26eb67d3945f7c2e70e63f0be975dc2abe936151c718562f54251",
+    "protocol.json": "79f859c56dc9b8b956b0b81cad66e421c25313661c2249e78641cc9af3c5e2a1"
+  },
+  "dependencies": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "nltk": "3.10.4",
+    "joblib": "1.6.0"
+  },
+  "old_test_previously_observed": true,
+  "test_questions_used_in_this_search": false,
+  "fresh_independent_test_available": false,
+  "answer_generation_implemented": false
+}

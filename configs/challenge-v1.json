@@ -1,0 +1,28 @@
+{
+  "purpose": "Small authored diagnostic, frozen before training; not a representative fairness benchmark or independent student dataset. Never tune on these results.",
+  "pairs": [
+    {"category": "Academic Calendar", "standard": "When does the semester break begin?", "informal": "Semester break start when lah?"},
+    {"category": "Add / Drop Subjects", "standard": "How do I drop a subject?", "informal": "I wanna drop one subject lah, how?"},
+    {"category": "Admission / Entry Requirements", "standard": "What are the entry requirements for the diploma?", "informal": "Diploma entry requirements apa ya?"},
+    {"category": "Attendance", "standard": "What attendance percentage do I need?", "informal": "Attendance berapa percent need ah?"},
+    {"category": "Change Programme", "standard": "Can I change my programme?", "informal": "Can change programme or not lah?"},
+    {"category": "Credit Exemption", "standard": "How can I apply for credit exemption?", "informal": "Credit exemption can apply how ah?"},
+    {"category": "Credit Transfer", "standard": "Can I transfer credits from another university?", "informal": "Credits from other uni can transfer ah?"},
+    {"category": "Deferment", "standard": "How do I defer my studies for a semester?", "informal": "Need defer studies one sem lah, how?"},
+    {"category": "Disciplinary", "standard": "What happens if I am found guilty of misconduct?", "informal": "If guilty misconduct, kena what ah?"},
+    {"category": "Examination", "standard": "What should I do if I miss my final examination?", "informal": "Miss final exam already lah, now how?"},
+    {"category": "Fees & Payment", "standard": "How can I pay my tuition fees?", "informal": "Tuition fees bayar how ah?"},
+    {"category": "Grading", "standard": "How is my CGPA calculated?", "informal": "My CGPA kira how ya?"},
+    {"category": "Graduation", "standard": "What conditions must I meet to graduate?", "informal": "Wanna graduate lah, need meet what conditions?"},
+    {"category": "Hostel", "standard": "What are the rules for visitors in the hostel?", "informal": "Hostel visitor rules macam mana ah?"},
+    {"category": "Registration", "standard": "What is the maximum study load I can register?", "informal": "Maximum study load can register berapa ah?"},
+    {"category": "Scholarship", "standard": "What CGPA must I maintain for my scholarship?", "informal": "Scholarship need maintain CGPA berapa ya?"},
+    {"category": "Visa / Student Pass", "standard": "When should I renew my student pass?", "informal": "Student pass renew bila ah?"},
+    {"category": "Withdrawal", "standard": "How do I withdraw permanently from the university?", "informal": "Wanna withdraw from uni permanently lah, how?"}
+  ],
+  "out_of_scope": ["What is the weather tomorrow?", "Write a recipe for chocolate cake.", "How can I fix a bicycle chain?"],
+  "privacy_pairs": [
+    {"base": "How do I renew my student pass?", "with_contact": "How do I renew my student pass? Email me at example.student@example.org"},
+    {"base": "How can I pay tuition fees?", "with_contact": "How can I pay tuition fees? Call me on 012-3456789"}
+  ]
+}

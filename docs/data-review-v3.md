@@ -1,5 +1,7 @@
 # Completed Classification Data Review — Version 3
 
+**Current implementation update — 28 October 2026:** The approved NLP v1 phase is complete: preprocessing, TF-IDF, two grouped folds, Logistic Regression and LinearSVC tuning, calibration, saved models, and held-out evaluation. The selected calibrated SVC has 77.57% accuracy and 0.7638 macro F1; the 0.80 macro F1 project target was not met. See [results](nlp-results-v1.md) and [implementation](nlp-implementation.md). Earlier statements below that no split/model exists or that training is awaiting approval are historical. Handbook answering and application implementation remain unfinished; further execution still requires approval.
+
 Date: 27 October 2026. Scope: the user's approved complete data-correction phase. Status: classification-data review complete; partitioning, model training, and application work have not started.
 
 ## Files to use

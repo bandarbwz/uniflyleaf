@@ -1,0 +1,7 @@
+{
+  "rows": 843,
+  "max_wordpieces": 25,
+  "encoder_limit": 256,
+  "truncated_rows": 0,
+  "frozen_encoder": true
+}

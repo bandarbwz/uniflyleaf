@@ -1,0 +1,578 @@
+[
+  {
+    "id": "63",
+    "question": "Can the academic schedule be amended according to the handbook?",
+    "true_category": "Academic Calendar",
+    "predictions": {
+      "logistic_regression": "Disciplinary",
+      "linear_svc": "Academic Calendar",
+      "champion": "Attendance"
+    },
+    "source_page": "5",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "125",
+    "question": "When do students need to validate their subjects?",
+    "true_category": "Registration",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "7",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "127",
+    "question": "Do students have to validate their subjects every semester?",
+    "true_category": "Registration",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Grading",
+      "champion": "Grading"
+    },
+    "source_page": "7",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "129",
+    "question": "In which week of the semester should students validate their subjects?",
+    "true_category": "Registration",
+    "predictions": {
+      "logistic_regression": "Academic Calendar",
+      "linear_svc": "Academic Calendar",
+      "champion": "Academic Calendar"
+    },
+    "source_page": "7",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "147",
+    "question": "Who is eligible to be considered for academic honors based on study status?",
+    "true_category": "Registration",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "7",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "183",
+    "question": "Does the handbook require subject registration and validation in the first week?",
+    "true_category": "Registration",
+    "predictions": {
+      "logistic_regression": "Academic Calendar",
+      "linear_svc": "Add / Drop Subjects",
+      "champion": "Attendance"
+    },
+    "source_page": "7",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "206",
+    "question": "Until when can students withdraw from subjects?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Withdrawal",
+      "linear_svc": "Withdrawal",
+      "champion": "Withdrawal"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "source_difference"
+  },
+  {
+    "id": "208",
+    "question": "What happens to a subject when I withdraw from it?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Withdrawal",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "209",
+    "question": "Will a withdrawn subject appear on my academic transcript?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "210",
+    "question": "What grade or status is recorded for a withdrawn subject?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Grading",
+      "champion": "Grading"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "212",
+    "question": "Do I still have to pay the fees for a subject I withdraw from?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "213",
+    "question": "Are fees still due after withdrawing from a subject?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "218",
+    "question": "Does withdrawing from a subject result in a W status on the transcript?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Disciplinary",
+      "linear_svc": "Withdrawal",
+      "champion": "Grading"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "219",
+    "question": "Is a withdrawn subject included in the academic transcript?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Grading",
+      "champion": "Grading"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "220",
+    "question": "What should I expect on my transcript after withdrawing from a subject?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Add / Drop Subjects",
+      "linear_svc": "Attendance",
+      "champion": "Attendance"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "242",
+    "question": "What fees must I settle when withdrawing from a subject?",
+    "true_category": "Add / Drop Subjects",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Withdrawal",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "274",
+    "question": "What happens if the university cannot continue to provide a course after it has started?",
+    "true_category": "Fees & Payment",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Credit Transfer",
+      "champion": "Credit Transfer"
+    },
+    "source_page": "32;33",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "298",
+    "question": "What should a sponsored student submit to guarantee payment to City U?",
+    "true_category": "Fees & Payment",
+    "predictions": {
+      "logistic_regression": "Withdrawal",
+      "linear_svc": "Deferment",
+      "champion": "Attendance"
+    },
+    "source_page": "29",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "303",
+    "question": "What happens financially if a student does not register for subjects and does not apply for deferment?",
+    "true_category": "Fees & Payment",
+    "predictions": {
+      "logistic_regression": "Deferment",
+      "linear_svc": "Registration",
+      "champion": "Registration"
+    },
+    "source_page": "34",
+    "answerability_status": "source_wording"
+  },
+  {
+    "id": "307",
+    "question": "How are students' numerical marks converted at the end of the semester?",
+    "true_category": "Grading",
+    "predictions": {
+      "logistic_regression": "Academic Calendar",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "8",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "333",
+    "question": "What happens to a student's marks from tests and assignments when the final grade is calculated?",
+    "true_category": "Grading",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "8",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "342",
+    "question": "When can a student receive a W status for a subject?",
+    "true_category": "Grading",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Disciplinary",
+      "champion": "Disciplinary"
+    },
+    "source_page": "7;11;13",
+    "answerability_status": "source_difference"
+  },
+  {
+    "id": "350",
+    "question": "What happens if a student fails to maintain a CGPA of 2.00 in two consecutive semesters?",
+    "true_category": "Grading",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Deferment",
+      "champion": "Graduation"
+    },
+    "source_page": "11",
+    "answerability_status": "needs_context"
+  },
+  {
+    "id": "358",
+    "question": "What CGPA is required for the Dean's List award?",
+    "true_category": "Grading",
+    "predictions": {
+      "logistic_regression": "Graduation",
+      "linear_svc": "Graduation",
+      "champion": "Graduation"
+    },
+    "source_page": "14",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "359",
+    "question": "What is the minimum grade allowed in a current semester subject for the Dean's List?",
+    "true_category": "Grading",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Registration",
+      "champion": "Registration"
+    },
+    "source_page": "14",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "360",
+    "question": "What minimum subject load is required for the Dean's List?",
+    "true_category": "Grading",
+    "predictions": {
+      "logistic_regression": "Registration",
+      "linear_svc": "Registration",
+      "champion": "Registration"
+    },
+    "source_page": "14",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "428",
+    "question": "What grade is given when a student misses a final examination without an acceptable reason?",
+    "true_category": "Examination",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Grading",
+      "champion": "Grading"
+    },
+    "source_page": "8",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "430",
+    "question": "What does an I (Incomplete) status mean when a student misses a final examination?",
+    "true_category": "Examination",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Grading",
+      "champion": "Grading"
+    },
+    "source_page": "8",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "431",
+    "question": "Does a student with an I status need to take a supplementary examination?",
+    "true_category": "Examination",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Grading",
+      "champion": "Grading"
+    },
+    "source_page": "8",
+    "answerability_status": "needs_context"
+  },
+  {
+    "id": "433",
+    "question": "How are numerical scores converted at the end of the semester?",
+    "true_category": "Grading",
+    "predictions": {
+      "logistic_regression": "Academic Calendar",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "8",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "520",
+    "question": "What does the handbook specifically require from international students who want to defer?",
+    "true_category": "Deferment",
+    "predictions": {
+      "logistic_regression": "Deferment",
+      "linear_svc": "Deferment",
+      "champion": "Attendance"
+    },
+    "source_page": "6;16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "530",
+    "question": "Does the handbook allow an international student to defer for no reason?",
+    "true_category": "Deferment",
+    "predictions": {
+      "logistic_regression": "Deferment",
+      "linear_svc": "Deferment",
+      "champion": "Attendance"
+    },
+    "source_page": "6;16",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "791",
+    "question": "Do transferred courses count toward graduation requirements?",
+    "true_category": "Credit Transfer",
+    "predictions": {
+      "logistic_regression": "Credit Transfer",
+      "linear_svc": "Credit Transfer",
+      "champion": "Graduation"
+    },
+    "source_page": "14",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "879",
+    "question": "Is there a refund for a course that is eventually exempted?",
+    "true_category": "Credit Exemption",
+    "predictions": {
+      "logistic_regression": "Credit Transfer",
+      "linear_svc": "Credit Transfer",
+      "champion": "Credit Transfer"
+    },
+    "source_page": "35",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "880",
+    "question": "Can a student drop an exempted subject if they are currently taking it?",
+    "true_category": "Credit Exemption",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "35",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "881",
+    "question": "Can a student withdraw from an exempted subject if they are currently taking it?",
+    "true_category": "Credit Exemption",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Withdrawal",
+      "champion": "Examination"
+    },
+    "source_page": "35",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "882",
+    "question": "Does the student have discretion to drop or withdraw an exempted subject?",
+    "true_category": "Credit Exemption",
+    "predictions": {
+      "logistic_regression": "Add / Drop Subjects",
+      "linear_svc": "Add / Drop Subjects",
+      "champion": "Add / Drop Subjects"
+    },
+    "source_page": "35",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "898",
+    "question": "Should a student wait for the application result before enrolling in a claimed subject?",
+    "true_category": "Credit Exemption",
+    "predictions": {
+      "logistic_regression": "Deferment",
+      "linear_svc": "Deferment",
+      "champion": "Deferment"
+    },
+    "source_page": "35",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "899",
+    "question": "If a student has already enrolled in an exempted subject, is the course fee refunded?",
+    "true_category": "Credit Exemption",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "35",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "910",
+    "question": "Is returning the student ID card compulsory when submitting the withdrawal form?",
+    "true_category": "Withdrawal",
+    "predictions": {
+      "logistic_regression": "Withdrawal",
+      "linear_svc": "Withdrawal",
+      "champion": "Examination"
+    },
+    "source_page": "19",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "911",
+    "question": "Who should receive the student's ID card when the withdrawal form is submitted?",
+    "true_category": "Withdrawal",
+    "predictions": {
+      "logistic_regression": "Withdrawal",
+      "linear_svc": "Withdrawal",
+      "champion": "Examination"
+    },
+    "source_page": "19",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "912",
+    "question": "When must the student return the ID card?",
+    "true_category": "Withdrawal",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "19",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "919",
+    "question": "What does the handbook say about returning the ID card during withdrawal?",
+    "true_category": "Withdrawal",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "19",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "929",
+    "question": "How much is the re-activation charge for university re-admission?",
+    "true_category": "Withdrawal",
+    "predictions": {
+      "logistic_regression": "Fees & Payment",
+      "linear_svc": "Fees & Payment",
+      "champion": "Fees & Payment"
+    },
+    "source_page": "19;20",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "999",
+    "question": "What happens if a student does not admit the facts of the case?",
+    "true_category": "Disciplinary",
+    "predictions": {
+      "logistic_regression": "Examination",
+      "linear_svc": "Examination",
+      "champion": "Examination"
+    },
+    "source_page": "44",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1009",
+    "question": "How long does a student have to submit a written appeal to the Disciplinary Panel?",
+    "true_category": "Disciplinary",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Grading",
+      "champion": "Grading"
+    },
+    "source_page": "44;45",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1012",
+    "question": "How long does a student have to appeal a Disciplinary Committee decision?",
+    "true_category": "Disciplinary",
+    "predictions": {
+      "logistic_regression": "Grading",
+      "linear_svc": "Grading",
+      "champion": "Grading"
+    },
+    "source_page": "44;45",
+    "answerability_status": "supported_in_supplied_handbook"
+  },
+  {
+    "id": "1014",
+    "question": "What happens to fees when a student is expelled from the University?",
+    "true_category": "Fees & Payment",
+    "predictions": {
+      "logistic_regression": "Disciplinary",
+      "linear_svc": "Disciplinary",
+      "champion": "Disciplinary"
+    },
+    "source_page": "45",
+    "answerability_status": "supported_in_supplied_handbook"
+  }
+]

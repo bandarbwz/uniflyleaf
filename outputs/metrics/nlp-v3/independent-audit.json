@@ -1,0 +1,43 @@
+{
+  "method": "Rebuilt confusion matrices and all per-class/macro/weighted metrics from saved predictions, without fitted-model calls.",
+  "passed": true,
+  "rows": 214,
+  "candidate_count": 96,
+  "models": {
+    "logistic_regression": {
+      "correct": 163,
+      "accuracy": 0.7616822429906542,
+      "macro_f1": 0.7494808354353772
+    },
+    "linear_svc": {
+      "correct": 169,
+      "accuracy": 0.7897196261682243,
+      "macro_f1": 0.7815110308844324
+    },
+    "rbf_svc": {
+      "correct": 174,
+      "accuracy": 0.8130841121495327,
+      "macro_f1": 0.8114807219879683
+    },
+    "champion": {
+      "correct": 169,
+      "accuracy": 0.7897196261682243,
+      "macro_f1": 0.7815110308844324
+    },
+    "calibrated-companion": {
+      "correct": 169,
+      "accuracy": 0.7897196261682243,
+      "macro_f1": 0.7826900109629205
+    }
+  },
+  "selection_rule_verified": true,
+  "original_folds_verified": true,
+  "source_data_v1_v2_preservation_verified": true,
+  "fresh_test_claim": false,
+  "input_sha256": {
+    "outputs/metrics/nlp-v3/legacy-predictions.json": "29bd9e781aaf30f55767ddd73e08a2c181a0602530084aa5fa301831f637481b",
+    "outputs/metrics/nlp-v3/exploratory-metrics.json": "9d8e893056c110ebe46a41b664cc524d685ea9c22d7b469184d497b836e161de",
+    "artifacts/nlp-v3/selection.json": "e96443cc35201a15a07e02d20771550dd39404b80d69f8cd3c4312dcae2018be",
+    "artifacts/nlp-v3/metadata.json": "771f7b9c44c8bbb346117be17c73e5168041d738d59bee7df245c6fbd22f27a6"
+  }
+}

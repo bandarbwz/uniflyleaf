@@ -1,0 +1,172 @@
+{
+  "previously_observed": true,
+  "pairs": [
+    {
+      "category": "Academic Calendar",
+      "standard": "When does the semester break begin?",
+      "informal": "Semester break start when lah?",
+      "standard_prediction": "Academic Calendar",
+      "informal_prediction": "Academic Calendar"
+    },
+    {
+      "category": "Add / Drop Subjects",
+      "standard": "How do I drop a subject?",
+      "informal": "I wanna drop one subject lah, how?",
+      "standard_prediction": "Add / Drop Subjects",
+      "informal_prediction": "Add / Drop Subjects"
+    },
+    {
+      "category": "Admission / Entry Requirements",
+      "standard": "What are the entry requirements for the diploma?",
+      "informal": "Diploma entry requirements apa ya?",
+      "standard_prediction": "Admission / Entry Requirements",
+      "informal_prediction": "Admission / Entry Requirements"
+    },
+    {
+      "category": "Attendance",
+      "standard": "What attendance percentage do I need?",
+      "informal": "Attendance berapa percent need ah?",
+      "standard_prediction": "Attendance",
+      "informal_prediction": "Attendance"
+    },
+    {
+      "category": "Change Programme",
+      "standard": "Can I change my programme?",
+      "informal": "Can change programme or not lah?",
+      "standard_prediction": "Change Programme",
+      "informal_prediction": "Change Programme"
+    },
+    {
+      "category": "Credit Exemption",
+      "standard": "How can I apply for credit exemption?",
+      "informal": "Credit exemption can apply how ah?",
+      "standard_prediction": "Credit Exemption",
+      "informal_prediction": "Credit Exemption"
+    },
+    {
+      "category": "Credit Transfer",
+      "standard": "Can I transfer credits from another university?",
+      "informal": "Credits from other uni can transfer ah?",
+      "standard_prediction": "Credit Transfer",
+      "informal_prediction": "Credit Transfer"
+    },
+    {
+      "category": "Deferment",
+      "standard": "How do I defer my studies for a semester?",
+      "informal": "Need defer studies one sem lah, how?",
+      "standard_prediction": "Deferment",
+      "informal_prediction": "Deferment"
+    },
+    {
+      "category": "Disciplinary",
+      "standard": "What happens if I am found guilty of misconduct?",
+      "informal": "If guilty misconduct, kena what ah?",
+      "standard_prediction": "Disciplinary",
+      "informal_prediction": "Disciplinary"
+    },
+    {
+      "category": "Examination",
+      "standard": "What should I do if I miss my final examination?",
+      "informal": "Miss final exam already lah, now how?",
+      "standard_prediction": "Examination",
+      "informal_prediction": "Examination"
+    },
+    {
+      "category": "Fees & Payment",
+      "standard": "How can I pay my tuition fees?",
+      "informal": "Tuition fees bayar how ah?",
+      "standard_prediction": "Fees & Payment",
+      "informal_prediction": "Fees & Payment"
+    },
+    {
+      "category": "Grading",
+      "standard": "How is my CGPA calculated?",
+      "informal": "My CGPA kira how ya?",
+      "standard_prediction": "Grading",
+      "informal_prediction": "Graduation"
+    },
+    {
+      "category": "Graduation",
+      "standard": "What conditions must I meet to graduate?",
+      "informal": "Wanna graduate lah, need meet what conditions?",
+      "standard_prediction": "Graduation",
+      "informal_prediction": "Graduation"
+    },
+    {
+      "category": "Hostel",
+      "standard": "What are the rules for visitors in the hostel?",
+      "informal": "Hostel visitor rules macam mana ah?",
+      "standard_prediction": "Hostel",
+      "informal_prediction": "Hostel"
+    },
+    {
+      "category": "Registration",
+      "standard": "What is the maximum study load I can register?",
+      "informal": "Maximum study load can register berapa ah?",
+      "standard_prediction": "Registration",
+      "informal_prediction": "Registration"
+    },
+    {
+      "category": "Scholarship",
+      "standard": "What CGPA must I maintain for my scholarship?",
+      "informal": "Scholarship need maintain CGPA berapa ya?",
+      "standard_prediction": "Scholarship",
+      "informal_prediction": "Scholarship"
+    },
+    {
+      "category": "Visa / Student Pass",
+      "standard": "When should I renew my student pass?",
+      "informal": "Student pass renew bila ah?",
+      "standard_prediction": "Visa / Student Pass",
+      "informal_prediction": "Visa / Student Pass"
+    },
+    {
+      "category": "Withdrawal",
+      "standard": "How do I withdraw permanently from the university?",
+      "informal": "Wanna withdraw from uni permanently lah, how?",
+      "standard_prediction": "Withdrawal",
+      "informal_prediction": "Withdrawal"
+    }
+  ],
+  "out_of_scope": [
+    {
+      "question": "What is the weather tomorrow?",
+      "result": {
+        "status": "classification_only",
+        "model_version": "nlp-v3",
+        "category": "Add / Drop Subjects",
+        "classification_probability": null,
+        "processed_text": "what is the weather tomorrow?",
+        "answer": null,
+        "sources": [],
+        "warning": "No validated out-of-domain rejection or handbook answering. Legacy evaluation is exploratory. SVM margins are not probabilities."
+      }
+    },
+    {
+      "question": "Write a recipe for chocolate cake.",
+      "result": {
+        "status": "classification_only",
+        "model_version": "nlp-v3",
+        "category": "Examination",
+        "classification_probability": null,
+        "processed_text": "write a recipe for chocolate cake.",
+        "answer": null,
+        "sources": [],
+        "warning": "No validated out-of-domain rejection or handbook answering. Legacy evaluation is exploratory. SVM margins are not probabilities."
+      }
+    },
+    {
+      "question": "How can I fix a bicycle chain?",
+      "result": {
+        "status": "classification_only",
+        "model_version": "nlp-v3",
+        "category": "Disciplinary",
+        "classification_probability": null,
+        "processed_text": "how can i fix a bicycle chain?",
+        "answer": null,
+        "sources": [],
+        "warning": "No validated out-of-domain rejection or handbook answering. Legacy evaluation is exploratory. SVM margins are not probabilities."
+      }
+    }
+  ]
+}

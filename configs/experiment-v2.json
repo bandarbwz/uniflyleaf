@@ -1,0 +1,20 @@
+{
+  "run_id": "nlp-v2",
+  "seed": 42,
+  "models": ["logistic_regression", "linear_svc"],
+  "C": [0.1, 1.0, 10.0, 30.0, 100.0],
+  "class_weights": [null, "balanced"],
+  "representation_count": 9,
+  "maximum_candidates": 180,
+  "folds_source": "artifacts/nlp-v1/validation-folds.json",
+  "selection": "Highest mean grouped CV macro F1, then mean accuracy, lower fold SD, lower C, earlier fixed candidate index.",
+  "calibration": "Full-pipeline training-only sigmoid, same frozen group folds, ensemble=false. Preserve raw and calibrated artifacts separately; never select with the legacy holdout.",
+  "accuracy_target": 0.9,
+  "macro_f1_target": 0.9,
+  "target_operator": ">",
+  "test_policy": "Old 214-row holdout has been observed in v1. A single post-freeze comparison is exploratory, not fresh generalization evidence. New independent evaluation data is required to confirm >90%.",
+  "data_changes": "None. No augmentation, relabeling, group changes, auxiliary records, or test-derived label rules.",
+  "v1_policy": "Preserve v1 code, models, metrics, and configurations byte for byte.",
+  "resource_policy": "Local existing dependencies, serial candidate search, no paid service.",
+  "answer_generation": false
+}

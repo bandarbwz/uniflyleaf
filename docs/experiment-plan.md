@@ -1,5 +1,7 @@
 # NLP Experiment and Evaluation Plan
 
+**Current experiment update — 29 October 2026:** The approved MiniLM v3 experiment is complete (96 configurations). The >90% target was not reached. Training-selected LinearSVC scored 78.97% accuracy / 78.15% macro F1 on the previously observed 214-row holdout; RBF SVM scored 81.31% / 81.15% but was not selected by training validation. These are exploratory figures, not fresh independent evaluation. Data, groups, references and v1/v2 evidence remain unchanged. The separate local semantic environment and encoder are ready; handbook answering and application/deployment work remain unfinished. See [v3 results](nlp-results-v3.md) and [protocol](nlp-v3-protocol.md). Earlier status statements below are historical.
+
 Updated: 27 October 2026. Status: complete classification-data correction and record review finished in version 3; no model training has been run.
 
 ## Frozen holdout completed
