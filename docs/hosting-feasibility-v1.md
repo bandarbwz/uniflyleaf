@@ -14,8 +14,8 @@ hosting feasibility gate; it is not completion of the application backend.
 - [Protected API](https://university-student-assistant-ppu4ll9dj-devbandar.vercel.app/api/classify).
 - [Vercel project dashboard](https://vercel.com/devbandar/university-student-assistant).
 - Base Git commit: `96a7dc706d55f9b802e0178b30e3b04b56eb8857`. Backend files created
-  in this phase remain local changes; this deployment used a source upload, not a
-  Git-connected build. No automatic Git deployment was configured.
+  in this phase were subsequently pushed in `27b0649`; this deployment used a source
+  upload, not a Git-connected build. No automatic Git deployment was configured.
 
 The team billing record was checked through the authenticated API and reported
 `hobby`. No paid upgrade, purchased service or external model API was enabled.

@@ -29,6 +29,8 @@ def parse_question(body: bytes) -> str:
 class ClassificationHandler(BaseHTTPRequestHandler):
     """GET reports liveness; POST invokes the same saved classifier used offline."""
 
+    service_name = "Classifier"
+
     def send_json(self, status: int, body: dict) -> None:
         data = json.dumps(body, allow_nan=False).encode()
         self.send_response(status)
@@ -38,6 +40,10 @@ class ClassificationHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
+
+    def process_question(self, question: str) -> dict:
+        """Allow separate endpoints to share validation without sharing inference."""
+        return classify(question)
 
     def do_GET(self):
         """Liveness alone deliberately does not claim the model is ready."""
@@ -62,14 +68,14 @@ class ClassificationHandler(BaseHTTPRequestHandler):
             return
         try:
             question = parse_question(self.rfile.read(length))
-            result = classify(question)
+            result = self.process_question(question)
         except ValueError as error:
             self.send_json(400, {"error": str(error)})
             return
         except Exception as error:  # noqa: BLE001 -- HTTP boundary must redact internal failures.
             # Log only the exception type, never questions, credentials or stack locals.
-            LOGGER.error("Classification unavailable: %s", type(error).__name__)
-            self.send_json(503, {"error": "Classifier temporarily unavailable."})
+            LOGGER.error("%s unavailable: %s", self.service_name, type(error).__name__)
+            self.send_json(503, {"error": f"{self.service_name} temporarily unavailable."})
             return
         self.send_json(200, result)
 

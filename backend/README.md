@@ -12,3 +12,10 @@ protected Vercel Hobby staging deployment. See [hosting evidence](../docs/hostin
 All code comments and documentation are in English. The API does not yet answer
 from the handbook; `answer` remains null. Authentication, persistence, quotas,
 feedback and full chat behavior are still planned. Keep all frontend work last.
+
+## Local handbook answering
+
+The initial reviewed answer endpoint is implemented separately from classification.
+Run it on loopback with `PYTHONPATH=backend/src:ml/src .venv-semantic/bin/python -B -m university_api.serve_answers` from the repository root, then POST a single `question` field to `/api/answer`.
+See [implementation, source evidence and measured limitations](../docs/handbook-answering-v1.md).
+It has not been deployed; the Vercel packager still includes classification only.
