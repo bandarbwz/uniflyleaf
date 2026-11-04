@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 from pypdf import PdfReader
 from university_api.answer_transport import AnsweringHandler
-from university_api.answering import KNOWLEDGE_DIR, SOURCE_SHA256, HandbookAnswerer
+from university_api.answering_v2 import KNOWLEDGE_DIR, SOURCE_SHA256, HandbookAnswerer
 
 ROOT = Path(__file__).resolve().parents[2]
 

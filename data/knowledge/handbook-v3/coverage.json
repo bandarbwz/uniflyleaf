@@ -1,0 +1,780 @@
+{
+  "families": {
+    "F001": "F001",
+    "F002": "F002",
+    "F003": "F002",
+    "F004": "F002",
+    "F005": "F002",
+    "F006": "F002",
+    "F007": "F002",
+    "F008": "F008",
+    "F009": "F009",
+    "F010": "F010",
+    "F011": "F011",
+    "F012": "F012",
+    "F013": "F013",
+    "F014": "F014",
+    "F015": "F015",
+    "F016": "F016",
+    "F017": "F017",
+    "F018": "F018",
+    "F019": "F019",
+    "F020": "F020",
+    "F021": "F021",
+    "F022": "F022",
+    "F023": "F023",
+    "F024": "F023",
+    "F025": "F025",
+    "F026": "F026",
+    "F027": "F027",
+    "F028": "F028",
+    "F029": "F029",
+    "F030": "F030",
+    "F031": "F031",
+    "F032": "F032",
+    "F033": "F033",
+    "F041": "F033",
+    "F137": "F033",
+    "F138": "F033",
+    "F034": "F034",
+    "F035": "F035",
+    "F036": "F036",
+    "F037": "F037",
+    "F038": "F038",
+    "F039": "F039",
+    "F040": "F040",
+    "F042": "F042",
+    "F043": "F043",
+    "F044": "F044",
+    "F045": "F045",
+    "F046": "F046",
+    "F047": "F047",
+    "F048": "F048",
+    "F049": "F049",
+    "F050": "F050",
+    "F051": "F051",
+    "F052": "F052",
+    "F053": "F053",
+    "F054": "F054",
+    "F055": "F055",
+    "F056": "F056",
+    "F060": "F056",
+    "F061": "F056",
+    "F062": "F056",
+    "F057": "F057",
+    "F058": "F057",
+    "F059": "F057",
+    "F063": "F063",
+    "F064": "F064",
+    "F067": "F064",
+    "F065": "F065",
+    "F066": "F066",
+    "F068": "F068",
+    "F069": "F068",
+    "F070": "F070",
+    "F071": "F071",
+    "F072": "F072",
+    "F073": "F073",
+    "F074": "F074",
+    "F075": "F075",
+    "F076": "F076",
+    "F077": "F077",
+    "F078": "F078",
+    "F079": "F079",
+    "F080": "F080",
+    "F081": "F081",
+    "F082": "F082",
+    "F083": "F082",
+    "F084": "F084",
+    "F085": "F085",
+    "F086": "F086",
+    "F087": "F087",
+    "F092": "F087",
+    "F088": "F088",
+    "F089": "F089",
+    "F090": "F089",
+    "F091": "F089",
+    "F093": "F093",
+    "F094": "F093",
+    "F095": "F093",
+    "F096": "F096",
+    "F097": "F097",
+    "F098": "F097",
+    "F099": "F097",
+    "F100": "F100",
+    "F101": "F101",
+    "F102": "F101",
+    "F103": "F103",
+    "F104": "F104",
+    "F105": "F105",
+    "F106": "F106",
+    "F107": "F107",
+    "F108": "F108",
+    "F109": "F108",
+    "F110": "F110",
+    "F111": "F111",
+    "F112": "F112",
+    "F113": "F113",
+    "F114": "F114",
+    "F115": "F115",
+    "F116": "F115",
+    "F117": "F117",
+    "F118": "F118",
+    "F119": "F119",
+    "F120": "F120",
+    "F121": "F121",
+    "F124": "F121",
+    "F122": "F122",
+    "F123": "F122",
+    "F125": "F125",
+    "F126": "F126",
+    "F128": "F126",
+    "F127": "F127",
+    "F129": "F129",
+    "F130": "F130",
+    "F131": "F131",
+    "F132": "F132",
+    "F133": "F132",
+    "F141": "F132",
+    "F134": "F134",
+    "F135": "F135",
+    "F136": "F136",
+    "F139": "F139",
+    "F140": "F140",
+    "F142": "F142",
+    "F143": "F143",
+    "F144": "F144",
+    "F145": "F144",
+    "F146": "F146",
+    "F147": "F147",
+    "F148": "F147",
+    "F149": "F149",
+    "F150": "F150",
+    "F151": "F150",
+    "F152": "F152",
+    "F153": "F153",
+    "F154": "F154",
+    "F155": "F155",
+    "F156": "F156",
+    "F157": "F157",
+    "F158": "F157",
+    "F159": "F159",
+    "F160": "F160",
+    "F161": "F161",
+    "F162": "F161",
+    "F163": "F163",
+    "F164": "F164",
+    "F165": "F165",
+    "F166": "F166",
+    "F167": "F167"
+  },
+  "pages": [
+    {
+      "pdf_page": 1,
+      "card_ids": [],
+      "disposition": "cover_contents_or_section_divider"
+    },
+    {
+      "pdf_page": 2,
+      "card_ids": [],
+      "disposition": "cover_contents_or_section_divider"
+    },
+    {
+      "pdf_page": 3,
+      "card_ids": [],
+      "disposition": "cover_contents_or_section_divider"
+    },
+    {
+      "pdf_page": 4,
+      "card_ids": [],
+      "disposition": "cover_contents_or_section_divider"
+    },
+    {
+      "pdf_page": 5,
+      "card_ids": [
+        "F001",
+        "F002",
+        "F008",
+        "F009",
+        "F010"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 6,
+      "card_ids": [
+        "F010",
+        "F011",
+        "F012",
+        "F013",
+        "F014",
+        "F020",
+        "F030",
+        "F082",
+        "F084",
+        "F085",
+        "F086"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 7,
+      "card_ids": [
+        "F015",
+        "F016",
+        "F017",
+        "F018",
+        "F019",
+        "F020",
+        "F021",
+        "F023",
+        "F132"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 8,
+      "card_ids": [
+        "F047",
+        "F049",
+        "F068",
+        "F070",
+        "F071",
+        "F072"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 9,
+      "card_ids": [
+        "F046",
+        "F047"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 10,
+      "card_ids": [
+        "F046",
+        "F048"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 11,
+      "card_ids": [
+        "F023",
+        "F050",
+        "F051",
+        "F052",
+        "postgraduate-structures"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 12,
+      "card_ids": [
+        "F050",
+        "postgraduate-structures",
+        "research-conversion"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 13,
+      "card_ids": [
+        "F023",
+        "F051",
+        "F052",
+        "F055",
+        "audit-grade",
+        "special-assessment"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 14,
+      "card_ids": [
+        "F028",
+        "F053",
+        "F054",
+        "F111",
+        "F136",
+        "special-assessment"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 15,
+      "card_ids": [
+        "F112",
+        "F113",
+        "F114",
+        "F115",
+        "F117",
+        "F118",
+        "F119",
+        "F120",
+        "F121"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 16,
+      "card_ids": [
+        "F020",
+        "F030",
+        "F056",
+        "F057",
+        "F082",
+        "F084",
+        "F085",
+        "F086",
+        "F087",
+        "F088",
+        "F089",
+        "F125",
+        "F126",
+        "english-requirement"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 17,
+      "card_ids": [
+        "F057",
+        "F063",
+        "F064",
+        "F065",
+        "F066",
+        "english-requirement"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 18,
+      "card_ids": [
+        "F057",
+        "F063",
+        "F064",
+        "F106",
+        "F107"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 19,
+      "card_ids": [
+        "F107",
+        "F108",
+        "F110",
+        "F132",
+        "F134",
+        "F135",
+        "F136"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 20,
+      "card_ids": [
+        "F074",
+        "F075",
+        "F076",
+        "F077",
+        "F134",
+        "F135"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 21,
+      "card_ids": [
+        "F073",
+        "F076",
+        "F078",
+        "F079",
+        "F080",
+        "F081",
+        "F156"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 22,
+      "card_ids": [
+        "F146",
+        "F156"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 23,
+      "card_ids": [
+        "F146",
+        "campus-dress",
+        "student-ethics"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 24,
+      "card_ids": [
+        "campus-dress",
+        "student-ethics"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 25,
+      "card_ids": [
+        "disciplinary-procedure"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 26,
+      "card_ids": [
+        "F153",
+        "intellectual-property",
+        "disciplinary-procedure"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 27,
+      "card_ids": [],
+      "disposition": "cover_contents_or_section_divider"
+    },
+    {
+      "pdf_page": 28,
+      "card_ids": [
+        "F025",
+        "F026",
+        "F028",
+        "F029",
+        "F030",
+        "F031",
+        "F032",
+        "F033",
+        "tuition-exact",
+        "third-party-fee"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 29,
+      "card_ids": [
+        "F026",
+        "F027",
+        "F033",
+        "F040",
+        "F042",
+        "F043",
+        "tuition-exact"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 30,
+      "card_ids": [
+        "F033",
+        "F139",
+        "F140"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 31,
+      "card_ids": [
+        "F033",
+        "refund-overpayment"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 32,
+      "card_ids": [
+        "F033",
+        "F034",
+        "F035",
+        "F140",
+        "refund-overpayment"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 33,
+      "card_ids": [
+        "F035",
+        "F036",
+        "F037",
+        "F038",
+        "F039"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 34,
+      "card_ids": [
+        "F018",
+        "F021",
+        "F022",
+        "F023",
+        "F031",
+        "F039",
+        "F044",
+        "F045",
+        "F082",
+        "programme-change-fees"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 35,
+      "card_ids": [
+        "F028",
+        "F055",
+        "F125",
+        "F126",
+        "F127",
+        "F129",
+        "F130",
+        "F131",
+        "special-assessment"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 36,
+      "card_ids": [
+        "F111",
+        "F121",
+        "F122",
+        "certificate-debt",
+        "convocation-fee"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 37,
+      "card_ids": [
+        "late-fees",
+        "financial-statement",
+        "transcript",
+        "certificate-debt",
+        "cheque-penalty",
+        "library"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 38,
+      "card_ids": [
+        "payment-method",
+        "bank-details",
+        "offer-validity",
+        "passport-release",
+        "matric-card"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 39,
+      "card_ids": [
+        "payment-method",
+        "bank-details"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 40,
+      "card_ids": [
+        "F032",
+        "F093",
+        "F096",
+        "F097",
+        "late-fees"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 41,
+      "card_ids": [
+        "F093",
+        "F097",
+        "F100",
+        "F101",
+        "F103",
+        "F104",
+        "F105"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 42,
+      "card_ids": [],
+      "disposition": "cover_contents_or_section_divider"
+    },
+    {
+      "pdf_page": 43,
+      "card_ids": [
+        "F143",
+        "F144",
+        "F146",
+        "F147",
+        "F153",
+        "offence-table"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 44,
+      "card_ids": [
+        "F147",
+        "F149",
+        "F150",
+        "F152",
+        "F153"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 45,
+      "card_ids": [
+        "F153",
+        "F154",
+        "F155",
+        "F156"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 46,
+      "card_ids": [
+        "F146",
+        "F156",
+        "offence-table"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 47,
+      "card_ids": [
+        "F146",
+        "offence-table"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 48,
+      "card_ids": [
+        "F146",
+        "offence-table"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 49,
+      "card_ids": [
+        "F146",
+        "offence-table"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 50,
+      "card_ids": [
+        "F146",
+        "offence-table"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 51,
+      "card_ids": [
+        "F157"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 52,
+      "card_ids": [
+        "F157",
+        "F159",
+        "F160",
+        "F161",
+        "F163",
+        "F164"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 53,
+      "card_ids": [
+        "F164",
+        "F165",
+        "F166",
+        "F167",
+        "hostel-pets",
+        "hostel-smoking"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 54,
+      "card_ids": [
+        "F163",
+        "F167",
+        "hostel-dress"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 55,
+      "card_ids": [
+        "hostel-visitors",
+        "hostel-complaint",
+        "hostel-activities",
+        "hostel-bus",
+        "hostel-dress"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 56,
+      "card_ids": [
+        "F163",
+        "hostel-complaint",
+        "hostel-utilities",
+        "emergency-directory"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 57,
+      "card_ids": [
+        "F142",
+        "hostel-inspection",
+        "emergency-directory"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 58,
+      "card_ids": [
+        "emergency-directory",
+        "handbook-amendments"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    },
+    {
+      "pdf_page": 59,
+      "card_ids": [
+        "handbook-amendments",
+        "student-declaration"
+      ],
+      "disposition": "reviewed_answer_or_explicit_limitation"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ args = parser.parse_args()
 if args.output.exists():
     raise SystemExit("Refusing to overwrite evaluation evidence.")
 sys.path.insert(0, str(args.root / "backend/src"))
-from university_api.answering import HandbookAnswerer
+from university_api.answering_v1 import HandbookAnswerer
 
 answerer = HandbookAnswerer(args.root / "data/knowledge/handbook-v1")
 case_path = args.root / "backend/tests/fixtures/handbook-v1-evaluation.json"
@@ -24,7 +24,7 @@ fingerprints = {
     str(path.relative_to(args.root)): hashlib.sha256(path.read_bytes()).hexdigest()
     for path in [
         case_path,
-        args.root / "backend/src/university_api/answering.py",
+        args.root / "backend/src/university_api/answering_v1.py",
         args.root / "data/knowledge/handbook-v1/handbook-v1.json",
     ]
 }

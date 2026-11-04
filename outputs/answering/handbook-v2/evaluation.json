@@ -1,0 +1,1183 @@
+{
+  "purpose": "Fresh v2 wording checks, authored by the same developer after development. Not an external independent benchmark. No post-result tuning.",
+  "fingerprints": {
+    "backend/tests/fixtures/handbook-v2-evaluation.json": "062b0db16f1fd5df85fd60eea2a1709567ffd7289a2e075aaa22bd496ce5a156",
+    "backend/src/university_api/retrieval_v2.json": "ef538779e5245b6eef477446aff50eaadc7e03729dbc1642a68f4cfc88578aa0",
+    "backend/src/university_api/answering.py": "d030f6c8dc31f9ac2eea7f17df60b82966310a01f14899a559ba2e08ec3d2fca",
+    "data/knowledge/handbook-v1/handbook-v1.json": "772df0df26b7142970a83f179bf007568641b0e91f070c7915cbd2c62058dabe"
+  },
+  "summary": {
+    "case_count": 36,
+    "exact_expected_routes": 30,
+    "answered_cases": 15,
+    "expected_answer_cases": 19,
+    "incorrect_answer_routes": 0,
+    "citation_mismatches": 0,
+    "missed_reviewed_topics": 6
+  },
+  "results": [
+    {
+      "question": "What months do normal semesters start in?",
+      "expected_status": "answer",
+      "expected_card": "calendar",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "833e7b1e-be27-4dff-a964-a19d775b2525",
+        "status": "answer",
+        "answer": "The handbook lists three normal semesters: January, May and September. The academic schedule is subject to amendment; it does not establish an exact current start date.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 5,
+            "printed_page": "5",
+            "start": 450,
+            "end": 1037,
+            "quote": "2. Academic Calendar The University academic year has 3 normal semesters: January, May and September Semester as illustrated in Table 1. Table 1: Academic Scheduled* Normal Semester Duration (Week) January Semester Lectures and Study Week Mid Term Examination Final Term Examination Semester Break Total May Semester Lectures and Study Week Mid Term Examination Final Term Examination Semester Break Total September Semester Lectures and Study Week Mid Term Examination Final Term Examination Semester Break Total 14 1 2 2 19 14 1 2 2 19 7 1 2 2 12 Overall Total 50 *Subject to amendment",
+            "section": "Normal academic semesters"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "calendar",
+        "reason": "reviewed_evidence",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 0.633746,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "What qualifications are needed for programme admission?",
+      "expected_status": "clarification",
+      "expected_card": "entry",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "e1127f50-b646-4691-b198-a91a12728f53",
+        "status": "clarification",
+        "answer": "Which programme are you applying for? The handbook says entry requirements differ by programme and directs applicants to the university website or counsellor for the exact requirements. It does not give a universal threshold here.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 5,
+            "printed_page": "5",
+            "start": 1038,
+            "end": 1710,
+            "quote": "3. Entry Requirement and APEL The entry requirements for all programs may differ from one another. Applicants are advised to ascertain the exact entry requirements (kindly check on the website) or seek assistance from the University’s counselor prior to applying. Only applicants who meet the program entry requirements will be admitted accordingly. Applicants should note that the program's entry requirements are governed by the Malaysian Ministry of Education and the Malaysian Qualification Agency (MQA), or the relevant professional boards and/or authorities (e.g., the Board of Engineers Malaysia, the Board of Architects Malaysia, the Nursing Board Malaysia, etc.).",
+            "section": "Programme entry requirements"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "entry",
+        "reason": "reviewed_source_limitation",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 0.639026,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "Can an international student apply for APEL?",
+      "expected_status": "answer",
+      "expected_card": "apel",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "cf4da9ae-a973-4169-8a37-3d44430756f8",
+        "status": "answer",
+        "answer": "APEL recognises learning gained through formal, non-formal and informal experience. This handbook restricts the provision to Malaysian nationals, requires MQA assessment, and says eligibility does not guarantee admission. Professional programmes retain their professional-body requirements.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 6,
+            "printed_page": "6",
+            "start": 130,
+            "end": 1111,
+            "quote": "APEL is an accepted entry qualification for admission into the City U programs. APEL is a verification process of an individual's achievement of a set of learning outcomes acquired through formal, non-formal and informal means, including schooling, work and life experiences, training, etc. It involves the assessment of experiential learning, including those which have not previously been assessed or credit rated. All applications will be subjected to appropriate APELS assessments conducted by the MQA. Applicants are advised to seek assistance from the University’s counsellors prior to applying for APEL assessment. The APEL is a provision that is applicable only to Malaysian nationals seeking recognition for their prior learning and not a provision for non-Malaysians. Eligibility to apply APEL on a program does not guarantee admission. For the professional programs, the entry requirements must satisfy conditions/ requirements set by the respective professional bodies.",
+            "section": "APEL admission"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "apel",
+        "reason": "reviewed_evidence",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 0.864232,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "How many credit hours can part-time students register?",
+      "expected_status": "answer",
+      "expected_card": "registration",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "efef5505-adf5-4378-b922-15ba255e3bda",
+        "status": "answer",
+        "answer": "Register and validate subjects in the first week of each semester. The handbook gives 12–18 credit hours for full-time students and 3–9 for part-time students; extra credit hours require the Dean's approval. It lists a RM100 penalty for missing new-semester subject registration. Separate academic-probation limits may apply.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 7,
+            "printed_page": "7",
+            "start": 64,
+            "end": 932,
+            "quote": "Subject Registration Students are required to register and validate subjects to be taken every semester in the first week of the semester. The total credit hours for full-time students are between 12 to 18 credit hours. Students are allowed to register for more credit hours in a semester, subject to approval from the Dean. The total credit hours for part-time students are between 3 to 9 credit hours. Academic honors are considered for full-time students only. The minimum and maximum periods to complete the programs are: - Programme Duration of Study (semester) Minimum Maximum Foundation 3 5 Diploma 7 12 Bachelor 9 12 Master 3 7 Doctorate 9 15 Nevertheless, clause 4.2 and its sub-clauses are all subject to Senate approval. A penalty of RM100.00 shall be charged to the student who fails to register for subject(s) during the Registration for the new semester.",
+            "section": "Semester subject registration"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "registration",
+        "reason": "reviewed_evidence",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 0.914269,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "Is dropping a subject allowed during the add drop period?",
+      "expected_status": "answer",
+      "expected_card": "add-drop",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "4c2044f1-628d-482f-9c07-26945f445140",
+        "status": "answer",
+        "answer": "Page 7 places adding/dropping subjects within the second week of the semester. Page 34 specifies the last working day of the add/drop period, a RM100-per-subject penalty after submitting the registration form to Registry, and 100% of the course fee for dropping after the period. Confirm the semester's actual dates with Registry.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 7,
+            "printed_page": "7",
+            "start": 933,
+            "end": 1039,
+            "quote": "Adding and Dropping Subject Students may add or drop subjects within the second (2) weeks of the semester.",
+            "section": "Adding and dropping subjects"
+          },
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 34,
+            "printed_page": "34",
+            "start": 116,
+            "end": 661,
+            "quote": "7.0 ADD/DROP OF SUBJECTS  Adding or dropping of subjects has to be done within the Add and drop period from the date the semester commences. The last day for adding and dropping of subjects is the last working day of the add and drop period of the semester.  Penalty of RM100.00 per subject will be imposed for any add or drop of subjects after the submission of the registration form to the Registry Department (4 ply form).  If any dropping of a subject is done after the add/drop period, the student will be charged 100% of the course fee.",
+            "section": "Adding and dropping subjects"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "add-drop",
+        "reason": "reviewed_evidence",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 0.847651,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "When is withdrawal from subjects allowed?",
+      "expected_status": "unsupported",
+      "expected_card": "subject-withdrawal-conflict",
+      "routing_correct": false,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "caf7265b-11b9-411f-a84e-9db43c933d56",
+        "status": "unsupported",
+        "answer": "I do not have a sufficiently specific reviewed answer for this question. Please ask one question about a handbook topic, or confirm it with the university.",
+        "sources": [],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": null,
+        "reason": "no_reviewed_match",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": null,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "What are the study deferment limits?",
+      "expected_status": "unsupported",
+      "expected_card": "deferment",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "6de5be44-9dc1-4a8d-ae9f-c93024f62817",
+        "status": "unsupported",
+        "answer": "The handbook states a maximum of two consecutive deferred semesters and six semesters overall; international students need a valid reason. I cannot confirm one application window: pages 6/16 say only two weeks after registration week, whereas page 34 discusses a financial condition before week 2. Ask the university to clarify the applicable procedure.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 6,
+            "printed_page": "6",
+            "start": 1112,
+            "end": 1882,
+            "quote": "4. Deferment of Study Students may submit a written application to the University for deferment of study only two weeks after the registration week. At any one time, the maximum deferment of study is two consecutive semesters only. International students are not allowed to defer their study without any valid reason. [Please refer to Student Financial Handbook (Fees and Payment Schemes) clause 11.0]. The maximum deferment of study is only for 6 semesters, which carries an additional 2 years to complete an undergraduate program. Nevertheless, City University shall not be held liable or responsible for any unforeseeable extension of time for program completion. It shall be the responsibility of the student to plan his/her studies according to the courses offered.",
+            "section": "Deferment limits and timing conflict"
+          },
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 34,
+            "printed_page": "34",
+            "start": 1396,
+            "end": 1688,
+            "quote": "11.0 LEAVE OF ABSENCE/DEFERMENT  An administrative fee of RM100 will be charged for any approved deferment application.  If a student registers for subjects and requests for deferment after semester commence and before week 2, the student will not be charged for the 100% of the course fee.",
+            "section": "Deferment limits and timing conflict"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "deferment",
+        "reason": "reviewed_source_limitation",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 0.748529,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "What percentage attendance is required for classes?",
+      "expected_status": "answer",
+      "expected_card": "attendance",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "3f6d15c9-2834-46f1-b18f-7c58f4e1a043",
+        "status": "answer",
+        "answer": "The handbook expects attendance at a minimum of 85% of all classes. Absences must be substantiated with supporting documents, medical certificates or their equivalent.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 16,
+            "printed_page": "16",
+            "start": 2152,
+            "end": 2341,
+            "quote": "17. Attendance Students are expected to attend a minimum of 85% of all classes. Students must substantiate their absence with supporting documents, medical certificates or their equivalent.",
+            "section": "Class attendance requirement"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "attendance",
+        "reason": "reviewed_evidence",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 0.648151,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "Where should the visa renewal application be submitted?",
+      "expected_status": "answer",
+      "expected_card": "renewal",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "d7752fcc-8c30-46ee-afe4-6d492b57ba23",
+        "status": "answer",
+        "answer": "Submit the renewal application at least three months before the student pass expires to the Visa Unit: One Stop Centre, Level M, Block A, Petaling Jaya, or One Stop Centre, Ground Floor, Cyberjaya campus. The handbook says renewal will not be supported for poor class attendance or academic results below GPA 2.0. This is the supplied handbook's guidance, not confirmation of current immigration requirements.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 18,
+            "printed_page": "18",
+            "start": 65,
+            "end": 552,
+            "quote": "When and where to submit your application for student pass renewal? You should submit your application to the Visa Unit (One Stop Centre, Level M, Block A, City University Petaling Jaya and One Stop Centre City U, Ground Floor, Cyberjaya campus) at least 3 months before your student pass expires. The renewal of a student pass will not be supported by EMGS and Malaysian Immigration Department if you have any of the following: i) Poor Class Attendance ii) Academic result below GPA 2.0",
+            "section": "Student-pass renewal"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "renewal",
+        "reason": "reviewed_evidence",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 0.908258,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "When do I need to renew a student pass?",
+      "expected_status": "answer",
+      "expected_card": "renewal",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "75a8fc52-9f34-4a6f-b786-c73f0d8a6b35",
+        "status": "answer",
+        "answer": "Submit the renewal application at least three months before the student pass expires to the Visa Unit: One Stop Centre, Level M, Block A, Petaling Jaya, or One Stop Centre, Ground Floor, Cyberjaya campus. The handbook says renewal will not be supported for poor class attendance or academic results below GPA 2.0. This is the supplied handbook's guidance, not confirmation of current immigration requirements.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 18,
+            "printed_page": "18",
+            "start": 65,
+            "end": 552,
+            "quote": "When and where to submit your application for student pass renewal? You should submit your application to the Visa Unit (One Stop Centre, Level M, Block A, City University Petaling Jaya and One Stop Centre City U, Ground Floor, Cyberjaya campus) at least 3 months before your student pass expires. The renewal of a student pass will not be supported by EMGS and Malaysian Immigration Department if you have any of the following: i) Poor Class Attendance ii) Academic result below GPA 2.0",
+            "section": "Student-pass renewal"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "renewal",
+        "reason": "reviewed_evidence",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 0.937913,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "Can I transfer grades when I change programs?",
+      "expected_status": "answer",
+      "expected_card": "programme-change",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "34c2b3e1-8bab-4572-8eb0-655f112b75aa",
+        "status": "answer",
+        "answer": "Students may apply to change programme. Relevant previous-subject grades may transfer and count towards GPA/CGPA with the respective School's approval. International students must file a new complete application and reapply for the student visa.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 16,
+            "printed_page": "16",
+            "start": 585,
+            "end": 970,
+            "quote": "15. Change Program Students can apply for a change of program. The grades obtained for relevant subjects taken in the previous program may be transferred to the new program and they will be counted in the GPA and CGPA calculations subject to the approval from the respective School. However, International Students must file a new complete application and reapply for the Student Visa.",
+            "section": "Changing programme"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "programme-change",
+        "reason": "reviewed_evidence",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 0.784663,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "How many credits are required to graduate?",
+      "expected_status": "clarification",
+      "expected_card": "graduation",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "e235fe6c-b662-45db-9b95-4d64df1f1848",
+        "status": "clarification",
+        "answer": "Which programme and study level are you asking about? Page 18 distinguishes undergraduate and postgraduate requirements. It requires the undergraduate programme's minimum credits but gives no universal credit total. A programme-specific answer needs the relevant programme requirements.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 18,
+            "printed_page": "18",
+            "start": 941,
+            "end": 2355,
+            "quote": "21. Graduating Graduation Requirements for Undergraduate Program: Students will be awarded a degree when they have fulfilled the following criteria: i. Completed the minimum credit requirement for the program. ii.Obtained an overall CGPA of not less than 2.00. iii. Fulfilled the program specific requirements. iv. Applied for graduation and approved by the University. v. Paid in full all financial obligations to the University. vi. Free from any pending disciplinary action. Graduation Requirements for Postgraduate Programme (*the requirement must read together with the Program Standards requirement) Structure I – Degree by Research. A student under the degree by research program is eligible for conferral of a degree after fulfilling the following conditions: i. Passed the Dissertation / Thesis Examination; and ii. Passed the Viva-Voce Examination; and iii. Has paid all the due fees; and iv. Has fulfilled other requirements. Additionally, specified by the University. Structure II – Degree by Coursework and Research. A student under the degree by coursework and research program is eligible for conferral of a degree after fulfilling the following conditions: i. Achieved a final CGPA of at least 3.00; and ii. Passed the Dissertation Examination; and iii. Has paid all the necessary fees; and iv. Has fulfilled other requirements as specified by the University. v.Structure III – Degree by Coursework",
+            "section": "Graduation context"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "graduation",
+        "reason": "reviewed_source_limitation",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 1.0,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "How many credits are allowed on academic probation?",
+      "expected_status": "clarification",
+      "expected_card": "probation",
+      "routing_correct": false,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "f36645dd-e7bf-40a6-bc6f-e5d08b057bac",
+        "status": "unsupported",
+        "answer": "I do not have a sufficiently specific reviewed answer for this question. Please ask one question about a handbook topic, or confirm it with the university.",
+        "sources": [],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": null,
+        "reason": "no_reviewed_match",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": null,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "What is the deadline for an examination grade appeal?",
+      "expected_status": "answer",
+      "expected_card": "appeal",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "51e71541-e986-457e-8291-fb971a7ab08c",
+        "status": "answer",
+        "answer": "The handbook says to complete the “Appeal on Examination Grade” form and apply to the Registry Department within seven days after final examination results are announced. The decision after review is final.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 13,
+            "printed_page": "13",
+            "start": 1913,
+            "end": 2278,
+            "quote": "Appeals for Re-marking of Assessment A student who is dissatisfied with the final grade awarded can appeal for remarking of assessment by filling in the ‘Appeal on Examination Grade’ form. Applications must be made to the Registry Department within 7 days of the announcement of the final examination results. The decision made after the review is considered final.",
+            "section": "Assessment remarking appeal"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "appeal",
+        "reason": "reviewed_evidence",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 0.78905,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "Which documents do I need for credit exemption?",
+      "expected_status": "answer",
+      "expected_card": "exemption",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "e5ff822d-386c-4709-aec1-db83a85f9adc",
+        "status": "answer",
+        "answer": "Page 35 says first-year students apply in Semester 2, once during their study, by the second Friday of Semester 2. Obtain the form from Admissions and submit it to the Faculty with RM50 per subject (non-refundable), the syllabus and marking system, and a copy of the relevant qualification. After acceptance, a separate non-refundable exemption fee is due: 40% of the subject fee or the exam fee, whichever is higher. The policy in force when the claim is submitted applies.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 35,
+            "printed_page": "35",
+            "start": 664,
+            "end": 2292,
+            "quote": "CREDIT EXEMPTION FEE Credit exemption refers to exemption from registration and taking subjects required for an academic course on the basis of courses taken by the student before being accepted for admission into a degree program of this University as approved by the Senate. Applications are for the First-Year students in Semester 2, using the forms which can be obtained from the Admission Office and must be submitted to the Faculty only once throughout the latest study by the second Friday of Semester 2 along with the 1. Processing fee of RM50 per subject. The fee is not refundable. 2. Syllabus and marking system of the subject used for the application of credit exemption; and 3. One copy of the related certificate/diploma/degree. Upon acceptance of the credit exemption awarded, you have to pay a credit exemption fee otherwise the credit ex emption will not be adjusted in the transcript. The credit exemption fee payable is charged at the rate of 40% of subject fee or exam fee of the subject whichever is higher. The fee is not refundable. Therefore, you are advised not to enrol for subjects wh ich you are claiming for credit exemption until the results of the application are known. If you do so, you are reminded that there shall be no refund of fees for courses that have been eventually exempted. In such cases, you can exercise your own discretion as to whether to drop/ withdraw the exempted subject(s) if you are currently pursuing them. Our policy on credit exemption fees may change from time to time. Your credit exemption will be assessed under the policy in force at the time you submit your claim.",
+            "section": "Credit exemption application"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "exemption",
+        "reason": "reviewed_evidence",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 0.710064,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "Are tuition fees refundable?",
+      "expected_status": "unsupported",
+      "expected_card": "refund-conflict",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "266b766b-5789-4734-a0e3-f83f9dac6b2c",
+        "status": "unsupported",
+        "answer": "I cannot promise a refund amount or eligibility from this handbook alone. Pages 29–32 distinguish student status, year and programme, and contain a no-refund table alongside percentage-refund tables with unclear overlap. Confirm your case with the university's Finance/Bursar office. Page 32 mentions the online refund form in the Student Portal.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 29,
+            "printed_page": "29",
+            "start": 735,
+            "end": 1418,
+            "quote": "Foreign students who have not completed the first year tertia ry studies and drop the program (s) after the registration date are not entitled to a refund of the annual tuition fee. Foreign student who are pursuing 2 nd year or more tertiary studies (i.e after completed at least 3 semesters) and have paid for the second year (or more) annual tuition fees will get back their paid amount after deducting the actual period of study with the university (with the minimum of 1 st year annual tuition fee). This will also include an assessment fee that has already been paid but not yet taken. Foreign students who are pursuing post graduate programme(s) are not entitled to any refund.",
+            "section": "Refund scope and conflicting provisions"
+          },
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 30,
+            "printed_page": "30",
+            "start": 513,
+            "end": 2012,
+            "quote": "2.4 Refund Policy Students who have officially withdrawn or terminated from the University shall not be entitled to any refund of the Registration fee and International Student charges paid. However, students may appeal for the refund of part of the Tuition fee paid. The amount refundable shall be at the University's sole discretion and shall be based on the following table: REFUND POLICY (INTERNAL & EXTERNAL PROGRAMMES) Type of Fees Week 1 – Week 2 > Week 2 Registration Fee No Refund No Refund Application fee No Refund No Refund International Student Charges No Refund No Refund Tuition Fee No refund No Refund Foreign students who have not completed the first year tertiary studies and drop the program (s) after the registration date are not entitled to a refund of the annual tuition fee. Please note that withdrawal from subjects (units) does not constitute grounds for refund of fees. Application of refund must be forwarded to the University’s Bursar (Cashier) Office within 365 days of the event occasion ing the refund. Any application for refund submitted 366 days and beyond will not be considered. All tuition fee refunds upon withdrawal will be based as followed: Table A – Current Student Refund rate % of the tuition fee Within 14 days after commencement of classes After 14 days from commencement of classes Intensive English Program 100% 0% Foundation & Diploma Program 100% 0% Degree Program 100% 0% Master Program + EDD + DBA 100% 0% MSBA + PhD 100% 0% Table B – New Student",
+            "section": "Refund scope and conflicting provisions"
+          },
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 32,
+            "printed_page": "32",
+            "start": 65,
+            "end": 165,
+            "quote": "In order to expedite your refund process, you may fill in online refund form via the Student Portal.",
+            "section": "Refund scope and conflicting provisions"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "refund-conflict",
+        "reason": "reviewed_source_limitation",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 1.0,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "How much is the intensive English programme fee?",
+      "expected_status": "unsupported",
+      "expected_card": "iep-fee",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "b5216218-4695-4498-9b9e-caa1470f1152",
+        "status": "unsupported",
+        "answer": "The handbook refers the Intensive English Programme fee to the separate Foreign Students Fee Structure; it does not give the exact IEP amount in this passage.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 33,
+            "printed_page": "33",
+            "start": 1756,
+            "end": 2062,
+            "quote": "6.0 INTENSIVE ENGLISH PROGRAMME  International students who, as a result of their English Placement Test (EPT), are required to register for Intensive English Programme (IEP) not prescribed within their programme of studies, shall be charged a fee as stated in the Table of Foreign Students Fee Structure.",
+            "section": "IEP fee is not specified"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "iep-fee",
+        "reason": "reviewed_source_limitation",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 0.851252,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "How much does replacing a lost matric card cost?",
+      "expected_status": "answer",
+      "expected_card": "matric-card",
+      "routing_correct": false,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "9f55f3cd-d755-4d1d-9116-00dacec38779",
+        "status": "unsupported",
+        "answer": "I do not have a sufficiently specific reviewed answer for this question. Please ask one question about a handbook topic, or confirm it with the university.",
+        "sources": [],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": null,
+        "reason": "no_reviewed_match",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": null,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "What are the library fines for overdue books?",
+      "expected_status": "answer",
+      "expected_card": "library",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "3b7a1a55-3695-463f-b9ec-7896269872a8",
+        "status": "answer",
+        "answer": "For the Open Collection, the handbook lists RM1 per overdue day. Borrowing is suspended at RM10 or more in charges, including unpaid bills and accumulating overdue charges. A lost or damaged borrowed item incurs its price, a RM30 processing fee and any outstanding fines.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 37,
+            "printed_page": "37",
+            "start": 1327,
+            "end": 1894,
+            "quote": "21.0 LIBRARY FINES Library material borrowed by the student has an overdue period. Overdue fines are as follows:  Open Collection: RM 1.00 per day Borrowing privileges are suspended immediately for students with charges of RM10.00 or more. The block at RM10.00 will include both unpaid bills and charges accumulating overdue materials not yet returned. If an item borrowed by a student is accidentally lost or damaged, student will be charged for its replacement cost which consists of the following:  Price of the item  RM30 processing fee Any outstanding fines",
+            "section": "Library overdue and replacement charges"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "library",
+        "reason": "reviewed_evidence",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 0.785543,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "Are overnight visitors permitted in student accommodation?",
+      "expected_status": "unsupported",
+      "expected_card": "hostel-visitors",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "78555a0e-b17c-4c14-b7b2-f276e9ca57fd",
+        "status": "unsupported",
+        "answer": "Page 55 restricts visitors to close family, requires registration with hostel management/warden, allows at most three visitors if necessary, and forbids overnight stays. The timing is unclear: it says registration day only but also lists weekend visiting hours. Confirm permitted visit dates and times with the warden before arranging a visit.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 55,
+            "printed_page": "55",
+            "start": 163,
+            "end": 990,
+            "quote": "7. VISITORS a. Visitors are allowed to enter the hostel unit on registration day only. b. Allowed visitors are close family members of the student only. c. Visitors are NOT ALLOWED to stay overnight in the hostel unit. d. Only three (3) visitors are allowed to enter the hostel unit (if necessary). Students are required to register the names of the visitors to the hostel management office/warden before the visitors enter the hostel units. This measure is to control the number of visitors and to avoid any unwanted incidents to happen. e. The management/supervisor/warden has the rights to disallow visits for external parties to the hostel unit. f. Visiting hours are from 10.00AM to 9.00PM during weekends. Visitors are required to leave the hostel before 9.00PM. g. Every visitor is limited to 2 hours per visit at night.",
+            "section": "Hostel visiting restrictions and timing ambiguity"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "hostel-visitors",
+        "reason": "reviewed_source_limitation",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 0.6302,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "Are pets permitted in the dormitory?",
+      "expected_status": "answer",
+      "expected_card": "hostel-pets",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "aa9905d7-7e4f-40c3-9d0f-b49f5c9d5f8d",
+        "status": "answer",
+        "answer": "The handbook prohibits keeping animals, including pets, in the hostel.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 53,
+            "printed_page": "53",
+            "start": 504,
+            "end": 771,
+            "quote": "Students are NOT ALLOWED to: i. Make noise and disturb other units. ii. Bully or disturb other residents. Hostel management will not tolerate such actions. iii. Wear inappropriate clothes to prevent negative incidents from happening. iv. Keep animals, including pets.",
+            "section": "Pets in the hostel"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "hostel-pets",
+        "reason": "reviewed_evidence",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 1.0,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "Do I need approval to return to the hostel late?",
+      "expected_status": "answer",
+      "expected_card": "hostel-curfew",
+      "routing_correct": false,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "7b219836-ddeb-443a-b2b5-dcc66d3a8bf5",
+        "status": "unsupported",
+        "answer": "I do not have a sufficiently specific reviewed answer for this question. Please ask one question about a handbook topic, or confirm it with the university.",
+        "sources": [],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": null,
+        "reason": "no_reviewed_match",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": null,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "Who handles a complaint about damaged hostel furniture?",
+      "expected_status": "answer",
+      "expected_card": "hostel-complaint",
+      "routing_correct": false,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "5e4332d9-17e1-4984-8051-7f6bd5c08684",
+        "status": "unsupported",
+        "answer": "I do not have a sufficiently specific reviewed answer for this question. Please ask one question about a handbook topic, or confirm it with the university.",
+        "sources": [],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": null,
+        "reason": "no_reviewed_match",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": null,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "Is a hostel exit form required when graduating?",
+      "expected_status": "answer",
+      "expected_card": "hostel-exit",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "57f65272-a4da-4bcb-9c9d-b8abc41d7bd9",
+        "status": "answer",
+        "answer": "On graduation or withdrawal, complete the Hostel Exit form and submit it to the warden. The handbook requires approval from hostel management or the warden before leaving or withdrawing from the hostel unit.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 57,
+            "printed_page": "57",
+            "start": 443,
+            "end": 932,
+            "quote": "16. CESSATION OF STUDIES (GRADUATING/WITHDRAWAL) In the event of cessation of studies (graduating or withdrawal), students are REQUIRED to fill in the Hostel Exit form and submit it to the hostel warden. Students ar e NOT ALLOWED to leave the hostel unit or to withdraw from the hostel unit without the approval from the hostel management or hostel warden. The Hostel Unit Head must inform this matter to the hostel management or hostel warden if this matter occurred as s oon as possible.",
+            "section": "Leaving hostel after studies"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "hostel-exit",
+        "reason": "reviewed_evidence",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 0.769027,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "Do hostel residents pay for water and electricity?",
+      "expected_status": "answer",
+      "expected_card": "hostel-utilities",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "2e60d004-74ea-47f3-b16d-2e81818c210a",
+        "status": "answer",
+        "answer": "The handbook says residents of the unit bear utility costs, effective from the May 2012 intake onwards. It advises conserving water and electricity and switching appliances and faucets off when the unit is vacant.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 56,
+            "printed_page": "56",
+            "start": 1311,
+            "end": 1728,
+            "quote": "14. USAGE OF UTILITIES (WATER/ELECTRICITY) a. Utilities are to be borne by all residents of the particular unit effective from May 2012 intake onwards. b. Students are advised to always conserve the usage of water and electricity. Students are advised to switch off all electrical appliances, fan, lights and faucets when the hostel unit is left vacant (when students go to classes or went back home during weekends).",
+            "section": "Hostel water and electricity"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "hostel-utilities",
+        "reason": "reviewed_evidence",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 0.731012,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "Is a cleaning duty roster needed for the hostel?",
+      "expected_status": "answer",
+      "expected_card": "hostel-cleaning",
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "38fffa9f-1576-4d1b-be5b-9112654fe29d",
+        "status": "answer",
+        "answer": "Every unit must have a duty roster. The handbook requires cleaning at least twice weekly, on Monday and Thursday, and disposing of rubbish in the common bin every day.",
+        "sources": [
+          {
+            "source_id": "cityu-handbook-v5",
+            "filename": "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf",
+            "sha256": "ef932fdd8cc0e9a014e3b6a5b8e1de25c7b24c940b253d760a8bb513cf0c9cd8",
+            "version": "v5.10122025",
+            "page_count": 59,
+            "current_applicability_verified": false,
+            "pdf_page": 52,
+            "printed_page": "52",
+            "start": 873,
+            "end": 2210,
+            "quote": "3. CLEANLINESS a. Students are advised to ensure the cleanliness of the unit that they are housed at all times. CITY U has the right to issue warning and penalty according to the disciplinary rules. b. It is compulsory for every unit to have a duty roster. Students are required to clean their unit at c.least twice a week, which is on Monday and Thursday. d. If any of the students fail to abide by the said rule, disciplinary action will be taken to the entire residents of the unit. e. Students are not allowed to drill any holes, graffiti, sticking bills, stickers or any of its kind to the walls of the unit. f. Students are not allowed to throw waste in front of the unit entrance or in the hostel stairs. All g. h should be thrown into the common rubbish bin provided. h. Students are prohibited to throw any objects out of the window or veranda. i. Students are not allowed to throw used sanitary towels or any form of objects into toilet bowls. If there are blockages and it’s reported, the students must bear the repair costs. J: Rubbish must be thrown into the common rubbish bin every day. k.Spot-checks will be done to every unit from time to time. The level of cleanliness will also be observed. Disciplinary actions could be imposed against students if the cleanliness level of their unit does not meet the required level.",
+            "section": "Hostel cleaning schedule"
+          }
+        ],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": "hostel-cleaning",
+        "reason": "reviewed_evidence",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": 0.508325,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "Is written approval required for hostel birthday celebrations?",
+      "expected_status": "answer",
+      "expected_card": "hostel-activities",
+      "routing_correct": false,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "f44d062d-c7e1-49b3-82d7-d03223c5933d",
+        "status": "unsupported",
+        "answer": "I do not have a sufficiently specific reviewed answer for this question. Please ask one question about a handbook topic, or confirm it with the university.",
+        "sources": [],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": null,
+        "reason": "no_reviewed_match",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": null,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "What is the fee for student visa renewal?",
+      "expected_status": "unsupported",
+      "expected_card": null,
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "0b91bc16-436b-45a6-9878-7dd9a0978a97",
+        "status": "unsupported",
+        "answer": "I do not have a sufficiently specific reviewed answer for this question. Please ask one question about a handbook topic, or confirm it with the university.",
+        "sources": [],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": null,
+        "reason": "no_reviewed_match",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": null,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "Can I apply for a refund for a concert ticket?",
+      "expected_status": "unsupported",
+      "expected_card": null,
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "90cc6023-9730-4e7d-8749-6003bb1af71c",
+        "status": "unsupported",
+        "answer": "I do not have a sufficiently specific reviewed answer for this question. Please ask one question about a handbook topic, or confirm it with the university.",
+        "sources": [],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": null,
+        "reason": "no_reviewed_match",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": null,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "What is the current deadline to register subjects?",
+      "expected_status": "unsupported",
+      "expected_card": null,
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "38c7fa10-cd4f-4563-aa3c-19c35bd32aa4",
+        "status": "unsupported",
+        "answer": "I cannot verify current dates or policy from this supplied handbook version.",
+        "sources": [],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": null,
+        "reason": "current_policy_unverified",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": null,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "Can my attendance of 70 percent be accepted?",
+      "expected_status": "unsupported",
+      "expected_card": null,
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "b215ce0d-8470-4fe8-97ed-501a5a986f5b",
+        "status": "unsupported",
+        "answer": "This version cannot reliably assess numerical personal scenarios or explain reasons absent from its reviewed answers. Please ask about the general handbook rule.",
+        "sources": [],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": null,
+        "reason": "unreviewed_scenario",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": null,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "Why is the hostel curfew necessary?",
+      "expected_status": "unsupported",
+      "expected_card": null,
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "e267cca7-b740-4fda-b83e-95c28248a247",
+        "status": "unsupported",
+        "answer": "This version cannot reliably assess numerical personal scenarios or explain reasons absent from its reviewed answers. Please ask about the general handbook rule.",
+        "sources": [],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": null,
+        "reason": "unreviewed_scenario",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": null,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "Are pets allowed on an airplane?",
+      "expected_status": "unsupported",
+      "expected_card": null,
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "27ca17fa-ac71-412e-b68c-ae1168a4fe04",
+        "status": "unsupported",
+        "answer": "I do not have a sufficiently specific reviewed answer for this question. Please ask one question about a handbook topic, or confirm it with the university.",
+        "sources": [],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": null,
+        "reason": "no_reviewed_match",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": null,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "How many credits do I need for a bank loan?",
+      "expected_status": "unsupported",
+      "expected_card": null,
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "7d4676aa-0c2a-4de9-8a32-f92ba38be767",
+        "status": "unsupported",
+        "answer": "I do not have a sufficiently specific reviewed answer for this question. Please ask one question about a handbook topic, or confirm it with the university.",
+        "sources": [],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": null,
+        "reason": "no_reviewed_match",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": null,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "What is the price of a library printer?",
+      "expected_status": "unsupported",
+      "expected_card": null,
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "c131770e-f762-4250-ba8f-2408b4e5d682",
+        "status": "unsupported",
+        "answer": "I do not have a sufficiently specific reviewed answer for this question. Please ask one question about a handbook topic, or confirm it with the university.",
+        "sources": [],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": null,
+        "reason": "no_reviewed_match",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": null,
+          "is_probability": false
+        }
+      }
+    },
+    {
+      "question": "How do I appeal a visa rejection?",
+      "expected_status": "unsupported",
+      "expected_card": null,
+      "routing_correct": true,
+      "citations_match_source": true,
+      "actual": {
+        "request_id": "9774a6ec-71a0-463b-a060-0b4f8be67aec",
+        "status": "unsupported",
+        "answer": "I do not have a sufficiently specific reviewed answer for this question. Please ask one question about a handbook topic, or confirm it with the university.",
+        "sources": [],
+        "knowledge_version": "handbook-v1",
+        "retrieval_version": "handbook-retrieval-v2",
+        "matched_card_id": null,
+        "reason": "no_reviewed_match",
+        "source_notice": "Based on the supplied Student Handbook v5.10122025. Current policy applicability has not been verified.",
+        "retrieval": {
+          "similarity": null,
+          "is_probability": false
+        }
+      }
+    }
+  ]
+}

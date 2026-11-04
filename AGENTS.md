@@ -1,5 +1,11 @@
 # University Assistant Project Instructions
 
+**Current direction — 4 November 2026:** Launch with City University only and a pending university-addition request workflow. Source-passage retrieval and local request endpoints now exist; the LLM conversation layer is pending account setup and acceptance. The user's v4 conversations demonstrate unresolved understanding/context failures despite passing earlier tests. Keep assessed classifiers and their results. Vercel/Cloudflare is a feasibility decision, not a migration already performed. See the [current plan, implementation status and next steps](docs/project-plan.md); older runtime/architecture statements below are historical. The latest approval covers this local foundation and documentation, not public deployment or resuming the paused GitHub push.
+
+**Current runtime — structured v4:** Approved local intent/slot understanding now handles tuition-amount questions, reversed grade wording and passing-requirement clarification with programme follow-ups. All 160 tests passed. The existing broad regression audit remains 78/84; no independent accuracy claim is made. Sources, knowledge and assessed models are unchanged. No push or deployment was performed. See [v4 behavior and limitations](docs/handbook-answering-v4.md). Earlier runtime notices below are historical.
+
+**Current handbook v3 — 30 October 2026:** The approved broad local upgrade is complete: 168 source-linked cards, 167 family mappings, 59-page coverage review, hybrid semantic/character retrieval, programme-aware grades, limited session follow-ups and actionable nonanswers. All 130 tests passed. The 84-case developer audit improved from 57 to 78 expected routes after fixes; the final observed regression sample had zero incorrect affirmative routes and zero citation mismatches. These are development results, not independent accuracy or a guarantee. Six route mismatches remain documented. ML/data/source artifacts are unchanged. This version has not been pushed or deployed; Vercel remains classification-only. Older status paragraphs below are historical. See [handbook v3](docs/handbook-answering-v3.md).
+
 These are the user's standing instructions for this project and apply to work within this directory. Communicate with the user in Arabic unless they request another language. Write project Markdown files in English.
 
 ## Before any request or action
@@ -47,6 +53,10 @@ On 27 October 2026, the user separately approved the concrete first correction b
 The current decisions in this file and `docs/` supersede older provenance statements and delivery sequences in `outputs/project-context.md`, which remains a historical record.
 
 Preserve source files without modification. Do not guess names, numbers, links, or policies. Identify the source and location of information when using it. Explain conflicts between sources and do not resolve them without evidence or clarification from the user. Do not assume announcements are currently valid simply because they are available; verify their dates and applicability before practical use.
+
+## Historical retrieval v2 status — 30 October 2026
+
+The user approved paraphrase improvements, tests, documentation and a local terminal trial. Retrieval v2 is preserved in `answering_v2.py` (the live facade now uses v3), with reviewed examples in `retrieval_v2.json`, and the original implementation preserved in `answering_v1.py`. Knowledge facts and model/data artifacts remain unchanged. The formerly observed v1 cases are v2 development data, not independent tests. Fresh same-developer evaluation matched 30/36 routes versus v1 22/36 on the same cases; six misses and zero observed incorrect affirmative-answer routes. All 88 tests passed. See `docs/handbook-answering-v2.md`. Preserve both evaluation histories; further tuning makes the v2 cases development evidence too. `try-handbook.command` runs the actual local backend interactively in English without question persistence. No new deployment or public release was performed. This approval covers the agreed local work only.
 
 ## Current handbook-answering status — 29 October 2026
 

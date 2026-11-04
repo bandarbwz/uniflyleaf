@@ -22,3 +22,6 @@ node_modules/
 
 # Separate optional semantic-model experiment environment.
 .venv-semantic/
+
+# Private local submissions; never publish uploaded handbooks or request metadata.
+.local/

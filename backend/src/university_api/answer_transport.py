@@ -19,7 +19,7 @@ class AnsweringHandler(ClassificationHandler):
             200,
             {
                 "status": "alive",
-                "knowledge_version": "handbook-v1",
+                "knowledge_version": "handbook-v3",
                 "knowledge_ready_verified": False,
             },
         )

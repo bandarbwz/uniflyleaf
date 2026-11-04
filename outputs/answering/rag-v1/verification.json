@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-04",
+  "scope": "local foundation; not conversational accuracy",
+  "tests_passed": 174,
+  "tests_failed": 1,
+  "failed_test": "test_exam_payment_retrieves_actual_rule",
+  "failure": "Original exam-payment question misses page 37 all-fees-due evidence in top five candidates",
+  "indexed_passages": 341,
+  "llm_connected": false,
+  "release_ready": false,
+  "ruff": "passed",
+  "git_diff_check": "passed"
+}
