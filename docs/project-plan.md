@@ -1,5 +1,7 @@
 # University Student Assistant — current plan
 
+**Current runtime — budget RAG v3, 4 November 2026:** Local greetings, local retrieval and one provider call per handbook turn replace the three-call path. Compact prompts, rolling local budget and Retry-After cooldown are implemented. All 209 offline tests pass; live quota and answer acceptance remain pending. See [current behavior and limitations](rag-budget-v3.md). Earlier runtime descriptions below are historical.
+
 Updated 4 November 2026. This document supersedes older delivery and platform assumptions. Project documentation is English; user communication is Arabic.
 
 ## Product decisions
@@ -87,3 +89,33 @@ The complete local test run finished with **174 passed and 1 failed**. Ruff chec
 The failing regression is `test_exam_payment_retrieves_actual_rule`: “how much i need to pay to join the final exam ?” does not retrieve the page 37 all-fees-due passage in the first five candidates. Adding word-level retrieval and normalizing common exam/payment terms did not resolve it. Keep this test failing until the evidence is genuinely retrieved; do not remove it or substitute an easier question. A canonical query alone is not sufficient acceptance evidence. The next retrieval work must evaluate broader fresh wording and table-aware context as well as this observed case.
 
 All 341 indexed quotes match their saved source-page offsets. Local pending-request persistence and the HTTP request/catalogue flow passed their tests. This does not establish production upload security or end-to-end answer correctness. The new foundation is partial: there is no connected LLM, no accepted conversation pipeline, and no public release. The user has no Groq account ready. Set up the account and store its key locally outside Git before live provider evaluation; never paste a key into chat.
+
+## Groq conversation implementation update
+
+The user has now verified live Groq connectivity. The separate experimental conversation launcher and bounded RAG orchestration are implemented; see [implementation, commands and acceptance limits](rag-conversation.md). Earlier account-not-ready statements are historical. No live conversation acceptance result is claimed.
+
+## Exam-payment regression correction — 4 November 2026
+
+The first live conversation failed: it described results release rather than exam eligibility and emitted an uncited policy claim inside an unsupported message. Preserve this as a failed live attempt, not a passed acceptance test.
+
+The local fix adds generic content-term coverage to hybrid ranking, preserves the first three original-query candidates during fusion, directs generation to answer supported eligibility rules even when no separate flat price is available, and replaces free-text unsupported output with a neutral message so that it cannot bypass citation checks. No fee amount or page-specific answer was hardcoded.
+
+All **198 tests passed**, including the formerly failing original retrieval regression. Five developer payment/exam phrasings retrieve the page 37 all-fees-due rule within the top five; see `outputs/answering/rag-v1/payment-regression.json`. These are observed development cases, not independent accuracy. This supersedes earlier statements that the standalone retrieval regression remains unresolved. The generated response after this fix still needs a live rerun. Other domains and table interpretation remain unvalidated.
+
+Exit and restart `try-rag.command` to load the changed modules; `/new` alone does not reload code.
+
+## Full-page RAG revision
+
+The latest local path indexes/navigates all 59 pages, reads whole selected pages, resolves source quotations in code and applies a separate semantic review call. See [full-page revision and its limitations](rag-conversation.md). User-reported visa quotation errors and the unsupported page-28 exam claim are recorded failures; live acceptance of this revision remains pending.
+
+## User trial and next steps — 5 November 2026
+
+The user supplied a real budget-v3 terminal transcript. A local greeting succeeded. Visa renewal and CGPA calculation produced cited answers. Add/drop produced a cited answer whose policy details still require source review. These are observed responses, not independently verified accuracy results. Local pacing rejected immediate follow-ups with 33-second and 2-second wait messages; these were local guard decisions, not fresh Groq 429 responses.
+
+Open failures: “how can i know my cgpa” triggered schema validation failure, whereas a more explicit calculation question produced an answer. “how can i see my GPA” produced an unhelpful clarification. Earlier live exam-payment claims remain acceptance regressions; the latest transcript does not establish their repair.
+
+Next backend work: handle model response-shape variation safely without accepting unsupported content; distinguish calculating a GPA from locating its display; review actual claims, qualifications and citations across all handbook domains; freeze and evaluate broader multi-turn acceptance conversations; refine conservative pacing using available provider usage/header evidence. Do not equate 209 passing engineering tests with conversational accuracy.
+
+After answer acceptance, complete authentication, persistent conversations, ownership, account/project quotas, feedback and the reviewed university-request workflow. Frontend remains last, followed by complete hosting acceptance and assessment report/presentation evidence. Preserve classical assessed models and frozen data.
+
+The user authorized uploading the current work to the existing private GitHub repository on 5 November. This is source backup, not public chat release or deployment approval. Credential files, environments, model caches and private submissions remain excluded.

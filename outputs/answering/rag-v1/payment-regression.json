@@ -1,0 +1,60 @@
+{
+  "scope": "observed developer regression; not independent accuracy or live generation",
+  "cases": [
+    {
+      "question": "how much i need to pay to join the final exam ?",
+      "pages": [
+        59,
+        37,
+        40,
+        28,
+        41
+      ],
+      "page37_rule_found": true
+    },
+    {
+      "question": "Do I have to pay my fees before final exams?",
+      "pages": [
+        40,
+        37,
+        59,
+        28,
+        36
+      ],
+      "page37_rule_found": true
+    },
+    {
+      "question": "Can I sit the final exam with unpaid tuition?",
+      "pages": [
+        8,
+        40,
+        37,
+        59,
+        28
+      ],
+      "page37_rule_found": true
+    },
+    {
+      "question": "Do outstanding fees stop me from taking finals?",
+      "pages": [
+        40,
+        28,
+        37,
+        28,
+        40
+      ],
+      "page37_rule_found": true
+    },
+    {
+      "question": "How much must I pay before sitting the final examination?",
+      "pages": [
+        37,
+        59,
+        40,
+        8,
+        28
+      ],
+      "page37_rule_found": true
+    }
+  ]
+}

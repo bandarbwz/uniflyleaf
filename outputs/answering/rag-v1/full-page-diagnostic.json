@@ -1,0 +1,93 @@
+{
+  "scope": "local original-query diagnostic; no live generation or accuracy score",
+  "rows": [
+    {
+      "question": "when i need to renew my visa ?",
+      "pages": [
+        17,
+        38,
+        18,
+        40
+      ],
+      "source_chars": 8406
+    },
+    {
+      "question": "visa renew ?",
+      "pages": [
+        38,
+        18,
+        17,
+        3,
+        37
+      ],
+      "source_chars": 8883
+    },
+    {
+      "question": "how much i need to pay to join the final exam ?",
+      "pages": [
+        59,
+        37,
+        40,
+        8,
+        58
+      ],
+      "source_chars": 8166
+    },
+    {
+      "question": "how much gpa for A- ?",
+      "pages": [
+        41,
+        10,
+        11,
+        13,
+        42
+      ],
+      "source_chars": 8750
+    },
+    {
+      "question": "What is the minimum attendance?",
+      "pages": [
+        41,
+        3,
+        15,
+        7,
+        42,
+        4
+      ],
+      "source_chars": 8501
+    },
+    {
+      "question": "What happens if I return a library book late?",
+      "pages": [
+        53,
+        37,
+        22,
+        3
+      ],
+      "source_chars": 8545
+    },
+    {
+      "question": "What are the hostel rules?",
+      "pages": [
+        57,
+        51,
+        53,
+        59,
+        56,
+        58,
+        50
+      ],
+      "source_chars": 8640
+    },
+    {
+      "question": "How do I appeal a disciplinary decision?",
+      "pages": [
+        45,
+        26,
+        44,
+        27
+      ],
+      "source_chars": 7296
+    }
+  ]
+}

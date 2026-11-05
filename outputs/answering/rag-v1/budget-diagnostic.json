@@ -1,0 +1,38 @@
+{
+  "scope": "real local retrieval, fake provider; not answer evaluation",
+  "rows": [
+    {
+      "question": "hey",
+      "provider_calls": 0,
+      "prompt_bytes": 0,
+      "evidence_ids": []
+    },
+    {
+      "question": "when i need to renew my visa?",
+      "provider_calls": 1,
+      "prompt_bytes": 4654,
+      "evidence_ids": [
+        "cityu-p17-716",
+        "cityu-p38-710",
+        "cityu-p18-0",
+        "cityu-p17-362",
+        "cityu-p16-739",
+        "cityu-p17-1062",
+        "cityu-p32-353"
+      ]
+    },
+    {
+      "question": "how much i need to pay to join the final exam ?",
+      "provider_calls": 1,
+      "prompt_bytes": 4474,
+      "evidence_ids": [
+        "cityu-p59-726",
+        "cityu-p37-419",
+        "cityu-p40-775",
+        "cityu-p28-1464",
+        "cityu-p41-1156",
+        "cityu-p18-1931"
+      ]
+    }
+  ]
+}

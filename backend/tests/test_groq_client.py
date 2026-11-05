@@ -1,0 +1,75 @@
+"""Offline transport checks; no real keys or provider calls."""
+
+import io
+import json
+from unittest.mock import Mock
+from urllib.error import HTTPError
+
+import pytest
+from university_api.groq_client import GroqClient, GroqError, NoRedirect
+
+
+@pytest.fixture
+def client(monkeypatch):
+    monkeypatch.setenv("GROQ_API_KEY", "gsk_testfixture")
+    obj = GroqClient()
+    obj.opener = Mock()
+    return obj
+
+
+def test_missing_key(monkeypatch):
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    with pytest.raises(GroqError, match="Missing"):
+        GroqClient()
+
+
+def test_success(client):
+    payload = {"choices": [{"finish_reason": "stop", "message": {"content": "OK"}}]}
+    client.opener.open.return_value = io.BytesIO(json.dumps(payload).encode())
+    assert client.complete([{"role": "user", "content": "Hello"}]) == "OK"
+    assert client.opener.open.call_args.kwargs["timeout"] == 30
+
+
+@pytest.mark.parametrize("code", [401, 403, 429, 500, 302])
+def test_redacted_errors_without_retry(client, code):
+    client.opener.open.side_effect = HTTPError("hidden", code, "SECRET", {}, None)
+    with pytest.raises(GroqError) as caught:
+        client.complete([{"role": "user", "content": "Hello"}])
+    assert "SECRET" not in str(caught.value)
+    assert "gsk_" not in str(caught.value)
+    assert client.opener.open.call_count == 1
+
+
+def test_incomplete_output_rejected(client):
+    payload = {"choices": [{"finish_reason": "length", "message": {"content": "half"}}]}
+    client.opener.open.return_value = io.BytesIO(json.dumps(payload).encode())
+    with pytest.raises(GroqError, match="incomplete"):
+        client.complete([{"role": "user", "content": "Hello"}])
+
+
+def test_input_budget_before_network(client):
+    with pytest.raises(GroqError, match="input limit"):
+        client.complete([{"role": "user", "content": "x" * 24001}])
+    client.opener.open.assert_not_called()
+
+
+def test_no_credential_redirect():
+    assert NoRedirect().redirect_request(None, None, 302, "", {}, "https://other.test") is None
+
+
+def test_permission_reason_is_safe(client):
+    payload = {"error": {"code": "model_permission_blocked_org", "message": "SECRET"}}
+    client.opener.open.side_effect = HTTPError(
+        "hidden", 403, "SECRET", {}, io.BytesIO(json.dumps(payload).encode())
+    )
+    with pytest.raises(GroqError, match="organization settings") as caught:
+        client.complete([{"role": "user", "content": "Hello"}])
+    assert "SECRET" not in str(caught.value)
+
+
+def test_explicit_application_identity(client):
+    payload = {"choices": [{"finish_reason": "stop", "message": {"content": "OK"}}]}
+    client.opener.open.return_value = io.BytesIO(json.dumps(payload).encode())
+    client.complete([{"role": "user", "content": "Hello"}])
+    request = client.opener.open.call_args.args[0]
+    assert request.get_header("User-agent") == "UniversityStudentAssistant/0.1"

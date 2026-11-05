@@ -1,0 +1,125 @@
+"""Small Groq transport: environment-only credentials, bounded calls, no retries."""
+
+import json
+import os
+import re
+from urllib.error import HTTPError, URLError
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+from university_api.request_budget import RequestBudget, retry_seconds
+
+ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
+DEFAULT_MODEL = "openai/gpt-oss-120b"
+
+
+class GroqError(RuntimeError):
+    """Safe user-facing failure; never include provider bodies or credentials."""
+
+
+class NoRedirect(HTTPRedirectHandler):
+    """Prevent forwarding the authorization header to a redirected destination."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+class GroqClient:
+    """Read the exported key from this process, not files or shell history."""
+
+    def __init__(self):
+        self.key = os.environ.get("GROQ_API_KEY", "").strip()
+        if not re.fullmatch(r"gsk_[A-Za-z0-9]+", self.key):
+            raise GroqError("Missing or malformed GROQ_API_KEY in this terminal.")
+        self.model = os.environ.get("GROQ_MODEL", DEFAULT_MODEL)
+        self.opener = build_opener(NoRedirect())
+        self.budget = RequestBudget()
+
+    def complete(self, messages, max_tokens=512):
+        """Make one bounded request; fail visibly instead of switching providers."""
+        if not isinstance(messages, list) or not 1 <= len(messages) <= 12:
+            raise GroqError("Provide 1 to 12 messages.")
+        for message in messages:
+            if (
+                not isinstance(message, dict)
+                or set(message) != {"role", "content"}
+                or message["role"] not in {"system", "user", "assistant"}
+                or not isinstance(message["content"], str)
+                or not message["content"].strip()
+            ):
+                raise GroqError("Invalid message format.")
+        if sum(len(m["content"]) for m in messages) > 24000:
+            raise GroqError("Conversation exceeds the local input limit.")
+        if type(max_tokens) is not int or not 1 <= max_tokens <= 2048:
+            raise GroqError("Output limit must be between 1 and 2048 tokens.")
+        body = json.dumps({"model": self.model, "messages": messages,
+                           "max_completion_tokens": max_tokens}, ensure_ascii=False).encode()
+        try:
+            self.budget.reserve(len(body) + max_tokens + 256)
+        except ValueError as error:
+            raise GroqError(str(error)) from None
+        request = Request(ENDPOINT, data=body, headers={
+            "Authorization": "Bearer " + self.key,
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "UniversityStudentAssistant/0.1",
+        })
+        try:
+            with self.opener.open(request, timeout=30) as response:
+                raw = response.read(262145)
+            if len(raw) > 262144:
+                raise GroqError("Provider response exceeded the local limit.")
+            result = json.loads(raw)
+            choice = result["choices"][0]
+            content = choice["message"]["content"]
+            if choice.get("finish_reason") != "stop" or not isinstance(content, str) or not content.strip():
+                raise GroqError("Provider returned an incomplete answer. No answer accepted.")
+            return content.strip()
+        except HTTPError as error:
+            if error.code == 429:
+                delay = retry_seconds((error.headers or {}).get("retry-after"))
+                self.budget.cooldown(delay if delay is not None else 60)
+                if delay is not None:
+                    raise GroqError(f"Groq rate limit: wait {delay} seconds before retrying. "
+                                    "No automatic retry made.") from None
+                raise GroqError("Groq rate limit; retry time not provided. Local requests paused "
+                                "for 60 seconds; check Usage for daily limits if it persists.") from None
+            # Inspect bounded error data, but print only our own allowlisted descriptions.
+            detail = ""
+            try:
+                raw_error = error.read(8192)
+                if raw_error.strip() == b"error code: 1010":
+                    detail = "Request client signature rejected by the gateway (1010)."
+                else:
+                    code = json.loads(raw_error).get("error", {}).get("code")
+                    detail = {
+                        "model_permission_blocked_org": "Model blocked in Groq organization settings.",
+                        "model_permission_blocked_project": "Model blocked in Groq project settings.",
+                    }.get(code, "")
+            except (ValueError, AttributeError, TypeError, OSError):
+                pass
+            explanations = {401: "Key rejected; check the replacement key.",
+                            403: "Access refused (HTTP 403); cause not identified.",
+                            429: "Free quota or rate limit reached; try later. No retry made."}
+            raise GroqError(detail or explanations.get(error.code,
+                            f"Groq request failed (HTTP {error.code}).")) from None
+        except (URLError, TimeoutError, OSError):
+            raise GroqError("Could not reach Groq securely within the timeout.") from None
+        except (ValueError, KeyError, IndexError, TypeError):
+            raise GroqError("Groq returned an unexpected response format.") from None
+
+
+def main():
+    """Credential/connectivity smoke test, not a handbook-answer quality test."""
+    try:
+        client = GroqClient()
+        client.complete([{"role": "user", "content": "Reply with OK only."}], max_tokens=512)
+    except GroqError as error:
+        print(f"Connection test failed: {error}")
+        return 1
+    print("Groq connection OK. Key accepted and a completion received.")
+    print("This does not verify RAG, citations, answer quality or your billing plan.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

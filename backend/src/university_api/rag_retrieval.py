@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, TfidfVectorizer
 
 from university_api.answering_v3 import KNOWLEDGE_HASH
 from university_api.semantic_v3 import encode
@@ -58,6 +58,13 @@ class PassageRetriever:
         )
 
     @staticmethod
+    def topic_terms(text):
+        """Keep content words so a policy matching several requested topics is not lost."""
+        conversational = {"need", "join", "want", "know", "tell", "please"}
+        return (set(re.findall(r"\b\w+\b", PassageRetriever.search_text(text).lower()))
+                - ENGLISH_STOP_WORDS - conversational)
+
+    @staticmethod
     def search_text(text):
         """Normalize common exam abbreviations equally in queries and source text."""
         text = re.sub(r"\bexams?\b", "examination", text, flags=re.IGNORECASE)
@@ -79,7 +86,14 @@ class PassageRetriever:
             .toarray()
             .ravel()
         )
-        scores = 0.55 * semantic + 0.30 * word + 0.15 * lexical
+        # Reward coverage across topics, rather than repeated matches to one topic.
+        # This applies to every query; no answer, page or university policy is hardcoded.
+        terms = self.topic_terms(question)
+        coverage = np.array([
+            len(terms & self.topic_terms(p["quote"])) / max(len(terms), 1)
+            for p in self.passages
+        ])
+        scores = 0.55 * semantic + 0.30 * word + 0.15 * lexical + 0.35 * coverage
         rows = np.argsort(-scores)[:limit]
         return [
             {
