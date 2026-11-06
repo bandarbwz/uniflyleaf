@@ -1,5 +1,13 @@
 # University Student Assistant — current plan
 
+**Current status and approval boundary — 6 November 2026:** See [retrieval recovery plan](retrieval-recovery-plan.md) for the authoritative handoff. Candidate v2 failed its live smoke review (three unavailable responses; the fourth contained an unsupported interpretation despite reviewer approval). It is not accepted. The user authorized documentation and a private GitHub backup only at this step. Hybrid keyword/semantic retrieval, reranking, usually one generation call, source excerpts, structured numerical handling and quota-aware pacing are **proposed, not implemented**, and must wait for explicit approval. Earlier status notices below are historical where superseded.
+
+
+**Latest approved candidate — 6 November 2026:** The 30-conversation / 50-turn baseline capture and assistant source review are complete (9 pass, 11 partial, 10 fail at conversation level; not independent accuracy). The user then approved a separate local conversation candidate: source sections and reviewed grade tables, LLM interpretation, bounded retrieval/re-search, generation and claim review. See `docs/conversation-candidate-v2.md` (or `conversation-candidate-v2.md` from this directory). Live candidate acceptance remains pending; do not claim the failures are fixed from offline tests. The old `try-rag.command` remains baseline v4; use `try-rag-v2.command` for the candidate. No new push, deployment or paid activation was performed.
+
+
+**Latest quality phase — 5 November 2026:** Structured budget RAG v4 adds strict provider schema, safe response normalization, GPA calculation/viewing disambiguation and complete short-page context. The 15-case acceptance fixture has 13/13 local evidence anchors present; this is not live answer accuracy. The add/drop penalty condition in the earlier live answer was incorrect. Live automated capture and source review remain pending. See [quality work and acceptance](rag-quality-v4.md).
+
 **Current runtime — budget RAG v3, 4 November 2026:** Local greetings, local retrieval and one provider call per handbook turn replace the three-call path. Compact prompts, rolling local budget and Retry-After cooldown are implemented. All 209 offline tests pass; live quota and answer acceptance remain pending. See [current behavior and limitations](rag-budget-v3.md). Earlier runtime descriptions below are historical.
 
 Updated 4 November 2026. This document supersedes older delivery and platform assumptions. Project documentation is English; user communication is Arabic.

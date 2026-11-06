@@ -74,8 +74,10 @@ def test_malformed_answer_has_no_retry():
     client, retrieval = Mock(), Mock()
     retrieval.search.return_value = [PASSAGE]
     client.complete.return_value = 'not JSON'
-    with pytest.raises(GroqError):
-        RagConversation(client, retrieval).ask("visa renewal")
+    result = RagConversation(client, retrieval).ask("visa renewal")
+    assert result["status"] == "unavailable"
+    assert result["diagnostic"] == "response_validation_failed"
+    assert "not JSON" not in result["text"]
     assert client.complete.call_count == 1
 
 
@@ -121,3 +123,70 @@ def test_source_quote_is_resolved_without_model_transcription():
     result = RagConversation.validate(obj, {PASSAGE["id"]: PASSAGE})
     assert result["sources"][0]["quote"] == PASSAGE["quote"]
     assert "quote" not in obj["claims"][0]
+
+
+def test_answer_message_is_not_displayed_as_uncited_fact():
+    obj = draft()
+    obj["message"] = "Invented extra fee 9999"
+    result = RagConversation.validate(obj, {PASSAGE["id"]: PASSAGE})
+    assert "9999" not in result["text"]
+
+
+def test_model_clarification_preserves_record_goal():
+    client, retrieval = Mock(), Mock()
+    retrieval.search.return_value = [PASSAGE]
+    client.complete.side_effect = [json.dumps({"status":"clarification", "claims":[],
+        "message":"Do you mean calculate it or view the recorded result?"}), json.dumps(draft())]
+    session = RagConversation(client, retrieval)
+    first = session.ask("how can i know my cgpa")
+    assert first["status"] == "clarification"
+    assert client.complete.call_count == 1
+    session.ask("calculate")
+    payload = client.complete.call_args.args[0][1]["content"]
+    assert "how can i know my cgpa" in payload
+    assert client.complete.call_args.kwargs["json_schema"]["strict"] is True
+    assert client.complete.call_count == 2
+
+
+def test_view_result_does_not_ask_user_where_to_view():
+    client, retrieval = Mock(), Mock()
+    retrieval.search.return_value = [PASSAGE]
+    client.complete.return_value = json.dumps({"status":"clarification", "claims":[],
+                                               "message":"Where would you like to check it?"})
+    result = RagConversation(client, retrieval).ask("how can i see my GPA")
+    assert result["status"] == "unsupported"
+    assert "Where would you" not in result["text"]
+    assert "couldn't verify instructions" in result["text"]
+
+
+def test_short_source_page_keeps_following_conditions():
+    client, retrieval = Mock(), Mock()
+    full = "Heading. All fees must be paid. This rule includes earlier semesters."
+    retrieval.source = {"pages": [{"text": ""} for _ in range(36)] + [{"text": full}]}
+    retrieval.search.return_value = [PASSAGE]
+    obj = draft()
+    obj["claims"][0]["id"] = "cityu-page-37"
+    client.complete.return_value = json.dumps(obj)
+    result = RagConversation(client, retrieval).ask("What are the fee conditions?")
+    assert result["sources"][0]["quote"] == full
+    assert result["sources"][0]["pdf_page"] == 37
+
+
+def test_only_enclosing_fence_is_normalized():
+    from university_api.rag_chat import parse_object
+    assert parse_object('```json\n{"value": 1}\n```') == {"value": 1}
+    with pytest.raises(GroqError):
+        parse_object('extra prose {"value": 1}')
+
+
+def test_retest_expansion_preserves_question_for_model_clarification():
+    client, retrieval = Mock(), Mock()
+    retrieval.search.return_value = [PASSAGE]
+    client.complete.return_value = json.dumps({"status":"clarification", "claims":[],
+        "message":"Do you mean a supplementary exam or repeating the subject?"})
+    session = RagConversation(client, retrieval)
+    result = session.ask("when i need to register the retest ?")
+    assert result["status"] == "clarification"
+    assert session.pending_question == "when i need to register the retest ?"
+    assert client.complete.call_count == 1
+    assert any("supplementary" in c.args[0] for c in retrieval.search.call_args_list)

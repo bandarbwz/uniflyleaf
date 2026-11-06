@@ -1,5 +1,7 @@
 # University Student Inquiry Chatbot — collected chat context
 
+Current project status is maintained in [the 6 November handoff](../docs/retrieval-recovery-plan.md). The original collected conversation below is historical. The latest request authorizes documentation and private GitHub backup, then waiting for approval before new implementation.
+
 Source: https://chatgpt.com/share/6adf58d6-0a58-83ec-b8f1-db2807c5b5b7
 
 Shared chat title: “pls focuse”. Collected on 26 October 2026.

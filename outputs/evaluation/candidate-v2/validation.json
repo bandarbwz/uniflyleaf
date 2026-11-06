@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-06",
+  "tests_passed": 245,
+  "candidate_tests": 24,
+  "ruff": "passed",
+  "baseline_runtime_fixture_capture": "unchanged SHA-256 checks passed",
+  "offline_turns": 50,
+  "offline_stages": 150,
+  "live_candidate_acceptance": "pending",
+  "answer_accuracy": null
+}

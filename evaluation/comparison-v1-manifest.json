@@ -1,0 +1,9 @@
+{
+  "suite": "conversation-comparison-v1",
+  "frozen_date": "2026-11-05",
+  "fixture_sha256": "c91386a0f936280f8aca770c5c2006911cd43d15cf91fb8a6386d2af3cae1671",
+  "conversations": 30,
+  "turns": 50,
+  "baseline": "budget-v4-20261105",
+  "stage": "baseline capture and source review; no redesigned answer pipeline yet"
+}

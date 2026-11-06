@@ -1,0 +1,30 @@
+{
+  "capture_sha256": "c1c506d1b773c872b6e39a98ed27693639001136685bd9a3d38ba489d30d62fa",
+  "scope": "3 conversations / 4 turns; not full acceptance",
+  "decision": "not_accepted",
+  "reviewer": "assistant source/trace review, not independent human validation",
+  "outcomes": [
+    {
+      "case": "gpa_ambiguity",
+      "turn": 0,
+      "status": "unavailable"
+    },
+    {
+      "case": "gpa_ambiguity",
+      "turn": 1,
+      "status": "unavailable"
+    },
+    {
+      "case": "gpa_location",
+      "turn": 0,
+      "status": "unavailable"
+    },
+    {
+      "case": "add_drop",
+      "turn": 0,
+      "status": "answer"
+    }
+  ],
+  "accuracy": null,
+  "raw_trace_location": ".local/conversation-candidate-v2/live.json (ignored, not published)"
+}

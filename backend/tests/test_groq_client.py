@@ -73,3 +73,14 @@ def test_explicit_application_identity(client):
     client.complete([{"role": "user", "content": "Hello"}])
     request = client.opener.open.call_args.args[0]
     assert request.get_header("User-agent") == "UniversityStudentAssistant/0.1"
+
+
+def test_structured_contract_sent_and_budgeted(client):
+    from university_api.response_contract import answer_schema
+    payload = {"choices": [{"finish_reason": "stop", "message": {"content": "{}"}}]}
+    client.opener.open.return_value = io.BytesIO(json.dumps(payload).encode())
+    client.complete([{"role":"user","content":"test"}], json_schema=answer_schema(["source1"]))
+    request = client.opener.open.call_args.args[0]
+    sent = json.loads(request.data)
+    assert sent["response_format"]["json_schema"]["strict"] is True
+    assert client.budget.entries[0][1] == len(request.data) + 512 + 256

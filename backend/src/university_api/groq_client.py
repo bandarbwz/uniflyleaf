@@ -34,7 +34,7 @@ class GroqClient:
         self.opener = build_opener(NoRedirect())
         self.budget = RequestBudget()
 
-    def complete(self, messages, max_tokens=512):
+    def complete(self, messages, max_tokens=512, json_schema=None):
         """Make one bounded request; fail visibly instead of switching providers."""
         if not isinstance(messages, list) or not 1 <= len(messages) <= 12:
             raise GroqError("Provide 1 to 12 messages.")
@@ -51,8 +51,11 @@ class GroqClient:
             raise GroqError("Conversation exceeds the local input limit.")
         if type(max_tokens) is not int or not 1 <= max_tokens <= 2048:
             raise GroqError("Output limit must be between 1 and 2048 tokens.")
-        body = json.dumps({"model": self.model, "messages": messages,
-                           "max_completion_tokens": max_tokens}, ensure_ascii=False).encode()
+        payload = {"model": self.model, "messages": messages,
+                   "max_completion_tokens": max_tokens}
+        if json_schema is not None:
+            payload["response_format"] = {"type": "json_schema", "json_schema": json_schema}
+        body = json.dumps(payload, ensure_ascii=False).encode()
         try:
             self.budget.reserve(len(body) + max_tokens + 256)
         except ValueError as error:
