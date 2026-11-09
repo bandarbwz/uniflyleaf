@@ -1,7 +1,6 @@
 """Let the model choose evidence and conversational actions; render policy from the book."""
 
 import re
-from copy import deepcopy
 
 from university_api.conversation_v2 import obj
 from university_api.evidence_v2 import EvidenceIndex
@@ -26,7 +25,7 @@ Choose the row for that new detail and retain conditions that still apply.
 For add/drop include the applicable window and charge triggers. For withdrawal refunds
 include the discretionary rule and explain overlapping tables using the supplied context.
 Choose keys from the passages dictionary, including the colon and suffix. Never return a section ID.
-Your output selects evidence; the application displays it. Never manufacture keys.
+Your output selects evidence; the application displays it. Copy keys exactly. Return one JSON object with status, selections, question, and search_query. For an answer, set both text fields to empty strings.
 If two plausible meanings need different answers, ask ONE short neutral question in the user's language,
 for example whether they intend to calculate a result or find where it is displayed. Use the next reply to resolve it.
 A clear question with missing evidence warrants one focused English search or unsupported, not an unrelated clarification.
@@ -294,14 +293,6 @@ class GroundedChat(HandbookChatV3):
             return self.last_query[-450:]
         return super().context_query(question)
 
-    def answer_schema(self, evidence):
-        """Constrain selection to the passage keys present in this exact request."""
-        definition = deepcopy(super().answer_schema(evidence))
-        keys = [k for unit in evidence for k in passages(unit)]
-        if keys:
-            definition["schema"]["properties"]["selections"]["items"]["enum"] = keys
-        return definition
-
     def _messages(self, question, evidence):
         packed = [
             {
@@ -317,6 +308,7 @@ class GroundedChat(HandbookChatV3):
             raise GroqError("Unrecognized response.")
         status = draft["status"]
         keys = draft["selections"]
+        # Validate against this turn locally; the provider schema stays constant across questions.
         allowed = {key for unit in evidence for key in passages(unit)}
         if status not in CHOICE["properties"]["status"]["enum"] or not isinstance(keys, list):
             raise GroqError("Invalid selection.")

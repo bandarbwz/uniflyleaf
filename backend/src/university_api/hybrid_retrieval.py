@@ -125,12 +125,18 @@ class HybridRetriever:
             queries.append(previous[-500:] + " " + question)
         fused = {}
         # Tokenize before shortening: characters are not a safe wordpiece bound.
-        tok = encoder().tokenizer
-        bounded = [
-            tok.decode(tok.encode(q, add_special_tokens=False)[:250], skip_special_tokens=True)
-            for q in queries
-        ]
-        vectors = encode(bounded)
+        use_onnx = os.environ.get("HANDBOOK_RUNTIME", "torch") == "onnx"
+        if use_onnx:
+            from university_api.onnx_retrieval import pair_scores, query_vectors
+
+            vectors = query_vectors(queries)
+        else:
+            tok = encoder().tokenizer
+            bounded = [
+                tok.decode(tok.encode(q, add_special_tokens=False)[:250], skip_special_tokens=True)
+                for q in queries
+            ]
+            vectors = encode(bounded)
         for q, vector in zip(queries, vectors):
             for scores in (self.bm25(q), self.vectors @ vector):
                 channel = {}
@@ -151,7 +157,10 @@ class HybridRetriever:
             for text in views:
                 pairs.append((queries[-1], text))
                 owners.append(uid)
-        values = reranker().predict(pairs, batch_size=16, show_progress_bar=False)
+        if use_onnx:
+            values = pair_scores(pairs)
+        else:
+            values = reranker().predict(pairs, batch_size=16, show_progress_bar=False)
         best = {uid: -float("inf") for uid in candidates}
         for uid, score in zip(owners, values):
             best[uid] = max(best[uid], float(score))

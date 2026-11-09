@@ -254,3 +254,17 @@ def test_resource_fee_has_source_but_no_invented_amount():
         assert answer["sources"][0]["pdf_page"] == 32
         assert "these fees are not refundable" in answer["sources"][0]["quote"]
     assert chat.calls == 0
+
+
+def test_fixed_provider_contract_and_visa_followup(search):
+    client = Provider([select_anchor("at least 3 months"), select_anchor("One Stop Centre")])
+    chat = GroundedChat(client, search)
+    schema = chat.answer_schema([])
+    unit = EvidenceIndex.payload(search.by_id["u32-00"])
+    assert chat.answer_schema([unit]) == schema
+    assert schema["schema"]["properties"]["selections"]["items"] == {"type": "string"}
+    for question in ("When should I renew my visa?", "Where do I submit it?"):
+        answer = chat.ask(question)
+        assert answer["status"] == "answer"
+        assert answer["sources"][0]["pdf_page"] == 18
+    assert client.contexts[-1][0]["content"] == "When should I renew my visa?"

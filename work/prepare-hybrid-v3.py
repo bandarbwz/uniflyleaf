@@ -3,10 +3,12 @@
 import hashlib
 import json
 import os
+import sys
+import shutil
 from pathlib import Path
 
 import tiktoken
-from huggingface_hub import snapshot_download
+from huggingface_hub import hf_hub_download, snapshot_download
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -29,6 +31,21 @@ if __name__ == "__main__":
                 allow_patterns=[str((ROOT / p).relative_to(folder)) for p in manifest["files"]],
             )
         verify(manifest)
+    # Install pinned quantized graphs at setup time. Chat requests stay offline for retrieval.
+    sys.path.insert(0, str(ROOT / "backend/src"))
+    from university_api.onnx_retrieval import MODELS, verify as verify_graph
+
+    directory = ROOT / ".cache/handbook-onnx"
+    directory.mkdir(parents=True, exist_ok=True)
+    for name, (config, _, digest) in MODELS.items():
+        target = directory / (name + ".onnx")
+        if not target.exists():
+            spec = json.loads((ROOT / f"configs/{config}.json").read_text())
+            cached = hf_hub_download(spec["repository"], "onnx/model_quint8_avx2.onnx",
+                                     revision=spec["revision"])
+            verify_graph(Path(cached), digest)
+            shutil.copyfile(cached, target)
+        verify_graph(target, digest)
     manifest = json.loads((ROOT / "configs/tokenizer-v3.json").read_text())
     os.environ["TIKTOKEN_CACHE_DIR"] = str(ROOT / ".cache/tokenizer")
     tiktoken.get_encoding(manifest["encoding"])

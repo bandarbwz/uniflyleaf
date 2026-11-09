@@ -1,0 +1,74 @@
+"""CPU-only quantized inference for the hybrid handbook search."""
+
+import hashlib
+import json
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+import onnxruntime as ort
+from tokenizers import Tokenizer
+
+ROOT = Path(__file__).resolve().parents[3]
+MODELS = {
+    "encoder": ("minilm-v3", 256, "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21"),
+    "reranker": ("reranker-v1", 512, "c80a8b34256ea453093d612e3ac48d3d965a0c0a48c7906709af8b8e28461bf9"),
+}
+
+
+def verify(path, expected):
+    # Stream checksums so verifying the model does not allocate another model-sized buffer.
+    with path.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
+            raise ValueError(f"Checksum mismatch for {path.name}.")
+
+
+@lru_cache(maxsize=2)
+def model(name):
+    manifest_name, limit, digest = MODELS[name]
+    manifest = json.loads((ROOT / "configs" / (manifest_name + ".json")).read_text())
+    tokenizer_path = Path(manifest["local_path"]) / "tokenizer.json"
+    verify(ROOT / tokenizer_path, manifest["files"][str(tokenizer_path)])
+    tokenizer = Tokenizer.from_file(str(ROOT / tokenizer_path))
+    tokenizer.enable_truncation(max_length=limit)
+    tokenizer.enable_padding()
+    path = ROOT / ".cache/handbook-onnx" / (name + ".onnx")
+    verify(path, digest)
+    options = ort.SessionOptions()
+    options.intra_op_num_threads = 2
+    options.inter_op_num_threads = 1
+    options.enable_cpu_mem_arena = False
+    options.enable_mem_pattern = False
+    session = ort.InferenceSession(str(path), options, providers=["CPUExecutionProvider"])
+    return tokenizer, session
+
+
+def infer(name, texts):
+    tokenizer, session = model(name)
+    batch = tokenizer.encode_batch(texts)
+    inputs = {
+        field: np.array([getattr(row, attribute) for row in batch], dtype=np.int64)
+        for field, attribute in (
+            ("input_ids", "ids"), ("attention_mask", "attention_mask"), ("token_type_ids", "type_ids")
+        )
+    }
+    return session.run(None, inputs)[0], inputs["attention_mask"]
+
+
+def query_vectors(queries):
+    # Apply the same 250-wordpiece query bound as the original encoder.
+    tokenizer, _ = model("encoder")
+    bounded = [
+        tokenizer.decode(tokenizer.encode(q, add_special_tokens=False).ids[:250])
+        for q in queries
+    ]
+    hidden, mask = infer("encoder", bounded)
+    pooled = (hidden * mask[:, :, None]).sum(axis=1) / mask.sum(axis=1)[:, None]
+    return pooled / np.linalg.norm(pooled, axis=1, keepdims=True)
+
+
+def pair_scores(pairs):
+    # Small batches bound activation memory for long passages.
+    return np.concatenate([
+        infer("reranker", pairs[i:i + 4])[0].reshape(-1) for i in range(0, len(pairs), 4)
+    ])

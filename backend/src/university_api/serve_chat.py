@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import secrets
 import time
 from http.server import HTTPServer
@@ -36,8 +37,8 @@ class SharedRetrieval:
 class ChatServer(HTTPServer):
     """Serial processing preserves turn order and keeps local inference memory bounded."""
 
-    def __init__(self, port=8082):
-        super().__init__(("127.0.0.1", port), ChatHandler)
+    def __init__(self, port=8082, host="127.0.0.1"):
+        super().__init__((host, port), ChatHandler)
         self.sessions = {}
         self.retriever = SharedRetrieval()
 
@@ -126,9 +127,12 @@ class ChatHandler(ClassificationHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=8082)
-    with ChatServer(parser.parse_args().port) as server:
-        print(f"Local handbook chat: http://127.0.0.1:{server.server_port}/api/chat", flush=True)
+    parser.add_argument("--port", type=int, default=os.environ.get("PORT", "8082"))
+    # The preview stays on loopback unless the host explicitly opts into public binding.
+    parser.add_argument("--host", default=os.environ.get("CHAT_HOST", "127.0.0.1"))
+    args = parser.parse_args()
+    with ChatServer(args.port, args.host) as server:
+        print(f"Handbook chat: http://{args.host}:{server.server_port}/api/chat", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
