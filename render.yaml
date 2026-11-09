@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: university-handbook-pilot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-render.txt && python work/prepare-hybrid-v3.py
+    startCommand: python -m university_api.serve_chat --host 0.0.0.0
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.12"
+      - key: PYTHONPATH
+        value: backend/src:ml/src
+      - key: HANDBOOK_RUNTIME
+        value: onnx
+      - key: TOKENIZERS_PARALLELISM
+        value: "false"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: GROQ_API_KEY
+        sync: false
