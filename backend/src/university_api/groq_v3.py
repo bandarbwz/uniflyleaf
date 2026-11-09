@@ -1,5 +1,7 @@
 """Opt-in token-aware transport; baseline transport and evidence remain unchanged."""
 
+from university_api.stage_timing import stage
+
 import hashlib
 import json
 import math
@@ -128,7 +130,8 @@ class GroqV3(GroqClient):
                 return self.response.__exit__(*args)
 
             def read(self, *args):
-                raw = self.stream.read(*args)
+                with stage("groq_request"):
+                    raw = self.stream.read(*args)
                 try:
                     usage = json.loads(raw).get("usage", {})
                     owner.last_usage = {
@@ -144,7 +147,8 @@ class GroqV3(GroqClient):
         class Opener:
             def open(self, request, **kwargs):
                 try:
-                    return Observed(original.open(request, **kwargs))
+                    with stage("groq_request"):
+                        return Observed(original.open(request, **kwargs))
                 except HTTPError as error:
                     if error.code != 400:
                         raise
@@ -181,5 +185,6 @@ class GroqV3(GroqClient):
             print(
                 f"Quota available in about {wait[1]} seconds. Your question is queued.", flush=True
             )
-            time.sleep(int(wait[1]))
+            with stage("quota_wait"):
+                time.sleep(int(wait[1]))
             return super().complete(messages, max_tokens=max_tokens, json_schema=json_schema)

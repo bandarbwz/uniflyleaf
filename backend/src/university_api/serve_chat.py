@@ -1,5 +1,7 @@
 """Local conversation API for the passage-grounded handbook assistant."""
 
+from university_api.stage_timing import capture, stage
+
 import argparse
 import json
 import os
@@ -26,7 +28,8 @@ class SharedRetrieval:
 
     def _load(self):
         if self.index is None:
-            self.index = HybridRetriever()
+            with stage("index_load"):
+                self.index = HybridRetriever()
         return self.index
 
     @property
@@ -89,12 +92,17 @@ class ChatHandler(ClassificationHandler):
         if not self.server.capacity.acquire(blocking=False):
             return self.send_json(503, {"error": "Chat busy. Please try again shortly."})
         try:
-            with self.server.turn_lock:
-                return self.process_turn(body, question)
+            with capture() as totals:
+                with stage("queue"):
+                    self.server.turn_lock.acquire()
+                try:
+                    return self.process_turn(body, question, totals)
+                finally:
+                    self.server.turn_lock.release()
         finally:
             self.server.capacity.release()
 
-    def process_turn(self, body, question):
+    def process_turn(self, body, question, totals):
         # Expired IDs cannot silently create a different conversation.
         sessions = self.server.sessions
         now = time.monotonic()
@@ -113,7 +121,8 @@ class ChatHandler(ClassificationHandler):
             cid = secrets.token_urlsafe(24)
             chat = GroundedChat(retriever=self.server.retriever)
         try:
-            result = chat.ask(question.strip())
+            with stage("other"):
+                result = chat.ask(question.strip())
             payload = {
                 **result,
                 "sources": [{**item, "document": SOURCE} for item in result["sources"]],
@@ -139,6 +148,7 @@ class ChatHandler(ClassificationHandler):
             # Evaluation traces contain prompts and excerpts. Dialogue uses bounded history.
             chat.last_trace.clear()
             sessions[cid] = (chat, time.monotonic())
+        payload["timing_ms"] = {key: round(value * 1000, 1) for key, value in totals.items()}
         self.send_json(status, {"conversation_id": cid, **payload})
 
 

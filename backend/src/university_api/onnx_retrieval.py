@@ -1,5 +1,7 @@
 """CPU-only quantized inference for the hybrid handbook search."""
 
+from university_api.stage_timing import stage
+
 import hashlib
 import json
 from functools import lru_cache
@@ -24,6 +26,7 @@ def verify(path, expected):
 
 
 @lru_cache(maxsize=2)
+@stage("model_load")
 def model(name):
     manifest_name, limit, digest = MODELS[name]
     manifest = json.loads((ROOT / "configs" / (manifest_name + ".json")).read_text())

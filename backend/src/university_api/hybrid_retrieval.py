@@ -1,5 +1,7 @@
 """Local BM25 + semantic retrieval, cross-encoder reranking and evidence packing."""
 
+from university_api.stage_timing import stage
+
 import hashlib
 import json
 import math
@@ -125,29 +127,30 @@ class HybridRetriever:
             queries.append(previous[-500:] + " " + question)
         fused = {}
         # Tokenize before shortening: characters are not a safe wordpiece bound.
-        use_onnx = os.environ.get("HANDBOOK_RUNTIME", "torch") == "onnx"
-        if use_onnx:
-            from university_api.onnx_retrieval import pair_scores, query_vectors
+        with stage("search"):
+            use_onnx = os.environ.get("HANDBOOK_RUNTIME", "torch") == "onnx"
+            if use_onnx:
+                from university_api.onnx_retrieval import pair_scores, query_vectors
 
-            vectors = query_vectors(queries)
-        else:
-            tok = encoder().tokenizer
-            bounded = [
-                tok.decode(tok.encode(q, add_special_tokens=False)[:250], skip_special_tokens=True)
-                for q in queries
-            ]
-            vectors = encode(bounded)
-        for q, vector in zip(queries, vectors):
-            for scores in (self.bm25(q), self.vectors @ vector):
-                channel = {}
-                for rank, i in enumerate(np.argsort(-scores)[:60]):
-                    if scores[i] <= 0:
-                        continue
-                    uid = self.views[i]["unit"]
-                    channel[uid] = max(channel.get(uid, 0), 1 / (30 + rank))
-                for uid, value in channel.items():
-                    fused[uid] = fused.get(uid, 0) + value
-        candidates = sorted(fused, key=lambda uid: -fused[uid])[:40]
+                vectors = query_vectors(queries)
+            else:
+                tok = encoder().tokenizer
+                bounded = [
+                    tok.decode(tok.encode(q, add_special_tokens=False)[:250], skip_special_tokens=True)
+                    for q in queries
+                ]
+                vectors = encode(bounded)
+            for q, vector in zip(queries, vectors):
+                for scores in (self.bm25(q), self.vectors @ vector):
+                    channel = {}
+                    for rank, i in enumerate(np.argsort(-scores)[:60]):
+                        if scores[i] <= 0:
+                            continue
+                        uid = self.views[i]["unit"]
+                        channel[uid] = max(channel.get(uid, 0), 1 / (30 + rank))
+                    for uid, value in channel.items():
+                        fused[uid] = fused.get(uid, 0) + value
+            candidates = sorted(fused, key=lambda uid: -fused[uid])[:40]
         if not candidates:
             return []
         # Rerank short views rather than truncating the end of a long governing rule.
@@ -157,10 +160,11 @@ class HybridRetriever:
             for text in views:
                 pairs.append((queries[-1], text))
                 owners.append(uid)
-        if use_onnx:
-            values = pair_scores(pairs)
-        else:
-            values = reranker().predict(pairs, batch_size=16, show_progress_bar=False)
+        with stage("rerank"):
+            if use_onnx:
+                values = pair_scores(pairs)
+            else:
+                values = reranker().predict(pairs, batch_size=16, show_progress_bar=False)
         best = {uid: -float("inf") for uid in candidates}
         for uid, score in zip(owners, values):
             best[uid] = max(best[uid], float(score))
