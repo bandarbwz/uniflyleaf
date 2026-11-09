@@ -1,0 +1,2809 @@
+{
+  "fixture_sha256": "3bba3b7630b0e71a47a321ee66c83b112f3dacdec401d78a4fcae94c0d329a1d",
+  "split": "new",
+  "covered": 10,
+  "total": 10,
+  "answer_accuracy": null,
+  "rows": [
+    {
+      "id": "r21",
+      "split": "new",
+      "question": "Do modules with more credits count more towards my cumulative average?",
+      "page": 10,
+      "anchor": "total credit hours",
+      "covered": true,
+      "packed_ids": [
+        "u10-01",
+        "u10-00",
+        "u41-01",
+        "u07-00",
+        "u13-02",
+        "u19-01"
+      ],
+      "packed_pages": [
+        10,
+        10,
+        41,
+        7,
+        13,
+        19
+      ],
+      "seconds": 4.435,
+      "evidence": [
+        {
+          "id": "u10-01",
+          "pdf_page": 10,
+          "title": "Grade Point",
+          "chapter": "academic",
+          "warnings": [
+            "Conflict: programme-specific grading p9 versus blanket undergraduate D statements pp10,14. Explain scope and ask university to confirm applicability."
+          ],
+          "quote": "Grade Point Students receive a grade point average (GPA) calculated based on the total grade points of all subjects taken in a semester divided by the number of credits hours counted in the semester. The cumulative grade point average (CGPA) is calculated the basis of total grade points accumulated from all subjects taken from all semesters divided by the total credit hours counted. Table 2: Calculating the GPA and CGPA Semester 1 Subject Grade Grade Point Credit Hour Credit Hour x Grade Point Theories of Communication A 4.00 3 12.00 Mass Media and Society B 3.00 3 9.00 Intercultural Communication C 2.00 3 6.00 Introduction to Journalism Practice C- 1.67 3 5.01 Total Point 12 32.01 GPA = Total Grade Point = 32.01 = 2.67 Number of Credit 12 CGPA = Total Grade Point Accumulated = 32.01 = 2.67 Number of Credit 12 Semester 2 Subject Grade Grade Point Credit Hour Credit Hour x Grade Point Comm. Laws and Ethics A- 3.67 3 11.01 Broadcast Journalism B+ 3.33 3 9.99 Writing for Newspapers and Magazines C+ 2.33 3 6.99 Online Journalism C- 1.67 3 5.01 Total Point 12 33.00 GPA = Total Grade Point = 33.00 = 2.75 Number of Credit 12 CGPA = Total Grade Point Accumulated = 32.01 + 33.00= 2.71 Number of Credit 12 + 12"
+        },
+        {
+          "id": "u10-00",
+          "pdf_page": 10,
+          "title": "Passing Grade for Module",
+          "chapter": "academic",
+          "warnings": [
+            "Conflict: programme-specific grading p9 versus blanket undergraduate D statements pp10,14. Explain scope and ask university to confirm applicability."
+          ],
+          "quote": "Passing Grade for Module The passing grade in all subjects for undergraduate programs is D and above. "
+        },
+        {
+          "id": "u41-01",
+          "pdf_page": 41,
+          "title": "Types of International Scholarship",
+          "chapter": "finance",
+          "warnings": [],
+          "quote": "Types of International Scholarship All scholarships offered are only valid for the intake stated in the offer letter. 1. Scholarship by Country Terms and conditions: ● This scholarship only covers tuition fee and does not include application fee; registration fee, miscellaneous fees, resources fee, assessment fee for the foreign portion of the studies and external moderation or examination fees ● The student must maintain at least minimum CGPA 3.20 GPA (Grade Point Average) and CGPA (Cumulative Grade Point Average) for each semester. ● The student must maintain >85% attendance in lectures and tutorials for each subject. ● The student must maintain a minimum of 42 contribution hours (long semesters) of his/her time to assist the faculty or the University. 2. Corporate Scholarship Terms and conditions: ● This scholarship only covers tuition fee and does not include application fee; registration fee, miscellaneous fees, resources fee, assessment fee for the foreign portion of the studies and external moderation or examination fees ● The student must maintain at least minimum CGPA 3.20 GPA (Grade Point Average) and CGPA (Cumulative Grade Point Average) for each semester. ● The student must maintain >85% attendance in lectures and tutorials for each subject. ● The student must maintain a minimum of 42 contribution hours (long semesters) of his/her time to assist the faculty or the University. 3. Merit Scholarship ● This scholarship only covers tuition fee and does not include application fee; registration fee, miscellaneous fees, resources fee, assessment fee for the foreign portion of the studies and external moderation or examination fees ● The student must maintain at least minimum CGPA 3.20 GPA (Grade Point Average) and CGPA (Cumulative Grade Point Average) for each semester. ● The student must maintain >85% attendance in lectures and tutorials for each subject. ● The student must maintain a minimum of 42 contribution hours (long semesters) of his/her time to assist the faculty or the University. The student must apply for the scholarship concerned on a year-to-year basis and it is applicable for a long semester only."
+        },
+        {
+          "id": "u07-00",
+          "pdf_page": 7,
+          "title": "Subject Registration",
+          "chapter": "academic",
+          "warnings": [],
+          "quote": "Subject Registration Students are required to register and validate subjects to be taken every semester in the first week of the semester. The total credit hours for full-time students are between 12 to 18 credit hours. Students are allowed to register for more credit hours in a semester, subject to approval from the Dean. The total credit hours for part-time students are between 3 to 9 credit hours. Academic honors are considered for full-time students only. The minimum and maximum periods to complete the programs are: - Programme Duration of Study (semester) Minimum Maximum Foundation 3 5 Diploma 7 12 Bachelor 9 12 Master 3 7 Doctorate 9 15 Nevertheless, clause 4.2 and its sub-clauses are all subject to Senate approval. A penalty of RM100.00 shall be charged to the student who fails to register for subject(s) during the Registration for the new semester. "
+        },
+        {
+          "id": "u13-02",
+          "pdf_page": 13,
+          "title": "4. Academic Standing",
+          "chapter": "academic",
+          "warnings": [
+            "Postgraduate structures/context: do not assume this section applies to all undergraduates; compare page 11."
+          ],
+          "quote": "4. Academic Standing Structure I Research work is graded either as Satisfactory “S” or Unsatisfactory “U”. No value points are given to the research work and thus it is not computed in the cumulative or semester grade point average. A student shall be deemed to be in Satisfactory Academic Standing if the student achieves “S” grade for research work. Structure II & III A student’s academic performance and standing are evaluated using the CGPA. Students are expected to maintain a consistently high standard in their academic work. The academic status of a student is one of the following categories: Satisfactory Academic Standing A student whose semester CGPA is at least 2.00 is in Satisfactory Academic Standing. Academic Probation A student whose semester CGPA is below 2.00 is placed on Academic Probation. The student is not allowed to register for more than 6 credit hours and is advised to repeat the subjects below B grade in the following semester to increase the CGPA. At the end of their probationary semester, a student's CGPA must be equal to or greater than 2.00 to continue in Satisfactory Academic Standing. Academic Dismissal If a student fails to maintain a CGPA of 2.00 in the following two semesters, then the university will review the student's record and recommend further action which may include options such as changing course of study, taking extra courses, or in some cases, withdrawing from the university. First year students whose CGPA is below 1.00 may be advised to withdraw from the university. "
+        },
+        {
+          "id": "u19-01",
+          "pdf_page": 19,
+          "title": "22. Award of Degree",
+          "chapter": "academic",
+          "warnings": [],
+          "quote": "22. Award of Degree The Senate shall confer a Certificate, Diploma, Bachelor, Master’s or Doctoral degree to a student upon recommendation by the School Board Committee once all the requirements for graduation have been fulfilled. The University will give notice to students during the semester when they have fulfilled the requirements for graduation. Students are required to apply for Degree graduation within t he set dates. Conferral of the degree will be delayed for late graduation application. Degree Classification Cumulative Grade Point Average Degree Classification ≥ 3.70 First Class Honours ≥ 3.00 Second Class Honours, Upper Division ≥ 2.30 Second Class Honours, Lower Division ≥ 2.00 Third Class 0 Fail 23. Students withdrawal Re-admission Academic Suspension/ Termination Students who have been suspended / terminated from the University for Academic Reasons or disciplinary issues may apply for re-admission. Such applications would be treated on an individual case by case basis. Re -admission is granted only once. A charge of RM 2000 will be imposed on the students for student activation. Withdrawal from the University A student who wishes to withdraw from studies at City U must submit his/her request in writing to the Registrar. This procedure is to ensure that the students’ academic and financial obligations are settled before leaving City U. It is compulsory for the student to return his/ he r ID card to the Head of Program (HOP) when submitting the completed ‘withdrawal form. Students who have"
+        }
+      ],
+      "ranking": [
+        {
+          "id": "u10-01",
+          "reranker_score": -5.528315544128418,
+          "pdf_page": 10
+        },
+        {
+          "id": "u10-00",
+          "reranker_score": -9.648719787597656,
+          "pdf_page": 10
+        },
+        {
+          "id": "u41-01c0",
+          "reranker_score": -10.041407585144043,
+          "pdf_page": 41
+        },
+        {
+          "id": "u41-01c768",
+          "reranker_score": -10.095108032226562,
+          "pdf_page": 41
+        },
+        {
+          "id": "u07-00",
+          "reranker_score": -10.145681381225586,
+          "pdf_page": 7
+        },
+        {
+          "id": "u13-02",
+          "reranker_score": -10.154999732971191,
+          "pdf_page": 13
+        },
+        {
+          "id": "u19-01",
+          "reranker_score": -10.21805191040039,
+          "pdf_page": 19
+        },
+        {
+          "id": "u41-01",
+          "reranker_score": -10.349098205566406,
+          "pdf_page": 41
+        },
+        {
+          "id": "u11-01",
+          "reranker_score": -10.393080711364746,
+          "pdf_page": 11
+        },
+        {
+          "id": "u06-02",
+          "reranker_score": -10.471667289733887,
+          "pdf_page": 6
+        },
+        {
+          "id": "u36-00c1393",
+          "reranker_score": -10.70187759399414,
+          "pdf_page": 36
+        },
+        {
+          "id": "u35-01",
+          "reranker_score": -10.877723693847656,
+          "pdf_page": 35
+        },
+        {
+          "id": "u15-00c0",
+          "reranker_score": -10.974065780639648,
+          "pdf_page": 15
+        },
+        {
+          "id": "u15-00",
+          "reranker_score": -10.974065780639648,
+          "pdf_page": 15
+        },
+        {
+          "id": "u14-03",
+          "reranker_score": -11.113845825195312,
+          "pdf_page": 14
+        },
+        {
+          "id": "u14-04",
+          "reranker_score": -11.218581199645996,
+          "pdf_page": 14
+        },
+        {
+          "id": "u28-00c1993",
+          "reranker_score": -11.262070655822754,
+          "pdf_page": 28
+        },
+        {
+          "id": "u28-00",
+          "reranker_score": -11.266962051391602,
+          "pdf_page": 28
+        },
+        {
+          "id": "u36-00c715",
+          "reranker_score": -11.289215087890625,
+          "pdf_page": 36
+        },
+        {
+          "id": "u07-03",
+          "reranker_score": -11.29659652709961,
+          "pdf_page": 7
+        },
+        {
+          "id": "u15-00c1976",
+          "reranker_score": -11.301300048828125,
+          "pdf_page": 15
+        },
+        {
+          "id": "u16-00",
+          "reranker_score": -11.311333656311035,
+          "pdf_page": 16
+        },
+        {
+          "id": "u14-02",
+          "reranker_score": -11.312516212463379,
+          "pdf_page": 14
+        },
+        {
+          "id": "u15-00c2746",
+          "reranker_score": -11.315309524536133,
+          "pdf_page": 15
+        },
+        {
+          "id": "grade-undergraduate",
+          "reranker_score": -11.33145523071289,
+          "pdf_page": 9
+        },
+        {
+          "id": "u12-01",
+          "reranker_score": -11.333882331848145,
+          "pdf_page": 12
+        },
+        {
+          "id": "u40-00c1464",
+          "reranker_score": -11.34959602355957,
+          "pdf_page": 40
+        },
+        {
+          "id": "grade-engineering",
+          "reranker_score": -11.360275268554688,
+          "pdf_page": 9
+        },
+        {
+          "id": "u36-00",
+          "reranker_score": -11.363384246826172,
+          "pdf_page": 36
+        },
+        {
+          "id": "u35-02",
+          "reranker_score": -11.363935470581055,
+          "pdf_page": 35
+        },
+        {
+          "id": "u18-02",
+          "reranker_score": -11.365803718566895,
+          "pdf_page": 18
+        },
+        {
+          "id": "u40-00",
+          "reranker_score": -11.36800479888916,
+          "pdf_page": 40
+        },
+        {
+          "id": "u36-00c0",
+          "reranker_score": -11.372732162475586,
+          "pdf_page": 36
+        },
+        {
+          "id": "grade-master",
+          "reranker_score": -11.377852439880371,
+          "pdf_page": 9
+        },
+        {
+          "id": "grade-architecture",
+          "reranker_score": -11.379173278808594,
+          "pdf_page": 9
+        },
+        {
+          "id": "u15-00c1271",
+          "reranker_score": -11.383962631225586,
+          "pdf_page": 15
+        },
+        {
+          "id": "u31-00",
+          "reranker_score": -11.406320571899414,
+          "pdf_page": 31
+        },
+        {
+          "id": "u40-00c0",
+          "reranker_score": -11.433560371398926,
+          "pdf_page": 40
+        },
+        {
+          "id": "u16-01",
+          "reranker_score": -11.433952331542969,
+          "pdf_page": 16
+        },
+        {
+          "id": "u34-01",
+          "reranker_score": -11.457525253295898,
+          "pdf_page": 34
+        }
+      ]
+    },
+    {
+      "id": "r22",
+      "split": "new",
+      "question": "I returned a library book late. What is the daily charge for open collection?",
+      "page": 37,
+      "anchor": "RM 1.00 per day",
+      "covered": true,
+      "packed_ids": [
+        "u37-03",
+        "u40-00",
+        "u37-01",
+        "u22-00",
+        "u46-00",
+        "u34-04"
+      ],
+      "packed_pages": [
+        37,
+        40,
+        37,
+        22,
+        46,
+        34
+      ],
+      "seconds": 0.863,
+      "evidence": [
+        {
+          "id": "u37-03",
+          "pdf_page": 37,
+          "title": "21.0 LIBRARY FINES",
+          "chapter": "finance",
+          "warnings": [],
+          "quote": "21.0 LIBRARY FINES Library material borrowed by the student has an overdue period. Overdue fines are as follows:  Open Collection: RM 1.00 per day Borrowing privileges are suspended immediately for students with charges of RM10.00 or more. The block at RM10.00 will include both unpaid bills and charges accumulating overdue materials not yet returned. If an item borrowed by a student is accidentally lost or damaged, student will be charged for its replacement cost which consists of the following:  Price of the item  RM30 processing fee Any outstanding fines "
+        },
+        {
+          "id": "u40-00",
+          "pdf_page": 40,
+          "title": "Page context / continuation",
+          "chapter": "finance",
+          "warnings": [],
+          "quote": "Registration Fee International Student Charges Semester 1 upfront fee *The following semester fees need to be paid as per Payment Scheme Schedule on the registration day. International students, who further their studies from one level to another (i.e. Diploma to Bachelor), are required to pay the following upon registration. Registration Fee International Student Charges Semester 1 upfront fee *The following semester fees need to be paid as per Payment Scheme Schedule on the registration day. Late Payment Administrative Charge of RM5.00 per day will be imposed to students if fees are not paid within the allowable time frame. 27.0 STUDENTS WITH OUTSTANDING FEE The current requirement is that students must clear all outstanding fees before enrolling into the new semester. It covers procedures related to restricting access to student portals, registration of new semester, examination results and final examination docket due to outstanding fees. 28.0 SCHOLARSHIP The university may at its sole discretion award scholarships to eligible students. The scholarship in any form (e.g. full/partial/merit) shall cover tuition fees only. All other fees shall be borne by the scholarship holder. The university may revoke the scholarship if the scholarship holder fails to complete the programme he/she has enrolled for (due to whatever reason/s) including strictly complying with all requirements as stated in the agreement accepted by the scholarship holder. All students undergoing any program in the university shall not directly involve themselves with any sponsoring bodies. Sponsorship are to be directed to City U registry department or to the bursar for vetting purposes and the necessary decision to be made by the registry department and/or the bursar. FULL SCHOLARSHIP PROMOTION All Foundation Programs 100% rebate on tuition fee for 1 year (leading to City U Bachelor) 1. All applicants must complete the Scholarship Application Form. 2. Students must get at least 3 credits in their SPM examination result failing which they must reimburse City U the full amount of scholarship given to them. 3. All Foundation Program must lead to our City U’s Bachelor Programs to be entitled for this promotion. 4. The Scholarship shall be in the form of tuition fee waiver for the total duration of studies and is non- transferable or exchangeable for cash. 5. All successful applicants are required to settle any other fees as stipulated by City U."
+        },
+        {
+          "id": "u37-01",
+          "pdf_page": 37,
+          "title": "19.0 LATE PAYMENT PENALTY",
+          "chapter": "finance",
+          "warnings": [],
+          "quote": "19.0 LATE PAYMENT PENALTY  Students shall be barred from sitting for their final examination until and unless all fees due for all semesters are paid in full.  Students shall be barred from continuing studies for any semester until and unless all fees due for all prior semester(s) are paid in full.  Late payment penalty will be billed in the student statement RM100.00 monthly. "
+        },
+        {
+          "id": "u22-00",
+          "pdf_page": 22,
+          "title": "Page context / continuation",
+          "chapter": "academic",
+          "warnings": [
+            "Academic misconduct context: penalties require a disciplinary finding, not merely a failed grade."
+          ],
+          "quote": "5. Soliciting, obtaining, possessing, or distributing to another person an examination document prior to or subsequent to the administration of the examination. 6. Substituting for, arranging for substitution by another student, or rep resenting oneself as another person during an examination session or comparable circumstance. 7. Altering or changing an examination or comparable document so as to mislead others. 8. Altering, changing, or forging University academic records, including attendance records, regarding oneself or others, entering the signature of any academic officer on any official University form, or causing any false information to be presented at an academic proceeding or intentionally destroying evidence important to an academic proceeding. 9. Infringing upon the right of other students to fair and equal access to any Univ ersity library resources and comparable or related academic resources. This may include, but not limited to, theft, mutilation, unreasonably delayed responses when materials are requested by the University Library Management or not returning materials upon deadline. 10. Attempting deliberately to prevent other users access to the University computer system, deprive them of resources, degrade system performance, or copy or destroy files or programme without consent. 11. Falsification of data collected in the conduct of research or the presentation of falsified data in papers, manuscript s, books or other documents submitted for publication or for the degree requirements. The above is not an exhaustive list and other instances of academic offence may occur. Their identification will require the prudent judgement of the University Academic Committee and University Disciplinary Committee. The above definitions and examples apply to all City U students regardless of the programme in which they are enrolled. "
+        },
+        {
+          "id": "u46-00",
+          "pdf_page": 46,
+          "title": "Page context / continuation",
+          "chapter": "disciplinary",
+          "warnings": [],
+          "quote": "4. Communicating to other students for the purpose of cheating during the examination. 5. Soliciting, obtaining, possessing, or distributing to another person an examination document prior to or subsequent to the administration of the examination. 6. Substituting for, arranging for substitution by another student, or representing oneself as another person during an examination session or comparable circumstance. 7. Altering or changing an examination or comparable document so as to mislead others. 8. Altering, changing, or forging University academic records, including attendance records, regarding oneself or others, entering the signature of any academic officer on any official University form, or causing any false information to be presented at an academic proceeding or intentionally destroying evidence important to an academic proceeding. 9. Infringing upon the right of other students to fair and equal access to any university library resources and comparable or related academic resources. This may include, b ut not limited to, theft, mutilation, unreasonably delayed responses when materials are requested by the University Library Management or not returning materials upon deadline. 10. Attempting deliberately to prevent other users access to the University computer system, deprive them of resources, degrade system performance, or copying or destroying files or programs without consent. 11. Falsification of data collected in the conduct of research or the presentation of falsified data in papers, manuscripts, books or other documents submitted for publication or for the degree requirements. The above is not an exhaustive list and other instances of academic offence may occur. Their identification will require the prudent judgement of the University Academic Co mmittee and University Disciplinary Committee. The above definitions and examples apply to all CITY UNIVERSITY students regardless of the programs in which they are enrolled. PENALTY 1. If a student is found and proven guilty with evidence for cheating duri ng the period of examination, he / she will be required to leave the exam venue and his / her examination paper will be confiscated, and the exam can be annulled. 2. If a student is suspected of cheating during an examination, invigilators will make a remark on a designated examination report form, but the student will be allowed to continue and finish his / her examination. The case will then be handled by a disciplinary committee. 3. Students who violate any part of the Examination Rules and Regulations will be referred to the University Disciplinary Committee. If found guilty, students may be subjected to the imposition of any one or a combination of two or more of the following penalties: Note : (a) Warning (b) Fine of not more than RM 1000.00 (c) Given ‘F’ grade for that particular subject (d) Nullification of the entire examination results for that semester (e) Suspension from the University for a period of time (f) Expulsion from the University All the Academic Disciplinary Offences shall be referred to the Registrar for further actions."
+        },
+        {
+          "id": "u34-04",
+          "pdf_page": 34,
+          "title": "10.0 LATE COURSE REGISTRATION",
+          "chapter": "finance",
+          "warnings": [],
+          "quote": "10.0 LATE COURSE REGISTRATION  A penalty of RM100.00 shall be charged to the student who fails to register subject(s) during the registration of the new semester. "
+        }
+      ],
+      "ranking": [
+        {
+          "id": "u37-03",
+          "reranker_score": 2.350978374481201,
+          "pdf_page": 37
+        },
+        {
+          "id": "u40-00c0",
+          "reranker_score": -6.664113998413086,
+          "pdf_page": 40
+        },
+        {
+          "id": "u37-01",
+          "reranker_score": -7.308637619018555,
+          "pdf_page": 37
+        },
+        {
+          "id": "u22-00",
+          "reranker_score": -7.3571085929870605,
+          "pdf_page": 22
+        },
+        {
+          "id": "u40-00",
+          "reranker_score": -7.728992938995361,
+          "pdf_page": 40
+        },
+        {
+          "id": "u46-00",
+          "reranker_score": -7.945990562438965,
+          "pdf_page": 46
+        },
+        {
+          "id": "u46-00c857",
+          "reranker_score": -7.9875383377075195,
+          "pdf_page": 46
+        },
+        {
+          "id": "u34-04",
+          "reranker_score": -8.02174186706543,
+          "pdf_page": 34
+        },
+        {
+          "id": "u53-00",
+          "reranker_score": -8.36198902130127,
+          "pdf_page": 53
+        },
+        {
+          "id": "u37-04",
+          "reranker_score": -8.900995254516602,
+          "pdf_page": 37
+        },
+        {
+          "id": "u55-01",
+          "reranker_score": -9.449275970458984,
+          "pdf_page": 55
+        },
+        {
+          "id": "u35-01",
+          "reranker_score": -10.590604782104492,
+          "pdf_page": 35
+        },
+        {
+          "id": "u36-00c1393",
+          "reranker_score": -10.713213920593262,
+          "pdf_page": 36
+        },
+        {
+          "id": "u28-00",
+          "reranker_score": -10.714151382446289,
+          "pdf_page": 28
+        },
+        {
+          "id": "u28-00c1993",
+          "reranker_score": -10.74036979675293,
+          "pdf_page": 28
+        },
+        {
+          "id": "u28-00c0",
+          "reranker_score": -10.74989128112793,
+          "pdf_page": 28
+        },
+        {
+          "id": "u34-01",
+          "reranker_score": -10.802164077758789,
+          "pdf_page": 34
+        },
+        {
+          "id": "u29-00",
+          "reranker_score": -10.884010314941406,
+          "pdf_page": 29
+        },
+        {
+          "id": "u41-00",
+          "reranker_score": -10.915776252746582,
+          "pdf_page": 41
+        },
+        {
+          "id": "u30-00",
+          "reranker_score": -10.957369804382324,
+          "pdf_page": 30
+        },
+        {
+          "id": "u56-04",
+          "reranker_score": -10.997369766235352,
+          "pdf_page": 56
+        },
+        {
+          "id": "u34-05",
+          "reranker_score": -11.037097930908203,
+          "pdf_page": 34
+        },
+        {
+          "id": "u34-02",
+          "reranker_score": -11.069310188293457,
+          "pdf_page": 34
+        },
+        {
+          "id": "u33-01",
+          "reranker_score": -11.073929786682129,
+          "pdf_page": 33
+        },
+        {
+          "id": "u19-01",
+          "reranker_score": -11.079133033752441,
+          "pdf_page": 19
+        },
+        {
+          "id": "u28-00c910",
+          "reranker_score": -11.094847679138184,
+          "pdf_page": 28
+        },
+        {
+          "id": "u31-00",
+          "reranker_score": -11.154401779174805,
+          "pdf_page": 31
+        },
+        {
+          "id": "u36-00",
+          "reranker_score": -11.160877227783203,
+          "pdf_page": 36
+        },
+        {
+          "id": "u21-00c1406",
+          "reranker_score": -11.162591934204102,
+          "pdf_page": 21
+        },
+        {
+          "id": "u32-00c2450",
+          "reranker_score": -11.172554016113281,
+          "pdf_page": 32
+        },
+        {
+          "id": "u21-00",
+          "reranker_score": -11.175082206726074,
+          "pdf_page": 21
+        },
+        {
+          "id": "u24-00",
+          "reranker_score": -11.285228729248047,
+          "pdf_page": 24
+        },
+        {
+          "id": "u24-00c766",
+          "reranker_score": -11.303116798400879,
+          "pdf_page": 24
+        },
+        {
+          "id": "u35-00",
+          "reranker_score": -11.316316604614258,
+          "pdf_page": 35
+        },
+        {
+          "id": "u35-02",
+          "reranker_score": -11.388352394104004,
+          "pdf_page": 35
+        },
+        {
+          "id": "u56-00",
+          "reranker_score": -11.397560119628906,
+          "pdf_page": 56
+        },
+        {
+          "id": "u15-00",
+          "reranker_score": -11.403447151184082,
+          "pdf_page": 15
+        },
+        {
+          "id": "u56-02",
+          "reranker_score": -11.434001922607422,
+          "pdf_page": 56
+        },
+        {
+          "id": "u16-00",
+          "reranker_score": -11.444156646728516,
+          "pdf_page": 16
+        },
+        {
+          "id": "u24-00c0",
+          "reranker_score": -11.485684394836426,
+          "pdf_page": 24
+        }
+      ]
+    },
+    {
+      "id": "r23",
+      "split": "new",
+      "question": "My passport was renewed but my university account still has money owing. Can they release it?",
+      "page": 38,
+      "anchor": "zero (0) outstanding",
+      "covered": true,
+      "packed_ids": [
+        "u38-02",
+        "u32-00",
+        "u39-00",
+        "u31-00",
+        "u37-00",
+        "u33-00"
+      ],
+      "packed_pages": [
+        38,
+        32,
+        39,
+        31,
+        37,
+        33
+      ],
+      "seconds": 1.172,
+      "evidence": [
+        {
+          "id": "u38-02",
+          "pdf_page": 38,
+          "title": "25.0 RENEWAL OF VISA",
+          "chapter": "finance",
+          "warnings": [],
+          "quote": "25.0 RENEWAL OF VISA RELEASING OF PASSPORT All renewed passports only can be released to the student with zero (0) outstanding payment as shown in the statement of account. "
+        },
+        {
+          "id": "u32-00",
+          "pdf_page": 32,
+          "title": "Page context / continuation",
+          "chapter": "finance",
+          "warnings": [],
+          "quote": "In order to expedite your refund process, you may fill in online refund form via the Student Portal. International students In the event of a refund request, once the initial fees are fully utilized, and the semester commences, refund will be calculated based on the rate stated in Table A / B. The University has every right to use the Refundable Deposits to offset the outstanding dues to the University. In the event that the relevant visa from EMGS / Immigration cannot be obtained, all money paid for the application fee, EMGS fee, Registration Fee and International Student Services Fee, will not be refunded. For International Students – Any over payment of fee will be subjected to the following refund options: 1) A maximum amount RM 5,000 to be transferred to the local (Malaysian) bank account (one time only) and the rest of the balance (if any) will be offset against next semester's fee payable or transferred back the student’s home country. OR 2) Transfer all of the amount overpaid to the student’s home country and all bank charges for such overseas transfer will be borne by the payee. In order to expedite your refund process, you may fill in online refund form via the Student Portal. NON-REFUNDABLE FEES The local application fee and registration fee paid as stipulated in the Letter of Acceptance / Conditional Letter of Offer / Conditional Letter of Acceptance are not refundable. All international initial fee (such a s application fee, international registration fee, international processing fee and EMGS fee) paid as stipulated in the Letter of Acceptance / Conditional Letter of Offer / Conditional Letter of Acceptance are strictly NOT REFUNDABLE. Where a materials fee, resources fee or other fees related to the courses, which is separate from the tuition fees is payable for a course, these fees are not refundable. Refunds in Exceptional Circumstances Exceptional circumstances may be accepted as grounds for a full or partial refund of any pre- paid tuition fees, where a student would not otherwise be eligible for a refund, at the discretion of Financial & Business Services. Exceptional circumstances include but are not limited to: a) A major illness or disability affecting the student; or b) The death of the student or a close family member (parent, spouse, or child); or c) A political, civil or natural event in the student’s home country that prevents the student from continuing their study in Malaysia. A full refund of tuition fees will be provided if:"
+        },
+        {
+          "id": "u39-00",
+          "pdf_page": 39,
+          "title": "Page context / continuation",
+          "chapter": "finance",
+          "warnings": [],
+          "quote": "Payable to: U.C.I. EDUCATION SDN BHD SWIFT Code: CIBBMYKL Account No.: 8002295164 Bank Address:CIMB Berhad Section 52 PJ 27, Jalan 52/2 46200 Petaling Jaya Selangor Please retain a copy of the Telegraphic Transfer (TT) slip as a proof of payment and ensure that you write your Name, Passport No., Matric. No. and Programme on the reverse side of the slip. Or payment can be made online via city-edu-new.flywire.com Payment Mode 2 - For International Students already in Malaysia Current mode of payment acceptable by t he University are: Cash/Credit Card/ CIMB Clicks (for CIMB account holder)/ CIMB Clicks: Clicks Shoppe (for non-CIMB account holder)/ Cheque/ Bank Draft/ Postal Order/ Money Order made payable to \" U.C.I. EDUCATION SDN BHD \" or directly bank-in to University’s CIMB Bank Current Account No.: 8002295164 and present the bank-in slip to the Bursary Department as a proof of payment. Please note that students are required to retain a copy of the said bank-in slips as proof for future references. Please ensure that you write your Name, Passport No., Matric. No., and Programme of Study on the reverse side of the Cheque/Bank Draft/Postal Orders/Money Orders/Bank-in slip. General Information Students should not make any form of payment directly into the University's bank account without informing the University on the details of the transaction accordingly. The University shall not be responsible for any loss of monies or for any inconvenience caused whatsoever, arising from such payment mode. Please also note that the University shall not be responsible for any loss of Cheque/Bank Draft/Postal Orders/Money Orders or any other form of payment, sent via post, courier, third parties etc. Please insist on the University's Official Re ceipt from the officer assigned by the University immediately upon making your payment. Proof of payment shall only be accepted if substantiated by producing the University's Official Receipt. Students are strongly advised to retain the University's Official Receipt as proof of payment in future. Please note that the University shall strictly not regard or accept Official Receipts issued by other parties as payment received from students. Notes to the Payment Scheme Schedule International students, who are required for the Intensive English Program (IEP), shall be charged a fee as stated in the Table of International Student Fee Structure unless the student proceeds to Diploma, Bachelor or Postgraduate programs. However the students need to pay fees as per Payment Scheme Schedule for the Main Program. International students, who transferred from other local universities are required to pay the following upon registration:"
+        },
+        {
+          "id": "u31-00",
+          "pdf_page": 31,
+          "title": "Page context / continuation",
+          "chapter": "finance",
+          "warnings": [
+            "Complex table layout not independently transcribed in this index. Do not infer row/column relationships from flattened text."
+          ],
+          "quote": "Refund rate % of the tuition fee Prior to commencement of classes Within 14 days after commencement of classes After 14 days from commencement of classes Intensive English Program 90% 80% 0% Foundation & Diploma Program 90% 80% 0% Degree Program 90% 80% 0% Master Program + EDD + DBA 90% 80% 0% MSBA + PhD 90% 80% 0% Other General and Administrative fees are non -refundable. This includes students who do not qualify for enrolment into the course approved in the Visa Approval Letter (VAL) due to not achieving the required English competency. Refund shall be made to the student or student’s parent / legal guardian. Refund requests in cash and third parties are not allowed. The University will automatically carry forward the credit balance in the student’s accounts due to over payment of fees to offset next semester course fee if the student does not request a refund in writing. The University reserves the right to retain the amount of any agent or success fee incurred by the University in recruiting a student, in addition to any other amount the University is entitled to retain under this policy. An administration fee of max RM1,000 will apply if a refund has to be re -issued on the basis of incorrect or incomplete information supplied by the student. The University reserves the right to retain the full fee where an offer was made on the basis of fraudulent documents. If a commencing student decided to withdraw from the offer or has their enrolment canceled before the commencement of a course, refund of tuition fees, less 10% of the fees payable stated in their offer letter or the fees incurred in the enrolment. The University will not entertain any requests for refund or credit note for Units of study (subjects), 15 days and beyond from the date of registration of the semester; or is not done in compliance with the foregoing conditions. Malaysian students In all cases, any other debt owing to the University will be subtracted from any refund of fees. The University reserves the right, at the discretion of Financial and Business Services, to make an administrative charge against any refund in order to cover any costs associated with making the refund. Please be informed that the early bird discounts or any special registration discount will als o not be applicable for any subsequent withdrawals student for the refund payments."
+        },
+        {
+          "id": "u37-00",
+          "pdf_page": 37,
+          "title": "Page context / continuation",
+          "chapter": "finance",
+          "warnings": [],
+          "quote": "outstanding payments. The University reserves the right to withhold academic transcripts, certificates, and any related documents if outstanding payments remain unsettled. Failure to make payment or provide proof of settlement will result in the student's certificate being withheld. If the outstanding amount remains unpaid after the notice period, the University reserves the right to withdraw the student's certification. Students who require a copy of their financial statement for reference or verification may request it from the University. A surcharge of RM10 will be imposed for each statement requested. "
+        },
+        {
+          "id": "u33-00",
+          "pdf_page": 33,
+          "title": "Page context / continuation",
+          "chapter": "finance",
+          "warnings": [],
+          "quote": "a) The University does not commence a course or a revised accredited course on the agreed start date; or b) The University is unable to continue to provide a course or a revised accredited course to the student after commencement but prior to completion. In the event of a course not being delivered, the University may offer a student a place in an alternative course at the University’s expense. Where a student accepts the alternative course in writing, the University is relieved of its liability to pay a refund. "
+        }
+      ],
+      "ranking": [
+        {
+          "id": "u38-02",
+          "reranker_score": 2.072328805923462,
+          "pdf_page": 38
+        },
+        {
+          "id": "u32-00",
+          "reranker_score": -3.1302013397216797,
+          "pdf_page": 32
+        },
+        {
+          "id": "u32-00c0",
+          "reranker_score": -3.1302013397216797,
+          "pdf_page": 32
+        },
+        {
+          "id": "u39-00",
+          "reranker_score": -3.850724697113037,
+          "pdf_page": 39
+        },
+        {
+          "id": "u31-00",
+          "reranker_score": -4.351773262023926,
+          "pdf_page": 31
+        },
+        {
+          "id": "u39-00c724",
+          "reranker_score": -4.593428134918213,
+          "pdf_page": 39
+        },
+        {
+          "id": "u39-00c1379",
+          "reranker_score": -4.886064529418945,
+          "pdf_page": 39
+        },
+        {
+          "id": "u37-00",
+          "reranker_score": -6.44350528717041,
+          "pdf_page": 37
+        },
+        {
+          "id": "u36-00",
+          "reranker_score": -6.930791854858398,
+          "pdf_page": 36
+        },
+        {
+          "id": "u33-00",
+          "reranker_score": -7.4287848472595215,
+          "pdf_page": 33
+        },
+        {
+          "id": "u36-00c2171",
+          "reranker_score": -7.4384307861328125,
+          "pdf_page": 36
+        },
+        {
+          "id": "u18-00",
+          "reranker_score": -7.461058616638184,
+          "pdf_page": 18
+        },
+        {
+          "id": "u30-01",
+          "reranker_score": -8.167301177978516,
+          "pdf_page": 30
+        },
+        {
+          "id": "u29-00",
+          "reranker_score": -8.169265747070312,
+          "pdf_page": 29
+        },
+        {
+          "id": "u17-01",
+          "reranker_score": -8.450967788696289,
+          "pdf_page": 17
+        },
+        {
+          "id": "u59-00",
+          "reranker_score": -8.791884422302246,
+          "pdf_page": 59
+        },
+        {
+          "id": "u38-03",
+          "reranker_score": -8.984320640563965,
+          "pdf_page": 38
+        },
+        {
+          "id": "u23-00",
+          "reranker_score": -9.289558410644531,
+          "pdf_page": 23
+        },
+        {
+          "id": "u39-00c0",
+          "reranker_score": -9.347786903381348,
+          "pdf_page": 39
+        },
+        {
+          "id": "u32-00c957",
+          "reranker_score": -9.835693359375,
+          "pdf_page": 32
+        },
+        {
+          "id": "u32-00c2450",
+          "reranker_score": -9.849686622619629,
+          "pdf_page": 32
+        },
+        {
+          "id": "u49-00",
+          "reranker_score": -10.059226989746094,
+          "pdf_page": 49
+        },
+        {
+          "id": "u19-01",
+          "reranker_score": -10.087189674377441,
+          "pdf_page": 19
+        },
+        {
+          "id": "u20-01c1660",
+          "reranker_score": -10.250024795532227,
+          "pdf_page": 20
+        },
+        {
+          "id": "u45-01",
+          "reranker_score": -10.299057960510254,
+          "pdf_page": 45
+        },
+        {
+          "id": "u15-00",
+          "reranker_score": -10.310317993164062,
+          "pdf_page": 15
+        },
+        {
+          "id": "u28-00c910",
+          "reranker_score": -10.38780689239502,
+          "pdf_page": 28
+        },
+        {
+          "id": "u14-01",
+          "reranker_score": -10.392013549804688,
+          "pdf_page": 14
+        },
+        {
+          "id": "u20-01",
+          "reranker_score": -10.522068977355957,
+          "pdf_page": 20
+        },
+        {
+          "id": "u28-00",
+          "reranker_score": -10.556055068969727,
+          "pdf_page": 28
+        },
+        {
+          "id": "u40-00c782",
+          "reranker_score": -10.585036277770996,
+          "pdf_page": 40
+        },
+        {
+          "id": "u40-00",
+          "reranker_score": -10.643915176391602,
+          "pdf_page": 40
+        },
+        {
+          "id": "u25-00",
+          "reranker_score": -10.713672637939453,
+          "pdf_page": 25
+        },
+        {
+          "id": "u52-01",
+          "reranker_score": -10.763995170593262,
+          "pdf_page": 52
+        },
+        {
+          "id": "u24-00",
+          "reranker_score": -10.801749229431152,
+          "pdf_page": 24
+        },
+        {
+          "id": "u24-00c0",
+          "reranker_score": -10.801749229431152,
+          "pdf_page": 24
+        },
+        {
+          "id": "u40-00c2218",
+          "reranker_score": -10.822158813476562,
+          "pdf_page": 40
+        },
+        {
+          "id": "u25-00c2874",
+          "reranker_score": -10.823408126831055,
+          "pdf_page": 25
+        },
+        {
+          "id": "u33-01",
+          "reranker_score": -11.017959594726562,
+          "pdf_page": 33
+        },
+        {
+          "id": "u20-01c778",
+          "reranker_score": -11.177700996398926,
+          "pdf_page": 20
+        }
+      ]
+    },
+    {
+      "id": "r24",
+      "split": "new",
+      "question": "Can my parents sleep in my university hostel for one night?",
+      "page": 55,
+      "anchor": "stay overnight",
+      "covered": true,
+      "packed_ids": [
+        "u53-01",
+        "u55-01",
+        "u57-00",
+        "u47-00",
+        "u54-00",
+        "u53-00"
+      ],
+      "packed_pages": [
+        53,
+        55,
+        57,
+        47,
+        54,
+        53
+      ],
+      "seconds": 0.717,
+      "evidence": [
+        {
+          "id": "u53-01",
+          "pdf_page": 53,
+          "title": "Students are NOT ALLOWED to:",
+          "chapter": "hostel",
+          "warnings": [],
+          "quote": "Students are NOT ALLOWED to: i. Make noise and disturb other units. ii. Bully or disturb other residents. Hostel management will not tolerate such actions. iii. Wear inappropriate clothes to prevent negative incidents from happening. iv. Keep animals, including pets. v. Smoke in the hostel unit. vi. Leave the hostel or stay overnight outside the hostel without permission from the hostel management / warden vii. Stay or trespass a male’s unit for girls and to be inside a female’s unit for male. viii. Be of close proximity between male and female or behaving indecently or making indecent gestures within the hostel unit or the hostel grounds. ix. Do any form of renovation or relocation of electrical items in the hostel unit without permission. x. Consume alcohol, drugs and gamble activities in/outside of hostel grounds. xi. Take part in any form of businesses in hostel grounds. xii. Take part in any form of illegal discussion in the form of groups, distributing political pamphlets or taking part in any form of signature rally or donation drive without CITY approval. xiii. Use the hostel unit as a venue for item number (vii) and/or (x) or likewise. xiv. Keep or own any form of weapons, dangerous explosives or firecrackers while residing at the hostel unit. xv. Commit harm to oneself or to other residents within the hostel grounds. xvi. Possess, watch or read any form of pornographic materials within the hostel grounds. xvii. Bring in or allow students who are not a resident of the hostel to live-in the hostel unit without written approval by the hostel management / warden. xviii. Involve in stealing, robbing and extorting the students or the residents of the hostel. xix.Involve in fights or to be an accomplice in a fight in the hostel unit and/or hostel grounds. xx.Students are prohibited to cause any individual, group of students or to get involved in fighting with another student or groups of students within the hostel grounds. "
+        },
+        {
+          "id": "u55-01",
+          "pdf_page": 55,
+          "title": "7. VISITORS",
+          "chapter": "hostel",
+          "warnings": [
+            "Source conflict within this section: registration-day-only and weekend hours. Student cannot determine which policy prevails; consult warden."
+          ],
+          "quote": "7. VISITORS a. Visitors are allowed to enter the hostel unit on registration day only. b. Allowed visitors are close family members of the student only. c. Visitors are NOT ALLOWED to stay overnight in the hostel unit. d. Only three (3) visitors are allowed to enter the hostel unit (if necessary). Students are required to register the names of the visitors to the hostel management office/warden before the visitors enter the hostel units. This measure is to control the number of visitors and to avoid any unwanted incidents to happen. e. The management/supervisor/warden has the rights to disallow visits for external parties to the hostel unit. f. Visiting hours are from 10.00AM to 9.00PM during weekends. Visitors are required to leave the hostel before 9.00PM. g. Every visitor is limited to 2 hours per visit at night. "
+        },
+        {
+          "id": "u57-00",
+          "pdf_page": 57,
+          "title": "Page context / continuation",
+          "chapter": "hostel",
+          "warnings": [],
+          "quote": "a. To enter and inspect any hostel unit when it is deemed necessary, b. To ensure students adhere hostel rules and regulations and behaving in a good manner and does not disturb other hostel residents, c. To ensure the students maintain their allocated hostel unit, and; d. To change or to amend any of the hostel rules and regulations from time to time, when deemed necessary. "
+        },
+        {
+          "id": "u47-00",
+          "pdf_page": 47,
+          "title": "Page context / continuation",
+          "chapter": "disciplinary",
+          "warnings": [
+            "Complex table layout not independently transcribed in this index. Do not infer row/column relationships from flattened text."
+          ],
+          "quote": "LIST OF DISCIPLINARY OFFENCES, CATEGORIES AND ACTIONS TO BE TAKEN NO DISCIPLINARY OFFENCE CATEGORY PENALTY 1 Littering 1 Verbal warning, Written warnings, Fine RM25 2 Failure to record Exit/Entry Records in hostel 1 Verbal warning, Written warnings, Fine RM50 3 Remaining outside the hostel after 11pm. without permission. 1 Verbal warning, Written warnings, Fine RM50 4 Unable to produce/display on Student ID card 1 Verbal warning, Written warnings, Fine RM50 5 Absence from mandatory official functions without permission or acceptable reason/s 2 Verbal warning, Written warnings, Fine RM50 6 Stay outside rom the hostel without permission 2 Fine RM100 per offence. No permission to sleep out for 3 months 7 Rude behaviour (based on written complaint) 2 Verbal warning, Written warnings, Fine RM100 8 Causing noise, disruption of peace in college or hostel (based on written complaint) 2 Verbal warning, Written warnings, Fine RM100 9 Dirty, unkempt hostel units 2 Written warnings or Fine RM50 10 Damaging any part of the hostel rooms 2 Fine RM 100, per incident plus actual repairs/replacement cost will be charged to student/s, written warnings 11 Organising parties, social gatherings in the hostel units without prior permission 2 Verbal warning, Written warnings, Fine RM100 12 Smoking while in the hostel unit 2 Verbal warning, Written warnings, Fine RM200 13 Failure to register vehicle(s) with the university management 2 Verbal warning, Written warnings, Fine RM100"
+        },
+        {
+          "id": "u54-00",
+          "pdf_page": 54,
+          "title": "Page context / continuation",
+          "chapter": "hostel",
+          "warnings": [],
+          "quote": "3 (Cleanliness). Verbal warning will be given to students and a fine will be imposed if the offence is repeated. ii. Serious Offence: This encompasses the repetition of minor offences, causing permanent damage to the hostel unit, indecent behaviour - which involves other students, to be an accomplice in consumption and/ or trafficking of drugs. Hostel Warden will report the matter to the management of the University. The hostel supervisors, together with the Faculty Head of Department will investigate for further action. The students(s) will be called for Disciplinary Hearing. Upon conviction, the student may be expelled from the hostel and/or expelled from their studies at CITY U. iii. Major Offence: This encompasses the serious offences, causing harm and injury, threat, violent harassment, sexual attacks/harassment, stealing all offences which might be categorised as a major offence. The offence or the incident will be reported to the University management and the similar measures will be taken as per serious offence. Such cases will be reported to the police (if necessary). c. Fines will be imposed on those who violate the prohibited rules. A minimum fine of MYR (Malaysian Ringgit) 10.00 up to MYR 50.00 will be imposed on offences committed. If the offence is committed in the hostel unit, all residents will be fined. A notice will be issued on every offence. c. Students are required to carry their student ID Card at all times and it must be presented each time it is required by the hostel management and the hostel warden. c. The management WILL NOT BE HELD RESPONSIBLE on losses or damage to students’ personal belongings. 6. DRESS CODE a. Students are not allowed to dress inappropriately/indecently during their stay in the hostel and within the compounds of the CITY U campus grounds. Dress Code for female students: 1. Female students are advised to wear decent clothes and or clothing that cover their “aurah”. Tight fitting and see-through clothing are not allowed. 2. Female students are allowed to wear loose T -Shirt/Shirt which does not expose their body parts and with loose pants – slacks/track bottoms when they are outside of the hostel units. c. Dress Code for male students; 1. Male students are advised to wear decent clothings while residing in the hostel. Only knee length shorts are allowed."
+        },
+        {
+          "id": "u53-00",
+          "pdf_page": 53,
+          "title": "Page context / continuation",
+          "chapter": "hostel",
+          "warnings": [],
+          "quote": "Students must get approval from the warden to return after the said time. Students must inform the warden if there is any emergency that requires the student to return to the hostel late. However, a supporting letter or any form of documentation is required. For security and records purposes of the hostel management, students must register at the warden’s residence before they leave the hostel premises on weekends and public holidays. "
+        }
+      ],
+      "ranking": [
+        {
+          "id": "u53-01",
+          "reranker_score": -4.936409950256348,
+          "pdf_page": 53
+        },
+        {
+          "id": "u53-01c0",
+          "reranker_score": -4.936409950256348,
+          "pdf_page": 53
+        },
+        {
+          "id": "u55-01",
+          "reranker_score": -4.937485218048096,
+          "pdf_page": 55
+        },
+        {
+          "id": "u57-00",
+          "reranker_score": -6.1897478103637695,
+          "pdf_page": 57
+        },
+        {
+          "id": "u47-00",
+          "reranker_score": -6.401854515075684,
+          "pdf_page": 47
+        },
+        {
+          "id": "u54-00c0",
+          "reranker_score": -6.751516342163086,
+          "pdf_page": 54
+        },
+        {
+          "id": "u54-00",
+          "reranker_score": -7.109505653381348,
+          "pdf_page": 54
+        },
+        {
+          "id": "u53-00",
+          "reranker_score": -7.443534851074219,
+          "pdf_page": 53
+        },
+        {
+          "id": "u53-01c1354",
+          "reranker_score": -7.636349201202393,
+          "pdf_page": 53
+        },
+        {
+          "id": "u54-00c1387",
+          "reranker_score": -7.795037269592285,
+          "pdf_page": 54
+        },
+        {
+          "id": "u55-00",
+          "reranker_score": -8.071860313415527,
+          "pdf_page": 55
+        },
+        {
+          "id": "u51-00",
+          "reranker_score": -8.131258964538574,
+          "pdf_page": 51
+        },
+        {
+          "id": "u54-00c2190",
+          "reranker_score": -8.178123474121094,
+          "pdf_page": 54
+        },
+        {
+          "id": "u52-00",
+          "reranker_score": -8.23387336730957,
+          "pdf_page": 52
+        },
+        {
+          "id": "u48-00",
+          "reranker_score": -8.393653869628906,
+          "pdf_page": 48
+        },
+        {
+          "id": "u54-00c696",
+          "reranker_score": -8.393938064575195,
+          "pdf_page": 54
+        },
+        {
+          "id": "u52-02",
+          "reranker_score": -8.717302322387695,
+          "pdf_page": 52
+        },
+        {
+          "id": "u53-01c652",
+          "reranker_score": -8.928375244140625,
+          "pdf_page": 53
+        },
+        {
+          "id": "u56-00",
+          "reranker_score": -9.352542877197266,
+          "pdf_page": 56
+        },
+        {
+          "id": "u49-00",
+          "reranker_score": -9.47386646270752,
+          "pdf_page": 49
+        },
+        {
+          "id": "u56-02",
+          "reranker_score": -9.543766021728516,
+          "pdf_page": 56
+        },
+        {
+          "id": "u55-04",
+          "reranker_score": -9.603686332702637,
+          "pdf_page": 55
+        },
+        {
+          "id": "u43-00",
+          "reranker_score": -9.844886779785156,
+          "pdf_page": 43
+        },
+        {
+          "id": "u51-01",
+          "reranker_score": -9.866865158081055,
+          "pdf_page": 51
+        },
+        {
+          "id": "u43-00c0",
+          "reranker_score": -9.887377738952637,
+          "pdf_page": 43
+        },
+        {
+          "id": "u58-00",
+          "reranker_score": -10.159727096557617,
+          "pdf_page": 58
+        },
+        {
+          "id": "u57-01",
+          "reranker_score": -10.177925109863281,
+          "pdf_page": 57
+        },
+        {
+          "id": "u23-01c2174",
+          "reranker_score": -10.181193351745605,
+          "pdf_page": 23
+        },
+        {
+          "id": "u56-05",
+          "reranker_score": -10.291125297546387,
+          "pdf_page": 56
+        },
+        {
+          "id": "u59-00",
+          "reranker_score": -10.318500518798828,
+          "pdf_page": 59
+        },
+        {
+          "id": "u56-01",
+          "reranker_score": -10.332551002502441,
+          "pdf_page": 56
+        },
+        {
+          "id": "u56-03",
+          "reranker_score": -10.36253547668457,
+          "pdf_page": 56
+        },
+        {
+          "id": "u31-00",
+          "reranker_score": -10.733948707580566,
+          "pdf_page": 31
+        },
+        {
+          "id": "u44-04",
+          "reranker_score": -10.888309478759766,
+          "pdf_page": 44
+        },
+        {
+          "id": "u24-00",
+          "reranker_score": -10.983572959899902,
+          "pdf_page": 24
+        },
+        {
+          "id": "u32-00c1678",
+          "reranker_score": -10.986626625061035,
+          "pdf_page": 32
+        },
+        {
+          "id": "u24-00c766",
+          "reranker_score": -10.989677429199219,
+          "pdf_page": 24
+        },
+        {
+          "id": "u24-00c0",
+          "reranker_score": -11.078939437866211,
+          "pdf_page": 24
+        },
+        {
+          "id": "u32-00",
+          "reranker_score": -11.111412048339844,
+          "pdf_page": 32
+        },
+        {
+          "id": "u21-00c723",
+          "reranker_score": -11.180318832397461,
+          "pdf_page": 21
+        }
+      ]
+    },
+    {
+      "id": "r25",
+      "split": "new",
+      "question": "Do I need permission before moving from one university hostel to another?",
+      "page": 52,
+      "anchor": "approved by the hostel management",
+      "covered": true,
+      "packed_ids": [
+        "u52-00",
+        "u53-00",
+        "u53-01",
+        "u48-00",
+        "u54-00",
+        "u57-01"
+      ],
+      "packed_pages": [
+        52,
+        53,
+        53,
+        48,
+        54,
+        57
+      ],
+      "seconds": 0.839,
+      "evidence": [
+        {
+          "id": "u52-00",
+          "pdf_page": 52,
+          "title": "Page context / continuation",
+          "chapter": "hostel",
+          "warnings": [],
+          "quote": "d. Students are not allowed to switch hostels. Any changes should be applied and will be approved by the hostel management. e. Unit Head should be appointed to head all matters pertaining to the unit housed by the students. f. Students could be moved to another CITY U hostel location from time to time, if deemed necessary. "
+        },
+        {
+          "id": "u53-00",
+          "pdf_page": 53,
+          "title": "Page context / continuation",
+          "chapter": "hostel",
+          "warnings": [],
+          "quote": "Students must get approval from the warden to return after the said time. Students must inform the warden if there is any emergency that requires the student to return to the hostel late. However, a supporting letter or any form of documentation is required. For security and records purposes of the hostel management, students must register at the warden’s residence before they leave the hostel premises on weekends and public holidays. "
+        },
+        {
+          "id": "u53-01",
+          "pdf_page": 53,
+          "title": "Students are NOT ALLOWED to:",
+          "chapter": "hostel",
+          "warnings": [],
+          "quote": "Students are NOT ALLOWED to: i. Make noise and disturb other units. ii. Bully or disturb other residents. Hostel management will not tolerate such actions. iii. Wear inappropriate clothes to prevent negative incidents from happening. iv. Keep animals, including pets. v. Smoke in the hostel unit. vi. Leave the hostel or stay overnight outside the hostel without permission from the hostel management / warden vii. Stay or trespass a male’s unit for girls and to be inside a female’s unit for male. viii. Be of close proximity between male and female or behaving indecently or making indecent gestures within the hostel unit or the hostel grounds. ix. Do any form of renovation or relocation of electrical items in the hostel unit without permission. x. Consume alcohol, drugs and gamble activities in/outside of hostel grounds. xi. Take part in any form of businesses in hostel grounds. xii. Take part in any form of illegal discussion in the form of groups, distributing political pamphlets or taking part in any form of signature rally or donation drive without CITY approval. xiii. Use the hostel unit as a venue for item number (vii) and/or (x) or likewise. xiv. Keep or own any form of weapons, dangerous explosives or firecrackers while residing at the hostel unit. xv. Commit harm to oneself or to other residents within the hostel grounds. xvi. Possess, watch or read any form of pornographic materials within the hostel grounds. xvii. Bring in or allow students who are not a resident of the hostel to live-in the hostel unit without written approval by the hostel management / warden. xviii. Involve in stealing, robbing and extorting the students or the residents of the hostel. xix.Involve in fights or to be an accomplice in a fight in the hostel unit and/or hostel grounds. xx.Students are prohibited to cause any individual, group of students or to get involved in fighting with another student or groups of students within the hostel grounds. "
+        },
+        {
+          "id": "u48-00",
+          "pdf_page": 48,
+          "title": "Page context / continuation",
+          "chapter": "disciplinary",
+          "warnings": [
+            "Complex table layout not independently transcribed in this index. Do not infer row/column relationships from flattened text."
+          ],
+          "quote": "14 Having immoral relationship with outsiders/third parties that would tarnish City University image to the public 3 Fine RM1000, Suspension or Expulsion 15 Absent from Clinical Posting (related Programme) without valid reason or permission. 1 day 2 days 3 days 4 days 5 days 3 Fine RM50 Fine RM100 Fine RM150 Fine RM200 To be barred from OSCE or Final Exam 16 Sexual Misconduct including sexual harassment (physical or verbal assault) 3 Fine RM1000, Suspension or Expulsion 17 Immoral Interaction or having opposite gender (regardless of individual status i.e students or non-students) in the hostel room at any time 3 Fine RM1000, Suspension or Expulsion 18 Staying out of hostel without permission for more than 5 days 3 Fine RM1000, Suspension or Expulsion 19 Changing hostel rooms without prior permission 3 Fine RM1000, Verbal warning, Written warning. 20 Drugs trafficking or in possession or using drugs or related items. 3 Fine RM1000, Suspension or Expulsion and Police Action 21 Criminal offence or any extortion within or out of the University campus 3 Fine RM1000, Suspension or Expulsion and Police Action 22 Involved in fights/ gang fights or gangsterism 3 Fine RM1000, Suspension or Expulsion and Police Action 23 Stealing or involved in theft 3 Fine RM1000, Suspension or Expulsion and Police Action 24 Rape, molesting, flashing or any mode of sexual harassment or any mode of intimidation 3 Fine RM1000, Suspension or Expulsion and Police Action 25 Watching, having in possession, distributing obscene or pornographic materials or articles 3 Fine RM1000, Suspension or Expulsion and Police Action 26 Possession and/or for consumption of alcoholic beverages on campus or other related evidence found –within or out of university / hostel. 3 Fine RM1000, Suspension or Expulsion"
+        },
+        {
+          "id": "u54-00",
+          "pdf_page": 54,
+          "title": "Page context / continuation",
+          "chapter": "hostel",
+          "warnings": [],
+          "quote": "3 (Cleanliness). Verbal warning will be given to students and a fine will be imposed if the offence is repeated. ii. Serious Offence: This encompasses the repetition of minor offences, causing permanent damage to the hostel unit, indecent behaviour - which involves other students, to be an accomplice in consumption and/ or trafficking of drugs. Hostel Warden will report the matter to the management of the University. The hostel supervisors, together with the Faculty Head of Department will investigate for further action. The students(s) will be called for Disciplinary Hearing. Upon conviction, the student may be expelled from the hostel and/or expelled from their studies at CITY U. iii. Major Offence: This encompasses the serious offences, causing harm and injury, threat, violent harassment, sexual attacks/harassment, stealing all offences which might be categorised as a major offence. The offence or the incident will be reported to the University management and the similar measures will be taken as per serious offence. Such cases will be reported to the police (if necessary). c. Fines will be imposed on those who violate the prohibited rules. A minimum fine of MYR (Malaysian Ringgit) 10.00 up to MYR 50.00 will be imposed on offences committed. If the offence is committed in the hostel unit, all residents will be fined. A notice will be issued on every offence. c. Students are required to carry their student ID Card at all times and it must be presented each time it is required by the hostel management and the hostel warden. c. The management WILL NOT BE HELD RESPONSIBLE on losses or damage to students’ personal belongings. 6. DRESS CODE a. Students are not allowed to dress inappropriately/indecently during their stay in the hostel and within the compounds of the CITY U campus grounds. Dress Code for female students: 1. Female students are advised to wear decent clothes and or clothing that cover their “aurah”. Tight fitting and see-through clothing are not allowed. 2. Female students are allowed to wear loose T -Shirt/Shirt which does not expose their body parts and with loose pants – slacks/track bottoms when they are outside of the hostel units. c. Dress Code for male students; 1. Male students are advised to wear decent clothings while residing in the hostel. Only knee length shorts are allowed."
+        },
+        {
+          "id": "u57-01",
+          "pdf_page": 57,
+          "title": "16. CESSATION OF STUDIES",
+          "chapter": "hostel",
+          "warnings": [],
+          "quote": "16. CESSATION OF STUDIES (GRADUATING/WITHDRAWAL) In the event of cessation of studies (graduating or withdrawal), students are REQUIRED to fill in the Hostel Exit form and submit it to the hostel warden. Students ar e NOT ALLOWED to leave the hostel unit or to withdraw from the hostel unit without the approval from the hostel management or hostel warden. The Hostel Unit Head must inform this matter to the hostel management or hostel warden if this matter occurred as s oon as possible. 17. DISOBEYING THE RULES & REGULATIONS Disciplinary action will be taken to any student who violates and disobeys the said rules and regulations as per mentioned above. 18. WARDEN TELEPHONE NUMBERS DAMAI COURT PUCHONG & CYBERJAYA HOSTEL ENCIK FARIS 013-953 0870 MS NORMA 017-938 1770 19. NUMBERS TO DIAL IN CASE OF EMERGENCY Ambulance, Fire Brigade, Police 991 DAMAI COURT ,PUCHONG Puchong Police Station 03-8706 2222 Fire and Rescue Services Bandar Puchong Jaya. 03-8070 7879 Serdang Hospital 03-8947 5555"
+        }
+      ],
+      "ranking": [
+        {
+          "id": "u52-00",
+          "reranker_score": 2.452282428741455,
+          "pdf_page": 52
+        },
+        {
+          "id": "u53-00",
+          "reranker_score": 0.45665955543518066,
+          "pdf_page": 53
+        },
+        {
+          "id": "u53-01c652",
+          "reranker_score": 0.16054627299308777,
+          "pdf_page": 53
+        },
+        {
+          "id": "u53-01",
+          "reranker_score": -0.2715369760990143,
+          "pdf_page": 53
+        },
+        {
+          "id": "u53-01c0",
+          "reranker_score": -0.870516300201416,
+          "pdf_page": 53
+        },
+        {
+          "id": "u53-01c1354",
+          "reranker_score": -2.2244083881378174,
+          "pdf_page": 53
+        },
+        {
+          "id": "u48-00",
+          "reranker_score": -2.256862163543701,
+          "pdf_page": 48
+        },
+        {
+          "id": "u54-00c0",
+          "reranker_score": -2.2905263900756836,
+          "pdf_page": 54
+        },
+        {
+          "id": "u57-01",
+          "reranker_score": -2.4772939682006836,
+          "pdf_page": 57
+        },
+        {
+          "id": "u54-00",
+          "reranker_score": -2.5814390182495117,
+          "pdf_page": 54
+        },
+        {
+          "id": "u55-01",
+          "reranker_score": -3.3057289123535156,
+          "pdf_page": 55
+        },
+        {
+          "id": "u24-00c0",
+          "reranker_score": -4.418335914611816,
+          "pdf_page": 24
+        },
+        {
+          "id": "u24-00",
+          "reranker_score": -4.418335914611816,
+          "pdf_page": 24
+        },
+        {
+          "id": "u47-00",
+          "reranker_score": -4.550695896148682,
+          "pdf_page": 47
+        },
+        {
+          "id": "u54-00c1387",
+          "reranker_score": -4.930136680603027,
+          "pdf_page": 54
+        },
+        {
+          "id": "u57-00",
+          "reranker_score": -5.339289665222168,
+          "pdf_page": 57
+        },
+        {
+          "id": "u54-00c696",
+          "reranker_score": -5.448360919952393,
+          "pdf_page": 54
+        },
+        {
+          "id": "u51-01",
+          "reranker_score": -5.927248001098633,
+          "pdf_page": 51
+        },
+        {
+          "id": "u52-02",
+          "reranker_score": -6.178881645202637,
+          "pdf_page": 52
+        },
+        {
+          "id": "u56-02",
+          "reranker_score": -6.299712657928467,
+          "pdf_page": 56
+        },
+        {
+          "id": "u55-00",
+          "reranker_score": -6.474790096282959,
+          "pdf_page": 55
+        },
+        {
+          "id": "u54-00c2190",
+          "reranker_score": -6.740983963012695,
+          "pdf_page": 54
+        },
+        {
+          "id": "u23-01",
+          "reranker_score": -6.849971771240234,
+          "pdf_page": 23
+        },
+        {
+          "id": "u56-00",
+          "reranker_score": -6.90490198135376,
+          "pdf_page": 56
+        },
+        {
+          "id": "u55-04",
+          "reranker_score": -7.210592269897461,
+          "pdf_page": 55
+        },
+        {
+          "id": "u51-00",
+          "reranker_score": -7.498671054840088,
+          "pdf_page": 51
+        },
+        {
+          "id": "u56-05",
+          "reranker_score": -7.6531267166137695,
+          "pdf_page": 56
+        },
+        {
+          "id": "u23-01c713",
+          "reranker_score": -8.039023399353027,
+          "pdf_page": 23
+        },
+        {
+          "id": "u59-00",
+          "reranker_score": -8.230762481689453,
+          "pdf_page": 59
+        },
+        {
+          "id": "u56-03",
+          "reranker_score": -8.252937316894531,
+          "pdf_page": 56
+        },
+        {
+          "id": "u56-01",
+          "reranker_score": -8.325067520141602,
+          "pdf_page": 56
+        },
+        {
+          "id": "u39-00",
+          "reranker_score": -9.028824806213379,
+          "pdf_page": 39
+        },
+        {
+          "id": "u15-00",
+          "reranker_score": -9.212574005126953,
+          "pdf_page": 15
+        },
+        {
+          "id": "u15-00c1976",
+          "reranker_score": -9.690348625183105,
+          "pdf_page": 15
+        },
+        {
+          "id": "u26-00",
+          "reranker_score": -10.122809410095215,
+          "pdf_page": 26
+        },
+        {
+          "id": "u39-00c2058",
+          "reranker_score": -10.152905464172363,
+          "pdf_page": 39
+        },
+        {
+          "id": "u15-00c1271",
+          "reranker_score": -10.367679595947266,
+          "pdf_page": 15
+        },
+        {
+          "id": "u40-00",
+          "reranker_score": -10.376774787902832,
+          "pdf_page": 40
+        },
+        {
+          "id": "u17-01",
+          "reranker_score": -10.421104431152344,
+          "pdf_page": 17
+        },
+        {
+          "id": "u40-00c0",
+          "reranker_score": -10.865001678466797,
+          "pdf_page": 40
+        }
+      ]
+    },
+    {
+      "id": "r26",
+      "split": "new",
+      "question": "I have submitted my subject form. Does changing a module incur a charge?",
+      "page": 34,
+      "anchor": "after the submission",
+      "covered": true,
+      "packed_ids": [
+        "u34-01",
+        "u34-02",
+        "u34-03",
+        "u28-00",
+        "u35-01",
+        "u36-00"
+      ],
+      "packed_pages": [
+        34,
+        34,
+        34,
+        28,
+        35,
+        36
+      ],
+      "seconds": 0.85,
+      "evidence": [
+        {
+          "id": "u34-01",
+          "pdf_page": 34,
+          "title": "7.0 ADD/DROP OF SUBJECTS",
+          "chapter": "finance",
+          "warnings": [],
+          "quote": "7.0 ADD/DROP OF SUBJECTS  Adding or dropping of subjects has to be done within the Add and drop period from the date the semester commences. The last day for adding and dropping of subjects is the last working day of the add and drop period of the semester.  Penalty of RM100.00 per subject will be imposed for any add or drop of subjects after the submission of the registration form to the Registry Department (4 ply form).  If any dropping of a subject is done after the add/drop period, the student will be charged 100% of the course fee. "
+        },
+        {
+          "id": "u34-02",
+          "pdf_page": 34,
+          "title": "8.0 REGISTERING SUBJECTS FROM OTHER PROGRAMMES",
+          "chapter": "finance",
+          "warnings": [],
+          "quote": "8.0 REGISTERING SUBJECTS FROM OTHER PROGRAMMES  Students who register for any subject not offered within their own programme of study shall be charged based on the prevailing rate applicable for the said subject. The fees charged shall be in addition to their own programme fee. "
+        },
+        {
+          "id": "u34-03",
+          "pdf_page": 34,
+          "title": "9.0 CHANGE OF PROGRAMME",
+          "chapter": "finance",
+          "warnings": [],
+          "quote": "9.0 CHANGE OF PROGRAMME  Students who change from one programme to another will be charged the tuition fees based on the newly enrolled programme. All fees paid from the previous programme will be transferred to the new programme provided the switching is done during the add/drop period. "
+        },
+        {
+          "id": "u28-00",
+          "pdf_page": 28,
+          "title": "1. TUITION FEE",
+          "chapter": "finance",
+          "warnings": [],
+          "quote": "1. TUITION FEE 1.1 Please refer to the Table of Local/Foreign Students Fee Structure for the following category of students: ● Local Students – Students who are Malaysian Citizens or who have gained Permanent Residence status in Malaysia – please refer to Local Students Fee Structure. ● Foreign Students – Students who are citizens of any country other than Malaysia and who have not gained Permanent Residence status in Malaysia – please refer to Foreign Students Fee Structure. 1.2 Students shall be charged tuition fees based on Credit Hour basis calculated by semester for both local and foreign students. However, foreign students are required to pay in advance for one year tuition fees prior to the registration date. 1.3 For students who follow programme by coursework, all repeat subjects shall be charged a repeat tuition fee at the rate stated in the Table of Local/Foreign Students Fee Structure. This fee shall be chargeable in addition to the Total Tuition Fees. 1.4 The full semester fee will be charged for every semester that exceeds the maximum allowable semester as stated in the Table of Local/Foreign Students Fee Structure in the student portal. 1.5 Any student who fails to fulfil ALL graduation requirements within the maximum period as stated in Table 4.2.5 will be terminated from pursuing the programme. 1.6 Students shall be charged for the overall cost for any subject offered if he/she did not follow the subjects offer structure. This fee shall be chargeable in addition to the Total Tuition Fees. 1.7 Students who have hired any third party to be a mediator to resolve any issue towards City University will be charged RM1000.00 if you do not get prior advice from the Department of Student Affairs to resolve the issue. 1.8 Examination results will only be announced to students who do not have outstanding tuition fees. 1.9 The Term Fee or Subject Fee is not refundable if the written withdrawal is made 2 weeks after the commencement of the term /semester. The total fee shall be recomputed based on the actual credit hours taken. Refund shall be based on the higher of term fee charged or actual credit hours taken, not excluded hostel outstanding, miscellaneous fee charges and penalty / fine (if any). "
+        },
+        {
+          "id": "u35-01",
+          "pdf_page": 35,
+          "title": "14.0 REPEAT OF SUBJECTS",
+          "chapter": "finance",
+          "warnings": [],
+          "quote": "14.0 REPEAT OF SUBJECTS Repeat of subjects will be charged based on the rate per credit hours at the date of repeat. "
+        },
+        {
+          "id": "u36-00",
+          "pdf_page": 36,
+          "title": "Page context / continuation",
+          "chapter": "finance",
+          "warnings": [],
+          "quote": "CREDIT TRANSFER FEE Credit transfer refers to the transfer of credit hour along with the grade obtained for the course taken by the student after he / she has been accepted for admission at the University. In special situations, students that are permitted to change his / her course of study can be considered for credit transfer subject to the conditions of credit transfer as determined by the University and the Faculty being satisfied. Applications must be made using the forms which can be obtained from the Admission Office and must be submitted to the faculty only once throughout the study latest by the second Friday of the semester in which the student registers for; along with the Processing fee of a. RM10 per subject for internal transfer course; and b. RM50 per subject for an external transfer course. The fee is not refundable. 2. Syllabus and marking system of the subject used for the application of credit exemption; and One copy of the related certificate/diploma/degree. You have to pay credit transfer fee based he rate listed below for each subject that has been approved, For internal transfer City U course. 1. Diploma programs: RM50 per credit hour; 2. Degree programs: RM50 per credit hour; 3. Master programs: RM100 per credit hour; For internal transfer City U Dual course; i. Degree programs: RM200 per credit hour Ii.Master programs: RM350 per credit hour; b. For any external transfer course: 40% of subject fee or exam fee of the subject whichever is higher the fee is not refundable. Our policy on credit transfer fees may change from time to time. Your credit transfer will be assessed under the policy in force at the time you submit your claim. 17.0 CONVOCATION & GRADUATION REQUIREMENT  As one of the requirements to be eligible for graduation, students must have paid all fees due to the University.  Graduated students who wish to attend the convocation ceremony shall be required to pay the prevailing convocation fee at the time of convocation. Currently, the convocation fee is RM100.00 . All graduates are to note that the convocation fee has to be paid immaterial whether the graduates attend the graduation or otherwise. It is a compulsory payment. 18.0 OUTSTANDING FEES AND CERTIFICATE RELEASE Students are required to settle all outstanding fees prior to the convocation ceremony. The University will issue a three (3) months' notice for students to clear up any"
+        }
+      ],
+      "ranking": [
+        {
+          "id": "u34-01",
+          "reranker_score": -1.8324347734451294,
+          "pdf_page": 34
+        },
+        {
+          "id": "u34-02",
+          "reranker_score": -5.790334224700928,
+          "pdf_page": 34
+        },
+        {
+          "id": "u34-03",
+          "reranker_score": -6.819705009460449,
+          "pdf_page": 34
+        },
+        {
+          "id": "u28-00c910",
+          "reranker_score": -7.974898815155029,
+          "pdf_page": 28
+        },
+        {
+          "id": "u35-01",
+          "reranker_score": -8.189384460449219,
+          "pdf_page": 35
+        },
+        {
+          "id": "u36-00c1393",
+          "reranker_score": -8.216114044189453,
+          "pdf_page": 36
+        },
+        {
+          "id": "u16-01",
+          "reranker_score": -8.324785232543945,
+          "pdf_page": 16
+        },
+        {
+          "id": "u35-02",
+          "reranker_score": -8.352737426757812,
+          "pdf_page": 35
+        },
+        {
+          "id": "u28-00",
+          "reranker_score": -8.405868530273438,
+          "pdf_page": 28
+        },
+        {
+          "id": "u34-04",
+          "reranker_score": -8.434236526489258,
+          "pdf_page": 34
+        },
+        {
+          "id": "u36-00",
+          "reranker_score": -8.782052993774414,
+          "pdf_page": 36
+        },
+        {
+          "id": "u34-05",
+          "reranker_score": -8.938238143920898,
+          "pdf_page": 34
+        },
+        {
+          "id": "u19-01",
+          "reranker_score": -9.28538703918457,
+          "pdf_page": 19
+        },
+        {
+          "id": "u46-00c0",
+          "reranker_score": -9.31520938873291,
+          "pdf_page": 46
+        },
+        {
+          "id": "u10-00",
+          "reranker_score": -9.537254333496094,
+          "pdf_page": 10
+        },
+        {
+          "id": "u07-02",
+          "reranker_score": -9.546709060668945,
+          "pdf_page": 7
+        },
+        {
+          "id": "u46-00",
+          "reranker_score": -9.58261489868164,
+          "pdf_page": 46
+        },
+        {
+          "id": "u33-01",
+          "reranker_score": -9.972221374511719,
+          "pdf_page": 33
+        },
+        {
+          "id": "u30-01",
+          "reranker_score": -10.037281036376953,
+          "pdf_page": 30
+        },
+        {
+          "id": "u32-00c957",
+          "reranker_score": -10.111580848693848,
+          "pdf_page": 32
+        },
+        {
+          "id": "u16-00",
+          "reranker_score": -10.181538581848145,
+          "pdf_page": 16
+        },
+        {
+          "id": "u11-01",
+          "reranker_score": -10.247589111328125,
+          "pdf_page": 11
+        },
+        {
+          "id": "u36-00c0",
+          "reranker_score": -10.29574203491211,
+          "pdf_page": 36
+        },
+        {
+          "id": "u35-00",
+          "reranker_score": -10.373101234436035,
+          "pdf_page": 35
+        },
+        {
+          "id": "u20-01c1660",
+          "reranker_score": -10.625484466552734,
+          "pdf_page": 20
+        },
+        {
+          "id": "u57-01",
+          "reranker_score": -10.818577766418457,
+          "pdf_page": 57
+        },
+        {
+          "id": "u32-00",
+          "reranker_score": -10.838508605957031,
+          "pdf_page": 32
+        },
+        {
+          "id": "u15-00c2746",
+          "reranker_score": -10.85847282409668,
+          "pdf_page": 15
+        },
+        {
+          "id": "u38-00",
+          "reranker_score": -10.968483924865723,
+          "pdf_page": 38
+        },
+        {
+          "id": "u31-00",
+          "reranker_score": -10.97011947631836,
+          "pdf_page": 31
+        },
+        {
+          "id": "u20-01",
+          "reranker_score": -10.986448287963867,
+          "pdf_page": 20
+        },
+        {
+          "id": "u40-00c0",
+          "reranker_score": -10.986733436584473,
+          "pdf_page": 40
+        },
+        {
+          "id": "u59-00",
+          "reranker_score": -10.991935729980469,
+          "pdf_page": 59
+        },
+        {
+          "id": "u57-00",
+          "reranker_score": -11.05302906036377,
+          "pdf_page": 57
+        },
+        {
+          "id": "u40-00",
+          "reranker_score": -11.064291000366211,
+          "pdf_page": 40
+        },
+        {
+          "id": "u25-00c1350",
+          "reranker_score": -11.072306632995605,
+          "pdf_page": 25
+        },
+        {
+          "id": "u21-01",
+          "reranker_score": -11.097922325134277,
+          "pdf_page": 21
+        },
+        {
+          "id": "u45-02",
+          "reranker_score": -11.131819725036621,
+          "pdf_page": 45
+        },
+        {
+          "id": "u28-00c1993",
+          "reranker_score": -11.14171028137207,
+          "pdf_page": 28
+        },
+        {
+          "id": "u15-00",
+          "reranker_score": -11.19819450378418,
+          "pdf_page": 15
+        }
+      ]
+    },
+    {
+      "id": "r27",
+      "split": "new",
+      "question": "If the Dean accepts why I was absent from the final, which grade status is used?",
+      "page": 8,
+      "anchor": "Incom",
+      "covered": true,
+      "packed_ids": [
+        "u08-01",
+        "u11-00",
+        "u12-03",
+        "u13-03",
+        "u15-00",
+        "u14-03"
+      ],
+      "packed_pages": [
+        8,
+        11,
+        12,
+        13,
+        15,
+        14
+      ],
+      "seconds": 0.933,
+      "evidence": [
+        {
+          "id": "u08-01",
+          "pdf_page": 8,
+          "title": "6. Performance Evaluation for Undergraduate Program",
+          "chapter": "academic",
+          "warnings": [],
+          "quote": "6. Performance Evaluation for Undergraduate Program Performance of the students will be evaluated throughout the semester by class tests, quizzes, assignments, final examinations, term papers, project reports etc. Final examinations will be held within the allocated time. It is compulsory for all of the stu dents to sit for final examinations. Students who fail to sit for their final examinations without reason will be given an F grade. However, students who fail to sit for their final examination with reasons acceptable to the Dean will be given an ‘I’(Incom plete) and will be required to sit for supplementary examinations to change that status. Numerical scores earned by a student in tests, exams, assignments etc. are accumulated and converted to letter grades at the end of the semester. Students’ performance is assessed in the following manner: a. Continuous assessment through tests, assignments / projects, and quizzes. Normally, not more than 60% of the total marks can be allocated to this form of assessment. b. The final examinations will be held comprehensively at the end of each semester for each subject taken. Normally, not less than 40% of the total marks are to be allocated for the final examinations. c. In certain cases, the final examinations can be replaced with other forms of assessment like ‘mini project’, ‘term paper', and others. d. Assessment via practical training must follow modes of assessment set by the school and approved by the University. Assessment via projects/coursework base, the assessment will be throughout the semester by progress and final projects."
+        },
+        {
+          "id": "u11-00",
+          "pdf_page": 11,
+          "title": "Other Status",
+          "chapter": "academic",
+          "warnings": [],
+          "quote": "Other Status Other than Grades A, B, C, D, F, the following status are also used: 1. I (Incomplete) An Incomplete (I) grade is assigned only when a student has failed to complete one or more requirements of the course due to illness and verified by a Medical Officer or for other reasons with the approval of the Dean. The student is required to sit for a supplementary examination as replacement for the initial examination or finish the incomplete assignment at a date to be fixed by the Dean. Appropriate time extensions will be considered. 2. W (Withdrawal) This status is given to students who withdraw from subjects after the fourth week until the revision week of the semester. The subject will not be calculated in the GPA. "
+        },
+        {
+          "id": "u12-03",
+          "pdf_page": 12,
+          "title": "Other Status",
+          "chapter": "academic",
+          "warnings": [
+            "Postgraduate structures/context: do not assume this section applies to all undergraduates; compare page 11."
+          ],
+          "quote": "Other Status Other than Grades A, B, C, D, F, the following status are also used: 1. I (Incomplete) An Incomplete (I) grade is assigned only when a student has failed to complete one or more requirements of the course due to illness and verified by a Medical Officer or for other reasons with the approval of the Dean. The student is required to sit for a supplementary examination in replacement for the initial examination or finish the incomplete assignment at a date to be fixed by the Dean. Appropriate time extensions will be considered."
+        },
+        {
+          "id": "u13-03",
+          "pdf_page": 13,
+          "title": "Appeals for Re-marking of Assessment",
+          "chapter": "academic",
+          "warnings": [
+            "Postgraduate structures/context: do not assume this section applies to all undergraduates; compare page 11."
+          ],
+          "quote": "Appeals for Re-marking of Assessment A student who is dissatisfied with the final grade awarded can appeal for remarking of assessment by filling in the ‘Appeal on Examination Grade’ form. Applications must be made to the Registry Department within 7 days of the announcement of the final examination results. The decision made after the review is considered final. "
+        },
+        {
+          "id": "u15-00",
+          "pdf_page": 15,
+          "title": "Page context / continuation",
+          "chapter": "academic",
+          "warnings": [],
+          "quote": "Credit transfer may also be considered for students with a Diploma who want to pursue their studies for a degree program (vertical transfer) or for students with a Diploma or Degree who want to continue their studies for the same academic qualification (lateral transfer). General policies. The credit transfers for Diploma to a bachelor’s degree (by vertical) with a maximum transfer of 50% of the total credit program shall be subjected to the following stipulations: 1. Credit transfer percentage of 1 to 30 percent (%) is allowed with minimum requirement of C Grade 2. Credit transfer percentage of 31 to 50 percent (%) is allowed with minimum requirements of B Grade These designated credit transfer policies must be based on subject-to-subject mapping and must satisfy the following general credit transfer requirements:  Grading - minimum C grade  Credit value - higher or similar as per the course credit value of City U’s program  Curriculum course equality - must be not less than 80% equivalent of the subjects in the program offered by City U; and  Credit transfer courses must be from programs that have been Accredited (including Provisional Accreditation) / by Malaysian Qualification Agency (MQA) / recognition by a relevant authority in the country. Credit transfer requirements: 1. The credit transfer application will be considered at the request of the student during the first semester of study. 2. Certified copy of all transcripts from the former/previous higher educational institution must be submitted to the Registrar’ s office. Additional documentation such as course descriptions, syllabus, and academic catalogue may be necessary to ensure that the transferred course is equivalent to one of the courses required for completion of the degree or diploma program at City U. 3. For lateral transfer, there is no maximum limit for the transfer, but the student is subject to residency requirement as stipulated in City U Academic Regulations. 4. For students with a Diploma or Degree who want to continue their studies at the same academic qualification (lateral transfer), credit transfer is accepted only for courses completed with satisfactory grades (C or higher) in other institutions/ colleges provided the courses correspond in time and content to courses offered at City U. No exemption and credit transfer will be considered for students with a ‘dismissal’ status. 5. City U will NOT award credit for courses successfully completed at another institution which were previously taken at City U. 6. City U reserves the right to test the aptitude of any student in coursework transferred from other institutions and to disallow credit in courses in which the student cannot demonstrate acceptable aptitude. 7. Transferred credit is applicable if the date of the result of the subject concerned was within the last 5 years of date of application. 8. Students who are granted credit transfer would be liable for paying the administration fee at a rate determined by City U."
+        },
+        {
+          "id": "u14-03",
+          "pdf_page": 14,
+          "title": "12. Dean’s List",
+          "chapter": "academic",
+          "warnings": [],
+          "quote": "12. Dean’s List Students will be on the ‘Dean’s List ‘award if they achieve a CGPA ≥ 3.70 and have not obtained less than a C for any subject in the current semester. The students must also have registered for a subject load of not less than 15 credit hours in the semester. The respective School will issue a Dean’s List certificate to the students receiving the award. Students’ transcripts will carry Dean’s List award notation. "
+        }
+      ],
+      "ranking": [
+        {
+          "id": "u08-01",
+          "reranker_score": 2.951859951019287,
+          "pdf_page": 8
+        },
+        {
+          "id": "u11-00",
+          "reranker_score": 1.3130161762237549,
+          "pdf_page": 11
+        },
+        {
+          "id": "u12-03",
+          "reranker_score": 1.3060836791992188,
+          "pdf_page": 12
+        },
+        {
+          "id": "u13-03",
+          "reranker_score": -5.085579872131348,
+          "pdf_page": 13
+        },
+        {
+          "id": "u15-00",
+          "reranker_score": -5.994251251220703,
+          "pdf_page": 15
+        },
+        {
+          "id": "u15-00c1976",
+          "reranker_score": -6.3618364334106445,
+          "pdf_page": 15
+        },
+        {
+          "id": "u14-03",
+          "reranker_score": -6.754805564880371,
+          "pdf_page": 14
+        },
+        {
+          "id": "u46-00c2430",
+          "reranker_score": -7.180811882019043,
+          "pdf_page": 46
+        },
+        {
+          "id": "u13-00",
+          "reranker_score": -7.36553955078125,
+          "pdf_page": 13
+        },
+        {
+          "id": "u45-00",
+          "reranker_score": -8.23957633972168,
+          "pdf_page": 45
+        },
+        {
+          "id": "u48-00",
+          "reranker_score": -8.315423965454102,
+          "pdf_page": 48
+        },
+        {
+          "id": "u12-00",
+          "reranker_score": -8.359103202819824,
+          "pdf_page": 12
+        },
+        {
+          "id": "u36-00c0",
+          "reranker_score": -8.675397872924805,
+          "pdf_page": 36
+        },
+        {
+          "id": "u36-00",
+          "reranker_score": -8.675397872924805,
+          "pdf_page": 36
+        },
+        {
+          "id": "u10-00",
+          "reranker_score": -8.71007251739502,
+          "pdf_page": 10
+        },
+        {
+          "id": "u19-01",
+          "reranker_score": -8.728595733642578,
+          "pdf_page": 19
+        },
+        {
+          "id": "u46-00",
+          "reranker_score": -8.746932983398438,
+          "pdf_page": 46
+        },
+        {
+          "id": "u43-00",
+          "reranker_score": -8.788219451904297,
+          "pdf_page": 43
+        },
+        {
+          "id": "u13-02",
+          "reranker_score": -8.83119010925293,
+          "pdf_page": 13
+        },
+        {
+          "id": "u43-00c1285",
+          "reranker_score": -9.036678314208984,
+          "pdf_page": 43
+        },
+        {
+          "id": "u14-04",
+          "reranker_score": -9.095999717712402,
+          "pdf_page": 14
+        },
+        {
+          "id": "u19-00",
+          "reranker_score": -9.223392486572266,
+          "pdf_page": 19
+        },
+        {
+          "id": "u22-01",
+          "reranker_score": -9.676003456115723,
+          "pdf_page": 22
+        },
+        {
+          "id": "u40-00",
+          "reranker_score": -9.82002067565918,
+          "pdf_page": 40
+        },
+        {
+          "id": "grade-master",
+          "reranker_score": -9.825836181640625,
+          "pdf_page": 9
+        },
+        {
+          "id": "u21-00c1406",
+          "reranker_score": -9.849730491638184,
+          "pdf_page": 21
+        },
+        {
+          "id": "grade-dba",
+          "reranker_score": -9.922849655151367,
+          "pdf_page": 9
+        },
+        {
+          "id": "u23-00",
+          "reranker_score": -9.949771881103516,
+          "pdf_page": 23
+        },
+        {
+          "id": "u59-00",
+          "reranker_score": -10.13802719116211,
+          "pdf_page": 59
+        },
+        {
+          "id": "u05-01",
+          "reranker_score": -10.255148887634277,
+          "pdf_page": 5
+        },
+        {
+          "id": "grade-architecture",
+          "reranker_score": -10.290985107421875,
+          "pdf_page": 9
+        },
+        {
+          "id": "u18-00",
+          "reranker_score": -10.291839599609375,
+          "pdf_page": 18
+        },
+        {
+          "id": "u21-00",
+          "reranker_score": -10.296630859375,
+          "pdf_page": 21
+        },
+        {
+          "id": "u10-01",
+          "reranker_score": -10.298565864562988,
+          "pdf_page": 10
+        },
+        {
+          "id": "grade-undergraduate",
+          "reranker_score": -10.307923316955566,
+          "pdf_page": 9
+        },
+        {
+          "id": "u41-01c768",
+          "reranker_score": -10.593155860900879,
+          "pdf_page": 41
+        },
+        {
+          "id": "u35-02",
+          "reranker_score": -10.828227996826172,
+          "pdf_page": 35
+        },
+        {
+          "id": "u45-02",
+          "reranker_score": -11.06380844116211,
+          "pdf_page": 45
+        },
+        {
+          "id": "u20-01c0",
+          "reranker_score": -11.18433666229248,
+          "pdf_page": 20
+        },
+        {
+          "id": "u30-01",
+          "reranker_score": -11.278932571411133,
+          "pdf_page": 30
+        }
+      ]
+    },
+    {
+      "id": "r28",
+      "split": "new",
+      "question": "Is rewriting another author in my own words enough without a citation?",
+      "page": 45,
+      "anchor": "Paraphrasing without appropriate citation",
+      "covered": true,
+      "packed_ids": [
+        "u45-02",
+        "u21-01",
+        "u20-00",
+        "u26-00",
+        "u35-02",
+        "u22-00"
+      ],
+      "packed_pages": [
+        45,
+        21,
+        20,
+        26,
+        35,
+        22
+      ],
+      "seconds": 0.782,
+      "evidence": [
+        {
+          "id": "u45-02",
+          "pdf_page": 45,
+          "title": "11.0 ACADEMIC OFFENCES",
+          "chapter": "disciplinary",
+          "warnings": [],
+          "quote": "11.0 ACADEMIC OFFENCES Academic offences are acts which would have the effect of unfairly promoting or enhancing one’s academic standing within the entire community of City University. The following is a list of some academic offences. 1. Plagiarism. This consists of, but is not limited to, copying portions of the writing of others with only minor changes in wording, with (a) inadequate footnotes, quotes, or other reference forms of citation or (b) only providing a list of references. Paraphrasing without appropriate citation is also plagiarism. 2. Giving or receiving or possessing any information which is related to the examination questions during the conduct of examination. 3. Referring and using any prohibited reference material in or outside the Examination Hall/Room for the purpose of cheating during the examination."
+        },
+        {
+          "id": "u21-01",
+          "pdf_page": 21,
+          "title": "25. Academic Offence",
+          "chapter": "academic",
+          "warnings": [],
+          "quote": "25. Academic Offence Academic offenses are acts which would have the effect of unfairly promoting or enhancing one’s academic standing within the entire community of City University. The following is a list of some academic offenses. 1. Plagiarism. This consists of, but is not limited to, copying portions of the writing of others with only minor changes in wording, with (a) inadequate footnotes, quotes, or other reference forms of citation or (b) only providing a list of references. Paraphrasing without appropriate citation is also plagiarism. 2. Giving or receiving or possessing any information which is related to the examination questions during the conduct of examination. 3. Referring and using any prohibited reference material in or outside the Examination Hall/Room for the purpose of cheating during the examination. 4. Communicating to other students for the purpose of cheating during the examination."
+        },
+        {
+          "id": "u20-00",
+          "pdf_page": 20,
+          "title": "Page context / continuation",
+          "chapter": "academic",
+          "warnings": [],
+          "quote": "applied for withdrawal from studies at City U, may apply for re -admission on the following conditions: i) The withdrawal period is within 1 semester ii) Students who are in the final year of study duration All applications concerning the above must have approval from the Faculty/ Centre and endorsement from the Senate. A charge of RM 2000 will be imposed on the students for re - activation. "
+        },
+        {
+          "id": "u26-00",
+          "pdf_page": 26,
+          "title": "Page context / continuation",
+          "chapter": "academic",
+          "warnings": [],
+          "quote": "11. A student who is not satisfied with the decision of the Disciplinary Committee can submit a written appeal providing the grounds of appeal to the Vice Chancellor for consideration, on co ndition that such an appeal is submitted within 14 days from the date of sentencing. The decision of the Vice Chancellor shall be final. 12. The Disciplinary Committee, with the consent of the Vice Chancellor may delegate its authority to any officer or member of staff of the University to deal with any disciplinary offence. 13. If a student makes an appeal, this does not constitute grounds for the suspension of the implementation of any penalty imposed or the suspension of payment of any fin or compensation ordered to be paid. 14. Fines shall be paid to the Financial Controller/Bursar who shall then make payment to the third party, if necessary. rights 15. Any document(s) or other materials submitted before the Disciplinary Committee in the course of disciplinary proceedings shall be kept in the care of the University until such proceedings are completed or until the deadline for appeal has passed. 16. The Disciplinary Committee shall make written notes of all disciplinary proceedings before it. However, for the purposes of record keeping these notes do not need to be verbatim. "
+        },
+        {
+          "id": "u35-02",
+          "pdf_page": 35,
+          "title": "15.0 APPEAL FOR RE-MARKING",
+          "chapter": "finance",
+          "warnings": [],
+          "quote": "15.0 APPEAL FOR RE-MARKING  The student shall pay a non-refundable administrative fee based on following table:- COURSE AMOUNT CHARGED Undergraduate : Foundation/ Diploma/ Bachelor RM200.00 Postgraduate : Master/Doctorate RM500.00 16.0 CREDIT EXEMPTION AND TRANSFER CREDIT EXEMPTION FEE Credit exemption refers to exemption from registration and taking subjects required for an academic course on the basis of courses taken by the student before being accepted for admission into a degree program of this University as approved by the Senate. Applications are for the First-Year students in Semester 2, using the forms which can be obtained from the Admission Office and must be submitted to the Faculty only once throughout the latest study by the second Friday of Semester 2 along with the 1. Processing fee of RM50 per subject. The fee is not refundable. 2. Syllabus and marking system of the subject used for the application of credit exemption; and 3. One copy of the related certificate/diploma/degree. Upon acceptance of the credit exemption awarded, you have to pay a credit exemption fee otherwise the credit ex emption will not be adjusted in the transcript. The credit exemption fee payable is charged at the rate of 40% of subject fee or exam fee of the subject whichever is higher. The fee is not refundable. Therefore, you are advised not to enrol for subjects wh ich you are claiming for credit exemption until the results of the application are known. If you do so, you are reminded that there shall be no refund of fees for courses that have been eventually exempted. In such cases, you can exercise your own discretion as to whether to drop/ withdraw the exempted subject(s) if you are currently pursuing them. Our policy on credit exemption fees may change from time to time. Your credit exemption will be assessed under the policy in force at the time you submit your claim."
+        },
+        {
+          "id": "u22-00",
+          "pdf_page": 22,
+          "title": "Page context / continuation",
+          "chapter": "academic",
+          "warnings": [
+            "Academic misconduct context: penalties require a disciplinary finding, not merely a failed grade."
+          ],
+          "quote": "5. Soliciting, obtaining, possessing, or distributing to another person an examination document prior to or subsequent to the administration of the examination. 6. Substituting for, arranging for substitution by another student, or rep resenting oneself as another person during an examination session or comparable circumstance. 7. Altering or changing an examination or comparable document so as to mislead others. 8. Altering, changing, or forging University academic records, including attendance records, regarding oneself or others, entering the signature of any academic officer on any official University form, or causing any false information to be presented at an academic proceeding or intentionally destroying evidence important to an academic proceeding. 9. Infringing upon the right of other students to fair and equal access to any Univ ersity library resources and comparable or related academic resources. This may include, but not limited to, theft, mutilation, unreasonably delayed responses when materials are requested by the University Library Management or not returning materials upon deadline. 10. Attempting deliberately to prevent other users access to the University computer system, deprive them of resources, degrade system performance, or copy or destroy files or programme without consent. 11. Falsification of data collected in the conduct of research or the presentation of falsified data in papers, manuscript s, books or other documents submitted for publication or for the degree requirements. The above is not an exhaustive list and other instances of academic offence may occur. Their identification will require the prudent judgement of the University Academic Committee and University Disciplinary Committee. The above definitions and examples apply to all City U students regardless of the programme in which they are enrolled. "
+        }
+      ],
+      "ranking": [
+        {
+          "id": "u45-02",
+          "reranker_score": -5.962438583374023,
+          "pdf_page": 45
+        },
+        {
+          "id": "u21-01",
+          "reranker_score": -6.3538103103637695,
+          "pdf_page": 21
+        },
+        {
+          "id": "u20-00",
+          "reranker_score": -10.604081153869629,
+          "pdf_page": 20
+        },
+        {
+          "id": "u26-00",
+          "reranker_score": -10.779340744018555,
+          "pdf_page": 26
+        },
+        {
+          "id": "u35-02",
+          "reranker_score": -10.869004249572754,
+          "pdf_page": 35
+        },
+        {
+          "id": "u22-00",
+          "reranker_score": -11.053470611572266,
+          "pdf_page": 22
+        },
+        {
+          "id": "u31-00",
+          "reranker_score": -11.076757431030273,
+          "pdf_page": 31
+        },
+        {
+          "id": "u23-01c713",
+          "reranker_score": -11.092707633972168,
+          "pdf_page": 23
+        },
+        {
+          "id": "u21-00c723",
+          "reranker_score": -11.116170883178711,
+          "pdf_page": 21
+        },
+        {
+          "id": "u43-00",
+          "reranker_score": -11.117719650268555,
+          "pdf_page": 43
+        },
+        {
+          "id": "u21-00",
+          "reranker_score": -11.118955612182617,
+          "pdf_page": 21
+        },
+        {
+          "id": "u24-00c1440",
+          "reranker_score": -11.174620628356934,
+          "pdf_page": 24
+        },
+        {
+          "id": "u46-00c0",
+          "reranker_score": -11.185354232788086,
+          "pdf_page": 46
+        },
+        {
+          "id": "u46-00",
+          "reranker_score": -11.185354232788086,
+          "pdf_page": 46
+        },
+        {
+          "id": "u14-00",
+          "reranker_score": -11.213604927062988,
+          "pdf_page": 14
+        },
+        {
+          "id": "u49-00",
+          "reranker_score": -11.21397876739502,
+          "pdf_page": 49
+        },
+        {
+          "id": "u44-01",
+          "reranker_score": -11.258285522460938,
+          "pdf_page": 44
+        },
+        {
+          "id": "u19-01",
+          "reranker_score": -11.260879516601562,
+          "pdf_page": 19
+        },
+        {
+          "id": "u32-00c957",
+          "reranker_score": -11.260946273803711,
+          "pdf_page": 32
+        },
+        {
+          "id": "u14-01",
+          "reranker_score": -11.266992568969727,
+          "pdf_page": 14
+        },
+        {
+          "id": "u46-00c857",
+          "reranker_score": -11.275664329528809,
+          "pdf_page": 46
+        },
+        {
+          "id": "u33-00",
+          "reranker_score": -11.28170108795166,
+          "pdf_page": 33
+        },
+        {
+          "id": "u13-03",
+          "reranker_score": -11.295271873474121,
+          "pdf_page": 13
+        },
+        {
+          "id": "u05-02",
+          "reranker_score": -11.30362606048584,
+          "pdf_page": 5
+        },
+        {
+          "id": "u44-03",
+          "reranker_score": -11.308783531188965,
+          "pdf_page": 44
+        },
+        {
+          "id": "u43-00c0",
+          "reranker_score": -11.315258026123047,
+          "pdf_page": 43
+        },
+        {
+          "id": "u43-00c1285",
+          "reranker_score": -11.320072174072266,
+          "pdf_page": 43
+        },
+        {
+          "id": "u15-00",
+          "reranker_score": -11.32613754272461,
+          "pdf_page": 15
+        },
+        {
+          "id": "u44-02",
+          "reranker_score": -11.326236724853516,
+          "pdf_page": 44
+        },
+        {
+          "id": "u37-03",
+          "reranker_score": -11.326419830322266,
+          "pdf_page": 37
+        },
+        {
+          "id": "u23-01",
+          "reranker_score": -11.331350326538086,
+          "pdf_page": 23
+        },
+        {
+          "id": "u23-01c0",
+          "reranker_score": -11.331350326538086,
+          "pdf_page": 23
+        },
+        {
+          "id": "u26-01",
+          "reranker_score": -11.33531379699707,
+          "pdf_page": 26
+        },
+        {
+          "id": "u15-00c0",
+          "reranker_score": -11.337672233581543,
+          "pdf_page": 15
+        },
+        {
+          "id": "u28-00c1993",
+          "reranker_score": -11.346700668334961,
+          "pdf_page": 28
+        },
+        {
+          "id": "u44-00",
+          "reranker_score": -11.351085662841797,
+          "pdf_page": 44
+        },
+        {
+          "id": "u58-01",
+          "reranker_score": -11.37811279296875,
+          "pdf_page": 58
+        },
+        {
+          "id": "u56-05",
+          "reranker_score": -11.392823219299316,
+          "pdf_page": 56
+        },
+        {
+          "id": "u45-01",
+          "reranker_score": -11.394248008728027,
+          "pdf_page": 45
+        },
+        {
+          "id": "u44-04",
+          "reranker_score": -11.405949592590332,
+          "pdf_page": 44
+        }
+      ]
+    },
+    {
+      "id": "r29",
+      "split": "new",
+      "question": "Where do I send a written complaint concerning my accommodation?",
+      "page": 56,
+      "anchor": "hostel warden",
+      "covered": true,
+      "packed_ids": [
+        "u56-01",
+        "u55-04",
+        "u47-00",
+        "u48-00",
+        "u56-03",
+        "u49-00"
+      ],
+      "packed_pages": [
+        56,
+        55,
+        47,
+        48,
+        56,
+        49
+      ],
+      "seconds": 0.714,
+      "evidence": [
+        {
+          "id": "u56-01",
+          "pdf_page": 56,
+          "title": "11. HOW TO LODGE A COMPLAINT",
+          "chapter": "hostel",
+          "warnings": [],
+          "quote": "11. HOW TO LODGE A COMPLAINT Students could lodge a complaint, verbally or in writing to the hostel management office or directly to the hostel warden. "
+        },
+        {
+          "id": "u55-04",
+          "pdf_page": 55,
+          "title": "10. COMPLAINTS",
+          "chapter": "hostel",
+          "warnings": [],
+          "quote": "10. COMPLAINTS Student is advised to make complaints at the hostel management office / warden if:- a. There is any loss or damage in electrical appliances or furniture in the hostel unit. b. In the event of fire in the hostel unit . c. Any Quarrel / brawl occurred in the hostel unit or hostel grounds. d. Any suspicious behaviour. e. Illegal trade/business within the hostel grounds f. Unauthorised visitors / aliens (unwanted/unknown individuals) within the hostel grounds / hostel units."
+        },
+        {
+          "id": "u47-00",
+          "pdf_page": 47,
+          "title": "Page context / continuation",
+          "chapter": "disciplinary",
+          "warnings": [
+            "Complex table layout not independently transcribed in this index. Do not infer row/column relationships from flattened text."
+          ],
+          "quote": "LIST OF DISCIPLINARY OFFENCES, CATEGORIES AND ACTIONS TO BE TAKEN NO DISCIPLINARY OFFENCE CATEGORY PENALTY 1 Littering 1 Verbal warning, Written warnings, Fine RM25 2 Failure to record Exit/Entry Records in hostel 1 Verbal warning, Written warnings, Fine RM50 3 Remaining outside the hostel after 11pm. without permission. 1 Verbal warning, Written warnings, Fine RM50 4 Unable to produce/display on Student ID card 1 Verbal warning, Written warnings, Fine RM50 5 Absence from mandatory official functions without permission or acceptable reason/s 2 Verbal warning, Written warnings, Fine RM50 6 Stay outside rom the hostel without permission 2 Fine RM100 per offence. No permission to sleep out for 3 months 7 Rude behaviour (based on written complaint) 2 Verbal warning, Written warnings, Fine RM100 8 Causing noise, disruption of peace in college or hostel (based on written complaint) 2 Verbal warning, Written warnings, Fine RM100 9 Dirty, unkempt hostel units 2 Written warnings or Fine RM50 10 Damaging any part of the hostel rooms 2 Fine RM 100, per incident plus actual repairs/replacement cost will be charged to student/s, written warnings 11 Organising parties, social gatherings in the hostel units without prior permission 2 Verbal warning, Written warnings, Fine RM100 12 Smoking while in the hostel unit 2 Verbal warning, Written warnings, Fine RM200 13 Failure to register vehicle(s) with the university management 2 Verbal warning, Written warnings, Fine RM100"
+        },
+        {
+          "id": "u48-00",
+          "pdf_page": 48,
+          "title": "Page context / continuation",
+          "chapter": "disciplinary",
+          "warnings": [
+            "Complex table layout not independently transcribed in this index. Do not infer row/column relationships from flattened text."
+          ],
+          "quote": "14 Having immoral relationship with outsiders/third parties that would tarnish City University image to the public 3 Fine RM1000, Suspension or Expulsion 15 Absent from Clinical Posting (related Programme) without valid reason or permission. 1 day 2 days 3 days 4 days 5 days 3 Fine RM50 Fine RM100 Fine RM150 Fine RM200 To be barred from OSCE or Final Exam 16 Sexual Misconduct including sexual harassment (physical or verbal assault) 3 Fine RM1000, Suspension or Expulsion 17 Immoral Interaction or having opposite gender (regardless of individual status i.e students or non-students) in the hostel room at any time 3 Fine RM1000, Suspension or Expulsion 18 Staying out of hostel without permission for more than 5 days 3 Fine RM1000, Suspension or Expulsion 19 Changing hostel rooms without prior permission 3 Fine RM1000, Verbal warning, Written warning. 20 Drugs trafficking or in possession or using drugs or related items. 3 Fine RM1000, Suspension or Expulsion and Police Action 21 Criminal offence or any extortion within or out of the University campus 3 Fine RM1000, Suspension or Expulsion and Police Action 22 Involved in fights/ gang fights or gangsterism 3 Fine RM1000, Suspension or Expulsion and Police Action 23 Stealing or involved in theft 3 Fine RM1000, Suspension or Expulsion and Police Action 24 Rape, molesting, flashing or any mode of sexual harassment or any mode of intimidation 3 Fine RM1000, Suspension or Expulsion and Police Action 25 Watching, having in possession, distributing obscene or pornographic materials or articles 3 Fine RM1000, Suspension or Expulsion and Police Action 26 Possession and/or for consumption of alcoholic beverages on campus or other related evidence found –within or out of university / hostel. 3 Fine RM1000, Suspension or Expulsion"
+        },
+        {
+          "id": "u56-03",
+          "pdf_page": 56,
+          "title": "13. HOW TO LODGE A REPORT",
+          "chapter": "hostel",
+          "warnings": [],
+          "quote": "13. HOW TO LODGE A REPORT Students could lodge a report in writing to the hostel management office or directly to the hostel warden. "
+        },
+        {
+          "id": "u49-00",
+          "pdf_page": 49,
+          "title": "Page context / continuation",
+          "chapter": "disciplinary",
+          "warnings": [
+            "Complex table layout not independently transcribed in this index. Do not infer row/column relationships from flattened text."
+          ],
+          "quote": "27 Installing unauthorised software to computer belonging to the University 3 Termination with fine of RM1000 and Legal Action 28 Involved in political activities 3 Fine RM1000, Suspension or Expulsion 29 Gambling or related evidence related found within and out of university campus 3 Fine RM1000, Suspension or Expulsion and Police Action 30 Involved in inside/outside activities which can tarnish the image of the university (based on written complaint) 3 Fine RM1000, Suspension or Expulsion 31 Disclosing and releasing confidential information to any other third party without prior consent from the university 3 Fine RM1000, Suspension or Expulsion 32 Involvement whether individually or in group, whether directly or indirectly with any illegal activities which tarnish the college reputation and in breach of the Acct 555, Private Higher Education Institution, 1996 3 Fine RM1000, Suspension or Expulsion 33 Involved in riot, commotion, demonstration, protest against the University or Company Management 3 Fine RM1000, Suspension or Expulsion and Police Action plus actual repairs/replacement cost to/of damaged property will be charged to student/s 34 Vandalism, sabotage, destruction and demolition of university properties 3 Fine RM1000, Suspension or Expulsion plus actual repairs/replacement cost to/of damaged property charged to student/s 35 Unethical behaviour amounting of cursing, vulgarism and uttering rude and offensive words to any of the University management personnel 3 Fine RM1000, Suspension or Expulsion 36 Making and releasing any defamatory statement and/or making any unauthorised press statement to any forms of media including social media such as SMS/Instagram/WhatsApp/Facebook/ TikTok twitter/Blogs and or to any other third party without prior consent from the University Management 3 Fine RM1000, Suspension or Expulsion And Legal Action 37 Present in the opposite gender hostel or opposite gender staying overnight in hostel room 3 Fine RM1000, Suspension or Expulsion"
+        }
+      ],
+      "ranking": [
+        {
+          "id": "u56-01",
+          "reranker_score": 3.405299186706543,
+          "pdf_page": 56
+        },
+        {
+          "id": "u55-04",
+          "reranker_score": -0.4578293561935425,
+          "pdf_page": 55
+        },
+        {
+          "id": "u47-00",
+          "reranker_score": -1.6149914264678955,
+          "pdf_page": 47
+        },
+        {
+          "id": "u48-00",
+          "reranker_score": -7.161482334136963,
+          "pdf_page": 48
+        },
+        {
+          "id": "u56-03",
+          "reranker_score": -7.210579872131348,
+          "pdf_page": 56
+        },
+        {
+          "id": "u49-00",
+          "reranker_score": -7.454308986663818,
+          "pdf_page": 49
+        },
+        {
+          "id": "u56-02",
+          "reranker_score": -7.918142318725586,
+          "pdf_page": 56
+        },
+        {
+          "id": "u55-02",
+          "reranker_score": -8.517915725708008,
+          "pdf_page": 55
+        },
+        {
+          "id": "u53-00",
+          "reranker_score": -8.736175537109375,
+          "pdf_page": 53
+        },
+        {
+          "id": "u54-00",
+          "reranker_score": -8.742612838745117,
+          "pdf_page": 54
+        },
+        {
+          "id": "u53-01c1354",
+          "reranker_score": -8.897034645080566,
+          "pdf_page": 53
+        },
+        {
+          "id": "u53-01",
+          "reranker_score": -8.978593826293945,
+          "pdf_page": 53
+        },
+        {
+          "id": "u54-00c696",
+          "reranker_score": -9.016748428344727,
+          "pdf_page": 54
+        },
+        {
+          "id": "u54-00c1387",
+          "reranker_score": -9.202458381652832,
+          "pdf_page": 54
+        },
+        {
+          "id": "u51-00",
+          "reranker_score": -9.304645538330078,
+          "pdf_page": 51
+        },
+        {
+          "id": "u44-04",
+          "reranker_score": -9.351102828979492,
+          "pdf_page": 44
+        },
+        {
+          "id": "u43-00",
+          "reranker_score": -9.654387474060059,
+          "pdf_page": 43
+        },
+        {
+          "id": "u43-00c0",
+          "reranker_score": -9.82696533203125,
+          "pdf_page": 43
+        },
+        {
+          "id": "u44-05",
+          "reranker_score": -9.88207721710205,
+          "pdf_page": 44
+        },
+        {
+          "id": "u53-02",
+          "reranker_score": -9.969682693481445,
+          "pdf_page": 53
+        },
+        {
+          "id": "u26-00",
+          "reranker_score": -9.984285354614258,
+          "pdf_page": 26
+        },
+        {
+          "id": "u53-01c0",
+          "reranker_score": -10.13547134399414,
+          "pdf_page": 53
+        },
+        {
+          "id": "u25-00c684",
+          "reranker_score": -10.1372709274292,
+          "pdf_page": 25
+        },
+        {
+          "id": "u52-02",
+          "reranker_score": -10.204052925109863,
+          "pdf_page": 52
+        },
+        {
+          "id": "u56-05",
+          "reranker_score": -10.358551025390625,
+          "pdf_page": 56
+        },
+        {
+          "id": "u28-00c910",
+          "reranker_score": -10.457931518554688,
+          "pdf_page": 28
+        },
+        {
+          "id": "u57-01",
+          "reranker_score": -10.491381645202637,
+          "pdf_page": 57
+        },
+        {
+          "id": "u58-00",
+          "reranker_score": -10.63911247253418,
+          "pdf_page": 58
+        },
+        {
+          "id": "u52-01",
+          "reranker_score": -10.890524864196777,
+          "pdf_page": 52
+        },
+        {
+          "id": "u24-00c0",
+          "reranker_score": -11.026069641113281,
+          "pdf_page": 24
+        },
+        {
+          "id": "u24-00",
+          "reranker_score": -11.099333763122559,
+          "pdf_page": 24
+        },
+        {
+          "id": "u12-02",
+          "reranker_score": -11.179603576660156,
+          "pdf_page": 12
+        },
+        {
+          "id": "u23-01",
+          "reranker_score": -11.191885948181152,
+          "pdf_page": 23
+        },
+        {
+          "id": "u30-00",
+          "reranker_score": -11.200361251831055,
+          "pdf_page": 30
+        },
+        {
+          "id": "u41-01",
+          "reranker_score": -11.202272415161133,
+          "pdf_page": 41
+        },
+        {
+          "id": "u15-00",
+          "reranker_score": -11.219023704528809,
+          "pdf_page": 15
+        },
+        {
+          "id": "u20-00",
+          "reranker_score": -11.225189208984375,
+          "pdf_page": 20
+        },
+        {
+          "id": "u23-01c0",
+          "reranker_score": -11.255023956298828,
+          "pdf_page": 23
+        },
+        {
+          "id": "u41-01c1806",
+          "reranker_score": -11.275161743164062,
+          "pdf_page": 41
+        },
+        {
+          "id": "u15-00c2746",
+          "reranker_score": -11.338924407958984,
+          "pdf_page": 15
+        }
+      ]
+    },
+    {
+      "id": "r30",
+      "split": "new",
+      "question": "What paperwork do graduating residents need to hand to the warden before moving out?",
+      "page": 57,
+      "anchor": "Hostel Exit",
+      "covered": true,
+      "packed_ids": [
+        "u53-00",
+        "u57-01",
+        "u55-01",
+        "u54-00",
+        "u53-01",
+        "u56-03"
+      ],
+      "packed_pages": [
+        53,
+        57,
+        55,
+        54,
+        53,
+        56
+      ],
+      "seconds": 0.93,
+      "evidence": [
+        {
+          "id": "u53-00",
+          "pdf_page": 53,
+          "title": "Page context / continuation",
+          "chapter": "hostel",
+          "warnings": [],
+          "quote": "Students must get approval from the warden to return after the said time. Students must inform the warden if there is any emergency that requires the student to return to the hostel late. However, a supporting letter or any form of documentation is required. For security and records purposes of the hostel management, students must register at the warden’s residence before they leave the hostel premises on weekends and public holidays. "
+        },
+        {
+          "id": "u57-01",
+          "pdf_page": 57,
+          "title": "16. CESSATION OF STUDIES",
+          "chapter": "hostel",
+          "warnings": [],
+          "quote": "16. CESSATION OF STUDIES (GRADUATING/WITHDRAWAL) In the event of cessation of studies (graduating or withdrawal), students are REQUIRED to fill in the Hostel Exit form and submit it to the hostel warden. Students ar e NOT ALLOWED to leave the hostel unit or to withdraw from the hostel unit without the approval from the hostel management or hostel warden. The Hostel Unit Head must inform this matter to the hostel management or hostel warden if this matter occurred as s oon as possible. 17. DISOBEYING THE RULES & REGULATIONS Disciplinary action will be taken to any student who violates and disobeys the said rules and regulations as per mentioned above. 18. WARDEN TELEPHONE NUMBERS DAMAI COURT PUCHONG & CYBERJAYA HOSTEL ENCIK FARIS 013-953 0870 MS NORMA 017-938 1770 19. NUMBERS TO DIAL IN CASE OF EMERGENCY Ambulance, Fire Brigade, Police 991 DAMAI COURT ,PUCHONG Puchong Police Station 03-8706 2222 Fire and Rescue Services Bandar Puchong Jaya. 03-8070 7879 Serdang Hospital 03-8947 5555"
+        },
+        {
+          "id": "u55-01",
+          "pdf_page": 55,
+          "title": "7. VISITORS",
+          "chapter": "hostel",
+          "warnings": [
+            "Source conflict within this section: registration-day-only and weekend hours. Student cannot determine which policy prevails; consult warden."
+          ],
+          "quote": "7. VISITORS a. Visitors are allowed to enter the hostel unit on registration day only. b. Allowed visitors are close family members of the student only. c. Visitors are NOT ALLOWED to stay overnight in the hostel unit. d. Only three (3) visitors are allowed to enter the hostel unit (if necessary). Students are required to register the names of the visitors to the hostel management office/warden before the visitors enter the hostel units. This measure is to control the number of visitors and to avoid any unwanted incidents to happen. e. The management/supervisor/warden has the rights to disallow visits for external parties to the hostel unit. f. Visiting hours are from 10.00AM to 9.00PM during weekends. Visitors are required to leave the hostel before 9.00PM. g. Every visitor is limited to 2 hours per visit at night. "
+        },
+        {
+          "id": "u54-00",
+          "pdf_page": 54,
+          "title": "Page context / continuation",
+          "chapter": "hostel",
+          "warnings": [],
+          "quote": "3 (Cleanliness). Verbal warning will be given to students and a fine will be imposed if the offence is repeated. ii. Serious Offence: This encompasses the repetition of minor offences, causing permanent damage to the hostel unit, indecent behaviour - which involves other students, to be an accomplice in consumption and/ or trafficking of drugs. Hostel Warden will report the matter to the management of the University. The hostel supervisors, together with the Faculty Head of Department will investigate for further action. The students(s) will be called for Disciplinary Hearing. Upon conviction, the student may be expelled from the hostel and/or expelled from their studies at CITY U. iii. Major Offence: This encompasses the serious offences, causing harm and injury, threat, violent harassment, sexual attacks/harassment, stealing all offences which might be categorised as a major offence. The offence or the incident will be reported to the University management and the similar measures will be taken as per serious offence. Such cases will be reported to the police (if necessary). c. Fines will be imposed on those who violate the prohibited rules. A minimum fine of MYR (Malaysian Ringgit) 10.00 up to MYR 50.00 will be imposed on offences committed. If the offence is committed in the hostel unit, all residents will be fined. A notice will be issued on every offence. c. Students are required to carry their student ID Card at all times and it must be presented each time it is required by the hostel management and the hostel warden. c. The management WILL NOT BE HELD RESPONSIBLE on losses or damage to students’ personal belongings. 6. DRESS CODE a. Students are not allowed to dress inappropriately/indecently during their stay in the hostel and within the compounds of the CITY U campus grounds. Dress Code for female students: 1. Female students are advised to wear decent clothes and or clothing that cover their “aurah”. Tight fitting and see-through clothing are not allowed. 2. Female students are allowed to wear loose T -Shirt/Shirt which does not expose their body parts and with loose pants – slacks/track bottoms when they are outside of the hostel units. c. Dress Code for male students; 1. Male students are advised to wear decent clothings while residing in the hostel. Only knee length shorts are allowed."
+        },
+        {
+          "id": "u53-01",
+          "pdf_page": 53,
+          "title": "Students are NOT ALLOWED to:",
+          "chapter": "hostel",
+          "warnings": [],
+          "quote": "Students are NOT ALLOWED to: i. Make noise and disturb other units. ii. Bully or disturb other residents. Hostel management will not tolerate such actions. iii. Wear inappropriate clothes to prevent negative incidents from happening. iv. Keep animals, including pets. v. Smoke in the hostel unit. vi. Leave the hostel or stay overnight outside the hostel without permission from the hostel management / warden vii. Stay or trespass a male’s unit for girls and to be inside a female’s unit for male. viii. Be of close proximity between male and female or behaving indecently or making indecent gestures within the hostel unit or the hostel grounds. ix. Do any form of renovation or relocation of electrical items in the hostel unit without permission. x. Consume alcohol, drugs and gamble activities in/outside of hostel grounds. xi. Take part in any form of businesses in hostel grounds. xii. Take part in any form of illegal discussion in the form of groups, distributing political pamphlets or taking part in any form of signature rally or donation drive without CITY approval. xiii. Use the hostel unit as a venue for item number (vii) and/or (x) or likewise. xiv. Keep or own any form of weapons, dangerous explosives or firecrackers while residing at the hostel unit. xv. Commit harm to oneself or to other residents within the hostel grounds. xvi. Possess, watch or read any form of pornographic materials within the hostel grounds. xvii. Bring in or allow students who are not a resident of the hostel to live-in the hostel unit without written approval by the hostel management / warden. xviii. Involve in stealing, robbing and extorting the students or the residents of the hostel. xix.Involve in fights or to be an accomplice in a fight in the hostel unit and/or hostel grounds. xx.Students are prohibited to cause any individual, group of students or to get involved in fighting with another student or groups of students within the hostel grounds. "
+        },
+        {
+          "id": "u56-03",
+          "pdf_page": 56,
+          "title": "13. HOW TO LODGE A REPORT",
+          "chapter": "hostel",
+          "warnings": [],
+          "quote": "13. HOW TO LODGE A REPORT Students could lodge a report in writing to the hostel management office or directly to the hostel warden. "
+        }
+      ],
+      "ranking": [
+        {
+          "id": "u53-00",
+          "reranker_score": 3.539820671081543,
+          "pdf_page": 53
+        },
+        {
+          "id": "u57-01",
+          "reranker_score": -0.8786787986755371,
+          "pdf_page": 57
+        },
+        {
+          "id": "u55-01",
+          "reranker_score": -5.129419326782227,
+          "pdf_page": 55
+        },
+        {
+          "id": "u54-00",
+          "reranker_score": -5.340458869934082,
+          "pdf_page": 54
+        },
+        {
+          "id": "u53-01c1354",
+          "reranker_score": -6.242897987365723,
+          "pdf_page": 53
+        },
+        {
+          "id": "u53-01",
+          "reranker_score": -6.662602424621582,
+          "pdf_page": 53
+        },
+        {
+          "id": "u53-01c0",
+          "reranker_score": -7.282642364501953,
+          "pdf_page": 53
+        },
+        {
+          "id": "u56-03",
+          "reranker_score": -7.404693603515625,
+          "pdf_page": 56
+        },
+        {
+          "id": "u56-01",
+          "reranker_score": -7.538943290710449,
+          "pdf_page": 56
+        },
+        {
+          "id": "u52-02",
+          "reranker_score": -8.427192687988281,
+          "pdf_page": 52
+        },
+        {
+          "id": "u19-01",
+          "reranker_score": -8.792428970336914,
+          "pdf_page": 19
+        },
+        {
+          "id": "u52-00",
+          "reranker_score": -9.971270561218262,
+          "pdf_page": 52
+        },
+        {
+          "id": "u56-05",
+          "reranker_score": -10.188581466674805,
+          "pdf_page": 56
+        },
+        {
+          "id": "u21-00",
+          "reranker_score": -10.204487800598145,
+          "pdf_page": 21
+        },
+        {
+          "id": "u29-00",
+          "reranker_score": -10.25242805480957,
+          "pdf_page": 29
+        },
+        {
+          "id": "u43-00c1285",
+          "reranker_score": -10.27328109741211,
+          "pdf_page": 43
+        },
+        {
+          "id": "u53-01c652",
+          "reranker_score": -10.619714736938477,
+          "pdf_page": 53
+        },
+        {
+          "id": "u44-00",
+          "reranker_score": -10.726024627685547,
+          "pdf_page": 44
+        },
+        {
+          "id": "u21-00c1406",
+          "reranker_score": -10.822216033935547,
+          "pdf_page": 21
+        },
+        {
+          "id": "u36-00c2171",
+          "reranker_score": -10.840787887573242,
+          "pdf_page": 36
+        },
+        {
+          "id": "u15-00c1271",
+          "reranker_score": -10.878110885620117,
+          "pdf_page": 15
+        },
+        {
+          "id": "u20-01c1660",
+          "reranker_score": -10.89056396484375,
+          "pdf_page": 20
+        },
+        {
+          "id": "u20-01",
+          "reranker_score": -10.893783569335938,
+          "pdf_page": 20
+        },
+        {
+          "id": "u20-01c778",
+          "reranker_score": -10.930855751037598,
+          "pdf_page": 20
+        },
+        {
+          "id": "u39-00c2058",
+          "reranker_score": -10.954903602600098,
+          "pdf_page": 39
+        },
+        {
+          "id": "u36-00c1393",
+          "reranker_score": -10.97808837890625,
+          "pdf_page": 36
+        },
+        {
+          "id": "u36-00",
+          "reranker_score": -10.983590126037598,
+          "pdf_page": 36
+        },
+        {
+          "id": "u43-00",
+          "reranker_score": -10.986214637756348,
+          "pdf_page": 43
+        },
+        {
+          "id": "u15-00",
+          "reranker_score": -11.002422332763672,
+          "pdf_page": 15
+        },
+        {
+          "id": "u26-00",
+          "reranker_score": -11.101236343383789,
+          "pdf_page": 26
+        },
+        {
+          "id": "u16-02",
+          "reranker_score": -11.109092712402344,
+          "pdf_page": 16
+        },
+        {
+          "id": "u18-02",
+          "reranker_score": -11.131983757019043,
+          "pdf_page": 18
+        },
+        {
+          "id": "u40-00",
+          "reranker_score": -11.175382614135742,
+          "pdf_page": 40
+        },
+        {
+          "id": "u06-02",
+          "reranker_score": -11.18008804321289,
+          "pdf_page": 6
+        },
+        {
+          "id": "u40-00c0",
+          "reranker_score": -11.219481468200684,
+          "pdf_page": 40
+        },
+        {
+          "id": "u14-04",
+          "reranker_score": -11.222846984863281,
+          "pdf_page": 14
+        },
+        {
+          "id": "u47-00",
+          "reranker_score": -11.237401962280273,
+          "pdf_page": 47
+        },
+        {
+          "id": "u11-01",
+          "reranker_score": -11.277311325073242,
+          "pdf_page": 11
+        },
+        {
+          "id": "u34-05",
+          "reranker_score": -11.335495948791504,
+          "pdf_page": 34
+        },
+        {
+          "id": "u59-00",
+          "reranker_score": -11.369327545166016,
+          "pdf_page": 59
+        }
+      ]
+    }
+  ]
+}

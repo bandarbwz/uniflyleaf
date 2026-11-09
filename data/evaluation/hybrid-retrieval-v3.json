@@ -1,0 +1,215 @@
+{
+  "protocol": "Frozen before first retrieval measurements. First 20 are observed development questions; last 10 are new same-developer probes, not independent validation. Exact evidence anchors measure coverage only. Never silently tune on final probes.",
+  "cases": [
+    {
+      "id": "r01",
+      "split": "dev",
+      "question": "how can i know my cgpa",
+      "page": 10,
+      "anchor": "total grade points"
+    },
+    {
+      "id": "r02",
+      "split": "dev",
+      "question": "how can i Calculate my CGPA ?",
+      "page": 10,
+      "anchor": "total credit hours"
+    },
+    {
+      "id": "r03",
+      "split": "dev",
+      "question": "Can I average all my semester GPAs to get my CGPA?",
+      "page": 10,
+      "anchor": "total grade points"
+    },
+    {
+      "id": "r04",
+      "split": "dev",
+      "question": "The table in our room is damaged. Who should I tell?",
+      "page": 56,
+      "anchor": "furniture"
+    },
+    {
+      "id": "r05",
+      "split": "dev",
+      "question": "how much i need to pay to join the final exam ?",
+      "page": 37,
+      "anchor": "all fees due for all semesters"
+    },
+    {
+      "id": "r06",
+      "split": "dev",
+      "question": "when i need to renew my visa ?",
+      "page": 18,
+      "anchor": "at least 3 months"
+    },
+    {
+      "id": "r07",
+      "split": "dev",
+      "question": "when can i take my passport after renew visa ?",
+      "page": 38,
+      "anchor": "zero (0) outstanding"
+    },
+    {
+      "id": "r08",
+      "split": "dev",
+      "question": "can i drop subject ?",
+      "page": 34,
+      "anchor": "after the submission"
+    },
+    {
+      "id": "r09",
+      "split": "dev",
+      "question": "Is the RM100 add-drop charge only after the deadline?",
+      "page": 34,
+      "anchor": "100% of the course fee"
+    },
+    {
+      "id": "r10",
+      "split": "dev",
+      "question": "I am an undergraduate and my overall subject grade is F",
+      "page": 14,
+      "anchor": "must repeat"
+    },
+    {
+      "id": "r11",
+      "split": "dev",
+      "question": "I missed my final because I was hospitalized. What next?",
+      "page": 8,
+      "anchor": "acceptable to the Dean"
+    },
+    {
+      "id": "r12",
+      "split": "dev",
+      "question": "How long do I have to appeal to the Disciplinary Panel?",
+      "page": 44,
+      "anchor": "7 working days"
+    },
+    {
+      "id": "r13",
+      "split": "dev",
+      "question": "Is paraphrasing without a citation plagiarism?",
+      "page": 21,
+      "anchor": "Paraphrasing without appropriate citation"
+    },
+    {
+      "id": "r14",
+      "split": "dev",
+      "question": "Can I switch hostels on my own?",
+      "page": 52,
+      "anchor": "approved by the hostel management"
+    },
+    {
+      "id": "r15",
+      "split": "dev",
+      "question": "Can I keep a pet in my hostel room?",
+      "page": 53,
+      "anchor": "Keep animals"
+    },
+    {
+      "id": "r16",
+      "split": "dev",
+      "question": "How can I complain about something in my hostel?",
+      "page": 56,
+      "anchor": "verbally or in writing"
+    },
+    {
+      "id": "r17",
+      "split": "dev",
+      "question": "What should I do before leaving the hostel when I graduate?",
+      "page": 57,
+      "anchor": "Hostel Exit"
+    },
+    {
+      "id": "r18",
+      "split": "dev",
+      "question": "What does the student declaration say about unpaid fees?",
+      "page": 59,
+      "anchor": "default in paying"
+    },
+    {
+      "id": "r19",
+      "split": "dev",
+      "question": "How much is the overdue fine for an open collection library book?",
+      "page": 37,
+      "anchor": "RM 1.00 per day"
+    },
+    {
+      "id": "r20",
+      "split": "dev",
+      "question": "When can my family visit my hostel room?",
+      "page": 55,
+      "anchor": "registration day only"
+    },
+    {
+      "id": "r21",
+      "split": "new",
+      "question": "Do modules with more credits count more towards my cumulative average?",
+      "page": 10,
+      "anchor": "total credit hours"
+    },
+    {
+      "id": "r22",
+      "split": "new",
+      "question": "I returned a library book late. What is the daily charge for open collection?",
+      "page": 37,
+      "anchor": "RM 1.00 per day"
+    },
+    {
+      "id": "r23",
+      "split": "new",
+      "question": "My passport was renewed but my university account still has money owing. Can they release it?",
+      "page": 38,
+      "anchor": "zero (0) outstanding"
+    },
+    {
+      "id": "r24",
+      "split": "new",
+      "question": "Can my parents sleep in my university hostel for one night?",
+      "page": 55,
+      "anchor": "stay overnight"
+    },
+    {
+      "id": "r25",
+      "split": "new",
+      "question": "Do I need permission before moving from one university hostel to another?",
+      "page": 52,
+      "anchor": "approved by the hostel management"
+    },
+    {
+      "id": "r26",
+      "split": "new",
+      "question": "I have submitted my subject form. Does changing a module incur a charge?",
+      "page": 34,
+      "anchor": "after the submission"
+    },
+    {
+      "id": "r27",
+      "split": "new",
+      "question": "If the Dean accepts why I was absent from the final, which grade status is used?",
+      "page": 8,
+      "anchor": "Incom"
+    },
+    {
+      "id": "r28",
+      "split": "new",
+      "question": "Is rewriting another author in my own words enough without a citation?",
+      "page": 45,
+      "anchor": "Paraphrasing without appropriate citation"
+    },
+    {
+      "id": "r29",
+      "split": "new",
+      "question": "Where do I send a written complaint concerning my accommodation?",
+      "page": 56,
+      "anchor": "hostel warden"
+    },
+    {
+      "id": "r30",
+      "split": "new",
+      "question": "What paperwork do graduating residents need to hand to the warden before moving out?",
+      "page": 57,
+      "anchor": "Hostel Exit"
+    }
+  ]
+}

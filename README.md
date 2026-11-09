@@ -1,6 +1,6 @@
 # University Student Assistant
 
-Current status, failed live experiment, proposed recovery and approval boundary: [project handoff](docs/retrieval-recovery-plan.md). The conversational product is not accepted for release.
+**7 November 2026 — local candidate:** Hybrid source retrieval, reranking and a normally one-call answer path are implemented. The matching expected source reached the prompt in 20/20 development and 10/10 reserved wording cases. This is not answer accuracy. Live source review already identified unsupported generated detail; do not release. See [implementation, evaluation and limits](docs/hybrid-retrieval-v3.md). No new deployment or push.
 
 **Current direction — 4 November 2026:** Launch with City University only and a pending university-addition request workflow. Source-passage retrieval and local request endpoints now exist; the LLM conversation layer is pending account setup and acceptance. The user's v4 conversations demonstrate unresolved understanding/context failures despite passing earlier tests. Keep assessed classifiers and their results. Vercel/Cloudflare is a feasibility decision, not a migration already performed. See the [current plan, implementation status and next steps](docs/project-plan.md); older runtime/architecture statements below are historical. The latest approval covers this local foundation and documentation, not public deployment or resuming the paused GitHub push.
 

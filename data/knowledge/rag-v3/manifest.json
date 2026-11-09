@@ -1,0 +1,10 @@
+{
+  "version": "hybrid-v3",
+  "units_sha256": "ffba3fab56d016e5186577965c171770eeb043db7e2b3b3c9d086d217c75aa95",
+  "files": {
+    "views.json": "c0d2dce08ccfd461ac1dc627532523e98027b3ab82e30a80ed503571ab8a36a9",
+    "vectors.npz": "75c2c9084b968a01b4ec9e11400590dcaf8cd99b5231c2d6362e78818cc80ce4"
+  },
+  "encoder_config_sha256": "eb197cd7084da8d9709d1c63e2e3f1f6be285a62e32b551eb6b663132b125897",
+  "views": 476
+}

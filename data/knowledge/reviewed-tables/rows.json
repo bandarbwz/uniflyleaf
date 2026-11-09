@@ -1,0 +1,982 @@
+[
+  {
+    "id": "lang-0-0",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "MUET | CEFR Low B1 | B3.0",
+    "quote": "MUET | CEFR Low B1 | B3.0",
+    "warnings": []
+  },
+  {
+    "id": "lang-0-1",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "MUET | CEFR Mid B1 | B3.0",
+    "quote": "MUET | CEFR Mid B1 | B3.0",
+    "warnings": []
+  },
+  {
+    "id": "lang-0-2",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "MUET | CEFR High B1 | B3.5",
+    "quote": "MUET | CEFR High B1 | B3.5",
+    "warnings": []
+  },
+  {
+    "id": "lang-0-3",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "MUET | CEFR Low B2 | B4.0",
+    "quote": "MUET | CEFR Low B2 | B4.0",
+    "warnings": []
+  },
+  {
+    "id": "lang-0-4",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "MUET | CEFR Mid B2 | B4.0",
+    "quote": "MUET | CEFR Mid B2 | B4.0",
+    "warnings": []
+  },
+  {
+    "id": "lang-0-5",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "MUET | CEFR High B2 | B4.5",
+    "quote": "MUET | CEFR High B2 | B4.5",
+    "warnings": []
+  },
+  {
+    "id": "lang-1-0",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "IELTS / IELTS Online | CEFR Low B1 | 4.0",
+    "quote": "IELTS / IELTS Online | CEFR Low B1 | 4.0",
+    "warnings": []
+  },
+  {
+    "id": "lang-1-1",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "IELTS / IELTS Online | CEFR Mid B1 | 4.5",
+    "quote": "IELTS / IELTS Online | CEFR Mid B1 | 4.5",
+    "warnings": []
+  },
+  {
+    "id": "lang-1-2",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "IELTS / IELTS Online | CEFR High B1 | 5.0",
+    "quote": "IELTS / IELTS Online | CEFR High B1 | 5.0",
+    "warnings": []
+  },
+  {
+    "id": "lang-1-3",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "IELTS / IELTS Online | CEFR Low B2 | 5.5",
+    "quote": "IELTS / IELTS Online | CEFR Low B2 | 5.5",
+    "warnings": []
+  },
+  {
+    "id": "lang-1-4",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "IELTS / IELTS Online | CEFR Mid B2 | 6.0",
+    "quote": "IELTS / IELTS Online | CEFR Mid B2 | 6.0",
+    "warnings": []
+  },
+  {
+    "id": "lang-1-5",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "IELTS / IELTS Online | CEFR High B2 | 6.5",
+    "quote": "IELTS / IELTS Online | CEFR High B2 | 6.5",
+    "warnings": []
+  },
+  {
+    "id": "lang-2-0",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "TOEFL iBT | CEFR Low B1 | 30–31",
+    "quote": "TOEFL iBT | CEFR Low B1 | 30–31",
+    "warnings": []
+  },
+  {
+    "id": "lang-2-1",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "TOEFL iBT | CEFR Mid B1 | 33",
+    "quote": "TOEFL iBT | CEFR Mid B1 | 33",
+    "warnings": []
+  },
+  {
+    "id": "lang-2-2",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "TOEFL iBT | CEFR High B1 | 40",
+    "quote": "TOEFL iBT | CEFR High B1 | 40",
+    "warnings": []
+  },
+  {
+    "id": "lang-2-3",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "TOEFL iBT | CEFR Low B2 | 46",
+    "quote": "TOEFL iBT | CEFR Low B2 | 46",
+    "warnings": []
+  },
+  {
+    "id": "lang-2-4",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "TOEFL iBT | CEFR Mid B2 | 60",
+    "quote": "TOEFL iBT | CEFR Mid B2 | 60",
+    "warnings": []
+  },
+  {
+    "id": "lang-2-5",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "TOEFL iBT | CEFR High B2 | 79",
+    "quote": "TOEFL iBT | CEFR High B2 | 79",
+    "warnings": []
+  },
+  {
+    "id": "lang-3-0",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "TOEFL Essentials Online | CEFR Low B1 | 5",
+    "quote": "TOEFL Essentials Online | CEFR Low B1 | 5",
+    "warnings": []
+  },
+  {
+    "id": "lang-3-1",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "TOEFL Essentials Online | CEFR Mid B1 | 6.5",
+    "quote": "TOEFL Essentials Online | CEFR Mid B1 | 6.5",
+    "warnings": []
+  },
+  {
+    "id": "lang-3-2",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "TOEFL Essentials Online | CEFR High B1 | 7.5",
+    "quote": "TOEFL Essentials Online | CEFR High B1 | 7.5",
+    "warnings": []
+  },
+  {
+    "id": "lang-3-3",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "TOEFL Essentials Online | CEFR Low B2 | 8",
+    "quote": "TOEFL Essentials Online | CEFR Low B2 | 8",
+    "warnings": []
+  },
+  {
+    "id": "lang-3-4",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "TOEFL Essentials Online | CEFR Mid B2 | 8.5",
+    "quote": "TOEFL Essentials Online | CEFR Mid B2 | 8.5",
+    "warnings": []
+  },
+  {
+    "id": "lang-3-5",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "TOEFL Essentials Online | CEFR High B2 | 9.5",
+    "quote": "TOEFL Essentials Online | CEFR High B2 | 9.5",
+    "warnings": []
+  },
+  {
+    "id": "lang-4-0",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "PTE Academic / Online | CEFR Low B1 | 36",
+    "quote": "PTE Academic / Online | CEFR Low B1 | 36",
+    "warnings": []
+  },
+  {
+    "id": "lang-4-1",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "PTE Academic / Online | CEFR Mid B1 | 43",
+    "quote": "PTE Academic / Online | CEFR Mid B1 | 43",
+    "warnings": []
+  },
+  {
+    "id": "lang-4-2",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "PTE Academic / Online | CEFR High B1 | 47",
+    "quote": "PTE Academic / Online | CEFR High B1 | 47",
+    "warnings": []
+  },
+  {
+    "id": "lang-4-3",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "PTE Academic / Online | CEFR Low B2 | 51",
+    "quote": "PTE Academic / Online | CEFR Low B2 | 51",
+    "warnings": []
+  },
+  {
+    "id": "lang-4-4",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "PTE Academic / Online | CEFR Mid B2 | 59",
+    "quote": "PTE Academic / Online | CEFR Mid B2 | 59",
+    "warnings": []
+  },
+  {
+    "id": "lang-4-5",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "PTE Academic / Online | CEFR High B2 | 63",
+    "quote": "PTE Academic / Online | CEFR High B2 | 63",
+    "warnings": []
+  },
+  {
+    "id": "lang-5-0",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Cambridge B1 Preliminary, B2 First, C1 Advanced, C2 Proficiency / Linguaskill Online | CEFR Low B1 | 140",
+    "quote": "Cambridge B1 Preliminary, B2 First, C1 Advanced, C2 Proficiency / Linguaskill Online | CEFR Low B1 | 140",
+    "warnings": []
+  },
+  {
+    "id": "lang-5-1",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Cambridge B1 Preliminary, B2 First, C1 Advanced, C2 Proficiency / Linguaskill Online | CEFR Mid B1 | 147",
+    "quote": "Cambridge B1 Preliminary, B2 First, C1 Advanced, C2 Proficiency / Linguaskill Online | CEFR Mid B1 | 147",
+    "warnings": []
+  },
+  {
+    "id": "lang-5-2",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Cambridge B1 Preliminary, B2 First, C1 Advanced, C2 Proficiency / Linguaskill Online | CEFR High B1 | 154",
+    "quote": "Cambridge B1 Preliminary, B2 First, C1 Advanced, C2 Proficiency / Linguaskill Online | CEFR High B1 | 154",
+    "warnings": []
+  },
+  {
+    "id": "lang-5-3",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Cambridge B1 Preliminary, B2 First, C1 Advanced, C2 Proficiency / Linguaskill Online | CEFR Low B2 | 160",
+    "quote": "Cambridge B1 Preliminary, B2 First, C1 Advanced, C2 Proficiency / Linguaskill Online | CEFR Low B2 | 160",
+    "warnings": []
+  },
+  {
+    "id": "lang-5-4",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Cambridge B1 Preliminary, B2 First, C1 Advanced, C2 Proficiency / Linguaskill Online | CEFR Mid B2 | 169",
+    "quote": "Cambridge B1 Preliminary, B2 First, C1 Advanced, C2 Proficiency / Linguaskill Online | CEFR Mid B2 | 169",
+    "warnings": []
+  },
+  {
+    "id": "lang-5-5",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Cambridge B1 Preliminary, B2 First, C1 Advanced, C2 Proficiency / Linguaskill Online | CEFR High B2 | 176",
+    "quote": "Cambridge B1 Preliminary, B2 First, C1 Advanced, C2 Proficiency / Linguaskill Online | CEFR High B2 | 176",
+    "warnings": []
+  },
+  {
+    "id": "lang-6-0",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Occupational English Test | CEFR Low B1 | no value listed",
+    "quote": "Occupational English Test | CEFR Low B1 | no value listed",
+    "warnings": []
+  },
+  {
+    "id": "lang-6-1",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Occupational English Test | CEFR Mid B1 | no value listed",
+    "quote": "Occupational English Test | CEFR Mid B1 | no value listed",
+    "warnings": []
+  },
+  {
+    "id": "lang-6-2",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Occupational English Test | CEFR High B1 | no value listed",
+    "quote": "Occupational English Test | CEFR High B1 | no value listed",
+    "warnings": []
+  },
+  {
+    "id": "lang-6-3",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Occupational English Test | CEFR Low B2 | 200",
+    "quote": "Occupational English Test | CEFR Low B2 | 200",
+    "warnings": []
+  },
+  {
+    "id": "lang-6-4",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Occupational English Test | CEFR Mid B2 | 250",
+    "quote": "Occupational English Test | CEFR Mid B2 | 250",
+    "warnings": []
+  },
+  {
+    "id": "lang-6-5",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Occupational English Test | CEFR High B2 | 300",
+    "quote": "Occupational English Test | CEFR High B2 | 300",
+    "warnings": []
+  },
+  {
+    "id": "lang-7-0",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "ELS CIEP | CEFR Low B1 | 106",
+    "quote": "ELS CIEP | CEFR Low B1 | 106",
+    "warnings": []
+  },
+  {
+    "id": "lang-7-1",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "ELS CIEP | CEFR Mid B1 | 106",
+    "quote": "ELS CIEP | CEFR Mid B1 | 106",
+    "warnings": []
+  },
+  {
+    "id": "lang-7-2",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "ELS CIEP | CEFR High B1 | 107",
+    "quote": "ELS CIEP | CEFR High B1 | 107",
+    "warnings": []
+  },
+  {
+    "id": "lang-7-3",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "ELS CIEP | CEFR Low B2 | 108",
+    "quote": "ELS CIEP | CEFR Low B2 | 108",
+    "warnings": []
+  },
+  {
+    "id": "lang-7-4",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "ELS CIEP | CEFR Mid B2 | 109",
+    "quote": "ELS CIEP | CEFR Mid B2 | 109",
+    "warnings": []
+  },
+  {
+    "id": "lang-7-5",
+    "pdf_page": 17,
+    "title": "English competency equivalence",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "ELS CIEP | CEFR High B2 | 109",
+    "quote": "ELS CIEP | CEFR High B2 | 109",
+    "warnings": []
+  },
+  {
+    "id": "payment-0",
+    "pdf_page": 29,
+    "title": "Fee deadlines",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Local students | Application and registration | Signed addendum | On registration day",
+    "quote": "Local students | Application and registration | Signed addendum | On registration day",
+    "warnings": []
+  },
+  {
+    "id": "payment-1",
+    "pdf_page": 29,
+    "title": "Fee deadlines",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Local students | Semester tuition | Signed addendum | By the second week of the semester",
+    "quote": "Local students | Semester tuition | Signed addendum | By the second week of the semester",
+    "warnings": []
+  },
+  {
+    "id": "payment-2",
+    "pdf_page": 29,
+    "title": "Fee deadlines",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Foreign students | Application and registration fee | Signed offer letter | Before registration day in home country",
+    "quote": "Foreign students | Application and registration fee | Signed offer letter | Before registration day in home country",
+    "warnings": []
+  },
+  {
+    "id": "payment-3",
+    "pdf_page": 29,
+    "title": "Fee deadlines",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Foreign students | International fee | Signed offer letter | Before registration day in home country",
+    "quote": "Foreign students | International fee | Signed offer letter | Before registration day in home country",
+    "warnings": []
+  },
+  {
+    "id": "payment-4",
+    "pdf_page": 29,
+    "title": "Fee deadlines",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Foreign students | Annual tuition, minimum RM15,000 | Signed offer letter | Before registration day in home country",
+    "quote": "Foreign students | Annual tuition, minimum RM15,000 | Signed offer letter | Before registration day in home country",
+    "warnings": []
+  },
+  {
+    "id": "refund-general",
+    "pdf_page": 30,
+    "title": "Internal and external programmes",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Registration, application, international student charges and tuition | Weeks 1–2 and after week 2 | No refund. The accompanying text allows discretionary appeals for part of tuition.",
+    "quote": "Registration, application, international student charges and tuition | Weeks 1–2 and after week 2 | No refund. The accompanying text allows discretionary appeals for part of tuition.",
+    "warnings": []
+  },
+  {
+    "id": "refund-current",
+    "pdf_page": 30,
+    "title": "Table A, current students",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Tuition withdrawal, Intensive English, Foundation and Diploma, Degree, Master plus EDD and DBA, MSBA plus PhD | Within 14 days of classes: 100% | After 14 days: 0%",
+    "quote": "Tuition withdrawal, Intensive English, Foundation and Diploma, Degree, Master plus EDD and DBA, MSBA plus PhD | Within 14 days of classes: 100% | After 14 days: 0%",
+    "warnings": []
+  },
+  {
+    "id": "refund-new",
+    "pdf_page": 31,
+    "title": "Table B, new students",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Tuition withdrawal, Intensive English, Foundation and Diploma, Degree, Master plus EDD and DBA, MSBA plus PhD | Before classes: 90% | Within 14 days of classes: 80% | After 14 days: 0%",
+    "quote": "Tuition withdrawal, Intensive English, Foundation and Diploma, Degree, Master plus EDD and DBA, MSBA plus PhD | Before classes: 90% | Within 14 days of classes: 80% | After 14 days: 0%",
+    "warnings": []
+  },
+  {
+    "id": "offence-1",
+    "pdf_page": 47,
+    "title": "Disciplinary offence 1",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Littering | Category 1 | Verbal warning, Written warnings, Fine RM25",
+    "quote": "Littering | Category 1 | Verbal warning, Written warnings, Fine RM25",
+    "warnings": []
+  },
+  {
+    "id": "offence-2",
+    "pdf_page": 47,
+    "title": "Disciplinary offence 2",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Failure to record Exit/Entry Records in hostel | Category 1 | Verbal warning, Written warnings, Fine RM50",
+    "quote": "Failure to record Exit/Entry Records in hostel | Category 1 | Verbal warning, Written warnings, Fine RM50",
+    "warnings": []
+  },
+  {
+    "id": "offence-3",
+    "pdf_page": 47,
+    "title": "Disciplinary offence 3",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Remaining outside the hostel after 11pm. without permission. | Category 1 | Verbal warning, Written warnings, Fine RM50",
+    "quote": "Remaining outside the hostel after 11pm. without permission. | Category 1 | Verbal warning, Written warnings, Fine RM50",
+    "warnings": []
+  },
+  {
+    "id": "offence-4",
+    "pdf_page": 47,
+    "title": "Disciplinary offence 4",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Unable to produce/display on Student ID card | Category 1 | Verbal warning, Written warnings, Fine RM50",
+    "quote": "Unable to produce/display on Student ID card | Category 1 | Verbal warning, Written warnings, Fine RM50",
+    "warnings": []
+  },
+  {
+    "id": "offence-5",
+    "pdf_page": 47,
+    "title": "Disciplinary offence 5",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Absence from mandatory official functions without permission or acceptable reason/s | Category 2 | Verbal warning, Written warnings, Fine RM50",
+    "quote": "Absence from mandatory official functions without permission or acceptable reason/s | Category 2 | Verbal warning, Written warnings, Fine RM50",
+    "warnings": []
+  },
+  {
+    "id": "offence-6",
+    "pdf_page": 47,
+    "title": "Disciplinary offence 6",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Stay outside rom the hostel without permission | Category 2 | Fine RM100 per offence. No permission to sleep out for 3 months",
+    "quote": "Stay outside rom the hostel without permission | Category 2 | Fine RM100 per offence. No permission to sleep out for 3 months",
+    "warnings": []
+  },
+  {
+    "id": "offence-7",
+    "pdf_page": 47,
+    "title": "Disciplinary offence 7",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Rude behaviour (based on written complaint) | Category 2 | Verbal warning, Written warnings, Fine RM100",
+    "quote": "Rude behaviour (based on written complaint) | Category 2 | Verbal warning, Written warnings, Fine RM100",
+    "warnings": []
+  },
+  {
+    "id": "offence-8",
+    "pdf_page": 47,
+    "title": "Disciplinary offence 8",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Causing noise, disruption of peace in college or hostel (based on written complaint) | Category 2 | Verbal warning, Written warnings, Fine RM100",
+    "quote": "Causing noise, disruption of peace in college or hostel (based on written complaint) | Category 2 | Verbal warning, Written warnings, Fine RM100",
+    "warnings": []
+  },
+  {
+    "id": "offence-9",
+    "pdf_page": 47,
+    "title": "Disciplinary offence 9",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Dirty, unkempt hostel units | Category 2 | Written warnings or Fine RM50",
+    "quote": "Dirty, unkempt hostel units | Category 2 | Written warnings or Fine RM50",
+    "warnings": []
+  },
+  {
+    "id": "offence-10",
+    "pdf_page": 47,
+    "title": "Disciplinary offence 10",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Damaging any part of the hostel rooms | Category 2 | Fine RM 100, per incident plus actual repairs/replacement cost will be charged to student/s, written warnings",
+    "quote": "Damaging any part of the hostel rooms | Category 2 | Fine RM 100, per incident plus actual repairs/replacement cost will be charged to student/s, written warnings",
+    "warnings": []
+  },
+  {
+    "id": "offence-11",
+    "pdf_page": 47,
+    "title": "Disciplinary offence 11",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Organising parties, social gatherings in the hostel units without prior permission | Category 2 | Verbal warning, Written warnings, Fine RM100",
+    "quote": "Organising parties, social gatherings in the hostel units without prior permission | Category 2 | Verbal warning, Written warnings, Fine RM100",
+    "warnings": []
+  },
+  {
+    "id": "offence-12",
+    "pdf_page": 47,
+    "title": "Disciplinary offence 12",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Smoking while in the hostel unit | Category 2 | Verbal warning, Written warnings, Fine RM200",
+    "quote": "Smoking while in the hostel unit | Category 2 | Verbal warning, Written warnings, Fine RM200",
+    "warnings": []
+  },
+  {
+    "id": "offence-13",
+    "pdf_page": 47,
+    "title": "Disciplinary offence 13",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Failure to register vehicle(s) with the university management | Category 2 | Verbal warning, Written warnings, Fine RM100",
+    "quote": "Failure to register vehicle(s) with the university management | Category 2 | Verbal warning, Written warnings, Fine RM100",
+    "warnings": []
+  },
+  {
+    "id": "offence-14",
+    "pdf_page": 48,
+    "title": "Disciplinary offence 14",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Having immoral relationship with outsiders/third parties that would tarnish City University image to the public | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "quote": "Having immoral relationship with outsiders/third parties that would tarnish City University image to the public | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "warnings": []
+  },
+  {
+    "id": "offence-15",
+    "pdf_page": 48,
+    "title": "Disciplinary offence 15",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Clinical posting absence without valid reason or permission | Category 3 | 1 day RM50, 2 days RM100, 3 days RM150, 4 days RM200, 5 days barred from OSCE or final exam",
+    "quote": "Clinical posting absence without valid reason or permission | Category 3 | 1 day RM50, 2 days RM100, 3 days RM150, 4 days RM200, 5 days barred from OSCE or final exam",
+    "warnings": []
+  },
+  {
+    "id": "offence-16",
+    "pdf_page": 48,
+    "title": "Disciplinary offence 16",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Sexual Misconduct including sexual harassment (physical or verbal assault) | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "quote": "Sexual Misconduct including sexual harassment (physical or verbal assault) | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "warnings": []
+  },
+  {
+    "id": "offence-17",
+    "pdf_page": 48,
+    "title": "Disciplinary offence 17",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Immoral Interaction or having opposite gender (regardless of individual status i.e students or non-students) in the hostel room at any time | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "quote": "Immoral Interaction or having opposite gender (regardless of individual status i.e students or non-students) in the hostel room at any time | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "warnings": []
+  },
+  {
+    "id": "offence-18",
+    "pdf_page": 48,
+    "title": "Disciplinary offence 18",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Staying out of hostel without permission for more than 5 days | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "quote": "Staying out of hostel without permission for more than 5 days | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "warnings": []
+  },
+  {
+    "id": "offence-19",
+    "pdf_page": 48,
+    "title": "Disciplinary offence 19",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Changing hostel rooms without prior permission | Category 3 | Fine RM1000, Verbal warning, Written warning.",
+    "quote": "Changing hostel rooms without prior permission | Category 3 | Fine RM1000, Verbal warning, Written warning.",
+    "warnings": []
+  },
+  {
+    "id": "offence-20",
+    "pdf_page": 48,
+    "title": "Disciplinary offence 20",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Drugs trafficking or in possession or using drugs or related items. | Category 3 | Fine RM1000, Suspension or Expulsion and Police Action",
+    "quote": "Drugs trafficking or in possession or using drugs or related items. | Category 3 | Fine RM1000, Suspension or Expulsion and Police Action",
+    "warnings": []
+  },
+  {
+    "id": "offence-21",
+    "pdf_page": 48,
+    "title": "Disciplinary offence 21",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Criminal offence or any extortion within or out of the University campus | Category 3 | Fine RM1000, Suspension or Expulsion and Police Action",
+    "quote": "Criminal offence or any extortion within or out of the University campus | Category 3 | Fine RM1000, Suspension or Expulsion and Police Action",
+    "warnings": []
+  },
+  {
+    "id": "offence-22",
+    "pdf_page": 48,
+    "title": "Disciplinary offence 22",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Involved in fights/ gang fights or gangsterism | Category 3 | Fine RM1000, Suspension or Expulsion and Police Action",
+    "quote": "Involved in fights/ gang fights or gangsterism | Category 3 | Fine RM1000, Suspension or Expulsion and Police Action",
+    "warnings": []
+  },
+  {
+    "id": "offence-23",
+    "pdf_page": 48,
+    "title": "Disciplinary offence 23",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Stealing or involved in theft | Category 3 | Fine RM1000, Suspension or Expulsion and Police Action",
+    "quote": "Stealing or involved in theft | Category 3 | Fine RM1000, Suspension or Expulsion and Police Action",
+    "warnings": []
+  },
+  {
+    "id": "offence-24",
+    "pdf_page": 48,
+    "title": "Disciplinary offence 24",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Rape, molesting, flashing or any mode of sexual harassment or any mode of intimidation | Category 3 | Fine RM1000, Suspension or Expulsion and Police Action",
+    "quote": "Rape, molesting, flashing or any mode of sexual harassment or any mode of intimidation | Category 3 | Fine RM1000, Suspension or Expulsion and Police Action",
+    "warnings": []
+  },
+  {
+    "id": "offence-25",
+    "pdf_page": 48,
+    "title": "Disciplinary offence 25",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Watching, having in possession, distributing obscene or pornographic materials or articles | Category 3 | Fine RM1000, Suspension or Expulsion and Police Action",
+    "quote": "Watching, having in possession, distributing obscene or pornographic materials or articles | Category 3 | Fine RM1000, Suspension or Expulsion and Police Action",
+    "warnings": []
+  },
+  {
+    "id": "offence-26",
+    "pdf_page": 48,
+    "title": "Disciplinary offence 26",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Possession and/or for consumption of alcoholic beverages on campus or other related evidence found –within or out of university / hostel. | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "quote": "Possession and/or for consumption of alcoholic beverages on campus or other related evidence found –within or out of university / hostel. | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "warnings": []
+  },
+  {
+    "id": "offence-27",
+    "pdf_page": 49,
+    "title": "Disciplinary offence 27",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Installing unauthorised software to computer belonging to the University | Category 3 | Termination with fine of RM1000 and Legal Action",
+    "quote": "Installing unauthorised software to computer belonging to the University | Category 3 | Termination with fine of RM1000 and Legal Action",
+    "warnings": []
+  },
+  {
+    "id": "offence-28",
+    "pdf_page": 49,
+    "title": "Disciplinary offence 28",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Involved in political activities | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "quote": "Involved in political activities | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "warnings": []
+  },
+  {
+    "id": "offence-29",
+    "pdf_page": 49,
+    "title": "Disciplinary offence 29",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Gambling or related evidence related found within and out of university campus | Category 3 | Fine RM1000, Suspension or Expulsion and Police Action",
+    "quote": "Gambling or related evidence related found within and out of university campus | Category 3 | Fine RM1000, Suspension or Expulsion and Police Action",
+    "warnings": []
+  },
+  {
+    "id": "offence-30",
+    "pdf_page": 49,
+    "title": "Disciplinary offence 30",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Involved in inside/outside activities which can tarnish the image of the university (based on written complaint) | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "quote": "Involved in inside/outside activities which can tarnish the image of the university (based on written complaint) | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "warnings": []
+  },
+  {
+    "id": "offence-31",
+    "pdf_page": 49,
+    "title": "Disciplinary offence 31",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Disclosing and releasing confidential information to any other third party without prior consent from the university | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "quote": "Disclosing and releasing confidential information to any other third party without prior consent from the university | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "warnings": []
+  },
+  {
+    "id": "offence-32",
+    "pdf_page": 49,
+    "title": "Disciplinary offence 32",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Involvement whether individually or in group, whether directly or indirectly with any illegal activities which tarnish the college reputation and in breach of the Acct 555, Private Higher Education Institution, 1996 | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "quote": "Involvement whether individually or in group, whether directly or indirectly with any illegal activities which tarnish the college reputation and in breach of the Acct 555, Private Higher Education Institution, 1996 | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "warnings": []
+  },
+  {
+    "id": "offence-33",
+    "pdf_page": 49,
+    "title": "Disciplinary offence 33",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Involved in riot, commotion, demonstration, protest against the University or Company Management | Category 3 | Fine RM1000, Suspension or Expulsion and Police Action plus actual repairs/replacement cost to/of damaged property will be charged to student/s",
+    "quote": "Involved in riot, commotion, demonstration, protest against the University or Company Management | Category 3 | Fine RM1000, Suspension or Expulsion and Police Action plus actual repairs/replacement cost to/of damaged property will be charged to student/s",
+    "warnings": []
+  },
+  {
+    "id": "offence-34",
+    "pdf_page": 49,
+    "title": "Disciplinary offence 34",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Vandalism, sabotage, destruction and demolition of university properties | Category 3 | Fine RM1000, Suspension or Expulsion plus actual repairs/replacement cost to/of damaged property charged to student/s",
+    "quote": "Vandalism, sabotage, destruction and demolition of university properties | Category 3 | Fine RM1000, Suspension or Expulsion plus actual repairs/replacement cost to/of damaged property charged to student/s",
+    "warnings": []
+  },
+  {
+    "id": "offence-35",
+    "pdf_page": 49,
+    "title": "Disciplinary offence 35",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Unethical behaviour amounting of cursing, vulgarism and uttering rude and offensive words to any of the University management personnel | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "quote": "Unethical behaviour amounting of cursing, vulgarism and uttering rude and offensive words to any of the University management personnel | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "warnings": []
+  },
+  {
+    "id": "offence-36",
+    "pdf_page": 49,
+    "title": "Disciplinary offence 36",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Making and releasing any defamatory statement and/or making any unauthorised press statement to any forms of media including social media such as SMS/Instagram/WhatsApp/Facebook/ TikTok twitter/Blogs and or to any other third party without prior consent from the University Management | Category 3 | Fine RM1000, Suspension or Expulsion And Legal Action",
+    "quote": "Making and releasing any defamatory statement and/or making any unauthorised press statement to any forms of media including social media such as SMS/Instagram/WhatsApp/Facebook/ TikTok twitter/Blogs and or to any other third party without prior consent from the University Management | Category 3 | Fine RM1000, Suspension or Expulsion And Legal Action",
+    "warnings": []
+  },
+  {
+    "id": "offence-37",
+    "pdf_page": 49,
+    "title": "Disciplinary offence 37",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Present in the opposite gender hostel or opposite gender staying overnight in hostel room | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "quote": "Present in the opposite gender hostel or opposite gender staying overnight in hostel room | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "warnings": []
+  },
+  {
+    "id": "offence-38",
+    "pdf_page": 50,
+    "title": "Disciplinary offence 38",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Criminal threat to any individual including the University management | Category 3 | Fine RM1000, Suspension or Expulsion/Police Action",
+    "quote": "Criminal threat to any individual including the University management | Category 3 | Fine RM1000, Suspension or Expulsion/Police Action",
+    "warnings": []
+  },
+  {
+    "id": "offence-39",
+    "pdf_page": 50,
+    "title": "Disciplinary offence 39",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Using another person’s students ID card | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "quote": "Using another person’s students ID card | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "warnings": []
+  },
+  {
+    "id": "offence-40",
+    "pdf_page": 50,
+    "title": "Disciplinary offence 40",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Misbehaviour within and outside of college which can tarnish University image | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "quote": "Misbehaviour within and outside of college which can tarnish University image | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "warnings": []
+  },
+  {
+    "id": "offence-41",
+    "pdf_page": 50,
+    "title": "Disciplinary offence 41",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Involvement in any criminal activity or activities prohibited by the Laws of Malaysia | Category 3 | Fine RM1000, Suspension or Expulsion/Police Action",
+    "quote": "Involvement in any criminal activity or activities prohibited by the Laws of Malaysia | Category 3 | Fine RM1000, Suspension or Expulsion/Police Action",
+    "warnings": []
+  },
+  {
+    "id": "offence-42",
+    "pdf_page": 50,
+    "title": "Disciplinary offence 42",
+    "chapter": "Handbook tables",
+    "kind": "reviewed_table",
+    "table": "Establishment of Students Clubs without approvals | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "quote": "Establishment of Students Clubs without approvals | Category 3 | Fine RM1000, Suspension or Expulsion",
+    "warnings": []
+  }
+]

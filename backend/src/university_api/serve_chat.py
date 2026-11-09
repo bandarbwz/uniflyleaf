@@ -1,0 +1,139 @@
+"""Local conversation API for the passage-grounded handbook assistant."""
+
+import argparse
+import json
+import secrets
+import time
+from http.server import HTTPServer
+
+from university_api.groq_client import GroqError
+from university_api.grounded_chat import GroundedChat
+from university_api.hybrid_retrieval import HybridRetriever
+from university_api.transport import MAX_BODY, ClassificationHandler
+
+SOURCE = "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf"
+
+
+class SharedRetrieval:
+    """Load the verified index once, when a turn first needs source evidence."""
+
+    def __init__(self):
+        self.index = None
+
+    def _load(self):
+        if self.index is None:
+            self.index = HybridRetriever()
+        return self.index
+
+    @property
+    def by_id(self):
+        return self._load().by_id
+
+    def select(self, *args):
+        return self._load().select(*args)
+
+
+class ChatServer(HTTPServer):
+    """Serial processing preserves turn order and keeps local inference memory bounded."""
+
+    def __init__(self, port=8082):
+        super().__init__(("127.0.0.1", port), ChatHandler)
+        self.sessions = {}
+        self.retriever = SharedRetrieval()
+
+
+class ChatHandler(ClassificationHandler):
+    service_name = "Handbook chat"
+
+    def do_GET(self):
+        if self.path == "/health":
+            return self.send_json(200, {"status": "alive"})
+        self.send_json(404, {"error": "Route not found."})
+
+    def do_POST(self):
+        if self.path != "/api/chat":
+            return self.send_json(404, {"error": "Route not found."})
+        if self.headers.get_content_type() != "application/json":
+            return self.send_json(415, {"error": "Use application/json."})
+        if self.headers.get("Transfer-Encoding"):
+            return self.send_json(400, {"error": "Unsupported transfer encoding."})
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            size = 0
+        if not 0 < size <= MAX_BODY:
+            return self.send_json(413 if size > MAX_BODY else 400, {"error": "Invalid body size."})
+        try:
+            body = json.loads(self.rfile.read(size))
+        except (ValueError, UnicodeError, RecursionError):
+            return self.send_json(400, {"error": "Invalid JSON."})
+        if not isinstance(body, dict) or set(body) - {"question", "conversation_id"}:
+            return self.send_json(400, {"error": "Expected question and optional conversation_id."})
+        question = body.get("question")
+        if (
+            not isinstance(question, str)
+            or not 1 <= len(question.strip()) <= 1000
+            or len(question) > 1000
+        ):
+            return self.send_json(400, {"error": "Provide a question of 1 to 1000 characters."})
+
+        # Expired IDs cannot silently create a different conversation.
+        sessions = self.server.sessions
+        now = time.monotonic()
+        for key in [key for key, (_, seen) in sessions.items() if now - seen >= 1800]:
+            del sessions[key]
+        if "conversation_id" in body:
+            cid = body["conversation_id"]
+            if not isinstance(cid, str) or not cid:
+                return self.send_json(400, {"error": "Invalid conversation_id."})
+            if cid not in sessions:
+                return self.send_json(404, {"error": "Conversation unknown or expired."})
+            chat = sessions[cid][0]
+        else:
+            if len(sessions) >= 64:
+                return self.send_json(503, {"error": "Local conversation capacity reached."})
+            cid = secrets.token_urlsafe(24)
+            chat = GroundedChat(retriever=self.server.retriever)
+        try:
+            result = chat.ask(question.strip())
+            payload = {
+                **result,
+                "sources": [{**item, "document": SOURCE} for item in result["sources"]],
+            }
+            status = 200
+        except GroqError:
+            status = 503
+            payload = {
+                "status": "unavailable",
+                "text": "The answer service could not complete this turn.",
+                "sources": [],
+                "error": "answer_unavailable",
+            }
+        except Exception:  # noqa: BLE001 -- keep internal errors out of the HTTP response.
+            status = 500
+            payload = {
+                "status": "unavailable",
+                "text": "The turn could not be processed.",
+                "sources": [],
+                "error": "processing_failed",
+            }
+        finally:
+            # Evaluation traces contain prompts and excerpts. Dialogue uses bounded history.
+            chat.last_trace.clear()
+            sessions[cid] = (chat, time.monotonic())
+        self.send_json(status, {"conversation_id": cid, **payload})
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=8082)
+    with ChatServer(parser.parse_args().port) as server:
+        print(f"Local handbook chat: http://127.0.0.1:{server.server_port}/api/chat", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+
+
+if __name__ == "__main__":
+    main()

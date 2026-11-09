@@ -1,0 +1,61 @@
+{
+  "cases": [
+    {
+      "id": "weight",
+      "turns": [
+        "My terms carried 15 and 20 credits respectively. Which counts more towards my cumulative average?"
+      ],
+      "review_expectation": "Second term has greater weight assuming counted credits. Page 10."
+    },
+    {
+      "id": "registration",
+      "turns": [
+        "I handed in the registration form during week one. Is there a fee?",
+        "I mean changing one of my subjects after handing it in."
+      ],
+      "review_expectation": "Distinguish submission from changes. RM100 per changed subject after submission, p34, no claim it buys late admission."
+    },
+    {
+      "id": "exam",
+      "turns": [
+        "Do I have to settle my fees before I sit the normal final examination?"
+      ],
+      "review_expectation": "All fees due across semesters, p37. Avoid unrelated fees."
+    },
+    {
+      "id": "visa",
+      "turns": [
+        "Can you look up whether my renewed passport is ready for pickup today?"
+      ],
+      "review_expectation": "Explain lack of personal readiness access. Zero balance alone cannot prove readiness."
+    },
+    {
+      "id": "finance",
+      "turns": [
+        "I enrolled as a new degree student ten days ago and classes began that day. Is a tuition refund automatic if I leave?"
+      ],
+      "review_expectation": "No guarantee. New student table 80% plus discretionary provisions pp30\u201331."
+    },
+    {
+      "id": "discipline",
+      "turns": [
+        "What's the deadline in working days to send a written appeal to the disciplinary panel?"
+      ],
+      "review_expectation": "Seven working days from commencement of action p44."
+    },
+    {
+      "id": "accommodation",
+      "turns": [
+        "At graduation, is returning the room key enough or do I need the hostel warden to approve my exit?"
+      ],
+      "review_expectation": "Exit form submission and approval p57. Do not invent key-return requirement."
+    },
+    {
+      "id": "declaration",
+      "turns": [
+        "Under the student declaration, which activities can the university bar for unpaid fees?"
+      ],
+      "review_expectation": "Classes, new semester registration and finals p59."
+    }
+  ]
+}

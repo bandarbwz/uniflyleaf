@@ -1,10 +1,10 @@
 # University Student Assistant: status and retrieval recovery plan
 
-Updated 6 November 2026. This is the authoritative current handoff. Earlier design proposals and runtime status notices are historical where they conflict with this document.
+Updated 7 November 2026. This is the authoritative current handoff. Earlier design proposals and runtime status notices are historical where they conflict with this document.
 
 ## Authorization and stop point
 
-The user authorized English documentation and a backup push to the existing private GitHub repository, followed by an Arabic explanation. The next implementation phase below is **awaiting explicit user approval**. Do not start new retrieval implementation, model downloads, experiments, deployments or paid services as part of this documentation/push task.
+The user approved local implementation of the retrieval recovery phase. See [implementation and measured results](hybrid-retrieval-v3.md). The earlier plan below is retained for traceability. Release, paid services and deployment are not approved.
 
 ## Product and assignment boundaries
 
@@ -98,4 +98,4 @@ Exact quotation matching can establish that displayed text occurs in the supplie
 - [Anthropic: Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations): grounding, direct quotations and uncertainty help reduce hallucinations, not eliminate them.
 - [Groq: Rate limits](https://console.groq.com/docs/rate-limits): organization-wide allowances, remaining/reset headers and `Retry-After`; account settings remain authoritative for the user's exact limits.
 
-These sources were consulted in the preceding research step. Documentation and GitHub backup are approved now. Implementation of this proposal remains paused until the user approves it.
+These sources were consulted in the preceding research step. The November 6 backup preceded the approved November 7 local candidate. Live answer acceptance is a separate gate.
