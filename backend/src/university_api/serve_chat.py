@@ -3,9 +3,12 @@
 import argparse
 import json
 import os
+import resource
 import secrets
+import sys
 import time
-from http.server import HTTPServer
+from http.server import ThreadingHTTPServer
+from threading import BoundedSemaphore, Lock
 
 from university_api.groq_client import GroqError
 from university_api.grounded_chat import GroundedChat
@@ -34,11 +37,13 @@ class SharedRetrieval:
         return self._load().select(*args)
 
 
-class ChatServer(HTTPServer):
+class ChatServer(ThreadingHTTPServer):
     """Serial processing preserves turn order and keeps local inference memory bounded."""
 
     def __init__(self, port=8082, host="127.0.0.1"):
         super().__init__((host, port), ChatHandler)
+        self.turn_lock = Lock()
+        self.capacity = BoundedSemaphore(3)
         self.sessions = {}
         self.retriever = SharedRetrieval()
 
@@ -48,7 +53,9 @@ class ChatHandler(ClassificationHandler):
 
     def do_GET(self):
         if self.path == "/health":
-            return self.send_json(200, {"status": "alive"})
+            peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+            divisor = 1048576 if sys.platform == "darwin" else 1024
+            return self.send_json(200, {"status": "alive", "process_peak_mib": round(peak / divisor, 1)})
         self.send_json(404, {"error": "Route not found."})
 
     def do_POST(self):
@@ -78,6 +85,16 @@ class ChatHandler(ClassificationHandler):
         ):
             return self.send_json(400, {"error": "Provide a question of 1 to 1000 characters."})
 
+        # Queue at most three students. Health probes never wait behind model inference.
+        if not self.server.capacity.acquire(blocking=False):
+            return self.send_json(503, {"error": "Chat busy. Please try again shortly."})
+        try:
+            with self.server.turn_lock:
+                return self.process_turn(body, question)
+        finally:
+            self.server.capacity.release()
+
+    def process_turn(self, body, question):
         # Expired IDs cannot silently create a different conversation.
         sessions = self.server.sessions
         now = time.monotonic()
