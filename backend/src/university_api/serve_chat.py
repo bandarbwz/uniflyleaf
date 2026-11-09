@@ -14,7 +14,7 @@ from threading import BoundedSemaphore, Lock
 
 from university_api.groq_client import GroqError
 from university_api.grounded_chat import GroundedChat
-from university_api.hybrid_retrieval import HybridRetriever
+from university_api.hybrid_retrieval import HybridRetriever, RERANK_CANDIDATES
 from university_api.transport import MAX_BODY, ClassificationHandler
 
 SOURCE = "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf"
@@ -58,7 +58,7 @@ class ChatHandler(ClassificationHandler):
         if self.path == "/health":
             peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
             divisor = 1048576 if sys.platform == "darwin" else 1024
-            return self.send_json(200, {"status": "alive", "process_peak_mib": round(peak / divisor, 1)})
+            return self.send_json(200, {"status": "alive", "rerank_candidates": RERANK_CANDIDATES, "process_peak_mib": round(peak / divisor, 1)})
         self.send_json(404, {"error": "Route not found."})
 
     def do_POST(self):

@@ -17,6 +17,7 @@ from university_api.evidence_v2 import EvidenceIndex, stem_words
 from university_api.semantic_v3 import encode, encoder
 
 ROOT = Path(__file__).resolve().parents[3]
+RERANK_CANDIDATES = 16
 DIRECTORY = ROOT / "data/knowledge/rag-v3"
 
 
@@ -150,7 +151,7 @@ class HybridRetriever:
                         channel[uid] = max(channel.get(uid, 0), 1 / (30 + rank))
                     for uid, value in channel.items():
                         fused[uid] = fused.get(uid, 0) + value
-            candidates = sorted(fused, key=lambda uid: -fused[uid])[:40]
+            candidates = sorted(fused, key=lambda uid: -fused[uid])[:RERANK_CANDIDATES]
         if not candidates:
             return []
         # Rerank short views rather than truncating the end of a long governing rule.
