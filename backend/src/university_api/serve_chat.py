@@ -12,6 +12,7 @@ import time
 from http.server import ThreadingHTTPServer
 from threading import BoundedSemaphore, Lock
 
+from university_api.private_chats import StudentChats, AccountError
 from university_api.groq_client import GroqError
 from university_api.grounded_chat import GroundedChat
 from university_api.hybrid_retrieval import HybridRetriever, RERANK_CANDIDATES
@@ -47,6 +48,9 @@ class ChatServer(ThreadingHTTPServer):
         super().__init__((host, port), ChatHandler)
         self.turn_lock = Lock()
         self.capacity = BoundedSemaphore(3)
+        self.accounts = bool(os.getenv("SUPABASE_URL") or os.getenv("SUPABASE_PUBLISHABLE_KEY"))
+        if self.accounts and not all(os.getenv(k) for k in ("SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY")):
+            raise RuntimeError("Both Supabase settings are required.")
         self.sessions = {}
         self.retriever = SharedRetrieval()
 
@@ -59,6 +63,15 @@ class ChatHandler(ClassificationHandler):
             peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
             divisor = 1048576 if sys.platform == "darwin" else 1024
             return self.send_json(200, {"status": "alive", "rerank_candidates": RERANK_CANDIDATES, "process_peak_mib": round(peak / divisor, 1)})
+        if self.server.accounts and (self.path == "/api/conversations" or self.path.startswith("/api/conversations/")):
+            try:
+                store = StudentChats(self.headers.get("Authorization"))
+                if self.path == "/api/conversations":
+                    return self.send_json(200, {"conversations": store.chats()})
+                row = store.conversation(self.path.removeprefix("/api/conversations/"))
+                return self.send_json(200, {"conversation": row, "turns": store.turns(row["id"])})
+            except AccountError as exc:
+                return self.send_json(exc.status, {"error": str(exc)})
         self.send_json(404, {"error": "Route not found."})
 
     def do_POST(self):
@@ -88,6 +101,11 @@ class ChatHandler(ClassificationHandler):
         ):
             return self.send_json(400, {"error": "Provide a question of 1 to 1000 characters."})
 
+        try:
+            store = StudentChats(self.headers.get("Authorization")) if self.server.accounts else None
+        except AccountError as exc:
+            return self.send_json(exc.status, {"error": str(exc)})
+
         # Queue at most three students. Health probes never wait behind model inference.
         if not self.server.capacity.acquire(blocking=False):
             return self.send_json(503, {"error": "Chat busy. Please try again shortly."})
@@ -96,19 +114,24 @@ class ChatHandler(ClassificationHandler):
                 with stage("queue"):
                     self.server.turn_lock.acquire()
                 try:
-                    return self.process_turn(body, question, totals)
+                    return self.process_turn(body, question, totals, store)
+                except AccountError as exc:
+                    return self.send_json(exc.status, {"error": str(exc)})
                 finally:
                     self.server.turn_lock.release()
         finally:
             self.server.capacity.release()
 
-    def process_turn(self, body, question, totals):
+    def process_turn(self, body, question, totals, store):
         # Expired IDs cannot silently create a different conversation.
         sessions = self.server.sessions
         now = time.monotonic()
         for key in [key for key, (_, seen) in sessions.items() if now - seen >= 1800]:
             del sessions[key]
-        if "conversation_id" in body:
+        if store:
+            chat = GroundedChat(retriever=self.server.retriever)
+            cid, revision = store.restore(chat, body.get("conversation_id"))
+        elif "conversation_id" in body:
             cid = body["conversation_id"]
             if not isinstance(cid, str) or not cid:
                 return self.send_json(400, {"error": "Invalid conversation_id."})
@@ -147,7 +170,10 @@ class ChatHandler(ClassificationHandler):
         finally:
             # Evaluation traces contain prompts and excerpts. Dialogue uses bounded history.
             chat.last_trace.clear()
-            sessions[cid] = (chat, time.monotonic())
+            if not store:
+                sessions[cid] = (chat, time.monotonic())
+        if store and status == 200:
+            store.save(cid, revision, question.strip(), payload, chat.last_query)
         payload["timing_ms"] = {key: round(value * 1000, 1) for key, value in totals.items()}
         self.send_json(status, {"conversation_id": cid, **payload})
 
