@@ -16,6 +16,7 @@ from university_api.private_chats import StudentChats, AccountError
 from university_api.groq_client import GroqError
 from university_api.grounded_chat import GroundedChat
 from university_api.hybrid_retrieval import HybridRetriever, RERANK_CANDIDATES
+from university_api.student_features import read_profile, write_feature
 from university_api.transport import MAX_BODY, ClassificationHandler
 
 SOURCE = "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf"
@@ -63,9 +64,11 @@ class ChatHandler(ClassificationHandler):
             peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
             divisor = 1048576 if sys.platform == "darwin" else 1024
             return self.send_json(200, {"status": "alive", "rerank_candidates": RERANK_CANDIDATES, "process_peak_mib": round(peak / divisor, 1)})
-        if self.server.accounts and (self.path in ("/api/quota", "/api/conversations") or self.path.startswith("/api/conversations/")):
+        if self.server.accounts and (self.path in ("/api/quota", "/api/conversations", "/api/profile") or self.path.startswith("/api/conversations/")):
             try:
                 store = StudentChats(self.headers.get("Authorization"))
+                if self.path == "/api/profile":
+                    return self.send_json(200, read_profile(store))
                 if self.path == "/api/quota":
                     return self.send_json(200, {"quota": store.quota()})
                 if self.path == "/api/conversations":
@@ -77,7 +80,8 @@ class ChatHandler(ClassificationHandler):
         self.send_json(404, {"error": "Route not found."})
 
     def do_POST(self):
-        if self.path != "/api/chat":
+        feature = self.path in ("/api/profile", "/api/feedback", "/api/university-requests") and self.server.accounts
+        if self.path != "/api/chat" and not feature:
             return self.send_json(404, {"error": "Route not found."})
         if self.headers.get_content_type() != "application/json":
             return self.send_json(415, {"error": "Use application/json."})
@@ -87,8 +91,18 @@ class ChatHandler(ClassificationHandler):
             size = int(self.headers.get("Content-Length", "0"))
         except ValueError:
             size = 0
-        if not 0 < size <= MAX_BODY:
-            return self.send_json(413 if size > MAX_BODY else 400, {"error": "Invalid body size."})
+        limit = {"/api/profile": 710000, "/api/university-requests": 7000000}.get(self.path, MAX_BODY)
+        if not 0 < size <= limit:
+            return self.send_json(413 if size > limit else 400, {"error": "Invalid body size."})
+        if feature:
+            try:
+                store = StudentChats(self.headers.get("Authorization"))
+                body = json.loads(self.rfile.read(size))
+                return self.send_json(*write_feature(store, self.path, body))
+            except AccountError as exc:
+                return self.send_json(exc.status, {"error": str(exc)})
+            except (ValueError, UnicodeError, RecursionError):
+                return self.send_json(400, {"error": "Invalid JSON."})
         try:
             body = json.loads(self.rfile.read(size))
         except (ValueError, UnicodeError, RecursionError):

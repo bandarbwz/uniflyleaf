@@ -20,12 +20,13 @@ class StudentChats:
         self.headers = {"apikey": os.environ["SUPABASE_PUBLISHABLE_KEY"], "Authorization": authorization}
         # Supabase validates expiry, issuer and signature before returning this user.
         user = self.request("GET", "/auth/v1/user")
-        if not user.get("id"):
+        self.user_id = user.get("id")
+        if not self.user_id:
             raise AccountError(401, "Sign in again.")
 
     def request(self, method, path, **kwargs):
         try:
-            response = requests.request(method, self.base + path, headers=self.headers,
+            response = requests.request(method, self.base + path, headers=kwargs.pop("headers", self.headers),
                                         timeout=12, allow_redirects=False, **kwargs)
             if response.status_code in (401, 403):
                 raise AccountError(401, "Sign in again.")
