@@ -63,9 +63,11 @@ class ChatHandler(ClassificationHandler):
             peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
             divisor = 1048576 if sys.platform == "darwin" else 1024
             return self.send_json(200, {"status": "alive", "rerank_candidates": RERANK_CANDIDATES, "process_peak_mib": round(peak / divisor, 1)})
-        if self.server.accounts and (self.path == "/api/conversations" or self.path.startswith("/api/conversations/")):
+        if self.server.accounts and (self.path in ("/api/quota", "/api/conversations") or self.path.startswith("/api/conversations/")):
             try:
                 store = StudentChats(self.headers.get("Authorization"))
+                if self.path == "/api/quota":
+                    return self.send_json(200, {"quota": store.quota()})
                 if self.path == "/api/conversations":
                     return self.send_json(200, {"conversations": store.chats()})
                 row = store.conversation(self.path.removeprefix("/api/conversations/"))
@@ -129,6 +131,9 @@ class ChatHandler(ClassificationHandler):
         for key in [key for key, (_, seen) in sessions.items() if now - seen >= 1800]:
             del sessions[key]
         if store:
+            quota = store.quota()
+            if quota["remaining"] == 0:
+                return self.send_json(429, {"error": "Daily message limit reached.", "quota": quota})
             chat = GroundedChat(retriever=self.server.retriever)
             cid, revision = store.restore(chat, body.get("conversation_id"))
         elif "conversation_id" in body:
@@ -173,7 +178,14 @@ class ChatHandler(ClassificationHandler):
             if not store:
                 sessions[cid] = (chat, time.monotonic())
         if store and status == 200:
-            store.save(cid, revision, question.strip(), payload, chat.last_query)
+            try:
+                quota = store.save(cid, revision, question.strip(), payload, chat.last_query)
+            except AccountError as exc:
+                if exc.status != 429:
+                    raise
+                return self.send_json(429, {"error": str(exc), "quota": store.quota()})
+        if store:
+            payload["quota"] = quota
         payload["timing_ms"] = {key: round(value * 1000, 1) for key, value in totals.items()}
         self.send_json(status, {"conversation_id": cid, **payload})
 

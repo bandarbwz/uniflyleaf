@@ -29,6 +29,8 @@ class StudentChats:
                                         timeout=12, allow_redirects=False, **kwargs)
             if response.status_code in (401, 403):
                 raise AccountError(401, "Sign in again.")
+            if response.status_code == 429 and response.json().get("code") == "PT429":
+                raise AccountError(429, "Daily message limit reached.")
             if response.status_code == 409:
                 raise AccountError(409, "Refresh this conversation before sending another question.")
             if not 200 <= response.status_code < 300:
@@ -36,6 +38,9 @@ class StudentChats:
             return response.json() if response.content.strip() else None
         except (requests.RequestException, ValueError) as exc:
             raise AccountError(503, "Conversation storage is unavailable.") from exc
+
+    def quota(self):
+        return self.request("POST", "/rest/v1/rpc/handbook_quota", json={})
 
     def chats(self):
         return self.request("GET", "/rest/v1/handbook_chats", params={
@@ -68,6 +73,6 @@ class StudentChats:
         return row["id"], row["revision"]
 
     def save(self, cid, revision, question, answer, last_query):
-        self.request("POST", "/rest/v1/rpc/append_handbook_turn", json={
+        return self.request("POST", "/rest/v1/rpc/save_handbook_turn", json={
             "cid": cid, "expected": revision, "question": question, "answer": answer,
             "last_query": last_query})
