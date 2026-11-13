@@ -1,0 +1,45 @@
+import { createRoot } from "react-dom/client";
+import { Mail } from "lucide-react";
+import GlassmorphismCta from "./ui/glassmorphism-cta";
+import "./landing-ending.css";
+import footerWordmark from "./footer-wordmark.png";
+
+const universities = ["Universiti Malaya (UM)", "Universiti Putra Malaysia (UPM)", "Universiti Kebangsaan Malaysia (UKM)", "Universiti Teknologi Malaysia (UTM)"];
+const logo = document.querySelector<HTMLImageElement>(".home img")!.src;
+// Configure these with verified UniFlyleaf destinations. Email takes a mailto: URL.
+const contacts = [
+  { label: "Email", href: "", icon: <Mail /> },
+  { label: "Instagram", href: "", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> },
+  { label: "LinkedIn", href: "", icon: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.5v12H4zM5.75 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM10 9h3.5v1.6c.8-1.3 2-2 3.7-2 3.1 0 4.3 2 4.3 5V21H18v-6.8c0-1.7-.5-2.6-1.9-2.6-1.6 0-2.5 1-2.5 3V21H10z"/></svg> },
+];
+
+function LandingEnding() {
+  return <>
+    <section className="uf-invite" aria-labelledby="uf-invitation">
+      <svg className="uf-art left" viewBox="0 0 300 220" aria-hidden="true" fill="currentColor">
+        {[95,53,8].map((y,i)=><g key={y} transform={`translate(${16-i*12} ${y})`}>
+          <path d="M-24 55 120 1 260 32 119 89z"/>
+          <path d="M-24 55 119 89v36L-24 92z" opacity=".75"/>
+          <path d="M119 89 260 32q-7 18 0 34l-141 59q-9-19 0-36" fill="#edf4fc" stroke="currentColor" strokeWidth="3"/>
+        </g>)}
+      </svg>
+      <svg className="uf-art right" viewBox="0 0 350 240" aria-hidden="true" fill="currentColor">
+        <path d="M0 210q125-172 247-16Q205 51 350 5v98q-76 13-103 110Q128 95 0 210z" opacity=".65"/>
+        <path d="M4 221q129-100 243-8 27-71 103-92v36q-73 12-103 70Q123 156 4 221z"/>
+        <path d="M13 235q144-64 234-8 49-47 103-53v29q-63 3-103 31Q143 193 13 235z"/>
+      </svg>
+      <img className="uf-watermark" src={logo} alt="UniFlyleaf"/>
+      <h2 id="uf-invitation">Ask your university handbook, anytime.</h2>
+      <GlassmorphismCta onClick={() => document.querySelector<HTMLButtonElement>(".account-actions .auth")?.click()} />
+    </section>
+    <footer className="uf-footer"><div className="uf-columns">
+      <div><h3>Contact Us</h3><p>Get in touch with our team for support or inquiries.</p>
+      <div className="uf-contacts">{contacts.map(({label,href,icon}) => href
+        ? <a key={label} href={href} aria-label={label}>{icon}</a>
+        : <span key={label} role="link" aria-disabled="true" aria-label={label+" — not configured"} title={label+" — not configured"}>{icon}</span>)}</div></div>
+      <div><h3>Universities</h3><ul>{universities.map(name=><li key={name}>{name}</li>)}</ul></div>
+      <div className="uf-brand"><img src={footerWordmark} alt="UniFlyleaf"/><p>Your university handbook, made easier.</p></div>
+    </div><div className="uf-bottom"><span>© 2026 UniFlyleaf. All rights reserved.</span></div></footer>
+  </>;
+}
+createRoot(document.getElementById("uf-ending")!).render(<LandingEnding/>);
