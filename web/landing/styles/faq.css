@@ -1,0 +1,87 @@
+#faq {
+  border-block: 1px solid #c2cfe0;
+}
+#faq h2 {
+  font:
+    600 clamp(30px, 3.25vw, 49px)/1.1 "Inter Tight",
+    system-ui,
+    sans-serif;
+  letter-spacing: normal;
+  word-spacing: 0.045em;
+  text-align: left;
+  color: #192e50;
+  margin: 0 0 32px;
+}
+#faq h2 span {
+  color: #496e96;
+}
+#faq .qa {
+  margin: 12px 0;
+  border: 1px solid #cfdae6;
+  border-radius: 18px;
+  background: #fcfdff;
+  box-shadow: 0 5px 16px #496e9612;
+  cursor: pointer;
+}
+#faq .qa:hover {
+  border-color: #91a6bd;
+}
+#faq .toggle {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+  width: 100%;
+  padding: 18px 22px;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+  color: #192e50;
+  font:
+    600 clamp(17px, 2vw, 23px)/1.35 Georgia,
+    serif;
+}
+#faq .toggle svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+#faq .plus {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  background: #edf4fc;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  flex: none;
+}
+#faq .plus b {
+  font: 400 23px/1 system-ui;
+  transition: transform 0.28s;
+}
+#faq [aria-expanded="true"] .plus b {
+  transform: rotate(45deg);
+}
+#faq .answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+#faq .qa.open .answer {
+  grid-template-rows: 1fr;
+}
+#faq .answer > div {
+  overflow: hidden;
+}
+#faq .answer p {
+  margin: 0;
+  padding: 0 22px 20px 64px;
+  max-width: 82ch;
+}
+@media (prefers-reduced-motion: reduce) {
+  #faq .answer,
+  #faq .plus b {
+    transition: none;
+  }
+}

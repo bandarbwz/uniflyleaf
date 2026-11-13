@@ -1,0 +1,19 @@
+.library-paper {
+  position: absolute;
+  inset: clamp(78px, 9svh, 108px) clamp(8px, 2.6vw, 48px) auto;
+  height: calc(100svh - clamp(78px, 9svh, 108px) - 12px);
+  border: 1px solid #bacfe5;
+  border-radius: clamp(18px, 3vw, 44px);
+  background: linear-gradient(145deg, #fcfdff, #f2f6fb);
+  box-shadow: 0 12px 28px #496e961a;
+  overflow: hidden;
+  pointer-events: none;
+}
+.library-paper canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#library {
+  position: relative;
+}

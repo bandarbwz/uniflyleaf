@@ -1,0 +1,86 @@
+#about .kicker,
+#faq .kicker {
+  font: 600 15px/1.4 system-ui;
+  color: #496e96;
+  margin: 0 0 10px;
+}
+#about h2 {
+  font:
+    650 clamp(34px, 4vw, 54px)/1.1 "Inter Tight",
+    system-ui,
+    sans-serif;
+  color: #192e50;
+  letter-spacing: 0.005em;
+  word-spacing: 0.045em;
+}
+#about .lead {
+  color: #496e96;
+  letter-spacing: 0.012em;
+  word-spacing: 0.035em;
+  line-height: 1.55;
+  margin: 14px 0 40px;
+  max-width: none;
+  font-weight: 600;
+}
+#about .about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+#about .tilt-slot {
+  perspective: 1000px;
+  min-width: 0;
+}
+#about .about-card {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: clamp(210px, 23vw, 300px);
+  padding: clamp(18px, 2vw, 30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  isolation: isolate;
+  border-radius: 24px;
+  border: 1px solid #c2d5e9;
+  background: #f7faff;
+  color: #192e50;
+  box-shadow: 0 8px 22px #496e9614;
+  transform-style: preserve-3d;
+}
+#about .tilt-slot:hover .about-card {
+  box-shadow: var(--dx, 0px) var(--dy, 12px) 24px #496e9626;
+}
+#about .about-card svg {
+  position: absolute;
+  right: 4%;
+  top: 4%;
+  width: 54%;
+  height: 58%;
+  color: #6888ad;
+  opacity: 0.48;
+  stroke-width: 1.1;
+  pointer-events: none;
+}
+#about h3 {
+  font:
+    650 clamp(22px, 2.5vw, 34px)/1.12 "Inter Tight",
+    system-ui,
+    sans-serif;
+  transform: translateZ(8px);
+}
+#about .about-card p {
+  color: #446486;
+  line-height: 1.45;
+  margin: 10px 0 0;
+  transform: translateZ(4px);
+}
+
+@media (max-width: 700px) {
+  #about .about-grid {
+    grid-template-columns: 1fr;
+  }
+  #about .about-card {
+    min-height: 185px;
+  }
+}

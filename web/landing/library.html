@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"
+  ><meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1" /><title
+    >UniFlyleaf — University handbooks</title
+  ><link rel="stylesheet" href="styles/library.css" /><header
+    ><span class="brand lbl"
+      ><img
+        src="assets/uniflyleaf-logo.png"
+        alt="UniFlyleaf"
+        style="width: 130px; mix-blend-mode: multiply"
+      /><i></i>University handbooks</span
+    ><nav class="lbl"><span class="lbl">Handbook library</span></nav></header
+  ><div class="floor"></div
+  ><section id="shelf" aria-label="Curved archive"
+    ><div class="stage"></div></section
+  ><button id="play" aria-label="Open university information">↗</button
+  ><div class="cap"
+    ><div class="title-row"
+      ><button class="arrow" id="prev" aria-label="Previous">←</button
+      ><div class="mask title"></div
+      ><button class="arrow" id="next" aria-label="Next">→</button></div
+    ><div class="mask sub lbl"></div><hr /><div class="mask meta"></div></div
+  ><div class="grain"></div>
+  <section id="detail" role="dialog" aria-labelledby="uni" hidden
+    ><button id="close" aria-label="Back to handbook library"
+      ><svg
+        aria-hidden="true"
+        width="21"
+        height="21"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M19 12H5m7-7-7 7 7 7" /></svg></button
+    ><span class="brand lbl"
+      ><img
+        src="assets/uniflyleaf-logo.png"
+        alt="UniFlyleaf"
+        style="width: 130px; mix-blend-mode: multiply" /></span
+    ><article
+      ><div><span class="lbl">University handbook</span></div
+      ><div><span id="bio"></span></div><div><span id="uni"></span></div
+      ><div
+        ><span id="badge"></span
+        ><button id="bookAction" class="bookAction"></button
+        ><small id="bookNote" role="status"></small></div
+    ></article>
+    <svg id="poster" viewBox="0 0 474 900" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="ink" x="-100%" y="-100%" width="300%" height="300%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency=".011"
+            numOctaves="3"
+            seed="7"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            scale="120"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+        <mask id="blot">
+          <g id="circles" fill="white" filter="url(#ink)"></g>
+        </mask>
+      </defs>
+      <image
+        id="art"
+        mask="url(#blot)"
+        preserveAspectRatio="none"
+      /></svg></section
+  ><div id="cursor"
+    ><i class="ring"></i><i class="point"></i
+    ><b class="cursorLabel">OPEN</b></div
+  >
+  <script src="scripts/library.js"></script
+></html>

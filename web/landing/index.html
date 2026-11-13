@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en"
+  ><script src="scripts/account-gate.js" defer></script><meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1" /><title
+    >UniFlyleaf — University handbooks</title
+  ><link rel="stylesheet" href="styles/base.css" /><div
+    id="sitePointer"
+    aria-hidden="true"
+    ><i></i><b></b><small>OPEN</small></div
+  ><header class="uf-head"
+    ><a class="home" href="#library" aria-label="UniFlyleaf handbook library"
+      ><img src="assets/uniflyleaf-logo.png" alt="UniFlyleaf" /></a
+    ><nav class="glassnav" aria-label="Main navigation"
+      ><button
+        type="button"
+        aria-expanded="false"
+        aria-controls="navigation-links"
+        aria-label="Open navigation"
+        ><i aria-hidden="true"></i><i aria-hidden="true"></i
+        ><i aria-hidden="true"></i></button
+      ><div class="links" id="navigation-links"
+        ><a href="#how">How it works</a><a href="#request">Request</a
+        ><a href="#about">About</a><a href="#faq">FAQ</a></div
+      ></nav
+    ><div class="account-actions"
+      ><button type="button" class="auth">Sign In</button
+      ><button type="button" class="auth signup">Sign Up</button></div
+    ></header
+  ><link rel="stylesheet" href="styles/hero.css" /><div
+    class="library-paper"
+    aria-hidden="true"
+    ><canvas></canvas></div
+  ><h1 class="intro"
+    >Ask your university handbook.<span
+      >Find the page behind every answer.</span
+    ></h1
+  ><div class="previewNote" role="status" hidden></div
+  ><iframe
+    id="library"
+    title="Interactive university handbook library"
+    src="library.html"
+  ></iframe
+  ><main>
+    <section id="how"
+      ><link rel="stylesheet" href="styles/how.css" /><p class="eyebrow"
+        >How it works</p
+      ><h2>Get answers from your <span>university handbook</span></h2
+      ><p class="sub"
+        >Ask a question, get a clear answer, and check the exact source in the
+        handbook.</p
+      ><div class="steps"
+        ><article class="step"
+          ><span class="num" aria-hidden="true">01</span
+          ><h3>Choose a university</h3
+          ><p>Select a university with an available handbook.</p></article
+        ><article class="step"
+          ><span class="num" aria-hidden="true">02</span
+          ><h3>Ask your question</h3
+          ><p>Type your question in your own words.</p></article
+        ><article class="step"
+          ><span class="num" aria-hidden="true">03</span
+          ><h3>Check the source</h3
+          ><p>Open the cited passage in the handbook to verify the answer.</p
+          ><button
+            class="source"
+            type="button"
+            aria-label="Check the source: view CGPA example and handbook passage"
+          ></button></article></div
+      ><dialog aria-label="CGPA example and source"
+        ><p class="question">“How do I calculate my CGPA?”</p
+        ><p
+          >Divide your accumulated grade points by the total credit hours
+          counted across semesters.</p
+        ><details class="citation"
+          ><summary>View source · PDF p. 10</summary
+          ><p>City University Malaysia · International Student Handbook</p
+          ><blockquote
+            >“total grade points accumulated from all subjects taken from
+            allsemesters divided by the total credit hours counted”</blockquote
+          ></details
+        ><button type="button" class="dismiss">Close</button></dialog
+      ><script src="scripts/source-dialog.js"></script
+      ><script src="scripts/bundles/how.js"></script
+    ></section>
+    <section id="request"
+      ><link rel="stylesheet" href="styles/request.css" /><div class="request"
+        ><div class="rq-left"
+          ><h2>Can’t find your <span>university?</span></h2
+          ><p>Suggest a university and its student handbook for review.</p
+          ><uf-folder
+            ><script src="scripts/bundles/folder.js"></script></uf-folder></div
+        ><form
+          ><label for="rq-name">University name</label
+          ><input
+            class="rq-name"
+            id="rq-name"
+            required
+            name="name"
+            placeholder="University name" /><div class="group" data-kind="pdf"
+            ><label for="rq-pdf">Student handbook (PDF) *</label
+            ><label class="drop"
+              ><svg
+                viewBox="0 0 32 32"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  d="M10 25H8a6 6 0 0 1-1-12 9 9 0 0 1 17-1 7 7 0 0 1 0 13h-2M16 28V15m-5 5 5-5 5 5"
+                /></svg
+              ><span
+                >Drag &amp; drop your handbook here<small
+                  >or click to browse (PDF only, up to 50 MB)</small
+                ></span
+              ><input
+                id="rq-pdf"
+                name="pdf"
+                type="file"
+                required
+                accept=".pdf,application/pdf" /></label
+            ><div class="files"></div></div
+          ><div class="group" data-kind="extras"
+            ><label for="rq-extras"
+              >Supporting files (optional)
+              <span class="info" title="Additional documents for review"
+                >ⓘ</span
+              ></label
+            ><p class="hint"
+              >Additional files that can help with the review (e.g., academic
+              calendar, policies).</p
+            ><label class="drop"
+              ><svg
+                viewBox="0 0 32 32"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  d="M10 25H8a6 6 0 0 1-1-12 9 9 0 0 1 17-1 7 7 0 0 1 0 13h-2M16 28V15m-5 5 5-5 5 5"
+                /></svg
+              ><span
+                >Drag &amp; drop supporting files here<small
+                  >or click to browse (PDF, DOCX, XLSX, up to 50 MB each)</small
+                ></span
+              ><input
+                id="rq-extras"
+                name="extras"
+                type="file"
+                multiple
+                accept=".pdf,.docx,.xlsx" /></label
+            ><div class="files"></div></div
+          ><button class="preview" type="submit"
+            >Preview request <span>→</span></button
+          ><p class="note"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5z" />
+              <path d="m8 11 3 3 5-5" /></svg
+            >Local preview. Selected files stay on your device.</p
+          ><p class="feedback" id="message" aria-live="polite"></p></form
+      ></div>
+      <script src="scripts/request.js"></script
+    ></section>
+    <section id="about"
+      ><link rel="stylesheet" href="styles/about.css" /><p class="kicker"
+        >About</p
+      ><h2>About UniFlyleaf</h2
+      ><p class="lead"
+        >An AI platform that helps students get answers from university
+        handbooks.</p
+      ><div class="about-grid"
+        ><article class="about-card"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 48 48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M3 10 24 2l21 8-21 9z M3 20l21 9 21-9 M3 30l21 9 21-9"
+            /></svg
+          ><h3>Our Mission</h3
+          ><p>Make university information simpler and clearer.</p></article
+        ><article class="about-card"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 48 48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M29 2 6 28h16l-3 17 24-28H27z" /></svg
+          ><h3>How We Help</h3
+          ><p
+            >Find quick, accurate answers with the exact handbook page.</p
+          ></article
+        ><article class="about-card"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 48 48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M24 3c7 5 12 7 19 8v10c0 11-8 19-19 24C13 40 5 32 5 21V11c7-1 13-4 19-8z M15 24l6 6 12-13"
+            /></svg
+          ><h3>Our Commitment</h3
+          ><p>Provide reliable answers with transparent references.</p></article
+        ></div
+      ><script src="scripts/bundles/about.js"></script></section
+    ><section id="faq"
+      ><link rel="stylesheet" href="styles/faq.css" /><p class="kicker">FAQ</p
+      ><h2>Frequently Asked <span>Questions</span></h2
+      ><div class="qa"
+        ><button
+          class="toggle"
+          aria-expanded="false"
+          aria-controls="faq-answer-0"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M4 16a9 9 0 1 1 4 4l-5 1z" />
+            <path d="M10 9a2.3 2.3 0 1 1 4 1.6c-1.3.9-2 1.3-2 3M12 16v1" /></svg
+          >Which handbook can I chat with?<span class="plus" aria-hidden="true"
+            ><b>+</b></span
+          ></button
+        ><div class="answer" id="faq-answer-0" inert
+          ><div
+            ><p
+              >City University Malaysia’s International Student Handbook is the
+              available collection. Other universities on the shelf are marked
+              as unavailable.</p
+            ></div
+          ></div
+        ></div
+      ><div class="qa"
+        ><button
+          class="toggle"
+          aria-expanded="false"
+          aria-controls="faq-answer-1"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M4 16a9 9 0 1 1 4 4l-5 1z" />
+            <path d="M10 9a2.3 2.3 0 1 1 4 1.6c-1.3.9-2 1.3-2 3M12 16v1" /></svg
+          >What if the handbook doesn’t cover my question?<span
+            class="plus"
+            aria-hidden="true"
+            ><b>+</b></span
+          ></button
+        ><div class="answer" id="faq-answer-1" inert
+          ><div
+            ><p
+              >The assistant can ask for clarification. If it cannot find
+              supporting evidence, it will tell you. Your university can confirm
+              requirements that depend on your student record.</p
+            ></div
+          ></div
+        ></div
+      ><div class="qa"
+        ><button
+          class="toggle"
+          aria-expanded="false"
+          aria-controls="faq-answer-2"
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M4 16a9 9 0 1 1 4 4l-5 1z" />
+            <path d="M10 9a2.3 2.3 0 1 1 4 1.6c-1.3.9-2 1.3-2 3M12 16v1" /></svg
+          >How many questions can I ask per day?<span
+            class="plus"
+            aria-hidden="true"
+            ><b>+</b></span
+          ></button
+        ><div class="answer" id="faq-answer-2" inert
+          ><div
+            ><p
+              >The student allowance is 10 messages per day across your
+              conversations. It resets at midnight in Malaysia.</p
+            ></div
+          ></div
+        ></div
+      ><script src="scripts/faq.js"></script></section></main
+  ><div id="uf-ending"></div
+  ><link
+    rel="stylesheet"
+    href="components/landing-ending.css" /><script src="scripts/bundles/ending.js"></script>
+  <link rel="stylesheet" href="styles/navigation.css" /><link
+    rel="stylesheet"
+    href="styles/header.css" /><script src="scripts/landing.js"></script
+></html>

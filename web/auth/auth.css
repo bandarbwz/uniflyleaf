@@ -1,0 +1,483 @@
+@font-face {
+  font-family: Inter Tight;
+  src: url(assets/inter-tight.woff);
+  font-weight: 100 900;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 2.6vw, 44px);
+  background: #edf4fc;
+  color: #193153;
+  font:
+    400 15px/1.45 "Inter Tight",
+    system-ui,
+    sans-serif;
+}
+.shell {
+  width: min(100%, 1160px);
+  min-height: min(660px, calc(100svh - 68px));
+  background: #fff;
+  border-radius: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3%;
+  padding: 18px;
+  box-shadow: 0 14px 44px #4c75a519;
+}
+.left {
+  padding: clamp(12px, 1.4vw, 24px) clamp(18px, 3.7vw, 64px) 28px;
+  min-width: 0;
+}
+.logo {
+  width: clamp(136px, 12vw, 178px);
+  height: auto;
+  display: block;
+}
+#form-area {
+  margin-top: clamp(30px, 5vh, 66px);
+}
+h1 {
+  font-size: clamp(30px, 3.1vw, 42px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  margin: 0 0 12px;
+}
+.intro,
+.info p {
+  color: #4c75a5;
+  margin: 0;
+}
+.intro {
+  font-size: clamp(15px, 1.35vw, 17px);
+  margin-bottom: clamp(22px, 4vh, 42px);
+}
+form {
+  display: grid;
+  gap: 14px;
+}
+.field {
+  display: grid;
+  gap: 7px;
+  font-weight: 550;
+}
+.entry {
+  position: relative;
+}
+.entry input,
+.otp input {
+  font: inherit;
+  color: #193153;
+  border: 1px solid #abc4e0;
+  border-radius: 14px;
+  background: #fbfdff;
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+}
+.entry input::placeholder {
+  color: #58799c;
+  font-weight: 400;
+}
+.entry:has(button) input {
+  padding-right: 48px;
+}
+.eye {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #4c75a5;
+  background: none;
+  border: 0;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+svg.icon {
+  width: 23px;
+  height: 23px;
+}
+button,
+input {
+  font: inherit;
+}
+a,
+.link {
+  color: #345f91;
+  text-decoration: none;
+  font-weight: 550;
+}
+.link {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.link:disabled {
+  color: #647a91;
+  cursor: default;
+}
+.back {
+  display: inline-block;
+  margin: 0 0 32px;
+}
+.row,
+.check,
+.google,
+.divider,
+.resend {
+  display: flex;
+  align-items: center;
+}
+.row {
+  justify-content: space-between;
+  gap: 12px;
+}
+.check {
+  gap: 9px;
+}
+.check input {
+  width: 19px;
+  height: 19px;
+  accent-color: #193153;
+}
+.primary,
+.google {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.primary {
+  background: #1b345a;
+  color: white;
+  border: 0;
+}
+.primary:hover {
+  background: #193153;
+}
+.google {
+  justify-content: center;
+  gap: 12px;
+  background: white;
+  color: #193153;
+  border: 1px solid #abc4e0;
+}
+.divider {
+  gap: 14px;
+  color: #4c75a5;
+  font-size: 14px;
+}
+.divider:before,
+.divider:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #b8d2f3;
+}
+.bottom,
+.resend {
+  text-align: center;
+  justify-content: center;
+  color: #4c75a5;
+}
+.bottom {
+  margin: 0;
+}
+.resend {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.visual {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #b8d2f3;
+  min-height: 500px;
+}
+.waves {
+  position: absolute;
+  inset: -7%;
+  width: 114%;
+  height: 114%;
+}
+.layer {
+  transition: translate 0.42s ease-out;
+  animation: flow 9s ease-in-out infinite alternate;
+}
+.far {
+  --depth: 0.36;
+}
+.mid {
+  --depth: 0.68;
+  animation-delay: -3s;
+}
+.near {
+  --depth: 1;
+  animation-delay: -6s;
+}
+.layer {
+  translate: calc(var(--x, 0px) * var(--depth))
+    calc(var(--y, 0px) * var(--depth));
+}
+@keyframes flow {
+  from {
+    transform: translate(-10px, 13px);
+  }
+  to {
+    transform: translate(14px, -16px);
+  }
+}
+.info {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  width: min(78%, 420px);
+  translate: -50% 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: #edf4fccc;
+  border: 1px solid #ffffffde;
+  border-radius: 24px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 28px #1931531a;
+  padding: clamp(16px, 2vw, 30px);
+  animation: float 8s ease-in-out infinite alternate;
+}
+.info strong {
+  font-size: 17px;
+}
+.info p {
+  margin-top: 5px;
+  color: #28496f;
+}
+.info > span {
+  display: grid;
+  place-items: center;
+  background: #b8d2f3;
+  border-radius: 14px;
+  padding: 12px;
+}
+@keyframes float {
+  to {
+    transform: translateY(-4px);
+  }
+}
+.otp {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 44px));
+  gap: clamp(5px, 1vw, 12px);
+}
+.otp input {
+  text-align: center;
+  padding: 0;
+  font-size: 20px;
+  aspect-ratio: 1;
+  height: auto;
+  min-width: 0;
+  border-radius: 10px;
+}
+.rules {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #4c75a5;
+}
+.rules li:before {
+  content: "○";
+  margin-right: 8px;
+}
+.rules li.met:before {
+  content: "✓";
+}
+.status {
+  margin: 0;
+  color: #345f91;
+}
+.status:empty {
+  display: none;
+}
+:focus-visible {
+  outline: 2px solid #345f91;
+  outline-offset: 2px;
+}
+a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 740px) {
+  body {
+    padding: 14px;
+  }
+  .shell {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    max-width: 520px;
+    padding: 12px;
+  }
+  .left {
+    padding: 24px 12px;
+  }
+  .visual {
+    display: none;
+  }
+  .row {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .waves,
+  .layer {
+    translate: none !important;
+  }
+}
+
+#sitePointer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 58px;
+  height: 58px;
+  pointer-events: none;
+  z-index: 150;
+  display: none;
+  place-items: center;
+  color: #152139;
+}
+#sitePointer i {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  transition:
+    transform 0.22s,
+    background 0.22s;
+}
+#sitePointer b {
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+#sitePointer small {
+  display: none;
+  position: absolute;
+  color: white;
+  font-size: 10px;
+}
+#sitePointer.btn i {
+  transform: scale(0.6);
+  background: #9bbce322;
+}
+@media (pointer: fine) {
+  body.tracking #sitePointer {
+    display: grid;
+  }
+  body.tracking,
+  body.tracking * {
+    cursor: none !important;
+  }
+}
+
+.shell {
+  position: relative;
+  transition: transform 0.32s ease-out;
+}
+.shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    #83aee0,
+    transparent
+  );
+  mask:
+    linear-gradient(white, white) content-box,
+    linear-gradient(white, white);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.shell.is-tracking::after {
+  opacity: 1;
+}
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .shell {
+    transform: perspective(1600px) rotateX(var(--rx, 0deg))
+      rotateY(var(--ry, 0deg));
+  }
+  .shell:focus-within {
+    transform: perspective(1600px) rotateX(calc(var(--rx, 0deg) * 0.35))
+      rotateY(calc(var(--ry, 0deg) * 0.35));
+  }
+}
+button,
+.back,
+.row a {
+  transition:
+    background-color 0.16s,
+    color 0.16s,
+    box-shadow 0.16s;
+}
+.primary:is(:hover, :focus-visible) {
+  background: #345780;
+  box-shadow:
+    0 0 0 2px #a8c9ed,
+    0 4px 12px #19315325;
+}
+.google:is(:hover, :focus-visible),
+.eye:is(:hover, :focus-visible),
+.link:enabled:is(:hover, :focus-visible) {
+  background: #edf4fc;
+  color: #193153;
+  box-shadow: 0 0 0 2px #b8d2f3;
+}
+.eye {
+  border-radius: 50%;
+}
+#sitePointer.light {
+  color: white;
+}
+#sitePointer.light.btn i {
+  background: transparent;
+}
+
+/* Keep entrance motion independent of the card's pointer-driven tilt. */
+@media (prefers-reduced-motion: no-preference) {
+  .shell { animation: account-frame-in 300ms ease-out backwards; }
+  #form-area > :is(.back, h1, .intro),
+  #form-area > form {
+    animation: account-content-in 420ms cubic-bezier(.2,.7,.2,1) backwards;
+  }
+  #form-area > .intro { animation-delay: 45ms; }
+  #form-area > form { animation-delay: 85ms; }
+}
+@keyframes account-frame-in {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
+@keyframes account-content-in {
+  from { opacity: .25; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
