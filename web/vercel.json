@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    {"source": "/", "destination": "/landing/index.html"},
+    {"source": "/api/:path*", "destination": "https://university-handbook-pilot.onrender.com/api/:path*"}
+  ]
+}

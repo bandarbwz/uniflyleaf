@@ -2,7 +2,7 @@ export function cn(...names: (string | undefined | false)[]) {return names.filte
 export const logo="../landing/components/footer-wordmark.png";
 export const example="What is the sum of the first six positive even numbers?";
 export const historyTitles=["Java Program Compilation","OOP Concepts Explanation","Data Structures in Java","University Policies","Exam Preparation Tips"];
-export type Turn={question:string; answer:string; calculation?:string; progress:string[]};
+export type Turn={question:string; answer:string; sources?:{pdf_page:number;quote:string}[]; calculation?:string; progress:string[]};
 export type Conversation={id:string;title:string;turns:Turn[]};
 export function previewAnswer(question:string):Turn {
  const numbers=Array.from({length:6},(_,i)=>2*(i+1));

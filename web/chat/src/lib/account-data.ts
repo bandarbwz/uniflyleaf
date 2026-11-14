@@ -16,7 +16,7 @@ export async function session() {
 }
 export type Profile = {name:string; university:string; photo?:string|null};
 export type Quota = {used:number; limit:number; remaining:number; resets_at:string};
-async function request<T>(path:string, body?:object):Promise<T>{
+export async function request<T>(path:string, body?:object):Promise<T>{
   const current=await session();
   if(!current) throw Error("Sign in to view your account.");
   const response=await fetch("/api/"+path,{method:body?"POST":"GET",headers:{Authorization:"Bearer "+current.access_token,...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined,cache:"no-store"});
@@ -25,7 +25,7 @@ async function request<T>(path:string, body?:object):Promise<T>{
 }
 export const readProfile=()=>request<Profile>("profile");
 export const saveName=(name:string,university:string)=>request<Profile>("profile",{name,university});
-export const readQuota=()=>request<Quota>("quota");
+export const readQuota=async ()=>(await request<{quota:Quota}>("quota")).quota;
 export async function resetPassword(email:string){
  const redirectTo=new URL("../auth/?flow=recovery",document.baseURI).href;
  const {error}=await (await client()).resetPasswordForEmail(email,{redirectTo});

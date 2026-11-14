@@ -6,14 +6,14 @@ import {PanelRightOpen,Menu} from "lucide-react";
 import {Wave} from "./components/Wave";
 import {Sidebar} from "./components/Sidebar";
 import {ReferencePanel} from "./components/ReferencePanel";
-import {session} from "./lib/account-data";
+import {session,request,readQuota,type Quota} from "./lib/account-data";
 import {Composer,type ChatOptions} from "./components/Composer";
 import {Message} from "./components/Message";
 import {historyTitles,logo,type Turn,type Conversation} from "./lib/utils";
 
 const demo = location.pathname.endsWith("/preview.html") && new URLSearchParams(location.search).has("demo");
 function Workspace(){
- const [items,setItems]=useState<Conversation[]>(()=>historyTitles.map((title,i)=>({id:String(i),title,turns:[]})));
+ const [items,setItems]=useState<Conversation[]>(()=>(demo?historyTitles:[]).map((title,i)=>({id:String(i),title,turns:[]})));
  const [active,setActive]=useState(""),[draft,setDraft]=useState(""),[pending,setPending]=useState(""),[ref,setRef]=useState(()=>innerWidth>820),[side,setSide]=useState(false),[dark,setDark]=useState(()=>localStorage.getItem("uniflyleaf.theme")==="dark");
  const feedback=useRef<HTMLDialogElement>(null),end=useRef<HTMLDivElement>(null);
  const [settings,setSettings]=useState<SettingsTab|null>(null);
@@ -22,6 +22,34 @@ function Workspace(){
  const [options,setOptions]=useState<ChatOptions|null>(null);
  const [university,chooseUniversity]=useState(""),[error,setError]=useState(""),[attempt,retry]=useState(0);
  const serverIds=useRef(new Map<string,string>()),sending=useRef(false);
+ const [quota,setQuota]=useState<Quota|null>(null),[page,setPage]=useState(1);
+ const [feedbackId,setFeedbackId]=useState(""),[note,setNote]=useState(""),[feedbackStatus,setFeedbackStatus]=useState(""),[saving,setSaving]=useState(false);
+ const [loading,setLoading]=useState(false);
+ const selection=useRef(0);
+ useEffect(()=>{
+   if(demo)return;
+   let alive=true;
+   request<{conversations:{id:string;title:string}[]}>("conversations").then(({conversations})=>{
+     if(!alive)return;
+     for(const chat of conversations)serverIds.current.set(chat.id,chat.id);
+     setItems(old=>[...old,...conversations.filter(chat=>!old.some(item=>serverIds.current.get(item.id)===chat.id)).map(chat=>({...chat,turns:[]}))]);
+   }).catch(()=>{if(alive)setError("Could not load conversation history.")});
+   readQuota().then(value=>{if(alive)setQuota(value)}).catch(()=>{if(alive)setError("Could not load message allowance.")});
+   return ()=>{alive=false};
+ },[]);
+ async function openChat(id:string){
+   if(sending.current)return;
+   const generation=++selection.current;
+   select(id);setPage(1);setRef(false);setLoading(false);
+   if(demo||!id||!serverIds.current.has(id))return;
+   setLoading(true);
+   try{
+     const result=await request<{turns:{question:string;answer:{text:string;sources:Turn["sources"]}}[]}>("conversations/"+serverIds.current.get(id));
+     if(generation===selection.current)setItems(old=>old.map(item=>item.id===id?{...item,turns:result.turns.map(t=>({question:t.question,answer:t.answer.text,sources:t.answer.sources,progress:[]}))}:item));
+   }catch{if(generation===selection.current)setError("Could not load this conversation.")}
+   finally{if(generation===selection.current)setLoading(false)}
+ }
+ function showSource(value:number){setPage(value);setRef(true)}
  useEffect(()=>{
    const controller=new AbortController();
    async function load(){
@@ -50,8 +78,8 @@ function Workspace(){
    const turn:Turn={question,answer:"",progress:[]};
    setItems(old=>old.some(item=>item.id===id)?old.map(item=>item.id===id?{...item,turns:[...item.turns,turn]}:item):[{id,title:question,turns:[turn]},...old]);
    setActive(id);setDraft("");setPending(id);setError("");
-   function finish(answer:string){
-     setItems(old=>old.map(item=>item.id===id?{...item,turns:item.turns.map(entry=>entry===turn?{...turn,answer}:entry)}:item));
+   function finish(answer:string,sources:Turn["sources"]=[]){
+     setItems(old=>old.map(item=>item.id===id?{...item,turns:item.turns.map(entry=>entry===turn?{...turn,answer,sources}:entry)}:item));
    }
    try {
      if(demo){
@@ -64,9 +92,10 @@ function Workspace(){
      const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+user.access_token},
        body:JSON.stringify({question,model:options!.model,university_id:university,conversation_id:serverIds.current.get(id)})});
      const data=await response.json();
+     if(data.quota)setQuota(data.quota);
      if(!response.ok || typeof data.text!=="string" || !data.conversation_id)throw Error(data.text||data.error||"Chat service unavailable.");
      serverIds.current.set(id,data.conversation_id);
-     finish(data.text);
+     finish(data.text,data.sources);
    } catch(e){
      const message=e instanceof Error && !(e instanceof SyntaxError)?e.message:"Chat service unavailable.";
      finish(message);
@@ -75,14 +104,23 @@ function Workspace(){
    finally{sending.current=false;setPending("");}
  }
  return <div className={"workspace"+(dark?" dark":"")+(ref?" has-ref":"")}>
- <Sidebar openSettings={setSettings} items={items} active={active} open={side} onClose={()=>setSide(false)} onNew={()=>select("")} onSelect={select} onFeedback={()=>{setSide(false);feedback.current?.showModal()}}/>
+ <Sidebar openSettings={setSettings} items={items} active={active} open={side} onClose={()=>setSide(false)} onNew={()=>void openChat("")} onSelect={openChat} onFeedback={()=>{setSide(false);setFeedbackId(serverIds.current.get(active)||"");setNote("");setFeedbackStatus("");feedback.current?.showModal()}}/>
  <Wave/>
  <header className="tools"><button className="mobile" aria-label="Show history" onClick={()=>setSide(true)}><Menu/></button></header>
  <section className="center">{!ref&&<button className="showRef" onClick={()=>setRef(true)} aria-label="Open reference"><PanelRightOpen/>Reference</button>}
- {current?.turns.length?<div className="thread">{current.turns.map((turn,i)=><Message key={active+":"+i} turn={turn} processing={active===pending&&i===current.turns.length-1}/>)}<div ref={end}/></div>:<div className="welcome"><img src={logo} alt="UniFlyleaf"/><h1>Ready to assist you</h1><p>Ask me anything about your courses, handbook, or university policies.</p></div>}
- <Composer demo={demo} key={active} value={draft} change={setDraft} send={send} busy={Boolean(pending)} options={options} university={university} chooseUniversity={chooseUniversity} error={error} retry={()=>retry(n=>n+1)}/></section>
- <div className="refslot" hidden={!ref}><ReferencePanel close={()=>setRef(false)}/></div>
+ {current?.turns.length?<div className="thread">{current.turns.map((turn,i)=><Message showSource={showSource} key={active+":"+i} turn={turn} processing={active===pending&&i===current.turns.length-1}/>)}<div ref={end}/></div>:<div className="welcome"><img src={logo} alt="UniFlyleaf"/><h1>Ready to assist you</h1><p>Ask me anything about your courses, handbook, or university policies.</p></div>}
+ {quota&&<small className="allowance">{quota.remaining} of {quota.limit} messages remaining today</small>}
+ <Composer demo={demo} key={active} value={draft} change={setDraft} send={send} busy={Boolean(pending)||loading||quota?.remaining===0} options={options} university={university} chooseUniversity={chooseUniversity} error={error} retry={()=>retry(n=>n+1)}/></section>
+ <div className="refslot" hidden={!ref}><ReferencePanel page={page} setPage={setPage} close={()=>setRef(false)}/></div>
  {settings&&<SettingsDialog initial={settings} dark={dark} close={()=>setSettings(null)} theme={value=>{setDark(value);localStorage.setItem("uniflyleaf.theme",value?"dark":"light")}}/>}
- <dialog ref={feedback}><form method="dialog"><h2>Conversation feedback</h2><label>What could be better?<textarea key={active} defaultValue={sessionStorage.getItem("preview-feedback-"+active)||""} name="comment"/></label><p>Saved on this device for the preview.</p><button>Close</button> <button className="new" onClick={e=>{const form=e.currentTarget.form;if(form)sessionStorage.setItem("preview-feedback-"+active,String(new FormData(form).get("comment")||""))}}>Save feedback</button></form></dialog></div>
+ <dialog ref={feedback}><form onSubmit={async e=>{
+   e.preventDefault();if(!feedbackId||saving||!note.trim())return;
+   setSaving(true);
+   try{await request("feedback",{conversation_id:feedbackId,note:note.trim()});feedback.current?.close()}
+   catch{setFeedbackStatus("Could not save feedback. Please try again.")}
+   finally{setSaving(false)}
+ }}><h2>Conversation feedback</h2><label>What could be better?<textarea value={note} maxLength={2000} onChange={e=>setNote(e.target.value)}/></label>
+ <p role="status">{feedbackId?feedbackStatus:"Open a saved conversation to leave feedback."}</p><button type="button" onClick={()=>feedback.current?.close()}>Close</button>
+ <button className="new" disabled={!feedbackId||saving||!note.trim()}>Save feedback</button></form></dialog></div>
 }
 createRoot(document.getElementById("root")!).render(<Workspace/>);
