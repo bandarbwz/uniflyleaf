@@ -12,6 +12,11 @@ ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 DEFAULT_MODEL = "openai/gpt-oss-120b"
 
 
+def configured_model():
+    return os.environ.get("GROQ_MODEL", DEFAULT_MODEL)
+
+
+
 class GroqError(RuntimeError):
     """Safe user-facing failure; never include provider bodies or credentials."""
 
@@ -30,7 +35,7 @@ class GroqClient:
         self.key = os.environ.get("GROQ_API_KEY", "").strip()
         if not re.fullmatch(r"gsk_[A-Za-z0-9]+", self.key):
             raise GroqError("Missing or malformed GROQ_API_KEY in this terminal.")
-        self.model = os.environ.get("GROQ_MODEL", DEFAULT_MODEL)
+        self.model = configured_model()
         self.opener = build_opener(NoRedirect())
         self.budget = RequestBudget()
 

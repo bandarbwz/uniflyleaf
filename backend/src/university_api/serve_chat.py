@@ -13,7 +13,8 @@ from http.server import ThreadingHTTPServer
 from threading import BoundedSemaphore, Lock
 
 from university_api.private_chats import StudentChats, AccountError
-from university_api.groq_client import GroqError
+from university_api.groq_client import GroqError, configured_model
+from university_api.university_requests import universities
 from university_api.grounded_chat import GroundedChat
 from university_api.hybrid_retrieval import HybridRetriever, RERANK_CANDIDATES
 from university_api.student_features import read_profile, write_feature
@@ -60,6 +61,8 @@ class ChatHandler(ClassificationHandler):
     service_name = "Handbook chat"
 
     def do_GET(self):
+        if self.path == "/api/chat/options":
+            return self.send_json(200, {"model": configured_model(), "universities": universities()})
         if self.path == "/health":
             peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
             divisor = 1048576 if sys.platform == "darwin" else 1024
@@ -107,8 +110,13 @@ class ChatHandler(ClassificationHandler):
             body = json.loads(self.rfile.read(size))
         except (ValueError, UnicodeError, RecursionError):
             return self.send_json(400, {"error": "Invalid JSON."})
-        if not isinstance(body, dict) or set(body) - {"question", "conversation_id"}:
-            return self.send_json(400, {"error": "Expected question and optional conversation_id."})
+        if not isinstance(body, dict) or set(body) - {"question", "conversation_id", "model", "university_id"}:
+            return self.send_json(400, {"error": "Unsupported chat request fields."})
+        # The current retriever has exactly one indexed handbook. Reject stale selections.
+        if ("model" in body and body["model"] != configured_model()) or (
+            "university_id" in body and body["university_id"] != universities()[0]["id"]
+        ):
+            return self.send_json(400, {"error": "Selected model or handbook is unavailable."})
         question = body.get("question")
         if (
             not isinstance(question, str)

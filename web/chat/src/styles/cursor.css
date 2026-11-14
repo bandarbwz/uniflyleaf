@@ -1,0 +1,48 @@
+#sitePointer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 58px;
+  height: 58px;
+  pointer-events: none;
+  z-index: 150;
+  display: none;
+  place-items: center;
+  color: #152139;
+}
+#sitePointer i {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  transition:
+    transform 0.22s,
+    background 0.22s;
+}
+#sitePointer b {
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+#sitePointer small {
+  display: none;
+  position: absolute;
+  color: white;
+  font-size: 10px;
+}
+#sitePointer.btn i {
+  transform: scale(0.6);
+  background: #9bbce322;
+}
+@media (pointer: fine) {
+  body.tracking #sitePointer {
+    display: grid;
+  }
+  body.tracking,
+  body.tracking * {
+    cursor: none !important;
+  }
+}
+
+#sitePointer.light{color:white}#sitePointer.light.btn i{background:transparent}
