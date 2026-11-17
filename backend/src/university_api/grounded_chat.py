@@ -281,6 +281,17 @@ class GroundedChat(HandbookChatV3):
     contract = CHOICE
     prompt = GUIDE
 
+    _refund_question = re.compile(
+        r"(?:can|could|may|would) i (?:still )?"
+        r"(?:get (?:a|my) refund|get (?:my|the) money back|be refunded)"
+        r"(?: from (?:the |my )?(?:uni|university|college))?"
+        r"(?: (?:after (?:paying|i paid)|if i (?:already )?paid))?"
+    )
+    _refund_details = (
+        "What did you pay for, and why are you requesting a refund? "
+        "For example, did you withdraw after paying tuition, or did you pay more than you owed?"
+    )
+
     def _reviewed_response(self, question, status, text, citations=()):
         """Attach the exact governing sentences from the integrity-checked handbook."""
         sources = []
@@ -304,6 +315,10 @@ class GroundedChat(HandbookChatV3):
     def _resolve_scope(self, question):
         """Distinguish payment, eligibility, deadlines and record access before generation."""
         q = " ".join(re.findall(r"[a-z0-9]+", question.lower()))
+        # A bare personal refund request does not identify the fee or transaction.
+        # Ask for those facts before selecting any handbook rule.
+        if self._refund_question.fullmatch(q):
+            return self._reviewed_response(question, "clarification", self._refund_details)
         if re.fullmatch(
             r"(?:what (?:is|s|are)|how much (?:is|are)) (?:the |a |my )?resources? fees?", q
         ):
@@ -531,6 +546,16 @@ class GroundedChat(HandbookChatV3):
             )
         if self._new_topic(question):
             return ""
+        if (
+            self.history
+            and self.history[-1]["content"] == self._refund_details
+            and re.match(
+                r"^(?:it was|the payment was for|i overpaid|i withdrew|tuition\b)",
+                question,
+                re.IGNORECASE,
+            )
+        ):
+            return self.last_query[-450:]
         if re.search(r"defer|temporar", self.last_query, re.IGNORECASE) and re.search(
             r"stay away longer|start (?:my |the )?degree|start .*over again",
             question,

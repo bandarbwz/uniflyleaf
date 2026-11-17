@@ -104,6 +104,72 @@ def test_http_failure_categories_are_safe_and_distinct(monkeypatch, caplog):
             thread.join()
 
 
+def test_underspecified_refund_is_clarified_then_grounded_over_http(monkeypatch):
+    from university_api.groq_v3 import GroqV3
+
+    monkeypatch.setenv("GROQ_API_KEY", "gsk_testfixture")
+    monkeypatch.delenv("SUPABASE_URL", raising=False)
+    monkeypatch.delenv("SUPABASE_PUBLISHABLE_KEY", raising=False)
+    calls = []
+
+    def complete(_self, messages, **_kwargs):
+        payload = json.loads(messages[-1]["content"])
+        calls.append(payload)
+        key = next(
+            key
+            for unit in payload["evidence"]
+            for key, quote in unit["passages"].items()
+            if unit["title"] == "Table B, new students" and "80%" in quote
+        )
+        return json.dumps(
+            {"status": "answer", "selections": [key], "question": "", "search_query": ""}
+        )
+
+    monkeypatch.setattr(GroqV3, "complete", complete)
+    with ChatServer(0) as server:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+
+        def post(question, **context):
+            conn = HTTPConnection("127.0.0.1", server.server_port, timeout=30)
+            try:
+                conn.request(
+                    "POST",
+                    "/api/chat",
+                    json.dumps({"question": question, **context}),
+                    {"Content-Type": "application/json"},
+                )
+                response = conn.getresponse()
+                assert response.status == 200
+                return json.loads(response.read())
+            finally:
+                conn.close()
+
+        try:
+            question = "can i get the money back from the uni after paying ?"
+            other = post("Could I still get a refund from my university if I already paid?")
+            first = post(question)
+            cid = first["conversation_id"]
+            repeated = post(question, conversation_id=cid)
+            assert calls == []
+            for result in (other, first, repeated):
+                assert result["status"] == "clarification" and result["sources"] == []
+                assert "What did you pay for" in result["text"]
+                assert "why are you requesting a refund" in result["text"]
+            assert other["conversation_id"] != cid == repeated["conversation_id"]
+
+            followup = "It was tuition. I am a new student withdrawing within 14 days of classes starting."
+            answer = post(followup, conversation_id=cid)
+            assert len(calls) == 1
+            assert calls[0]["conversation"][-3]["content"] == question
+            assert answer["status"] == "answer"
+            assert "80%" in answer["text"] and "discretionary" in answer["text"]
+            assert {source["pdf_page"] for source in answer["sources"]} == {30, 31}
+        finally:
+            server.shutdown()
+            thread.join()
+
+
 @pytest.mark.parametrize("minutes", [20, 35])
 def test_exam_applicability_from_raw_model_json_to_http(monkeypatch, minutes):
     from university_api.groq_v3 import GroqV3
