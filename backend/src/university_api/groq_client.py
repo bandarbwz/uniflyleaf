@@ -48,7 +48,7 @@ class GroqError(RuntimeError):
         }
         self.rule = rule if rule in allowed_rules else VALIDATION_RULES.get(message, "")
         self.field = field if field in {
-            "root", "status", "selections", "answers", "coverage", "coverage.request",
+            "root", "status", "selections", "answers", "responses", "responses.source", "responses.text", "coverage", "coverage.request",
             "coverage.kind", "coverage.supported", "coverage.evidence",
             "coverage.application", "coverage.application.status",
             "coverage.application.circumstances", "coverage.application.conditions",

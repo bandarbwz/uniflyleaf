@@ -262,7 +262,7 @@ def test_fixed_provider_contract_and_visa_followup(search):
     schema = chat.answer_schema([])
     unit = EvidenceIndex.payload(search.by_id["u32-00"])
     assert chat.answer_schema([unit]) == schema
-    assert schema["schema"]["properties"]["selections"]["items"] == {"type": "string"}
+    assert schema["schema"]["properties"]["responses"]["items"]["properties"] == {"source": {"type": "string"}, "text": {"type": "string"}}
     for question in ("When should I renew my visa?", "Where do I submit it?"):
         answer = chat.ask(question)
         assert answer["status"] == "answer"

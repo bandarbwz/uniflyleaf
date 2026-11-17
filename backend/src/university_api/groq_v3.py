@@ -159,6 +159,21 @@ def generation_failure(generation, definition):
         return "schema_diagnostic_limit", "root"
 
 
+def inactive_defaults(value):
+    """Default only fields that cannot carry information for this action."""
+    value = dict(value)
+    action = value.get("status")
+    if action not in {"answer", "clarification", "unsupported", "retrieve"}:
+        return value
+    for name, active in (("question", "clarification"), ("search_query", "retrieve")):
+        if action != active:
+            value.setdefault(name, "")
+    if action != "answer":
+        value.setdefault("responses", [])
+        value.setdefault("coverage", [])
+    return value
+
+
 class GroqV3(GroqClient):
     """Reuse HTTPS/redaction/no-redirect protection; replace only budget measurement."""
 
@@ -230,6 +245,16 @@ class GroqV3(GroqClient):
                         sent = json.loads(request.data).get("response_format", {}).get("json_schema", {})
                         rule, field = generation_failure(generation, sent.get("schema", {}))
                         failure = GroqError(str(failure), failure.category, failure.detail, rule, field)
+                        if rule == "schema_required" and "responses" in sent.get("schema", {}).get("properties", {}):
+                            # Only inactive, non-factual fields may default. Never
+                            # manufacture evidence, explanations, or answer coverage.
+                            try:
+                                candidate = inactive_defaults(json.loads(generation))
+                                repaired = json.dumps(candidate)
+                                if generation_failure(repaired, sent["schema"])[0] == "schema_generation_valid":
+                                    generation, rule = repaired, "schema_generation_valid"
+                            except (ValueError, AttributeError, TypeError, RecursionError):
+                                pass
                         if rule == "schema_generation_valid" and sent.get("strict") is True:
                             failure.candidate = generation
                     raise failure from None

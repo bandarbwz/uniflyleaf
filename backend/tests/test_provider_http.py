@@ -31,6 +31,8 @@ def retrieval():
         ("invalid_json", 502, "invalid_json"),
         ("schema_error", 502, "provider_schema"),
         ("schema_valid_generation", 200, ""),
+        ("schema_missing_inactive", 200, ""),
+        ("schema_missing_coverage", 502, "provider_schema"),
         ("schema_invalid_enum", 502, "provider_schema"),
         ("schema_invalid_source", 502, "invalid_contract"),
         ("rate_limit", 429, ""),
@@ -57,6 +59,9 @@ def test_raw_provider_response_through_http_and_storage(
         }],
         "limit": "none", "unresolved": "", "question": "", "search_query": "",
     }
+    draft["responses"] = [{"source": key, "text": quotation}]
+    for legacy in ("selections", "answers", "limit", "unresolved"):
+        draft.pop(legacy)
     inner = json.dumps(draft)
     content = "" if mode == "empty" else '{"status":' if mode == "invalid_json" else inner
     envelope = {
@@ -72,10 +77,14 @@ def test_raw_provider_response_through_http_and_storage(
             error = {"code": "json_validate_failed", "message": "PRIVATE"}
             if mode != "schema_error":
                 candidate = json.loads(inner)
+                if mode == "schema_missing_inactive":
+                    candidate.pop("search_query")
+                if mode == "schema_missing_coverage":
+                    candidate.pop("coverage")
                 if mode == "schema_invalid_enum":
                     candidate["status"] = "PRIVATE_INVALID_VALUE"
                 if mode == "schema_invalid_source":
-                    candidate["selections"] = ["unknown-source:1"]
+                    candidate["responses"][0]["source"] = "unknown-source:1"
                 error["failed_generation"] = json.dumps(candidate)
             raise HTTPError(
                 "https://provider.invalid", 429 if mode == "rate_limit" else 400, "",
@@ -136,7 +145,7 @@ def test_raw_provider_response_through_http_and_storage(
             assert sent["max_completion_tokens"] == 2048
             assert sent["response_format"]["json_schema"]["strict"] is True
             assert {"status", "text", "sources", "conversation_id", "quota", "timing_ms"} <= answer.keys()
-            if mode in {"valid", "schema_valid_generation"}:
+            if mode in {"valid", "schema_valid_generation", "schema_missing_inactive"}:
                 assert answer["status"] == "answer" and "not refundable" in answer["text"]
                 assert answer["sources"][0]["quote"] == quotation
                 assert answer["sources"][0]["pdf_page"] == unit["pdf_page"]

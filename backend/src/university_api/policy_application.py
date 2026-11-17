@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 
 from university_api.evidence_v2 import STEMMER
+from university_api.policy_language import normalized
 
 # Only fixed-length units are convertible. Calendar months and semesters are
 # intentionally absent because their duration depends on the reference date.
@@ -20,7 +21,8 @@ OPERATORS = {
     "more than": operator.gt,
 }
 NUMBER = r"[0-9]{1,8}(?:\.[0-9]{1,6})?"
-DURATION = rf"(?P<value>{NUMBER}|[a-z-]+(?: [a-z-]+)? \([0-9]+\)) (?P<unit>seconds?|minutes?|hours?|days?|weeks?)"
+NUMBER_WORD = r"(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[ -](?:one|two|three|four|five|six|seven|eight|nine))?"
+DURATION = rf"(?P<value>{NUMBER}|{NUMBER_WORD}(?: \([0-9]+\))?) (?P<unit>seconds?|minutes?|hours?|days?|weeks?)"
 BOUND = (
     rf"(?P<action>[^,.;?!]+?) (?P<operator>{'|'.join(OPERATORS)})(?: (?:the )?first)? "
     rf"{DURATION} (?P<direction>before|after) (?P<event>[^,.;?!]+?)"
@@ -71,8 +73,6 @@ def _quantity(text):
     if re.fullmatch(NUMBER, text):
         return Decimal(text)
     words, separator, digits = text.strip(")").partition(" (")
-    if not separator:
-        return None
     parts = words.lower().replace("-", " ").split()
     if parts[0] in TENS and (len(parts) == 1 or len(parts) == 2 and parts[1] in ONES[1:10]):
         spelled = (TENS.index(parts[0]) + 2) * 10 + (ONES.index(parts[1]) if len(parts) == 2 else 0)
@@ -80,7 +80,7 @@ def _quantity(text):
         spelled = ONES.index(parts[0])
     else:
         return None
-    return Decimal(digits) if spelled == int(digits) else None
+    return Decimal(spelled) if not separator else Decimal(digits) if spelled == int(digits) else None
 
 
 def _words(text):
@@ -93,7 +93,7 @@ def _event(text):
     match = re.fullmatch(
         r"(?:the )?(?:(?P<leading>start|beginning|commencement|end|completion) of (?:the )?)?"
         r"(?P<name>[a-z][a-z' -]*?)(?: (?:(?:has|had) )?(?P<trailing>began|begins|started|starts|commenced|commences|ended|ends|completed|completes|finished|finishes))?",
-        text.strip().lower(),
+        normalized(text.strip()),
     )
     if not match or AMBIGUITY.search(text):
         return None
@@ -111,6 +111,7 @@ def _event(text):
 
 
 def _action(text):
+    text = normalized(text)
     if AMBIGUITY.search(text) or "'" in text or "’" in text:
         return None
     verb, _, target = _words(
@@ -220,9 +221,33 @@ def compare_threshold(passage, reported_sentences):
     rule = Threshold.read(passage)
     if rule is None:
         return None
+    observations = []
+    for sentence in reported_sentences:
+        text = normalized(sentence)
+        if not text.endswith("?"):
+            observations.append(text)
+        # A declarative measurement embedded before a conversational question.
+        # Keep conditions/negation; do not turn a hypothetical into an observation.
+        match = re.search(r"\bi ([^,?]+)", text)
+        if match and "," in text and not AMBIGUITY.search(text[:match.start()]):
+            prefix = text[:match.start()]
+            tail = text[match.end():]
+            # Never discard a trailing condition, contradiction or correction.
+            if not re.match(r",\s*(?:can|could|will|would|do|does|is|are|am|how|what|when|where|why)\b", tail):
+                continue
+            if prefix.strip(" ,") and rule.limit.event[1] not in _words(prefix):
+                continue
+            statement = "I " + re.sub(r"\s+(?:lah|ah|lor)$", "", match[1]).strip()
+            if re.search(r"\bit (?:started|began|commenced|ended|finished)\b", statement):
+                name = rule.limit.event[1]
+                if name in _words(prefix):
+                    statement = re.sub(r"\bit (?=(?:started|began|commenced|ended|finished)\b)", "the " + name + " ", statement)
+                else:
+                    continue
+            observations.append(statement)
     facts = {
         fact
-        for sentence in reported_sentences
+        for sentence in observations
         if (match := OBSERVATION.fullmatch(sentence))
         and (fact := Duration.read(match))
         and rule.limit.same_scope(fact)
@@ -245,7 +270,7 @@ def policy_application(application, passages, user_sentences):
     circumstances = [phrase.strip() for phrase in application["circumstances"]]
     conditions = [phrase.strip() for phrase in application["conditions"]]
     if status == "general":
-        return "not_established" if circumstances or conditions else status
+        return "not_established" if circumstances else status
     if (
         status == "not_established"
         or not conditions
@@ -261,9 +286,9 @@ def policy_application(application, passages, user_sentences):
         return "conditional"
 
     normalized_facts = [
-        _words(re.sub(r"n['’]t\b", " not", fact.casefold())) for fact in circumstances
+        _words(normalized(fact)) for fact in circumstances
     ]
-    anchors = {_words(condition) for condition in conditions}
+    anchors = {_words(normalized(condition)) for condition in conditions}
     if not all(
         anchor
         and any(
@@ -310,7 +335,7 @@ def assess_requests(question, coverage, cited, user_sentences, proved):
     seen_guarantees = set()
     for row in coverage:
         request = row["request"].strip()
-        if not request or request not in question:
+        if not request:
             continue
         keys = tuple(key for key in row["evidence"] if key in cited)
         all_cited = bool(keys) and len(keys) == len(row["evidence"])
