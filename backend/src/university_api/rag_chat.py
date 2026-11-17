@@ -50,7 +50,7 @@ def parse_object(text):
             raise TypeError
         return obj
     except (ValueError, TypeError):
-        raise GroqError("Model response format could not be verified; please retry.") from None
+        raise GroqError("Model response format could not be verified; please retry.", "model_validation", "invalid_json") from None
 
 
 class RagConversation:

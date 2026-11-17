@@ -172,9 +172,10 @@ class HandbookChatV3:
         try:
             draft = parse_object(raw)
             self.validate(draft, evidence)
-        except GroqError:
+        except GroqError as exc:
             return self._invalid_answer(
-                question, task, evidence, GroqError("Invalid answer structure.", "model_validation")
+                question, task, evidence,
+                GroqError("Invalid answer structure.", "model_validation", exc.detail or "invalid_contract"),
             )
         return self._render(question, task, draft, evidence)
 
@@ -184,12 +185,14 @@ class HandbookChatV3:
     def answer_schema(self, evidence):
         return schema("answer", self.contract)
 
+    output_tokens = 1536
+
     def prepare(self, question, query, previous=""):
         """Single shared selection/packing path used by runtime and retrieval audit."""
         evidence = self.retriever.select(query, previous)
         content = self._messages(question, evidence)
         # Trim the lowest-ranked complete unit only if the actual token estimate requires it.
-        while evidence and estimate(content, self.answer_schema(evidence), 1536) > 7200:
+        while evidence and estimate(content, self.answer_schema(evidence), self.output_tokens) > 7200:
             evidence.pop()
             content = self._messages(question, evidence)
         return evidence, content
@@ -253,11 +256,14 @@ class HandbookChatV3:
             },
         ]
 
-    def _call(self, content, definition, tokens=1536):
+    def _call(self, content, definition, tokens=None):
         if self.calls >= 60:
             raise GroqError("Session request limit reached. No request sent.")
         self.calls += 1
-        raw = self.client.complete(content, max_tokens=tokens, json_schema=definition)
+        raw = self.client.complete(
+            content, max_tokens=self.output_tokens if tokens is None else tokens,
+            json_schema=definition,
+        )
         self.last_trace.append(
             {
                 "messages": content,

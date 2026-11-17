@@ -57,6 +57,14 @@ CHOICE = obj(
     }
 )
 GUIDE = """You help City University Malaysia students. Read the latest question and the preceding conversation.
+Interpret informal English, spelling mistakes and Malaysian expressions in context. Use the
+student's intended question, not literal spelling, to select evidence. An incomplete sentence
+alone is not a reason to clarify. For follow-ups, resolve references using the recent conversation;
+a new named subject takes priority over the old topic. Never treat a previous answer as evidence.
+For a personal request that omits facts needed to choose between different policies, ask only
+for the missing facts. If policy can be explained conditionally, answer the supported part first.
+Keep JSON compact: use only the necessary passage keys and short answers, and avoid repeating
+the same circumstances and conditions across coverage rows unless each requires them.
 First identify each distinct information request in coverage. Copy its request phrase exactly from the latest question.
 Classify fact, permission, obligation, consequence, personal eligibility or guarantee.
 For each, mark supported when the selected passages state the requested policy consequence, independently of whether its condition is met,
@@ -174,10 +182,23 @@ def verified_wording(proposal, passage):
             ("in the absence of", "without"),
             ("are not permitted to", "must not"),
             ("are permitted to", "may"),
+            ("is not allowed to", "must not"),
+            ("are not allowed to", "must not"),
+            ("is allowed to", "may"),
+            ("are allowed to", "may"),
+            ("commencement of", "start of"),
             ("is required to", "must"),
             ("in the event that", "if"),
         ):
             text = re.sub(r"\b" + formal + r"\b", simple, text, flags=re.IGNORECASE)
+        conditional = re.fullmatch(
+            r"Students who ([^,.;!?]+?) (will be allowed to|may|must) ([^;!?]+)\.",
+            text, re.IGNORECASE,
+        )
+        if conditional:
+            premise, modal, outcome = conditional.groups()
+            modal = "may" if modal.lower() == "will be allowed to" else modal.lower()
+            text = f"If you {premise}, you {modal} {outcome}."
         text = re.sub(
             r"^students (must|may|can|should|will) ", r"You \1 ", text, flags=re.IGNORECASE
         )
@@ -281,16 +302,8 @@ class GroundedChat(HandbookChatV3):
     contract = CHOICE
     prompt = GUIDE
 
-    _refund_question = re.compile(
-        r"(?:can|could|may|would) i (?:still )?"
-        r"(?:get (?:a|my) refund|get (?:my|the) money back|be refunded)"
-        r"(?: from (?:the |my )?(?:uni|university|college))?"
-        r"(?: (?:after (?:paying|i paid)|if i (?:already )?paid))?"
-    )
-    _refund_details = (
-        "What did you pay for, and why are you requesting a refund? "
-        "For example, did you withdraw after paying tuition, or did you pay more than you owed?"
-    )
+    # Coverage and conditions share the completion allowance with the final JSON.
+    output_tokens = 2048
 
     def _reviewed_response(self, question, status, text, citations=()):
         """Attach the exact governing sentences from the integrity-checked handbook."""
@@ -315,10 +328,6 @@ class GroundedChat(HandbookChatV3):
     def _resolve_scope(self, question):
         """Distinguish payment, eligibility, deadlines and record access before generation."""
         q = " ".join(re.findall(r"[a-z0-9]+", question.lower()))
-        # A bare personal refund request does not identify the fee or transaction.
-        # Ask for those facts before selecting any handbook rule.
-        if self._refund_question.fullmatch(q):
-            return self._reviewed_response(question, "clarification", self._refund_details)
         if re.fullmatch(
             r"(?:what (?:is|s|are)|how much (?:is|are)) (?:the |a |my )?resources? fees?", q
         ):
@@ -546,16 +555,6 @@ class GroundedChat(HandbookChatV3):
             )
         if self._new_topic(question):
             return ""
-        if (
-            self.history
-            and self.history[-1]["content"] == self._refund_details
-            and re.match(
-                r"^(?:it was|the payment was for|i overpaid|i withdrew|tuition\b)",
-                question,
-                re.IGNORECASE,
-            )
-        ):
-            return self.last_query[-450:]
         if re.search(r"defer|temporar", self.last_query, re.IGNORECASE) and re.search(
             r"stay away longer|start (?:my |the )?degree|start .*over again",
             question,
@@ -568,7 +567,12 @@ class GroundedChat(HandbookChatV3):
             re.IGNORECASE,
         ):
             return self.last_query[-450:]
-        return super().context_query(question)
+        previous = super().context_query(question)
+        if previous:
+            return previous
+        from university_api.student_guidance import related_followup
+
+        return self.last_query[-450:] if related_followup(question, self.last_query[-450:]) else ""
 
     def _messages(self, question, evidence):
         packed = [
@@ -579,7 +583,10 @@ class GroundedChat(HandbookChatV3):
             for u in evidence
         ]
         messages = super()._messages(question, packed)
-        if self.history and not self.context_query(question):
+        referring_reply = re.match(r"^(?:it|this|that|they)\b", question, re.IGNORECASE)
+        if self.history and not self.context_query(question) and (
+            self._new_topic(question) or not referring_reply
+        ):
             payload = json.loads(messages[-1]["content"])
             payload["conversation"] = payload["conversation"][-1:]
             messages[-1]["content"] = json.dumps(payload, ensure_ascii=False)

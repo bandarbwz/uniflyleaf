@@ -1117,3 +1117,64 @@ def test_policy_application_keeps_a_separately_stated_exception():
 
     assert result["text"].splitlines() == [f"{exception} [PDF p. 12]", f"{rule} [PDF p. 12]"]
     assert [source["quote"] for source in result["sources"]] == [exception, rule]
+
+
+@pytest.mark.parametrize(
+    "question",
+    ["Will I get my fees back?", "Then can get back the money ah?"],
+)
+def test_semantic_withdrawal_followup_preserves_history(question):
+    chat = GroundedChat()
+    chat.last_query = "Can I withdraw from university?"
+    chat.history = [
+        {"role": "user", "content": chat.last_query},
+        {"role": "assistant", "content": "What would you like to know about withdrawal?"},
+    ]
+    assert chat.context_query(question) == chat.last_query
+    payload = json.loads(chat._messages(question, [])[-1]["content"])
+    assert payload["conversation"][0]["content"] == chat.last_query
+    assert chat.context_query("Will I need to renew my passport?") == ""
+    assert chat.context_query("What about overdue library books?") == ""
+
+
+def test_full_conditional_rule_can_be_rephrased_without_changing_its_scope():
+    from university_api.grounded_chat import verified_wording
+
+    quote = "Students who arrive within 30 minutes after the start of the exam may take the exam."
+    proposed = "If you arrive within 30 minutes after the start of the exam, you may take the exam."
+    assert verified_wording(proposed, quote) == proposed
+    for bad in (
+        "You may take the exam.",
+        "If you arrive within 40 minutes after the start of the exam, you may take the exam.",
+        "If you arrive within 30 minutes before the start of the exam, you may take the exam.",
+        "If you arrive within 30 minutes after the start of the exam, you must take the exam.",
+    ):
+        assert verified_wording(bad, quote) == proposed
+
+
+@pytest.mark.parametrize(
+    "question,page,anchor",
+    [
+        ("Exam start already, I arrive 20 minutes after it started lah, can sit or not?", 20, "within the first thirty"),
+        ("book kena stolen with my bag, need pay how much ah?", 37, "accidentally lost or damaged"),
+        ("i need stop study awhile cos family problem", 6, "written application"),
+    ],
+)
+def test_informal_questions_reach_the_real_governing_evidence(search, question, page, anchor):
+    chat = GroundedChat(retriever=search)
+    evidence, content = chat.prepare(question, question)
+    assert any(unit["pdf_page"] == page and anchor in unit["quote"] for unit in evidence)
+    assert "Malaysian expressions" in content[0]["content"]
+
+
+def test_answer_output_allowance_matches_packing(search):
+    from university_api.groq_v3 import estimate
+
+    class Capture:
+        def complete(self, messages, max_tokens, json_schema):
+            assert max_tokens == 2048
+            assert estimate(messages, json_schema, max_tokens) <= 7200
+            return '{"status":"clarification","selections":[],"answers":[],"question":"Which fee did you pay?","search_query":""}'
+
+    result = GroundedChat(Capture(), search).ask("Could I request a refund for a university payment?")
+    assert result["status"] == "clarification"

@@ -68,6 +68,16 @@ def similarities(question, candidates):
     return vectors[1:] @ vectors[0]
 
 
+@lru_cache(maxsize=128)
+def related_followup(question, previous):
+    """Use semantic relatedness only to retain context, never to establish a policy."""
+    if not previous or not re.match(
+        r"^(?:will|would|can|could|do|does|am|is|are|then|so)\b", question, re.IGNORECASE
+    ):
+        return False
+    return bool(similarities(question, [previous])[0] >= 0.30)
+
+
 def recover_selection(question, lookup):
     """Return evidence for a limited answer, never infer a personal decision."""
     facts = {}

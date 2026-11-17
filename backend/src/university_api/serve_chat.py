@@ -1,7 +1,5 @@
 """Local conversation API for the passage-grounded handbook assistant."""
 
-from university_api.stage_timing import capture, stage
-
 import argparse
 import json
 import logging
@@ -13,13 +11,14 @@ import time
 from http.server import ThreadingHTTPServer
 from threading import BoundedSemaphore, Lock
 
-from university_api.private_chats import StudentChats, AccountError
 from university_api.groq_client import GroqError, configured_model
-from university_api.university_requests import universities
 from university_api.grounded_chat import GroundedChat
-from university_api.hybrid_retrieval import HybridRetriever, RERANK_CANDIDATES
+from university_api.hybrid_retrieval import RERANK_CANDIDATES, HybridRetriever
+from university_api.private_chats import AccountError, StudentChats
+from university_api.stage_timing import capture, stage
 from university_api.student_features import read_profile, write_feature
 from university_api.transport import MAX_BODY, ClassificationHandler
+from university_api.university_requests import universities
 
 SOURCE = "131_CITYU_INTERNATIONAL_STUDENT_HANDBOOK.pdf"
 
@@ -193,7 +192,7 @@ class ChatHandler(ClassificationHandler):
             }
             category = exc.category if exc.category in failures else "answer_service"
             status, message = failures.get(category, (503, "The answer service could not complete this turn."))
-            logging.getLogger(__name__).warning("chat failure category=%s", category)
+            logging.getLogger(__name__).warning("chat failure category=%s detail=%s", category, exc.detail or "unspecified")
             payload = {
                 "status": "unavailable",
                 "text": message,

@@ -21,9 +21,13 @@ class GroqError(RuntimeError):
     """Safe user-facing failure; never include provider bodies or credentials."""
 
 
-    def __init__(self, message, category="answer_service"):
+    def __init__(self, message, category="answer_service", detail=""):
         super().__init__(message)
         self.category = category
+        self.detail = detail if detail in {
+            "truncated", "empty_content", "invalid_envelope", "invalid_json",
+            "invalid_contract", "provider_schema", "response_too_large",
+        } else ""
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -80,12 +84,15 @@ class GroqClient:
             with self.opener.open(request, timeout=30) as response:
                 raw = response.read(262145)
             if len(raw) > 262144:
-                raise GroqError("Provider response exceeded the local limit.", "provider_output")
+                raise GroqError("Provider response exceeded the local limit.", "provider_output", "response_too_large")
             result = json.loads(raw)
             choice = result["choices"][0]
             content = choice["message"]["content"]
-            if choice.get("finish_reason") != "stop" or not isinstance(content, str) or not content.strip():
-                raise GroqError("Provider returned an incomplete answer. No answer accepted.", "provider_output")
+            if choice.get("finish_reason") != "stop":
+                detail = "truncated" if choice.get("finish_reason") == "length" else "invalid_envelope"
+                raise GroqError("Provider returned an incomplete answer. No answer accepted.", "provider_output", detail)
+            if not isinstance(content, str) or not content.strip():
+                raise GroqError("Provider returned no readable answer.", "provider_output", "empty_content")
             return content.strip()
         except HTTPError as error:
             if error.code == 429:
@@ -122,7 +129,7 @@ class GroqClient:
             raise GroqError("Could not reach Groq securely within the timeout.",
                             "provider_timeout" if isinstance(getattr(exc, "reason", None), TimeoutError) else "provider_network") from None
         except (ValueError, KeyError, IndexError, TypeError):
-            raise GroqError("Groq returned an unexpected response format.", "provider_output") from None
+            raise GroqError("Groq returned an unexpected response format.", "provider_output", "invalid_envelope") from None
 
 
 def main():

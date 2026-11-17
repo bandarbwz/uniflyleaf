@@ -1,7 +1,5 @@
 """Opt-in token-aware transport; baseline transport and evidence remain unchanged."""
 
-from university_api.stage_timing import stage
-
 import hashlib
 import json
 import math
@@ -14,6 +12,7 @@ from pathlib import Path
 from urllib.error import HTTPError
 
 from university_api.groq_client import GroqClient, GroqError
+from university_api.stage_timing import stage
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -167,7 +166,8 @@ class GroqV3(GroqClient):
                     }.get(code if isinstance(code, str) else None)
                     raise GroqError(
                         "Groq request failed (HTTP 400)." + (" " + label if label else ""),
-                        "provider_output" if code == "json_validate_failed" else "provider_request"
+                        "provider_output" if code == "json_validate_failed" else "provider_request",
+                        "provider_schema" if code == "json_validate_failed" else "",
                     ) from None
 
         self.opener = Opener()

@@ -115,6 +115,12 @@ def test_underspecified_refund_is_clarified_then_grounded_over_http(monkeypatch)
     def complete(_self, messages, **_kwargs):
         payload = json.loads(messages[-1]["content"])
         calls.append(payload)
+        if not payload["conversation"][-1]["content"].startswith("It was tuition"):
+            return json.dumps({
+                "status": "clarification", "selections": [], "answers": [],
+                "question": "What did you pay for, and why are you requesting a refund?",
+                "search_query": "",
+            })
         key = next(
             key
             for unit in payload["evidence"]
@@ -151,7 +157,7 @@ def test_underspecified_refund_is_clarified_then_grounded_over_http(monkeypatch)
             first = post(question)
             cid = first["conversation_id"]
             repeated = post(question, conversation_id=cid)
-            assert calls == []
+            assert len(calls) == 3
             for result in (other, first, repeated):
                 assert result["status"] == "clarification" and result["sources"] == []
                 assert "What did you pay for" in result["text"]
@@ -160,8 +166,8 @@ def test_underspecified_refund_is_clarified_then_grounded_over_http(monkeypatch)
 
             followup = "It was tuition. I am a new student withdrawing within 14 days of classes starting."
             answer = post(followup, conversation_id=cid)
-            assert len(calls) == 1
-            assert calls[0]["conversation"][-3]["content"] == question
+            assert len(calls) == 4
+            assert calls[-1]["conversation"][-3]["content"] == question
             assert answer["status"] == "answer"
             assert "80%" in answer["text"] and "discretionary" in answer["text"]
             assert {source["pdf_page"] for source in answer["sources"]} == {30, 31}

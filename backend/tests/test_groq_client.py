@@ -98,3 +98,37 @@ def test_transport_preserves_only_safe_reason(client,failure,reason):
         client.complete([{"role":"user","content":"private question"}])
     assert caught.value.category==reason and "private question" not in str(caught.value)
     assert client.opener.open.call_count==1
+
+
+@pytest.mark.parametrize(
+    "payload,detail",
+    [
+        ({"choices": [{"finish_reason": "length", "message": {"content": '{"status":'}}]}, "truncated"),
+        ({"choices": [{"finish_reason": "stop", "message": {"content": ""}}]}, "empty_content"),
+        ({"choices": [{"finish_reason": "stop", "message": {"content": None}}]}, "empty_content"),
+        ({"choices": []}, "invalid_envelope"),
+        ({"choices": [None]}, "invalid_envelope"),
+        (["unexpected"], "invalid_envelope"),
+    ],
+)
+def test_provider_output_details_are_safe_and_never_retried(client, payload, detail):
+    client.opener.open.return_value = io.BytesIO(json.dumps(payload).encode())
+    with pytest.raises(GroqError) as caught:
+        client.complete([{"role": "user", "content": "private student question"}])
+    assert caught.value.category == "provider_output"
+    assert caught.value.detail == detail
+    assert "private" not in str(caught.value)
+    assert client.opener.open.call_count == 1
+
+
+def test_complete_json_with_truncated_finish_is_still_rejected(client):
+    payload = {"choices": [{"finish_reason": "length", "message": {"content": '{"status":"answer"}'}}]}
+    client.opener.open.return_value = io.BytesIO(json.dumps(payload).encode())
+    with pytest.raises(GroqError) as caught:
+        client.complete([{"role": "user", "content": "test"}])
+    assert caught.value.detail == "truncated"
+
+
+def test_untrusted_provider_detail_is_not_logged():
+    error = GroqError("Unavailable", "provider_output", "private payload")
+    assert error.detail == ""
