@@ -107,6 +107,58 @@ class TokenBudget:
                 setattr(self, reset_attr, now + delay)
 
 
+def generation_failure(generation, definition):
+    """Diagnose bounded failed output using only schema paths, never student text."""
+    if not isinstance(generation, str) or not generation.strip():
+        return "schema_missing_generation", "root"
+    if len(generation.encode()) > 16384:
+        return "schema_diagnostic_limit", "root"
+    try:
+        value = json.loads(generation)
+    except (ValueError, RecursionError):
+        return "schema_json", "root"
+
+    def check(value, schema, field="root", depth=0):
+        if depth > 12 or set(schema) - {
+            "type", "properties", "required", "additionalProperties", "items", "enum"
+        }:
+            return "schema_diagnostic_limit", field
+        kind = schema.get("type")
+        expected = {"object": dict, "array": list, "string": str, "boolean": bool}
+        if kind not in expected:
+            return "schema_diagnostic_limit", field
+        if type(value) is not expected[kind]:
+            return "schema_type", field
+        if "enum" in schema and value not in schema["enum"]:
+            return "schema_enum", field
+        if kind == "object":
+            properties = schema.get("properties", {})
+            if set(schema.get("required", [])) != set(properties) or schema.get("additionalProperties") is not False:
+                return "schema_diagnostic_limit", field
+            for name in properties:
+                path = name if field == "root" else field + "." + name
+                if name not in value:
+                    return "schema_required", path
+                failure = check(value[name], properties[name], path, depth + 1)
+                if failure:
+                    return failure
+            if set(value) - set(properties):
+                return "schema_extra", field
+        elif kind == "array":
+            if len(value) > 64 or "items" not in schema:
+                return "schema_diagnostic_limit", field
+            for item in value:
+                failure = check(item, schema["items"], field, depth + 1)
+                if failure:
+                    return failure
+        return None
+
+    try:
+        return check(value, definition) or ("schema_generation_valid", "root")
+    except (AttributeError, TypeError, RecursionError):
+        return "schema_diagnostic_limit", "root"
+
+
 class GroqV3(GroqClient):
     """Reuse HTTPS/redaction/no-redirect protection; replace only budget measurement."""
 
@@ -151,12 +203,17 @@ class GroqV3(GroqClient):
                 except HTTPError as error:
                     if error.code != 400:
                         raise
-                    # Provider messages can quote student text. Expose only known categories.
+                    # Provider messages and failed drafts can contain private text.
+                    # Keep only a bounded draft in memory and allowlisted diagnostics.
                     try:
-                        detail = json.loads(error.read(8192)).get("error", {})
-                        code = detail.get("code") if isinstance(detail, dict) else None
+                        payload = error.read(65537)
+                        detail = json.loads(payload).get("error", {}) if len(payload) <= 65536 else {}
+                        if not isinstance(detail, dict):
+                            detail = {}
+                        code = detail.get("code")
+                        generation = detail.get("failed_generation")
                     except (ValueError, AttributeError, OSError):
-                        code = None
+                        code, generation = None, None
                     finally:
                         error.close()
                     label = {
@@ -164,11 +221,18 @@ class GroqV3(GroqClient):
                         "context_length_exceeded": "Provider context limit exceeded.",
                         "invalid_json_schema": "Provider rejected the response schema.",
                     }.get(code if isinstance(code, str) else None)
-                    raise GroqError(
+                    failure = GroqError(
                         "Groq request failed (HTTP 400)." + (" " + label if label else ""),
                         "provider_output" if code == "json_validate_failed" else "provider_request",
                         "provider_schema" if code == "json_validate_failed" else "",
-                    ) from None
+                    )
+                    if code == "json_validate_failed":
+                        sent = json.loads(request.data).get("response_format", {}).get("json_schema", {})
+                        rule, field = generation_failure(generation, sent.get("schema", {}))
+                        failure = GroqError(str(failure), failure.category, failure.detail, rule, field)
+                        if rule == "schema_generation_valid" and sent.get("strict") is True:
+                            failure.candidate = generation
+                    raise failure from None
 
         self.opener = Opener()
 

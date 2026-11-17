@@ -17,13 +17,43 @@ def configured_model():
 
 
 
+VALIDATION_RULES = {
+    "Unrecognized response.": "contract_fields",
+    "Invalid answer limitation.": "limitation_enum",
+    "Invalid selection.": "selection_shape",
+    "Unverified passage selection.": "source_membership",
+    "Invalid passage answers.": "answer_alignment_or_size",
+    "Invalid request coverage.": "coverage_shape",
+    "Invalid policy applicability.": "applicability_shape",
+    "Missing or unexpected source.": "status_source_consistency",
+    "Invalid conversational field type.": "conversational_field_type",
+    "Missing or oversized conversational text.": "conversational_field_size",
+    "Expected one clarifying question.": "clarification_question_count",
+}
+
+
 class GroqError(RuntimeError):
     """Safe user-facing failure; never include provider bodies or credentials."""
 
 
-    def __init__(self, message, category="answer_service", detail=""):
+    def __init__(self, message, category="answer_service", detail="", rule="", field=""):
         super().__init__(message)
         self.category = category
+        self.candidate = None
+        allowed_rules = set(VALIDATION_RULES.values()) | {
+            "schema_type", "schema_enum", "schema_required", "schema_extra",
+            "schema_json", "schema_missing_generation", "schema_generation_valid",
+            "schema_diagnostic_limit", "answers_type", "answers_count",
+            "answer_item_type", "answer_item_size",
+        }
+        self.rule = rule if rule in allowed_rules else VALIDATION_RULES.get(message, "")
+        self.field = field if field in {
+            "root", "status", "selections", "answers", "coverage", "coverage.request",
+            "coverage.kind", "coverage.supported", "coverage.evidence",
+            "coverage.application", "coverage.application.status",
+            "coverage.application.circumstances", "coverage.application.conditions",
+            "unresolved", "limit", "question", "search_query", "query",
+        } else ""
         self.detail = detail if detail in {
             "truncated", "empty_content", "invalid_envelope", "invalid_json",
             "invalid_contract", "provider_schema", "response_too_large",

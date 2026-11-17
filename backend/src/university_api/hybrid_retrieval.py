@@ -1,7 +1,5 @@
 """Local BM25 + semantic retrieval, cross-encoder reranking and evidence packing."""
 
-from university_api.stage_timing import stage
-
 import hashlib
 import json
 import math
@@ -15,10 +13,21 @@ import numpy as np
 
 from university_api.evidence_v2 import EvidenceIndex, stem_words
 from university_api.semantic_v3 import encode, encoder
+from university_api.stage_timing import stage
 
 ROOT = Path(__file__).resolve().parents[3]
 RERANK_CANDIDATES = 16
 DIRECTORY = ROOT / "data/knowledge/rag-v3"
+
+
+def normalize_query(text):
+    """Correct observed spelling errors for search only; retain original user facts."""
+    corrections = {"monay": "money", "moany": "money", "paied": "paid"}
+    return re.sub(
+        r"\b(?:monay|moany|paied)\b",
+        lambda match: corrections[match[0].lower()],
+        text, flags=re.IGNORECASE,
+    )
 
 
 def terms(text):
@@ -123,9 +132,9 @@ class HybridRetriever:
         """Keep current wording primary; add a bounded conversational query for follow-ups."""
         if not question.strip() or len(question) > 1500:
             raise ValueError("Question must contain 1–1,500 characters.")
-        queries = [question]
+        queries = [normalize_query(question)]
         if previous:
-            queries.append(previous[-500:] + " " + question)
+            queries.append(normalize_query(previous[-500:] + " " + question))
         fused = {}
         # Tokenize before shortening: characters are not a safe wordpiece bound.
         with stage("search"):

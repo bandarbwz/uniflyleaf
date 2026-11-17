@@ -615,12 +615,14 @@ class GroundedChat(HandbookChatV3):
         if any(not isinstance(k, str) for k in keys):
             raise GroqError("Unverified passage selection.")
         answers = draft["answers"]
-        if (
-            not isinstance(answers, list)
-            or len(answers) != len(keys)
-            or any(not isinstance(answer, str) or len(answer) > 1600 for answer in answers)
-        ):
-            raise GroqError("Invalid passage answers.")
+        if not isinstance(answers, list):
+            raise GroqError("Invalid passage answers.", rule="answers_type", field="answers")
+        if len(answers) != len(keys):
+            raise GroqError("Invalid passage answers.", rule="answers_count", field="answers")
+        if any(not isinstance(answer, str) for answer in answers):
+            raise GroqError("Invalid passage answers.", rule="answer_item_type", field="answers")
+        if any(len(answer) > 1600 for answer in answers):
+            raise GroqError("Invalid passage answers.", rule="answer_item_size", field="answers")
         if any(key not in allowed for key in keys):
             verified = [(key, answer) for key, answer in zip(keys, answers) if key in allowed]
             if status != "answer" or not verified:
@@ -679,17 +681,17 @@ class GroundedChat(HandbookChatV3):
                 draft[field] = ""
             elif not value.strip() or len(value) > 200:
                 raise GroqError("Missing or oversized conversational text.")
-        if status == "clarification" and not re.fullmatch(
-            r"[^.!?؟\n]+[?؟]", draft["question"].strip()
-        ):
-            raise GroqError("Expected one clarifying question.")
-
-    @staticmethod
-    def _semantic_subject(context, passage):
-        # Only a relevance check. Independently verify wording before display.
-        from university_api.student_guidance import similarities
-
-        return similarities(context, [passage])[0] >= 0.72
+        if status == "clarification":
+            question = draft["question"].strip()
+            if len(re.findall(r"[?؟]", question)) != 1 or not question.endswith(("?", "؟")):
+                raise GroqError("Expected one clarifying question.")
+            # Discard introductory statements instead of displaying unchecked
+            # assertions. Preserve abbreviations inside the actual question.
+            parts = re.split(
+                r"(?<!e\.g\.)(?<!i\.e\.)(?<=[.!])\s+(?=(?:what|which|when|where|who|why|how|are|is|do|does|did|can|could|would|will|have|has)\b)",
+                question, flags=re.IGNORECASE,
+            )
+            draft["question"] = parts[-1].strip()
 
     _shortfall_passages = ("u29-00:6", "u29-00:7")
 
@@ -968,56 +970,28 @@ class GroundedChat(HandbookChatV3):
         protected = comparisons.keys() | dependencies.keys()
         sources = []
         lines = []
-        # A shared section heading gives scope to a single row. It must not
-        # justify unrelated extra sentences once a direct rule is available.
-        anchored = {
-            k
-            for k in keys
-            if k in protected or k in reviewed or shares_subject(context, lookup[k][1])
-        }
-        if anchored:
-            ancillary = [
-                k
-                for k in keys
-                if k not in anchored
-                and "reviewed_table" not in lookup[k][0]
-                and not re.search(
-                    r"\b(?:except|unless|if|however|provided that|only|subject to)\b",
-                    lookup[k][1],
-                    re.IGNORECASE,
-                )
-            ]
-            if ancillary:
-                from university_api.student_guidance import similarities
+        # Relevance is separate from the verified source wording below.
+        # Use the existing low-relevance filter once, at passage level, rather
+        # than deleting a complete policy section on an entailment-like cutoff.
+        candidates = [
+            key for key in keys
+            if key not in protected
+            and key not in reviewed
+            and not shares_subject(context, lookup[key][1])
+        ]
+        if candidates:
+            from university_api.student_guidance import similarities
 
-                scores = similarities(context, [lookup[k][1] for k in ancillary])
-                tangential = {k for k, score in zip(ancillary, scores) if score < 0.30}
+            scores = similarities(context, [lookup[key][1] for key in candidates])
+            tangential = {key for key, score in zip(candidates, scores) if score < 0.30}
+            if tangential:
                 if any(
-                    proposals.get(k)
-                    and verified_wording(proposals[k], lookup[k][1]) != proposals[k].strip()
-                    for k in tangential
+                    proposals.get(key)
+                    and verified_wording(proposals[key], lookup[key][1]) != proposals[key].strip()
+                    for key in tangential
                 ):
                     draft["limit"] = "partial"
-                keys = [k for k in keys if k not in tangential]
-        if proposals and re.search(r"[a-zA-Z]", context):
-            for key, proposed in proposals.items():
-                unit, passage = lookup[key]
-                if (
-                    proposed
-                    and key in keys
-                    and key not in reviewed
-                    and key not in protected
-                    and not shares_subject(context, unit["title"] + " " + passage)
-                    and not self._semantic_subject(context, passage)
-                ):
-                    # Remove the whole source unit: another selected sentence
-                    # from it could depend on the qualifier that just failed.
-                    keys = [
-                        other
-                        for other in keys
-                        if other in protected or lookup[other][0]["id"] != unit["id"]
-                    ]
-                    draft["limit"] = "partial"
+                keys = [key for key in keys if key not in tangential]
         if status == "answer" and not keys:
             return self._render(
                 question,

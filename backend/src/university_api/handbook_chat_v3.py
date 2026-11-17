@@ -175,7 +175,10 @@ class HandbookChatV3:
         except GroqError as exc:
             return self._invalid_answer(
                 question, task, evidence,
-                GroqError("Invalid answer structure.", "model_validation", exc.detail or "invalid_contract"),
+                GroqError(
+                    "Invalid answer structure.", "model_validation", exc.detail or "invalid_contract",
+                    rule=exc.rule, field=exc.field,
+                ),
             )
         return self._render(question, task, draft, evidence)
 
@@ -260,10 +263,23 @@ class HandbookChatV3:
         if self.calls >= 60:
             raise GroqError("Session request limit reached. No request sent.")
         self.calls += 1
-        raw = self.client.complete(
-            content, max_tokens=self.output_tokens if tokens is None else tokens,
-            json_schema=definition,
-        )
+        try:
+            raw = self.client.complete(
+                content, max_tokens=self.output_tokens if tokens is None else tokens,
+                json_schema=definition,
+            )
+        except GroqError as exc:
+            if exc.category != "provider_output" or exc.detail != "provider_schema" or not exc.candidate:
+                raise
+            import logging
+
+            logging.getLogger(__name__).warning(
+                "provider_schema complete_draft_recovered rule=%s field=%s", exc.rule, exc.field,
+            )
+            # This is a complete strict-contract draft from the same request.
+            # ask() still parses it, validates current evidence and constructs
+            # the answer with the normal claim and applicability safeguards.
+            raw = exc.candidate
         self.last_trace.append(
             {
                 "messages": content,

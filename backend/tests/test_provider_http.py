@@ -30,6 +30,9 @@ def retrieval():
         ("empty", 502, "empty_content"),
         ("invalid_json", 502, "invalid_json"),
         ("schema_error", 502, "provider_schema"),
+        ("schema_valid_generation", 200, ""),
+        ("schema_invalid_enum", 502, "provider_schema"),
+        ("schema_invalid_source", 502, "invalid_contract"),
         ("rate_limit", 429, ""),
     ],
 )
@@ -65,11 +68,19 @@ def test_raw_provider_response_through_http_and_storage(
     }
 
     def response(*_args, **_kwargs):
-        if mode in {"schema_error", "rate_limit"}:
+        if mode.startswith("schema_") or mode == "rate_limit":
+            error = {"code": "json_validate_failed", "message": "PRIVATE"}
+            if mode != "schema_error":
+                candidate = json.loads(inner)
+                if mode == "schema_invalid_enum":
+                    candidate["status"] = "PRIVATE_INVALID_VALUE"
+                if mode == "schema_invalid_source":
+                    candidate["selections"] = ["unknown-source:1"]
+                error["failed_generation"] = json.dumps(candidate)
             raise HTTPError(
                 "https://provider.invalid", 429 if mode == "rate_limit" else 400, "",
                 {"retry-after": "120"},
-                io.BytesIO(b'{"error":{"code":"json_validate_failed","message":"PRIVATE"}}'),
+                io.BytesIO(json.dumps({"error": error}).encode()),
             )
         stream = io.BytesIO(json.dumps(envelope).encode())
         stream.headers = {}
@@ -125,7 +136,7 @@ def test_raw_provider_response_through_http_and_storage(
             assert sent["max_completion_tokens"] == 2048
             assert sent["response_format"]["json_schema"]["strict"] is True
             assert {"status", "text", "sources", "conversation_id", "quota", "timing_ms"} <= answer.keys()
-            if mode == "valid":
+            if mode in {"valid", "schema_valid_generation"}:
                 assert answer["status"] == "answer" and "not refundable" in answer["text"]
                 assert answer["sources"][0]["quote"] == quotation
                 assert answer["sources"][0]["pdf_page"] == unit["pdf_page"]
@@ -140,10 +151,14 @@ def test_raw_provider_response_through_http_and_storage(
                 assert answer["status"] == "unavailable" and answer["sources"] == []
                 assert answer["reason"] == (
                     "rate_limit" if mode == "rate_limit" else
-                    "model_validation" if mode == "invalid_json" else "provider_output"
+                    "model_validation" if mode in {"invalid_json", "schema_invalid_source"} else "provider_output"
                 )
                 if detail:
                     assert "detail=" + detail in caplog.text
+                if mode == "schema_invalid_enum":
+                    assert "rule=schema_enum field=status" in caplog.text
+                if mode == "schema_invalid_source":
+                    assert "rule=source_membership" in caplog.text
                 assert "PRIVATE" not in caplog.text + str(answer)
         finally:
             server.shutdown()

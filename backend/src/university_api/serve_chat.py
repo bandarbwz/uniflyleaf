@@ -192,7 +192,11 @@ class ChatHandler(ClassificationHandler):
             }
             category = exc.category if exc.category in failures else "answer_service"
             status, message = failures.get(category, (503, "The answer service could not complete this turn."))
-            logging.getLogger(__name__).warning("chat failure category=%s detail=%s", category, exc.detail or "unspecified")
+            logging.getLogger(__name__).warning(
+                "chat failure category=%s detail=%s rule=%s field=%s",
+                category, exc.detail or "unspecified", exc.rule or "unspecified",
+                exc.field or "unspecified",
+            )
             payload = {
                 "status": "unavailable",
                 "text": message,
