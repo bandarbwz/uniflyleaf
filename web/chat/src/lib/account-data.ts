@@ -2,6 +2,7 @@
 type Identity = { email?: string; user_metadata?: { full_name?: string; name?: string } };
 type Session = { access_token: string; user: Identity };
 type Auth = {
+  signOut(options:{scope:"local"}):Promise<{error:Error|null}>;
   getSession(): Promise<{ data: { session: Session | null }; error: Error | null }>;
   resetPasswordForEmail(email: string, options: {redirectTo:string}): Promise<{error: Error | null}>;
 };
@@ -32,4 +33,11 @@ export async function resetPassword(email:string){
  if(error)throw error;
  sessionStorage.setItem("uniflyleaf.email",email);
  sessionStorage.setItem("uniflyleaf.flow","recovery");
+}
+
+export async function signOut(){
+ const {error}=await (await client()).signOut({scope:"local"});
+ if(error)throw error;
+ sessionStorage.removeItem("uniflyleaf.intent");
+ location.replace(new URL("../landing/",document.baseURI).href);
 }

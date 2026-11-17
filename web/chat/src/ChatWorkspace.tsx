@@ -14,7 +14,7 @@ import {historyTitles,logo,type Turn,type Conversation} from "./lib/utils";
 const demo = location.pathname.endsWith("/preview.html") && new URLSearchParams(location.search).has("demo");
 function Workspace(){
  const [items,setItems]=useState<Conversation[]>(()=>(demo?historyTitles:[]).map((title,i)=>({id:String(i),title,turns:[]})));
- const [active,setActive]=useState(""),[draft,setDraft]=useState(""),[pending,setPending]=useState(""),[ref,setRef]=useState(()=>innerWidth>820),[side,setSide]=useState(false),[dark,setDark]=useState(()=>localStorage.getItem("uniflyleaf.theme")==="dark");
+ const [active,setActive]=useState(""),[draft,setDraft]=useState(""),[pending,setPending]=useState(""),[ref,setRef]=useState(false),[side,setSide]=useState(false),[dark,setDark]=useState(()=>localStorage.getItem("uniflyleaf.theme")==="dark");
  const feedback=useRef<HTMLDialogElement>(null),end=useRef<HTMLDivElement>(null);
  const [settings,setSettings]=useState<SettingsTab|null>(null);
  const activeView=useRef(active);activeView.current=active;
@@ -23,6 +23,7 @@ function Workspace(){
  const [university,chooseUniversity]=useState(""),[error,setError]=useState(""),[attempt,retry]=useState(0);
  const serverIds=useRef(new Map<string,string>()),sending=useRef(false);
  const [quota,setQuota]=useState<Quota|null>(null),[page,setPage]=useState(1);
+ const [sources,setSources]=useState<NonNullable<Turn["sources"]>>([]);
  const [feedbackId,setFeedbackId]=useState(""),[note,setNote]=useState(""),[feedbackStatus,setFeedbackStatus]=useState(""),[saving,setSaving]=useState(false);
  const [loading,setLoading]=useState(false);
  const selection=useRef(0);
@@ -40,16 +41,23 @@ function Workspace(){
  async function openChat(id:string){
    if(sending.current)return;
    const generation=++selection.current;
-   select(id);setPage(1);setRef(false);setLoading(false);
+   select(id);setSources([]);setPage(1);setRef(false);setLoading(false);
    if(demo||!id||!serverIds.current.has(id))return;
    setLoading(true);
    try{
      const result=await request<{turns:{question:string;answer:{text:string;sources:Turn["sources"]}}[]}>("conversations/"+serverIds.current.get(id));
-     if(generation===selection.current)setItems(old=>old.map(item=>item.id===id?{...item,turns:result.turns.map(t=>({question:t.question,answer:t.answer.text,sources:t.answer.sources,progress:[]}))}:item));
+     if(generation!==selection.current)return;
+     showSource(result.turns[result.turns.length-1]?.answer.sources);
+     setItems(old=>old.map(item=>item.id===id?{...item,turns:result.turns.map(t=>({question:t.question,answer:t.answer.text,sources:t.answer.sources,progress:[]}))}:item));
    }catch{if(generation===selection.current)setError("Could not load this conversation.")}
    finally{if(generation===selection.current)setLoading(false)}
  }
- function showSource(value:number){setPage(value);setRef(true)}
+ function showSource(evidence:Turn["sources"], selectedPage?:number){
+   const valid=(evidence??[]).filter(source=>Number.isInteger(source.pdf_page)&&source.pdf_page>0&&source.quote?.trim());
+   setSources(valid);
+   setPage(selectedPage??valid[0]?.pdf_page??1);
+   setRef(valid.length>0);
+ }
  useEffect(()=>{
    const controller=new AbortController();
    async function load(){
@@ -79,6 +87,7 @@ function Workspace(){
    setItems(old=>old.some(item=>item.id===id)?old.map(item=>item.id===id?{...item,turns:[...item.turns,turn]}:item):[{id,title:question,turns:[turn]},...old]);
    setActive(id);setDraft("");setPending(id);setError("");
    function finish(answer:string,sources:Turn["sources"]=[]){
+     showSource(sources);
      setItems(old=>old.map(item=>item.id===id?{...item,turns:item.turns.map(entry=>entry===turn?{...turn,answer,sources}:entry)}:item));
    }
    try {
@@ -108,12 +117,12 @@ function Workspace(){
  <Wave/>
  <header className="tools"><button className="mobile" aria-label="Show history" onClick={()=>setSide(true)}><Menu/></button></header>
  <section className="center">{!ref&&<button className="showRef" onClick={()=>setRef(true)} aria-label="Open reference"><PanelRightOpen/>Reference</button>}
- {current?.turns.length?<div className="thread">{current.turns.map((turn,i)=><Message showSource={showSource} key={active+":"+i} turn={turn} processing={active===pending&&i===current.turns.length-1}/>)}<div ref={end}/></div>:<div className="welcome"><img src={logo} alt="UniFlyleaf"/><h1>Ready to assist you</h1><p>Ask me anything about your courses, handbook, or university policies.</p></div>}
+ {current?.turns.length?<div className="thread">{current.turns.map((turn,i)=><Message showSource={page=>showSource(turn.sources,page)} key={active+":"+i} turn={turn} processing={active===pending&&i===current.turns.length-1}/>)}<div ref={end}/></div>:<div className="welcome"><img src={logo} alt="UniFlyleaf"/><h1>Ready to assist you</h1><p>Ask me anything about your courses, handbook, or university policies.</p></div>}
  {quota&&<small className="allowance">{quota.remaining} of {quota.limit} messages remaining today</small>}
  <Composer demo={demo} key={active} value={draft} change={setDraft} send={send} busy={Boolean(pending)||loading||quota?.remaining===0} options={options} university={university} chooseUniversity={chooseUniversity} error={error} retry={()=>retry(n=>n+1)}/></section>
- <div className="refslot" hidden={!ref}><ReferencePanel page={page} setPage={setPage} close={()=>setRef(false)}/></div>
- {settings&&<SettingsDialog initial={settings} dark={dark} close={()=>setSettings(null)} theme={value=>{setDark(value);localStorage.setItem("uniflyleaf.theme",value?"dark":"light")}}/>}
- <dialog ref={feedback}><form onSubmit={async e=>{
+ <div className="refslot" hidden={!ref}>{ref&&<ReferencePanel sources={sources} page={page} setPage={setPage} close={()=>setRef(false)}/>}</div>
+ {settings&&<SettingsDialog currentQuota={quota} initial={settings} dark={dark} close={()=>setSettings(null)} theme={value=>{setDark(value);localStorage.setItem("uniflyleaf.theme",value?"dark":"light")}}/>}
+ <dialog className="conversation-feedback" ref={feedback}><form onSubmit={async e=>{
    e.preventDefault();if(!feedbackId||saving||!note.trim())return;
    setSaving(true);
    try{await request("feedback",{conversation_id:feedbackId,note:note.trim()});feedback.current?.close()}

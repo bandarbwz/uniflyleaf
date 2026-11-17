@@ -46,3 +46,10 @@
 }
 
 #sitePointer.light{color:white}#sitePointer.light.btn i{background:transparent}
+
+/* Native dialogs sit above the custom pointer in the browser's top layer. */
+body.tracking:has(dialog.conversation-feedback[open]) #sitePointer {display:none}
+body.tracking dialog.conversation-feedback,
+body.tracking dialog.conversation-feedback * {cursor:auto!important}
+body.tracking dialog.conversation-feedback button {cursor:pointer!important}
+body.tracking dialog.conversation-feedback textarea {cursor:text!important}

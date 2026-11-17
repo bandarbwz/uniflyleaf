@@ -11,6 +11,16 @@ class StudentSite(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(WEB), **kwargs)
 
+    def send_head(self):
+        path, separator, query = self.path.partition("?")
+        if path == "/":
+            self.send_response(302)
+            self.send_header("Location", "/landing/" + separator + query)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return None
+        return super().send_head()
+
     def do_GET(self):
         if self.path.startswith("/api/"):
             return self.proxy()
