@@ -166,7 +166,8 @@ class GroqV3(GroqClient):
                         "invalid_json_schema": "Provider rejected the response schema.",
                     }.get(code if isinstance(code, str) else None)
                     raise GroqError(
-                        "Groq request failed (HTTP 400)." + (" " + label if label else "")
+                        "Groq request failed (HTTP 400)." + (" " + label if label else ""),
+                        "provider_output" if code == "json_validate_failed" else "provider_request"
                     ) from None
 
         self.opener = Opener()

@@ -21,6 +21,11 @@ class GroqError(RuntimeError):
     """Safe user-facing failure; never include provider bodies or credentials."""
 
 
+    def __init__(self, message, category="answer_service"):
+        super().__init__(message)
+        self.category = category
+
+
 class NoRedirect(HTTPRedirectHandler):
     """Prevent forwarding the authorization header to a redirected destination."""
 
@@ -34,7 +39,7 @@ class GroqClient:
     def __init__(self):
         self.key = os.environ.get("GROQ_API_KEY", "").strip()
         if not re.fullmatch(r"gsk_[A-Za-z0-9]+", self.key):
-            raise GroqError("Missing or malformed GROQ_API_KEY in this terminal.")
+            raise GroqError("Missing or malformed GROQ_API_KEY in this terminal.", "provider_auth")
         self.model = configured_model()
         self.opener = build_opener(NoRedirect())
         self.budget = RequestBudget()
@@ -64,7 +69,7 @@ class GroqClient:
         try:
             self.budget.reserve(len(body) + max_tokens + 256)
         except ValueError as error:
-            raise GroqError(str(error)) from None
+            raise GroqError(str(error), "rate_limit" if str(error).startswith("Please wait") else "request_budget") from None
         request = Request(ENDPOINT, data=body, headers={
             "Authorization": "Bearer " + self.key,
             "Content-Type": "application/json",
@@ -75,12 +80,12 @@ class GroqClient:
             with self.opener.open(request, timeout=30) as response:
                 raw = response.read(262145)
             if len(raw) > 262144:
-                raise GroqError("Provider response exceeded the local limit.")
+                raise GroqError("Provider response exceeded the local limit.", "provider_output")
             result = json.loads(raw)
             choice = result["choices"][0]
             content = choice["message"]["content"]
             if choice.get("finish_reason") != "stop" or not isinstance(content, str) or not content.strip():
-                raise GroqError("Provider returned an incomplete answer. No answer accepted.")
+                raise GroqError("Provider returned an incomplete answer. No answer accepted.", "provider_output")
             return content.strip()
         except HTTPError as error:
             if error.code == 429:
@@ -88,9 +93,9 @@ class GroqClient:
                 self.budget.cooldown(delay if delay is not None else 60)
                 if delay is not None:
                     raise GroqError(f"Groq rate limit: wait {delay} seconds before retrying. "
-                                    "No automatic retry made.") from None
+                                    "No automatic retry made.", "rate_limit") from None
                 raise GroqError("Groq rate limit; retry time not provided. Local requests paused "
-                                "for 60 seconds; check Usage for daily limits if it persists.") from None
+                                "for 60 seconds; check Usage for daily limits if it persists.", "rate_limit") from None
             # Inspect bounded error data, but print only our own allowlisted descriptions.
             detail = ""
             try:
@@ -109,11 +114,15 @@ class GroqClient:
                             403: "Access refused (HTTP 403); cause not identified.",
                             429: "Free quota or rate limit reached; try later. No retry made."}
             raise GroqError(detail or explanations.get(error.code,
-                            f"Groq request failed (HTTP {error.code}).")) from None
-        except (URLError, TimeoutError, OSError):
-            raise GroqError("Could not reach Groq securely within the timeout.") from None
+                            f"Groq request failed (HTTP {error.code})."),
+                            "provider_auth" if error.code in (401,403) else "provider_http") from None
+        except TimeoutError:
+            raise GroqError("Groq timed out.", "provider_timeout") from None
+        except (URLError, OSError) as exc:
+            raise GroqError("Could not reach Groq securely within the timeout.",
+                            "provider_timeout" if isinstance(getattr(exc, "reason", None), TimeoutError) else "provider_network") from None
         except (ValueError, KeyError, IndexError, TypeError):
-            raise GroqError("Groq returned an unexpected response format.") from None
+            raise GroqError("Groq returned an unexpected response format.", "provider_output") from None
 
 
 def main():

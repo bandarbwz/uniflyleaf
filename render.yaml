@@ -4,7 +4,14 @@ services:
     runtime: python
     plan: free
     buildCommand: pip install -r requirements-render.txt && python work/prepare-hybrid-v3.py
-    startCommand: python -m university_api.serve_chat --host 0.0.0.0
+    startCommand: >-
+      if [ -z "${GROQ_API_KEY:+configured}" ] ||
+      [ -z "${SUPABASE_URL:+configured}" ] ||
+      [ -z "${SUPABASE_PUBLISHABLE_KEY:+configured}" ]; then
+        printf '%s\n' 'Render requires GROQ_API_KEY, SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY.' >&2;
+        exit 1;
+      fi;
+      exec python -m university_api.serve_chat --host 0.0.0.0
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
@@ -18,4 +25,8 @@ services:
       - key: OPENBLAS_NUM_THREADS
         value: "1"
       - key: GROQ_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
         sync: false

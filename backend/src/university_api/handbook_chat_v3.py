@@ -147,12 +147,14 @@ class HandbookChatV3:
                 },
                 {"role": "user", "content": question},
             ]
-            rewrite = parse_object(
-                self._call(content, schema("translate", obj({"query": STRING})), 512)
-            )
+            raw = self._call(content, schema("translate", obj({"query": STRING})), 512)
+            try:
+                rewrite = parse_object(raw)
+            except GroqError:
+                raise GroqError("Invalid translation response.", "model_validation") from None
             query = rewrite.get("query")
             if not isinstance(query, str) or not 1 <= len(query) <= 200:
-                raise GroqError("Query translation format rejected.")
+                raise GroqError("Query translation format rejected.", "model_validation")
             task.update(query=query, repair=True)
         evidence, content = self.prepare(question, task["query"], task["previous"])
         # Evidence has already passed the actual provider token budget.
@@ -161,9 +163,23 @@ class HandbookChatV3:
                 question,
                 {"status": "unsupported", "text": LIMITATIONS["missing_evidence"], "sources": []},
             )
-        draft = parse_object(self._call(content, self.answer_schema(evidence)))
-        self.validate(draft, evidence)
+        try:
+            raw = self._call(content, self.answer_schema(evidence))
+        except GroqError as exc:
+            if exc.category != "provider_output":
+                raise
+            return self._invalid_answer(question, task, evidence, exc)
+        try:
+            draft = parse_object(raw)
+            self.validate(draft, evidence)
+        except GroqError:
+            return self._invalid_answer(
+                question, task, evidence, GroqError("Invalid answer structure.", "model_validation")
+            )
         return self._render(question, task, draft, evidence)
+
+    def _invalid_answer(self, question, task, evidence, error):
+        raise error
 
     def answer_schema(self, evidence):
         return schema("answer", self.contract)

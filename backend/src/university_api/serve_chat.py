@@ -4,6 +4,7 @@ from university_api.stage_timing import capture, stage
 
 import argparse
 import json
+import logging
 import os
 import resource
 import secrets
@@ -178,15 +179,30 @@ class ChatHandler(ClassificationHandler):
                 "sources": [{**item, "document": SOURCE} for item in result["sources"]],
             }
             status = 200
-        except GroqError:
-            status = 503
+        except GroqError as exc:
+            failures = {
+                "provider_auth": (503, "The answer provider is not configured for access."),
+                "rate_limit": (429, "The answer service is temporarily rate limited. Please try later."),
+                "provider_timeout": (504, "The answer provider took too long to respond."),
+                "provider_network": (503, "The answer provider could not be reached."),
+                "provider_http": (502, "The answer provider rejected or failed the request."),
+                "provider_request": (502, "The provider could not process the answer request."),
+                "request_budget": (503, "The request exceeds the service budget."),
+                "provider_output": (502, "The answer provider returned an unreadable response."),
+                "model_validation": (502, "The generated answer could not be verified."),
+            }
+            category = exc.category if exc.category in failures else "answer_service"
+            status, message = failures.get(category, (503, "The answer service could not complete this turn."))
+            logging.getLogger(__name__).warning("chat failure category=%s", category)
             payload = {
                 "status": "unavailable",
-                "text": "The answer service could not complete this turn.",
+                "text": message,
+                "reason": category,
                 "sources": [],
                 "error": "answer_unavailable",
             }
         except Exception:  # noqa: BLE001 -- keep internal errors out of the HTTP response.
+            logging.getLogger(__name__).error("chat failure category=internal")
             status = 500
             payload = {
                 "status": "unavailable",

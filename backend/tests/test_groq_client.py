@@ -84,3 +84,17 @@ def test_structured_contract_sent_and_budgeted(client):
     sent = json.loads(request.data)
     assert sent["response_format"]["json_schema"]["strict"] is True
     assert client.budget.entries[0][1] == len(request.data) + 512 + 256
+
+
+@pytest.mark.parametrize("failure,reason", [
+    (TimeoutError(), "provider_timeout"),
+    (OSError(), "provider_network"),
+    (HTTPError("hidden",401,"secret",{},None), "provider_auth"),
+    (HTTPError("hidden",429,"secret",{},None), "rate_limit"),
+])
+def test_transport_preserves_only_safe_reason(client,failure,reason):
+    client.opener.open.side_effect=failure
+    with pytest.raises(GroqError) as caught:
+        client.complete([{"role":"user","content":"private question"}])
+    assert caught.value.category==reason and "private question" not in str(caught.value)
+    assert client.opener.open.call_count==1
