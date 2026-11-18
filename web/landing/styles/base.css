@@ -6,7 +6,7 @@ body {
   background: #f2f5fa;
   color: #243956;
   font:
-    16px/1.6 system-ui,
+    400 16px/1.6 "Inter Tight", system-ui,
     sans-serif;
 }
 iframe {
@@ -179,7 +179,7 @@ summary:focus-visible {
 .glassnav a {
   text-decoration: none;
   color: #233958;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 14px;
 }
 .glassnav .home img {
@@ -267,62 +267,7 @@ main section {
   width: 110px;
   mix-blend-mode: normal;
 }
-#sitePointer {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 58px;
-  height: 58px;
-  pointer-events: none;
-  z-index: 150;
-  display: none;
-  place-items: center;
-  color: #152139;
-}
-#sitePointer i {
-  position: absolute;
-  inset: 0;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-  transition:
-    transform 0.22s,
-    background 0.22s;
-}
-#sitePointer b {
-  width: 6px;
-  height: 6px;
-  background: currentColor;
-  border-radius: 50%;
-}
-#sitePointer small {
-  display: none;
-  position: absolute;
-  color: white;
-  font-size: 10px;
-}
-#sitePointer.btn i {
-  transform: scale(0.6);
-  background: #9bbce322;
-}
-#sitePointer.spine i {
-  transform: scale(0.72);
-}
-#sitePointer.open i {
-  transform: scale(1.35);
-  background: #263c65;
-}
-#sitePointer.open small {
-  display: block;
-}
-@media (pointer: fine) {
-  body.tracking #sitePointer {
-    display: grid;
-  }
-  body.tracking,
-  body.tracking * {
-    cursor: none !important;
-  }
-}
+
 @media (prefers-reduced-motion: no-preference) {
   .reveal {
     transition:
@@ -437,7 +382,7 @@ html {
   top: clamp(74px, 10vh, 110px);
   max-width: none;
   font: 620 clamp(26px, min(4vw, 5vh), 60px)/1.06 system-ui;
-  letter-spacing: -0.048em;
+  letter-spacing: normal;
   color: #233959;
   text-wrap: balance;
 }
@@ -525,6 +470,6 @@ html {
   font-family: "Inter Tight";
   font-style: normal;
   font-weight: 100 900;
-  src: url(../assets/fonts/inter-tight.woff);
+  src: url(../../auth/assets/inter-tight.woff);
   font-display: swap;
 }

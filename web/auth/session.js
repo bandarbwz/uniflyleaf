@@ -35,5 +35,5 @@ export async function signedIn() {
   if (!session) return false;
   const { data, error } = await auth.getUser();
   if (error && error.status !== 401 && error.status !== 403) throw error;
-  return Boolean(data.user);
+  return Boolean(data.user && !data.user.is_anonymous);
 }

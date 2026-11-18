@@ -1,17 +1,26 @@
 import { createRoot } from "react-dom/client";
 import { Mail } from "lucide-react";
+import {useRef,useState} from "react";
 import GlassmorphismCta from "./ui/glassmorphism-cta";
-import "./landing-ending.css";
 import footerWordmark from "./footer-wordmark.png";
 
 const universities = ["Universiti Malaya (UM)", "Universiti Putra Malaysia (UPM)", "Universiti Kebangsaan Malaysia (UKM)", "Universiti Teknologi Malaysia (UTM)"];
 const logo = document.querySelector<HTMLImageElement>(".home img")!.src;
-// Configure these with verified UniFlyleaf destinations. Email takes a mailto: URL.
-const contacts = [
-  { label: "Email", href: "", icon: <Mail /> },
-  { label: "Instagram", href: "", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> },
-  { label: "LinkedIn", href: "", icon: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.5v12H4zM5.75 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM10 9h3.5v1.6c.8-1.3 2-2 3.7-2 3.1 0 4.3 2 4.3 5V21H18v-6.8c0-1.7-.5-2.6-1.9-2.6-1.6 0-2.5 1-2.5 3V21H10z"/></svg> },
+const profiles=[
+ {name:"Bandar Bawazir",href:"https://www.linkedin.com/in/bandarbawazir?utm_source=share_via&utm_content=profile&utm_medium=member_ios"},
+ {name:"Sharif Ali",href:"https://www.linkedin.com/in/sharifali-dev?utm_source=share_via&utm_content=profile&utm_medium=member_ios"}
 ];
+function ContactLinks(){
+ const trigger=useRef<HTMLButtonElement>(null),panel=useRef<HTMLDivElement>(null),[open,setOpen]=useState(false);
+ return <div className="uf-contacts">
+  <a href="mailto:dev.bandar.k@gmail.com" aria-label="Email dev.bandar.k@gmail.com"><Mail/></a>
+  <a href="https://www.instagram.com/_bandarkhaled/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @_bandarkhaled"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+  <div className="uf-linkedin"><button ref={trigger} type="button" popoverTarget="uf-linkedin-profiles" aria-label="LinkedIn profiles" aria-expanded={open} aria-controls="uf-linkedin-profiles"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.5v12H4zM5.75 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM10 9h3.5v1.6c.8-1.3 2-2 3.7-2 3.1 0 4.3 2 4.3 5V21H18v-6.8c0-1.7-.5-2.6-1.9-2.6-1.6 0-2.5 1-2.5 3V21H10z"/></svg></button>
+  <div id="uf-linkedin-profiles" ref={panel} popover="auto" aria-label="Choose a LinkedIn profile" onToggle={event=>{const opened=(event.nativeEvent as ToggleEvent).newState==='open';setOpen(opened);if(opened&&trigger.current&&panel.current){const box=trigger.current.getBoundingClientRect(),popup=panel.current;popup.style.left=Math.max(8,Math.min(innerWidth-popup.offsetWidth-8,box.left+box.width/2-popup.offsetWidth/2))+'px';popup.style.top=Math.max(8,box.top-popup.offsetHeight-10)+'px'}}}>
+   <p>LinkedIn profiles</p>{profiles.map(profile=><a key={profile.name} href={profile.href} target="_blank" rel="noopener noreferrer">{profile.name}<span aria-hidden="true">↗</span></a>)}
+  </div></div>
+ </div>;
+}
 
 function LandingEnding() {
   return <>
@@ -34,9 +43,7 @@ function LandingEnding() {
     </section>
     <footer className="uf-footer"><div className="uf-columns">
       <div><h3>Contact Us</h3><p>Get in touch with our team for support or inquiries.</p>
-      <div className="uf-contacts">{contacts.map(({label,href,icon}) => href
-        ? <a key={label} href={href} aria-label={label}>{icon}</a>
-        : <span key={label} role="link" aria-disabled="true" aria-label={label+" — not configured"} title={label+" — not configured"}>{icon}</span>)}</div></div>
+      <ContactLinks/></div>
       <div><h3>Universities</h3><ul>{universities.map(name=><li key={name}>{name}</li>)}</ul></div>
       <div className="uf-brand"><img src={footerWordmark} alt="UniFlyleaf"/><p>Your university handbook, made easier.</p></div>
     </div><div className="uf-bottom"><span>© 2026 UniFlyleaf. All rights reserved.</span></div></footer>

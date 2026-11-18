@@ -1,14 +1,10 @@
 <!doctype html>
-<html lang="en"
-  ><script src="scripts/account-gate.js" defer></script><script src="../appearance.js"></script><link rel="stylesheet" href="../appearance.css"><meta charset="utf-8" /><meta
+<html lang="en" class="landing-page"
+  ><script src="scripts/account-gate.js" defer></script><link rel="stylesheet" href="../appearance.css"><meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1" /><title
     >UniFlyleaf — University handbooks</title
-  ><link rel="stylesheet" href="styles/base.css" /><div
-    id="sitePointer"
-    aria-hidden="true"
-    ><i></i><b></b><small>OPEN</small></div
-  ><header class="uf-head"
+  ><link rel="stylesheet" href="styles/base.css" /><header class="uf-head"
     ><a class="home" href="#library" aria-label="UniFlyleaf handbook library"
       ><img src="assets/uniflyleaf-logo.png" alt="UniFlyleaf" /></a
     ><nav class="glassnav" aria-label="Main navigation"
@@ -19,30 +15,23 @@
         aria-label="Open navigation"
         ><i aria-hidden="true"></i><i aria-hidden="true"></i
         ><i aria-hidden="true"></i></button
-      ><div class="links" id="navigation-links"
-        ><a href="#how">How it works</a><a href="#request">Request</a
-        ><a href="#about">About</a><a href="#faq">FAQ</a></div
+      ><div class="links" id="navigation-links"><a href="#how">How It Works</a><a href="#experience">Inside</a><a href="#about">About</a><a href="#comparison">Comparison</a><a href="#faq">FAQ</a><a href="#request-section">Request</a></div
       ></nav
     ><div class="account-actions"
       ><button type="button" class="auth">Sign In</button
       ><button type="button" class="auth signup">Sign Up</button></div
     ></header
-  ><link rel="stylesheet" href="styles/hero.css" /><div
+  ><link rel="stylesheet" href="styles/product.css"><link rel="stylesheet" href="styles/hero.css" /><div
     class="library-paper"
     aria-hidden="true"
     ><canvas></canvas></div
-  ><h1 class="intro"
-    >Ask your university handbook.<span
-      >Find the page behind every answer.</span
-    ></h1
-  ><div class="previewNote" role="status" hidden></div
+  ><div class="intro hero-intro"><h1>Ask your university handbook.<span>Find the page behind every answer.</span></h1><a class="hero-trial" href="../chat/?guest=1">Try Now for Free <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><div class="previewNote" role="status" hidden></div
   ><iframe
     id="library"
     title="Interactive university handbook library"
     src="library.html"
   ></iframe
-  ><main>
-    <section id="how"
+  ><main><section id="how"
       ><link rel="stylesheet" href="styles/how.css" /><p class="eyebrow"
         >How it works</p
       ><h2>Get answers from your <span>university handbook</span></h2
@@ -83,93 +72,8 @@
       ><script src="scripts/source-dialog.js"></script
       ><script src="scripts/bundles/how.js"></script
     ></section>
-    <section id="request"
-      ><link rel="stylesheet" href="styles/request.css" /><div class="request"
-        ><div class="rq-left"
-          ><h2>Can’t find your <span>university?</span></h2
-          ><p>Suggest a university and its student handbook for review.</p
-          ><uf-folder
-            ><script src="scripts/bundles/folder.js"></script></uf-folder></div
-        ><form
-          ><label for="rq-name">University name</label
-          ><input
-            class="rq-name"
-            id="rq-name"
-            required
-            name="name"
-            placeholder="University name" /><div class="group" data-kind="pdf"
-            ><label for="rq-pdf">Student handbook (PDF) *</label
-            ><label class="drop"
-              ><svg
-                viewBox="0 0 32 32"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                aria-hidden="true"
-              >
-                <path
-                  d="M10 25H8a6 6 0 0 1-1-12 9 9 0 0 1 17-1 7 7 0 0 1 0 13h-2M16 28V15m-5 5 5-5 5 5"
-                /></svg
-              ><span
-                >Drag &amp; drop your handbook here<small
-                  >or click to browse (PDF only, up to 50 MB)</small
-                ></span
-              ><input
-                id="rq-pdf"
-                name="pdf"
-                type="file"
-                required
-                accept=".pdf,application/pdf" /></label
-            ><div class="files"></div></div
-          ><div class="group" data-kind="extras"
-            ><label for="rq-extras"
-              >Supporting files (optional)
-              <span class="info" title="Additional documents for review"
-                >ⓘ</span
-              ></label
-            ><p class="hint"
-              >Additional files that can help with the review (e.g., academic
-              calendar, policies).</p
-            ><label class="drop"
-              ><svg
-                viewBox="0 0 32 32"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                aria-hidden="true"
-              >
-                <path
-                  d="M10 25H8a6 6 0 0 1-1-12 9 9 0 0 1 17-1 7 7 0 0 1 0 13h-2M16 28V15m-5 5 5-5 5 5"
-                /></svg
-              ><span
-                >Drag &amp; drop supporting files here<small
-                  >or click to browse (PDF, DOCX, XLSX, up to 50 MB each)</small
-                ></span
-              ><input
-                id="rq-extras"
-                name="extras"
-                type="file"
-                multiple
-                accept=".pdf,.docx,.xlsx" /></label
-            ><div class="files"></div></div
-          ><button class="preview" type="submit"
-            >Preview request <span>→</span></button
-          ><p class="note"
-            ><svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              aria-hidden="true"
-            >
-              <path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5z" />
-              <path d="m8 11 3 3 5-5" /></svg
-            >Local preview. Selected files stay on your device.</p
-          ><p class="feedback" id="message" aria-live="polite"></p></form
-      ></div>
-      <script src="scripts/request.js"></script
-    ></section>
-    <section id="about"
+<section id="experience" class="product-section" aria-labelledby="experience-title"><p class="kicker">Experience</p><h2 id="experience-title">Inside UniFlyleaf</h2><p class="lead">Discover how UniFlyleaf turns your university handbook into clear, reliable answers.</p><div class="feature-stage" id="feature-stack" role="group" aria-roledescription="carousel" aria-label="Inside UniFlyleaf features" tabindex="0"><article class="feature-card" data-index="0" aria-roledescription="slide" aria-label="1 of 5: Ask Your Question"><div class="feature-card-inner"><div class="product-preview" aria-hidden="true"><div class="preview-brand"><img src="assets/uniflyleaf-logo.png" alt="UniFlyleaf"></div><div class="product-composer"><p>Ask me anything…</p><div class="preview-field"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers lucide-layers-3" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg><span><span class="product-model">Handbook model</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></div></div></div><div class="feature-caption"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-graduation-cap" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg><h3>Ask Your Question</h3><p>Ask questions about your university courses, handbook, and policies.</p></div></div><button class="feature-activate" type="button" aria-label="Show Ask Your Question" tabindex="-1"></button></article><article class="feature-card" data-index="1" aria-roledescription="slide" aria-label="2 of 5: Smart AI Assistance"><div class="feature-card-inner"><div class="product-preview" aria-hidden="true"><div class="product-question"><b>A</b><div><strong>You</strong><p>Can I enter an exam 20 minutes late?</p></div></div><div class="product-processing"><i></i><strong>Preparing response</strong><p>Finding relevant handbook evidence…</p></div></div><div class="feature-caption"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"></path></svg><h3>Smart AI Assistance</h3><p>Your question is processed to find relevant information from your university handbook.</p></div></div><button class="feature-activate" type="button" aria-label="Show Smart AI Assistance" tabindex="-1"></button></article><article class="feature-card" data-index="2" aria-roledescription="slide" aria-label="3 of 5: Clear Answers"><div class="feature-card-inner"><div class="product-preview" aria-hidden="true"><div class="product-question"><b>A</b><div><strong>You</strong><p>Can I enter an exam 20 minutes late?</p></div></div><div class="product-answer"><p>You may enter within the first 30 minutes. No additional examination time is given.</p><span class="product-citation"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" aria-hidden="true"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg>Handbook · PDF p. 20</span><div class="product-actions"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-up" aria-hidden="true"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path><path d="M7 10v12"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-down" aria-hidden="true"><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"></path><path d="M17 14V2"></path></svg></div></div></div><div class="feature-caption"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers lucide-layers-3" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg><h3>Clear Answers</h3><p>Get straightforward answers designed around your university information.</p></div></div><button class="feature-activate" type="button" aria-label="Show Clear Answers" tabindex="-1"></button></article><article class="feature-card" data-index="3" aria-roledescription="slide" aria-label="4 of 5: Direct Handbook References"><div class="feature-card-inner"><div class="product-preview" aria-hidden="true"><div class="product-ref-heading"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers lucide-layers-3" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg><strong>Reference</strong></div><div class="product-tabs"><span>UniFlyleaf View</span><span>Original PDF</span></div><div class="product-pagination"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg><b>PDF page 20</b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></div><div class="product-paper"><strong>International Student Handbook</strong><p>Students who arrive within the first thirty (30) minutes … will be allowed to take the examination.</p><small>No additional time will be given.</small></div></div><div class="feature-caption"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" aria-hidden="true"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg><h3>Direct Handbook References</h3><p>See the relevant handbook page behind your answer.</p></div></div><button class="feature-activate" type="button" aria-label="Show Direct Handbook References" tabindex="-1"></button></article><article class="feature-card" data-index="4" aria-roledescription="slide" aria-label="5 of 5: Made for Your University"><div class="feature-card-inner"><div class="product-preview" aria-hidden="true"><div class="preview-brand"><img src="assets/uniflyleaf-logo.png" alt="UniFlyleaf"></div><div class="product-university-picker"><div class="preview-field"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers lucide-layers-3" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg><span><span class="product-model">Handbook model</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></div><div class="preview-field"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-landmark" aria-hidden="true"><path d="M10 18v-7"></path><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"></path><path d="M14 18v-7"></path><path d="M18 18v-7"></path><path d="M3 22h18"></path><path d="M6 18v-7"></path></svg><span><span class="product-university">City University Malaysia</span></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></div><span class="product-send"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></span></div></div><div class="feature-caption"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg><h3>Made for Your University</h3><p>Get assistance based on your selected university and its handbook.</p></div></div><button class="feature-activate" type="button" aria-label="Show Made for Your University" tabindex="-1"></button></article></div><div class="feature-navigation"><button type="button" class="feature-prev" aria-label="Previous feature" aria-controls="feature-stack"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><div class="feature-dots" aria-label="Choose a feature"><button type="button" aria-label="Show feature 1: Ask Your Question" data-feature="0" aria-pressed="false"></button><button type="button" aria-label="Show feature 2: Smart AI Assistance" data-feature="1" aria-pressed="false"></button><button type="button" aria-label="Show feature 3: Clear Answers" data-feature="2" aria-pressed="true"></button><button type="button" aria-label="Show feature 4: Direct Handbook References" data-feature="3" aria-pressed="false"></button><button type="button" aria-label="Show feature 5: Made for Your University" data-feature="4" aria-pressed="false"></button></div><button type="button" class="feature-next" aria-label="Next feature" aria-controls="feature-stack"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></div><p class="feature-announcement" aria-live="polite" aria-atomic="true"></p></section>
+<section id="about"
       ><link rel="stylesheet" href="styles/about.css" /><p class="kicker"
         >About</p
       ><h2>About UniFlyleaf</h2
@@ -223,8 +127,10 @@
           ><h3>Our Commitment</h3
           ><p>Provide reliable answers with transparent references.</p></article
         ></div
-      ><script src="scripts/bundles/about.js"></script></section
-    ><section id="faq"
+      ><script src="scripts/bundles/about-shared.js"></script></section
+    >
+<section id="comparison" class="product-section" aria-labelledby="comparison-title"><p class="kicker">Comparison</p><h2 id="comparison-title">UniFlyleaf vs ChatGPT</h2><div class="comparison-grid"><div class="comparison-slot"><article class="comparison-card comparison-official"><h3><img src="assets/uniflyleaf-logo.png" alt="UniFlyleaf"></h3><dl><div class="comparison-row"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" aria-hidden="true"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg><div><dt>Handbook Access</dt><dd>Available directly in the platform</dd></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg></div><div class="comparison-row"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers lucide-layers-3" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg><div><dt>Answer Source</dt><dd>Linked to specific sections and pages</dd></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg></div><div class="comparison-row"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-graduation-cap" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg><div><dt>Focus</dt><dd>Designed for university policies and needs</dd></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg></div><div class="comparison-row"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"></path></svg><div><dt>User Effort</dt><dd>Find answers quickly and easily</dd></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg></div><div class="comparison-row"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-target" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg><div><dt>Target Users</dt><dd>University students</dd></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check lucide-check-circle-2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg></div></dl></article></div><div class="comparison-slot"><article class="comparison-card "><h3><img class="openai-logo" src="assets/openai-logo.svg" alt="OpenAI"><span>ChatGPT + Handbook</span></h3><dl><div class="comparison-row"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" aria-hidden="true"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg><div><dt>Handbook Access</dt><dd>Provide the relevant handbook or source</dd></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-minus lucide-minus-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path></svg></div><div class="comparison-row"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers lucide-layers-3" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg><div><dt>Answer Source</dt><dd>Can reference uploaded files; check page references</dd></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-minus lucide-minus-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path></svg></div><div class="comparison-row"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-graduation-cap" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg><div><dt>Focus</dt><dd>General-purpose for many tasks</dd></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-minus lucide-minus-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path></svg></div><div class="comparison-row"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"></path></svg><div><dt>User Effort</dt><dd>Provide the handbook and question context</dd></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-minus lucide-minus-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path></svg></div><div class="comparison-row"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-target" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg><div><dt>Target Users</dt><dd>General users</dd></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-minus lucide-minus-circle" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path></svg></div></dl></article></div></div></section>
+<section id="faq"
       ><link rel="stylesheet" href="styles/faq.css" /><p class="kicker">FAQ</p
       ><h2>Frequently Asked <span>Questions</span></h2
       ><div class="qa"
@@ -308,12 +214,97 @@
             ></div
           ></div
         ></div
-      ><script src="scripts/faq.js"></script></section></main
+      ><script src="scripts/faq.js"></script></section>
+<section id="request"
+      ><link rel="stylesheet" href="styles/request.css" /><p class="kicker" id="request-section">Request</p><h2>Can’t find your <span>university?</span></h2
+          ><p>Suggest a university and its student handbook for review.</p><div class="request"
+        ><div class="rq-left"
+          ><uf-folder
+            ><script src="scripts/bundles/folder.js"></script></uf-folder></div
+        ><form
+          ><label for="rq-name">University name</label
+          ><input
+            class="rq-name"
+            id="rq-name"
+            required
+            name="name"
+            placeholder="University name" /><div class="group" data-kind="pdf"
+            ><label for="rq-pdf">Student handbook (PDF) *</label
+            ><label class="drop"
+              ><svg
+                viewBox="0 0 32 32"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  d="M10 25H8a6 6 0 0 1-1-12 9 9 0 0 1 17-1 7 7 0 0 1 0 13h-2M16 28V15m-5 5 5-5 5 5"
+                /></svg
+              ><span
+                >Drag &amp; drop your handbook here<small
+                  >or click to browse (PDF only, up to 50 MB)</small
+                ></span
+              ><input
+                id="rq-pdf"
+                name="pdf"
+                type="file"
+                required
+                accept=".pdf,application/pdf" /></label
+            ><div class="files"></div></div
+          ><div class="group" data-kind="extras"
+            ><label for="rq-extras"
+              >Supporting files (optional)
+              <span class="info" title="Additional documents for review"
+                >ⓘ</span
+              ></label
+            ><p class="hint"
+              >Additional files that can help with the review (e.g., academic
+              calendar, policies).</p
+            ><label class="drop"
+              ><svg
+                viewBox="0 0 32 32"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  d="M10 25H8a6 6 0 0 1-1-12 9 9 0 0 1 17-1 7 7 0 0 1 0 13h-2M16 28V15m-5 5 5-5 5 5"
+                /></svg
+              ><span
+                >Drag &amp; drop supporting files here<small
+                  >or click to browse (PDF, DOCX, XLSX, up to 50 MB each)</small
+                ></span
+              ><input
+                id="rq-extras"
+                name="extras"
+                type="file"
+                multiple
+                accept=".pdf,.docx,.xlsx" /></label
+            ><div class="files"></div></div
+          ><button class="preview" type="submit"
+            >Preview request <span>→</span></button
+          ><p class="note"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5z" />
+              <path d="m8 11 3 3 5-5" /></svg
+            >Local preview. Selected files stay on your device.</p
+          ><p class="feedback" id="message" aria-live="polite"></p></form
+      ></div>
+      <script src="scripts/request.js"></script
+    ></section></main
   ><div id="uf-ending"></div
   ><link
     rel="stylesheet"
     href="components/landing-ending.css" /><script src="scripts/bundles/ending.js"></script>
   <link rel="stylesheet" href="styles/navigation.css" /><link
     rel="stylesheet"
-    href="styles/header.css" /><script src="scripts/landing.js"></script
+    href="styles/header.css" /><script src="scripts/landing.js"></script><link rel="stylesheet" href="styles/refinements.css"><link rel="stylesheet" href="styles/landing-cursor.css"><div id="sitePointer" aria-hidden="true"><i></i><b></b><small>OPEN</small></div><script defer src="scripts/landing-cursor.js"></script><script defer src="scripts/bundles/experience.js"></script
 ></html>

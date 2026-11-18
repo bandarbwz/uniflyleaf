@@ -1,3 +1,4 @@
+import {Selector} from "./Selector";
 import {ArrowUp, Landmark, Layers} from "lucide-react";
 
 export type ChatOptions = {model: string; universities: {id: string; name: string}[]};
@@ -19,14 +20,8 @@ export function Composer({demo,value, change, send, busy, options, university, c
           }
         }}/>
       <div className="composer-controls">
-        <label><Layers/><select aria-label="AI model" disabled={!options || busy} value={options?.model ?? ""} onChange={()=>{}}>
-          <option value={options?.model ?? ""}>{options?.model ?? "AI model"}</option>
-        </select></label>
-        <label><Landmark/><select aria-label="University handbook" disabled={!options || busy} value={university}
-          onChange={event => chooseUniversity(event.target.value)}>
-          {!options && <option value="">University handbook</option>}
-          {options?.universities.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
-        </select></label>
+        <Selector label="AI model" icon={<Layers/>} disabled={!options||busy} value={options?.model??""} options={options?[{value:options.model,label:options.model}]:[]} onChange={()=>{}}/>
+        <Selector label="University handbook" icon={<Landmark/>} disabled={!options||busy} value={university} options={options?.universities.map(item=>({value:item.id,label:item.name}))??[]} onChange={chooseUniversity}/>
         <button type="submit" className="send" aria-label="Send message" disabled={(!demo && !options) || busy || !value.trim()}><ArrowUp/></button>
       </div>
     </form>

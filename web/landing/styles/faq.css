@@ -38,7 +38,7 @@
   border-radius: inherit;
   color: #192e50;
   font:
-    600 clamp(17px, 2vw, 23px)/1.35 Georgia,
+    500 clamp(17px, 2vw, 23px)/1.35 "Inter Tight",
     serif;
 }
 #faq .toggle svg {

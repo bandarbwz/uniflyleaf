@@ -36,7 +36,8 @@ const sectionLinks = [...bar.querySelectorAll(".links a")];
 function markSection() {
   const line = Math.min(innerHeight * 0.38, 240);
   for (const link of sectionLinks) {
-    const bounds = document.querySelector(link.hash).getBoundingClientRect();
+    const target = document.querySelector(link.hash);
+    const bounds = (target.closest("section") || target).getBoundingClientRect();
     if (bounds.top <= line && bounds.bottom > line)
       link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
@@ -66,52 +67,7 @@ window.addEventListener(
   { passive: true },
 );
 
-const pointer = document.querySelector("#sitePointer"),
-  frame = document.querySelector("#library"),
-  fine = matchMedia("(pointer:fine)"),
-  motion = matchMedia("(prefers-reduced-motion:reduce)");
-let x = 0,
-  y = 0,
-  px = 0,
-  py = 0,
-  pending = 0;
-function follow() {
-  pending = 0;
-  const k = motion.matches ? 1 : 0.4;
-  px += (x - px) * k;
-  py += (y - py) * k;
-  pointer.style.transform =
-    "translate3d(" + (px - 29) + "px," + (py - 29) + "px,0)";
-  if (Math.abs(px - x) + Math.abs(py - y) > 0.25)
-    pending = requestAnimationFrame(follow);
-}
-window.uniPointer = (lx, ly, kind = "", inside = false) => {
-  if (!fine.matches) return;
-  const box = inside ? frame.getBoundingClientRect() : { left: 0, top: 0 };
-  x = lx + box.left;
-  y = ly + box.top;
-  if (!document.body.classList.contains("tracking")) {
-    px = x;
-    py = y;
-  }
-  document.body.classList.add("tracking");
-  pointer.className = kind;
-  if (!pending) follow();
-};
-document.addEventListener("pointermove", (e) => {
-  if (e.pointerType === "mouse")
-    uniPointer(
-      e.clientX,
-      e.clientY,
-      e.target.closest("button,a,input,label,summary") ? "btn" : "",
-    );
-});
-window.addEventListener("blur", () =>
-  document.body.classList.remove("tracking"),
-);
-document.addEventListener("pointerout", (e) => {
-  if (!e.relatedTarget) document.body.classList.remove("tracking");
-});
+const frame = document.querySelector("#library"), motion = matchMedia("(prefers-reduced-motion:reduce)");
 const revealObserver = new IntersectionObserver(
   (entries) => {
     for (const entry of entries)
@@ -167,25 +123,19 @@ document.querySelectorAll(".auth").forEach(button => {
     window.accountAction("chat", button.classList.contains("signup") ? "signup" : "signin");
   };
 });
-const heroIntro = document.querySelector(".intro");
-function centerIntro() {
-  const shelfDoc = frame.contentDocument;
-  const cover = shelfDoc?.querySelector('.tape[tabindex="0"] .cv');
-  if (!cover) return;
-  const coverTop = cover.getBoundingClientRect().top + frame.offsetTop;
-  const navBottom = document.querySelector(".library-paper").offsetTop;
-  heroIntro.style.top =
-    (navBottom + coverTop - heroIntro.offsetHeight) / 2 + "px";
+const heroIntro = document.querySelector(".hero-intro");
+function reserveShelfSpace() {
+  const shelfRoot = frame.contentDocument?.documentElement;
+  if (!shelfRoot) return;
+  const gap = 24;
+  const bookTop = heroIntro.getBoundingClientRect().bottom - frame.getBoundingClientRect().top + gap;
+  shelfRoot.style.setProperty("--hero-books-top", `${Math.ceil(bookTop)}px`);
 }
-function scheduleCenter() {
-  requestAnimationFrame(() => requestAnimationFrame(centerIntro));
-}
-frame.addEventListener("load", scheduleCenter);
-window.addEventListener("resize", scheduleCenter);
-const introObserver = new ResizeObserver(scheduleCenter);
-[bar, frame, heroIntro].forEach((el) => introObserver.observe(el));
-document.fonts.ready.then(scheduleCenter);
-scheduleCenter();
+frame.addEventListener("load", reserveShelfSpace);
+const introObserver = new ResizeObserver(reserveShelfSpace);
+[heading, frame, heroIntro].forEach((element) => introObserver.observe(element));
+document.fonts.ready.then(reserveShelfSpace);
+reserveShelfSpace();
 (function installPaperWaves() {
   const canvas = document.querySelector(".library-paper canvas");
   const ctx = canvas.getContext("2d");

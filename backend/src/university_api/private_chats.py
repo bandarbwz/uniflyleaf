@@ -1,6 +1,7 @@
 """Access private conversations using the student's Supabase session and row policies."""
 
 import os
+import unicodedata
 from uuid import UUID, uuid4
 
 import requests
@@ -13,13 +14,16 @@ class AccountError(Exception):
 
 
 class StudentChats:
-    def __init__(self, authorization):
+    def __init__(self, authorization, *, allow_guest=False):
         if not authorization or not authorization.startswith("Bearer ") or len(authorization) > 16384:
             raise AccountError(401, "Sign in to use your conversations.")
         self.base = os.environ["SUPABASE_URL"].rstrip("/")
         self.headers = {"apikey": os.environ["SUPABASE_PUBLISHABLE_KEY"], "Authorization": authorization}
         # Supabase validates expiry, issuer and signature before returning this user.
         user = self.request("GET", "/auth/v1/user")
+        self.is_guest = user.get("is_anonymous") is True
+        if self.is_guest and not allow_guest:
+            raise AccountError(403, "Sign in with a student account to use this feature.")
         self.user_id = user.get("id")
         if not self.user_id:
             raise AccountError(401, "Sign in again.")
@@ -32,6 +36,8 @@ class StudentChats:
                 raise AccountError(401, "Sign in again.")
             if response.status_code == 429 and response.json().get("code") == "PT429":
                 raise AccountError(429, "Daily message limit reached.")
+            if response.status_code == 404 and path.endswith("/manage_handbook_chat"):
+                raise AccountError(404, "Conversation unavailable.")
             if response.status_code == 409:
                 raise AccountError(409, "Refresh this conversation before sending another question.")
             if not 200 <= response.status_code < 300:
@@ -45,7 +51,7 @@ class StudentChats:
 
     def chats(self):
         return self.request("GET", "/rest/v1/handbook_chats", params={
-            "select": "id,title,updated_at,revision", "order": "updated_at.desc", "limit": "100"})
+            "select": "id,title,updated_at,revision,pinned,title_custom", "order": "pinned.desc,updated_at.desc,id.asc", "limit": "100"})
 
     def conversation(self, cid):
         try:
@@ -77,3 +83,22 @@ class StudentChats:
         return self.request("POST", "/rest/v1/rpc/save_handbook_turn", json={
             "cid": cid, "expected": revision, "question": question, "answer": answer,
             "last_query": last_query})
+
+    def manage(self, cid, body):
+        """Manage only an authenticated student's chat; the RPC repeats the ownership check."""
+        if not isinstance(body, dict) or set(body) - {"action", "title"}:
+            raise AccountError(400, "Invalid conversation action.")
+        action = body.get("action")
+        if not isinstance(action, str) or action not in {"pin", "unpin", "rename", "delete"}:
+            raise AccountError(400, "Invalid conversation action.")
+        title = body.get("title")
+        if action == "rename":
+            if not isinstance(title, str) or not 1 <= len(title.strip()) <= 80 or any(unicodedata.category(c) == "Cc" for c in title):
+                raise AccountError(400, "Use a title between 1 and 80 characters.")
+            title = title.strip()
+        elif "title" in body:
+            raise AccountError(400, "A title is only accepted when renaming.")
+        # GET is protected by RLS. Missing and other-owner IDs have the same response.
+        row = self.conversation(cid)
+        return self.request("POST", "/rest/v1/rpc/manage_handbook_chat", json={
+            "cid": row["id"], "action": action, "new_title": title})

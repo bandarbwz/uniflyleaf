@@ -2,7 +2,7 @@
   font-family: "Inter Tight";
   font-style: normal;
   font-weight: 100 900;
-  src: url(../assets/fonts/inter-tight.woff);
+  src: url(../../auth/assets/inter-tight.woff);
   font-display: swap;
 }
 @font-face {
@@ -46,8 +46,9 @@
   --ink: #141414;
   --muted: #6d6a63;
   --c: #263c65;
-  --H: min(47vh, 33vw);
-  --cy: 41%;
+  --book-height: min(47vh, 33vw);
+  --H: min(var(--book-height), max(1px, calc(2 * (var(--cy) - var(--hero-books-top, 0px)))));
+  --cy: 41svh;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 * {
@@ -397,70 +398,11 @@ article span {
   height: min(100%, 78vh);
   max-width: 100%;
 }
-#cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 58px;
-  height: 58px;
-  pointer-events: none;
-  z-index: 100;
-  display: none;
-  place-items: center;
-}
-.ring {
-  position: absolute;
-  inset: 0;
-  border: 1.5px solid;
-  border-radius: 50%;
-  transition:
-    transform 0.5s,
-    background 0.4s;
-}
-.point {
-  width: 6px;
-  height: 6px;
-  background: currentColor;
-  border-radius: 50%;
-}
-.cursorLabel {
-  position: absolute;
-  text-align: center;
-  color: white;
-  font-size: 10px;
-  transform: scale(0);
-  transition: transform 0.45s;
-}
-#cursor.open .ring {
-  transform: scale(1.75);
-  background: var(--c);
-  border-color: var(--c);
-}
-#cursor.open .cursorLabel {
-  transform: scale(1);
-}
-#cursor.spine .ring {
-  transform: scale(0.72);
-}
-#cursor.btn .ring {
-  transform: scale(0.55);
-}
-#cursor.btn .point {
-  transform: scale(0);
-}
-@media (pointer: fine) {
-  body.mouse,
-  body.mouse button {
-    cursor: none;
-  }
-  body.mouse #cursor {
-    display: grid;
-  }
-}
+
 @media (max-width: 767px) {
   :root {
-    --H: min(68vw, 40svh);
-    --cy: 43%;
+    --book-height: min(58vw, 36svh);
+    --cy: 43svh;
   }
   header {
     height: 60px;
@@ -529,11 +471,7 @@ header {
 body:has(#detail[hidden]) {
   touch-action: none;
 }
-@media (pointer: fine) {
-  body.mouse #cursor {
-    display: none;
-  }
-}
+
 .bookAction {
   display: block;
   margin-top: 14px;
@@ -548,11 +486,11 @@ body:has(#detail[hidden]) {
   margin-top: 8px;
 }
 :root {
-  --cy: 53%;
+  --cy: 53svh;
 }
 @media (max-width: 767px) {
   :root {
-    --cy: 51%;
+    --cy: 51svh;
   }
 }
 #badge,
@@ -564,7 +502,7 @@ body:has(#detail[hidden]) {
   min-width: 100px;
   padding: 0 20px;
   border-radius: 999px;
-  font: 600 15px system-ui;
+  font: 500 15px "Inter Tight", system-ui;
   box-sizing: border-box;
   vertical-align: middle;
   margin: 4px;
@@ -685,3 +623,5 @@ body:has(#detail[hidden]) {
     transition: none;
   }
 }
+
+.tape,button{cursor:pointer}

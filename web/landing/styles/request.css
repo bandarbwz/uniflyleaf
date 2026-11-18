@@ -70,7 +70,7 @@
 }
 #request label,
 #request .rq-label {
-  font-weight: 650;
+  font-weight: 600;
   display: block;
   margin: 0 0 6px;
 }
@@ -175,7 +175,7 @@
   background: #263c65;
   color: white;
   border-radius: 100px;
-  font-weight: 600;
+  font-weight: 500;
   padding: 10px 20px;
   border: 0;
 }
@@ -222,7 +222,7 @@
 #request input,
 #request button,
 #request .rq-left p {
-  font-family: system-ui, sans-serif;
+  font-family: "Inter Tight", system-ui, sans-serif;
 }
 #request {
   position: relative;

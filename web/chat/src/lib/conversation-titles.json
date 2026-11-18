@@ -1,0 +1,102 @@
+[
+  {
+    "title": "Late Exam Arrival",
+    "patterns": [
+      "exam",
+      "late|arriv|reached|got to"
+    ]
+  },
+  {
+    "title": "Tuition Refund",
+    "patterns": [
+      "refund|money back|monay back"
+    ]
+  },
+  {
+    "title": "Student Pass Renewal",
+    "patterns": [
+      "visa|student pass",
+      "renew|expir|expair"
+    ]
+  },
+  {
+    "title": "Repeating a Subject",
+    "patterns": [
+      "subject|course|module",
+      "fail|repeat|retake|take.*again"
+    ]
+  },
+  {
+    "title": "Study Deferment",
+    "patterns": [
+      "defer|(pause|stop|break).*(stud|attend|university)|temporar.*(stud|attend|university)"
+    ]
+  },
+  {
+    "title": "Subject Registration",
+    "patterns": [
+      "add|drop|register|registration",
+      "subject|course|module"
+    ]
+  },
+  {
+    "title": "Tuition Payments",
+    "patterns": [
+      "tuition|installment|instalment|payment|pay.*fees"
+    ]
+  },
+  {
+    "title": "Library Books",
+    "patterns": [
+      "(^| )(librar[a-z]*|borrow[a-z]*|books?)( |$)"
+    ]
+  },
+  {
+    "title": "Scholarship Support",
+    "patterns": [
+      "scholarship|loan"
+    ]
+  },
+  {
+    "title": "Student Visa",
+    "patterns": [
+      "visa|passport|student pass"
+    ]
+  },
+  {
+    "title": "Examination Rules",
+    "patterns": [
+      "exam|assessment|reassessment"
+    ]
+  },
+  {
+    "title": "Academic Results",
+    "patterns": [
+      "cgpa|gpa|grade|results"
+    ]
+  },
+  {
+    "title": "Graduation Requirements",
+    "patterns": [
+      "graduat"
+    ]
+  },
+  {
+    "title": "Attendance Requirements",
+    "patterns": [
+      "attend|absen"
+    ]
+  },
+  {
+    "title": "Student Accommodation",
+    "patterns": [
+      "accommodat|hostel"
+    ]
+  },
+  {
+    "title": "University Contacts",
+    "patterns": [
+      "contact|counsellor|counselor|adviser|advisor"
+    ]
+  }
+]

@@ -62,9 +62,9 @@
 #how h3 {
   margin: 18px 0 8px;
   font:
-    600 clamp(21px, 2.15vw, 31px)/1.1 Georgia,
-    serif;
-  letter-spacing: -0.035em;
+    600 clamp(21px, 2.15vw, 30px)/1.15 "Inter Tight",
+    system-ui, sans-serif;
+  letter-spacing: normal;
   color: #192e50;
 }
 #how .step p {
@@ -162,3 +162,7 @@
     transform: none !important;
   }
 }
+
+#how .step p{font-family:"Inter Tight",system-ui,sans-serif;font-size:16px;line-height:1.5}
+#how .step h3{min-height:2.3em;display:flex;align-items:flex-end;letter-spacing:normal}
+@media(max-width:650px){#how .step h3{min-height:0}}

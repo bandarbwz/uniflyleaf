@@ -118,8 +118,6 @@ let s = 17,
   dragged = false,
   mx = -500,
   my = -500,
-  cx = -500,
-  cy = -500,
   tx = 0,
   ty = 0,
   hover = -1,
@@ -176,7 +174,13 @@ function measure() {
   w = (H * 142) / 840;
   d = (H * 474) / 900;
   g = H * 0.035;
-  U = H * (innerWidth < 768 ? 1.05 : 1.3);
+  const inLanding = window.frameElement?.id === "library";
+  const desiredSpread = H * (innerWidth < 768 ? 1.05 : 1.3);
+  // Reserve room for the widest cover and the hero's responsive side insets.
+  const availableHalfWidth = innerWidth / 2 - Math.min(48, Math.max(8, innerWidth * 0.026));
+  U = inLanding
+    ? Math.min(desiredSpread, Math.max(8, (availableHalfWidth - d / 2) / 1.35))
+    : desiredSpread;
   X = [0];
   for (let u = 2; u <= 3 * U + 4; u += 2)
     X.push(X.at(-1) + 2 / (1 + (u / U) ** 1.6));
@@ -330,17 +334,7 @@ function draw(now) {
       (opened ? 0 : smooth(Math.max(0, 1 - Math.abs(T - s) * 3))) +
       ")",
   });
-  cx += (mx - cx) * rate(16);
-  cy += (my - cy) * rate(16);
-  $("#cursor").style.transform =
-    "translate(" + (cx - 29) + "px," + (cy - 29) + "px)";
-  $("#cursor").className = on
-    ? "open"
-    : hover >= 0 && !opened
-      ? "spine"
-      : document.elementFromPoint(mx, my)?.closest("button")
-        ? "btn"
-        : "";
+
   if (opened && !closing)
     for (let i = 0; i < 7; i++) {
       const p = reduce.matches
@@ -463,7 +457,6 @@ $("#shelf").onpointerdown = (e) => {
 window.onpointermove = (e) => {
   mx = e.clientX;
   my = e.clientY;
-  if (e.pointerType === "mouse") document.body.classList.add("mouse");
   if (drag && (dragged || Math.abs(mx - drag.x) > 5)) {
     dragged = true;
     T = drag.t - (mx - drag.x) / (w + g);
@@ -498,6 +491,10 @@ window.addEventListener(
   { passive: false },
 );
 measure();
+// The host can reserve space for the hero copy without resizing the iframe.
+new ResizeObserver(() => {
+  if ($("#shelf").offsetHeight - 100 !== H) measure();
+}).observe($("#shelf"));
 window.onresize = measure;
 requestAnimationFrame(draw);
 let gesture = null;
@@ -549,9 +546,4 @@ window.addEventListener("keydown", (e) => {
         (e.key.startsWith("Page") ? innerHeight * 0.9 : 80),
     );
   }
-});
-window.addEventListener("pointermove", (e) => {
-  if (e.pointerType !== "mouse") return;
-  const kind = document.querySelector("#cursor").className;
-  parent.uniPointer?.(e.clientX, e.clientY, kind, true);
 });

@@ -14,6 +14,7 @@ from threading import BoundedSemaphore, Lock
 from university_api.groq_client import GroqError, configured_model
 from university_api.grounded_chat import GroundedChat
 from university_api.hybrid_retrieval import RERANK_CANDIDATES, HybridRetriever
+from university_api.guest_trials import GuestSessions, LIMIT_TEXT
 from university_api.private_chats import AccountError, StudentChats
 from university_api.stage_timing import capture, stage
 from university_api.student_features import read_profile, write_feature
@@ -55,12 +56,25 @@ class ChatServer(ThreadingHTTPServer):
             raise RuntimeError("Both Supabase settings are required.")
         self.sessions = {}
         self.retriever = SharedRetrieval()
+        self.guests = GuestSessions(self)
 
 
 class ChatHandler(ClassificationHandler):
     service_name = "Handbook chat"
 
+    def end_headers(self):
+        if getattr(self, "guest_cookie", None):
+            self.send_header("Set-Cookie", self.guest_cookie)
+            self.guest_cookie = None
+        super().end_headers()
+
     def do_GET(self):
+        if self.path == "/api/guest/status":
+            try:
+                store = self.server.guests.load(self)
+                return self.send_json(200, {"guest":True, **store.status()})
+            except AccountError as exc:
+                return self.send_json(exc.status, {"error":str(exc)})
         if self.path == "/api/chat/options":
             return self.send_json(200, {"model": configured_model(), "universities": universities()})
         if self.path == "/health":
@@ -83,8 +97,10 @@ class ChatHandler(ClassificationHandler):
         self.send_json(404, {"error": "Route not found."})
 
     def do_POST(self):
+        guest = self.path in ("/api/guest/session", "/api/guest/chat")
         feature = self.path in ("/api/profile", "/api/feedback", "/api/university-requests") and self.server.accounts
-        if self.path != "/api/chat" and not feature:
+        management = self.server.accounts and self.path.startswith("/api/conversations/") and self.path.endswith("/manage")
+        if self.path != "/api/chat" and not feature and not management and not guest:
             return self.send_json(404, {"error": "Route not found."})
         if self.headers.get_content_type() != "application/json":
             return self.send_json(415, {"error": "Use application/json."})
@@ -97,6 +113,27 @@ class ChatHandler(ClassificationHandler):
         limit = {"/api/profile": 710000, "/api/university-requests": 7000000}.get(self.path, MAX_BODY)
         if not 0 < size <= limit:
             return self.send_json(413 if size > limit else 400, {"error": "Invalid body size."})
+        if self.path == "/api/guest/session":
+            try:
+                body = json.loads(self.rfile.read(size))
+                if body != {}:
+                    return self.send_json(400, {"error":"No session fields are accepted."})
+                store = self.server.guests.load(self, create=True)
+                return self.send_json(200, {"guest":True, **store.status()})
+            except AccountError as exc:
+                return self.send_json(exc.status, {"error":str(exc)})
+            except (ValueError, UnicodeError, RecursionError):
+                return self.send_json(400, {"error":"Invalid JSON."})
+        if management:
+            try:
+                store = StudentChats(self.headers.get("Authorization"))
+                body = json.loads(self.rfile.read(size))
+                cid = self.path.removeprefix("/api/conversations/").removesuffix("/manage")
+                return self.send_json(200, store.manage(cid, body))
+            except AccountError as exc:
+                return self.send_json(exc.status, {"error": str(exc)})
+            except (ValueError, UnicodeError, RecursionError):
+                return self.send_json(400, {"error": "Invalid JSON."})
         if feature:
             try:
                 store = StudentChats(self.headers.get("Authorization"))
@@ -125,8 +162,14 @@ class ChatHandler(ClassificationHandler):
         ):
             return self.send_json(400, {"error": "Provide a question of 1 to 1000 characters."})
 
+        if guest and "conversation_id" in body:
+            return self.send_json(400, {"error":"Guest trials cannot create or open other conversations."})
         try:
-            store = StudentChats(self.headers.get("Authorization")) if self.server.accounts else None
+            if guest:
+                store = self.server.guests.load(self)
+                self.server.guests.limiter.check(self.client_address[0], "chat", 6, 60)
+            else:
+                store = StudentChats(self.headers.get("Authorization")) if self.server.accounts else None
         except AccountError as exc:
             return self.send_json(exc.status, {"error": str(exc)})
 
@@ -154,6 +197,8 @@ class ChatHandler(ClassificationHandler):
             del sessions[key]
         if store:
             quota = store.quota()
+            if quota["remaining"] == 0 and getattr(store,"is_guest",False):
+                return self.send_json(403,{"error":"guest_limit","text":LIMIT_TEXT,"quota":quota})
             if quota["remaining"] == 0:
                 return self.send_json(429, {"error": "Daily message limit reached.", "quota": quota})
             chat = GroundedChat(retriever=self.server.retriever)
@@ -225,6 +270,9 @@ class ChatHandler(ClassificationHandler):
                 if exc.status != 429:
                     raise
                 return self.send_json(429, {"error": str(exc), "quota": store.quota()})
+        if store and getattr(store,"is_guest",False) and status != 200:
+            # A reserved guest attempt is consumed even on provider failure, preventing free retry loops.
+            quota = store.save(cid, revision, question.strip(), payload, chat.last_query)
         if store:
             payload["quota"] = quota
         payload["timing_ms"] = {key: round(value * 1000, 1) for key, value in totals.items()}

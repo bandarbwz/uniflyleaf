@@ -1,0 +1,366 @@
+{
+  "baseline": "d183780180e8b9dade3130bb48cd721472f46324",
+  "note": "Complete local uncommitted inventory; includes preserved earlier Phase 2 work. No files staged by this task.",
+  "files": [
+    {
+      "status": " M",
+      "path": "backend/src/university_api/private_chats.py"
+    },
+    {
+      "status": " M",
+      "path": "backend/src/university_api/serve_chat.py"
+    },
+    {
+      "status": " M",
+      "path": "web/appearance.css"
+    },
+    {
+      "status": " D",
+      "path": "web/appearance.js"
+    },
+    {
+      "status": " M",
+      "path": "web/auth/auth.css"
+    },
+    {
+      "status": " M",
+      "path": "web/auth/create-new-password/index.html"
+    },
+    {
+      "status": " M",
+      "path": "web/auth/index.html"
+    },
+    {
+      "status": " M",
+      "path": "web/auth/motion.js"
+    },
+    {
+      "status": " M",
+      "path": "web/auth/reset-password/index.html"
+    },
+    {
+      "status": " M",
+      "path": "web/auth/session.js"
+    },
+    {
+      "status": " M",
+      "path": "web/auth/sign-in/index.html"
+    },
+    {
+      "status": " M",
+      "path": "web/auth/sign-up/index.html"
+    },
+    {
+      "status": " M",
+      "path": "web/auth/verify-email/index.html"
+    },
+    {
+      "status": " M",
+      "path": "web/chat/entry.js"
+    },
+    {
+      "status": " M",
+      "path": "web/chat/index.html"
+    },
+    {
+      "status": " M",
+      "path": "web/chat/package-lock.json"
+    },
+    {
+      "status": " M",
+      "path": "web/chat/package.json"
+    },
+    {
+      "status": " M",
+      "path": "web/chat/preview-assets/chat.js"
+    },
+    {
+      "status": " M",
+      "path": "web/chat/preview.html"
+    },
+    {
+      "status": " M",
+      "path": "web/chat/src/ChatWorkspace.tsx"
+    },
+    {
+      "status": " M",
+      "path": "web/chat/src/components/Composer.tsx"
+    },
+    {
+      "status": " M",
+      "path": "web/chat/src/components/Message.tsx"
+    },
+    {
+      "status": " M",
+      "path": "web/chat/src/components/ReferencePanel.tsx"
+    },
+    {
+      "status": " M",
+      "path": "web/chat/src/components/SettingsDialog.tsx"
+    },
+    {
+      "status": " M",
+      "path": "web/chat/src/components/Sidebar.tsx"
+    },
+    {
+      "status": " M",
+      "path": "web/chat/src/lib/account-data.ts"
+    },
+    {
+      "status": " D",
+      "path": "web/chat/src/lib/cursor.js"
+    },
+    {
+      "status": " M",
+      "path": "web/chat/src/lib/utils.ts"
+    },
+    {
+      "status": " M",
+      "path": "web/chat/src/styles/chat.css"
+    },
+    {
+      "status": " D",
+      "path": "web/chat/src/styles/cursor.css"
+    },
+    {
+      "status": " M",
+      "path": "web/chat/tsconfig.json"
+    },
+    {
+      "status": " M",
+      "path": "web/landing/UniFlyleaf-Landing.html"
+    },
+    {
+      "status": " M",
+      "path": "web/landing/index.html"
+    },
+    {
+      "status": " M",
+      "path": "web/landing/library.html"
+    },
+    {
+      "status": " M",
+      "path": "web/landing/scripts/landing.js"
+    },
+    {
+      "status": " M",
+      "path": "web/landing/scripts/library.js"
+    },
+    {
+      "status": " M",
+      "path": "web/landing/styles/base.css"
+    },
+    {
+      "status": " M",
+      "path": "web/landing/styles/how.css"
+    },
+    {
+      "status": " M",
+      "path": "web/landing/styles/library.css"
+    },
+    {
+      "status": "??",
+      "path": "backend/src/university_api/guest_trials.py"
+    },
+    {
+      "status": "??",
+      "path": "backend/tests/guest_support.py"
+    },
+    {
+      "status": "??",
+      "path": "backend/tests/test_conversation_management.py"
+    },
+    {
+      "status": "??",
+      "path": "backend/tests/test_guest_trials.py"
+    },
+    {
+      "status": "??",
+      "path": "docs/phase2-combined-frontend.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/phase2-frontend.md"
+    },
+    {
+      "status": "??",
+      "path": "outputs/phase2-combined/changed-files.json"
+    },
+    {
+      "status": "??",
+      "path": "outputs/phase2-combined/comparison-desktop.jpg"
+    },
+    {
+      "status": "??",
+      "path": "outputs/phase2-combined/comparison-mobile.jpg"
+    },
+    {
+      "status": "??",
+      "path": "outputs/phase2-combined/experience-desktop.jpg"
+    },
+    {
+      "status": "??",
+      "path": "outputs/phase2-combined/experience-mobile.jpg"
+    },
+    {
+      "status": "??",
+      "path": "outputs/phase2-combined/experience-tablet.jpg"
+    },
+    {
+      "status": "??",
+      "path": "outputs/phase2-combined/guest-reference.jpg"
+    },
+    {
+      "status": "??",
+      "path": "outputs/phase2-combined/hero-desktop.jpg"
+    },
+    {
+      "status": "??",
+      "path": "outputs/phase2-combined/hero-mobile.jpg"
+    },
+    {
+      "status": "??",
+      "path": "outputs/phase2-combined/how-desktop.jpg"
+    },
+    {
+      "status": "??",
+      "path": "outputs/phase2-combined/how-mobile.jpg"
+    },
+    {
+      "status": "??",
+      "path": "outputs/phase2-frontend/desktop.jpg"
+    },
+    {
+      "status": "??",
+      "path": "outputs/phase2-frontend/mobile.jpg"
+    },
+    {
+      "status": "??",
+      "path": "scripts/preview_phase2.py"
+    },
+    {
+      "status": "??",
+      "path": "supabase/migrations/202611180001_chat_management.sql"
+    },
+    {
+      "status": "??",
+      "path": "supabase/migrations/202611180002_guest_trial.sql"
+    },
+    {
+      "status": "??",
+      "path": "supabase/rollback/202611180001_chat_management.sql"
+    },
+    {
+      "status": "??",
+      "path": "supabase/rollback/202611180002_guest_trial.sql"
+    },
+    {
+      "status": "??",
+      "path": "web/chat/build.cjs"
+    },
+    {
+      "status": "??",
+      "path": "web/chat/preview-assets/pdf-viewer.js"
+    },
+    {
+      "status": "??",
+      "path": "web/chat/preview-assets/pdf.worker.min.mjs"
+    },
+    {
+      "status": "??",
+      "path": "web/chat/preview-assets/pdfjs-LICENSE.txt"
+    },
+    {
+      "status": "??",
+      "path": "web/chat/src/components/GuestNotice.tsx"
+    },
+    {
+      "status": "??",
+      "path": "web/chat/src/components/OriginalPDF.tsx"
+    },
+    {
+      "status": "??",
+      "path": "web/chat/src/components/Popover.tsx"
+    },
+    {
+      "status": "??",
+      "path": "web/chat/src/components/Selector.tsx"
+    },
+    {
+      "status": "??",
+      "path": "web/chat/src/lib/confirmed-profile.ts"
+    },
+    {
+      "status": "??",
+      "path": "web/chat/src/lib/conversation-titles.json"
+    },
+    {
+      "status": "??",
+      "path": "web/chat/src/lib/conversations.ts"
+    },
+    {
+      "status": "??",
+      "path": "web/chat/src/lib/guest.ts"
+    },
+    {
+      "status": "??",
+      "path": "web/chat/src/lib/pdf-viewer.ts"
+    },
+    {
+      "status": "??",
+      "path": "web/chat/src/lib/preview-data.ts"
+    },
+    {
+      "status": "??",
+      "path": "web/chat/tests/database.test.cjs"
+    },
+    {
+      "status": "??",
+      "path": "web/chat/tests/guest-database.test.cjs"
+    },
+    {
+      "status": "??",
+      "path": "web/chat/tests/landing.test.cjs"
+    },
+    {
+      "status": "??",
+      "path": "web/chat/tests/run.cjs"
+    },
+    {
+      "status": "??",
+      "path": "web/chat/tests/setup.cjs"
+    },
+    {
+      "status": "??",
+      "path": "web/chat/tests/ui.test.tsx"
+    },
+    {
+      "status": "??",
+      "path": "web/landing/scripts/about-shared.ts"
+    },
+    {
+      "status": "??",
+      "path": "web/landing/scripts/bundles/about-shared.js"
+    },
+    {
+      "status": "??",
+      "path": "web/landing/scripts/bundles/experience.js"
+    },
+    {
+      "status": "??",
+      "path": "web/landing/scripts/experience.ts"
+    },
+    {
+      "status": "??",
+      "path": "web/landing/scripts/tilt.ts"
+    },
+    {
+      "status": "??",
+      "path": "web/landing/styles/product.css"
+    },
+    {
+      "status": "??",
+      "path": "work/verify_phase2_site.py"
+    }
+  ]
+}

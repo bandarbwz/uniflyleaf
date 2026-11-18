@@ -1,19 +1,23 @@
+import {GuestNotice} from "./components/GuestNotice";
+import {guestMode,startGuest,guestQuota} from "./lib/guest";
 import {SettingsDialog} from "./components/SettingsDialog";
 import type {SettingsTab} from "./components/AccountMenu";
 import {createRoot} from "react-dom/client";
 import {useState,useEffect,useRef} from "react";
 import {PanelRightOpen,Menu} from "lucide-react";
 import {Wave} from "./components/Wave";
+import {localPreview,previewChats,savePreviewChats} from "./lib/preview-data";
+import {automaticTitle} from "./lib/conversations";
 import {Sidebar} from "./components/Sidebar";
 import {ReferencePanel} from "./components/ReferencePanel";
 import {session,request,readQuota,type Quota} from "./lib/account-data";
 import {Composer,type ChatOptions} from "./components/Composer";
 import {Message} from "./components/Message";
-import {historyTitles,logo,type Turn,type Conversation} from "./lib/utils";
+import {logo,type Turn,type Conversation} from "./lib/utils";
 
-const demo = location.pathname.endsWith("/preview.html") && new URLSearchParams(location.search).has("demo");
+const demo = localPreview;
 function Workspace(){
- const [items,setItems]=useState<Conversation[]>(()=>(demo?historyTitles:[]).map((title,i)=>({id:String(i),title,turns:[]})));
+ const [items,setItems]=useState<Conversation[]>(()=>demo?previewChats():[]);
  const [active,setActive]=useState(""),[draft,setDraft]=useState(""),[pending,setPending]=useState(""),[ref,setRef]=useState(false),[side,setSide]=useState(false),[dark,setDark]=useState(()=>localStorage.getItem("uniflyleaf.theme")==="dark");
  const feedback=useRef<HTMLDialogElement>(null),end=useRef<HTMLDivElement>(null);
  const [settings,setSettings]=useState<SettingsTab|null>(null);
@@ -25,12 +29,18 @@ function Workspace(){
  const [quota,setQuota]=useState<Quota|null>(null),[page,setPage]=useState(1);
  const [sources,setSources]=useState<NonNullable<Turn["sources"]>>([]);
  const [feedbackId,setFeedbackId]=useState(""),[note,setNote]=useState(""),[feedbackStatus,setFeedbackStatus]=useState(""),[saving,setSaving]=useState(false);
- const [loading,setLoading]=useState(false);
+ const [loading,setLoading]=useState(false),[guestReady,setGuestReady]=useState(false),[guestError,setGuestError]=useState("");
  const selection=useRef(0);
  useEffect(()=>{
    if(demo)return;
    let alive=true;
-   request<{conversations:{id:string;title:string}[]}>("conversations").then(({conversations})=>{
+   if(guestMode){
+     startGuest().then(status=>{if(!alive)return;setQuota(guestQuota(status));setGuestReady(true);
+       if(status.turn){const turn:Turn={question:status.turn.question,answer:status.turn.answer.text,sources:status.turn.answer.sources,progress:[]};setItems([{id:"guest",title:"Guest trial",turns:[turn]}]);setActive("guest");showSource(turn.sources)}
+     }).catch(error=>{if(alive)setGuestError(error instanceof Error?error.message:"The free trial is unavailable.")});
+     return()=>{alive=false};
+   }
+   request<{conversations:Omit<Conversation,"turns">[]}>("conversations").then(({conversations})=>{
      if(!alive)return;
      for(const chat of conversations)serverIds.current.set(chat.id,chat.id);
      setItems(old=>[...old,...conversations.filter(chat=>!old.some(item=>serverIds.current.get(item.id)===chat.id)).map(chat=>({...chat,turns:[]}))]);
@@ -39,10 +49,12 @@ function Workspace(){
    return ()=>{alive=false};
  },[]);
  async function openChat(id:string){
+   if(guestMode){setGuestError("Sign up or sign in to start another conversation or access account features.");return}
    if(sending.current)return;
    const generation=++selection.current;
    select(id);setSources([]);setPage(1);setRef(false);setLoading(false);
-   if(demo||!id||!serverIds.current.has(id))return;
+   if(demo){showSource(items.find(item=>item.id===id)?.turns.at(-1)?.sources);return}
+   if(!id||!serverIds.current.has(id))return;
    setLoading(true);
    try{
      const result=await request<{turns:{question:string;answer:{text:string;sources:Turn["sources"]}}[]}>("conversations/"+serverIds.current.get(id));
@@ -58,6 +70,7 @@ function Workspace(){
    setPage(selectedPage??valid[0]?.pdf_page??1);
    setRef(valid.length>0);
  }
+ useEffect(()=>{if(demo)savePreviewChats(items)},[items]);
  useEffect(()=>{
    const controller=new AbortController();
    async function load(){
@@ -80,11 +93,11 @@ function Workspace(){
  function select(id:string){setActive(id);setDraft("");setError(options?"":"Chat options are unavailable.");setSide(false)}
  async function send(){
    const question=draft.trim();
-   if(!question || sending.current || (!demo && (!options || !university)))return;
+   if(!question || sending.current || (guestMode&&(!guestReady||quota?.remaining===0)) || (!demo && (!options || !university)))return;
    sending.current=true;
-   const id=active||crypto.randomUUID();
+   const id=guestMode?"guest":active||crypto.randomUUID();
    const turn:Turn={question,answer:"",progress:[]};
-   setItems(old=>old.some(item=>item.id===id)?old.map(item=>item.id===id?{...item,turns:[...item.turns,turn]}:item):[{id,title:question,turns:[turn]},...old]);
+   setItems(old=>old.some(item=>item.id===id)?old.map(item=>item.id===id?{...item,updated_at:new Date().toISOString(),turns:[...item.turns,turn]}:item):[{id,title:automaticTitle(question),updated_at:new Date().toISOString(),turns:[turn]},...old]);
    setActive(id);setDraft("");setPending(id);setError("");
    function finish(answer:string,sources:Turn["sources"]=[]){
      showSource(sources);
@@ -96,30 +109,49 @@ function Workspace(){
        finish("Local design preview. Your message was received. In a signed-in chat, your handbook answer appears here.");
        return;
      }
-     const user=await session();
-     if(!user)throw Error("Sign in to send a message.");
-     const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+user.access_token},
-       body:JSON.stringify({question,model:options!.model,university_id:university,conversation_id:serverIds.current.get(id)})});
+     const user=guestMode?null:await session();
+     if(!guestMode&&!user)throw Error("Sign in to send a message.");
+     const response=await fetch(guestMode?"/api/guest/chat":"/api/chat",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json",...(!guestMode?{Authorization:"Bearer "+user!.access_token}:{})},
+       body:JSON.stringify({question,model:options!.model,university_id:university,...(!guestMode?{conversation_id:serverIds.current.get(id)}:{})})});
      const data=await response.json();
      if(data.quota)setQuota(data.quota);
      if(!response.ok || typeof data.text!=="string" || !data.conversation_id)throw Error(data.text||data.error||"Chat service unavailable.");
-     serverIds.current.set(id,data.conversation_id);
+     if(!guestMode)serverIds.current.set(id,data.conversation_id);
      finish(data.text,data.sources);
    } catch(e){
      const message=e instanceof Error && !(e instanceof SyntaxError)?e.message:"Chat service unavailable.";
      finish(message);
+     if(guestMode){try{const status=await startGuest();setQuota(guestQuota(status))}catch{setGuestReady(false);setGuestError("The trial could not be completed. Sign in to continue.")}}
      if(activeView.current===id)setDraft(previous=>previous || question);
    }
    finally{sending.current=false;setPending("");}
  }
+ async function manageChat(id:string,action:import("./components/Sidebar").ChatAction,title?:string){
+   if(sending.current)throw Error("Wait for the current response.");
+   const savedId=serverIds.current.get(id);
+   // Unsaved local drafts have no database row; never pretend that a saved row was removed.
+   const result=!demo&&savedId?await request<{conversation?:Partial<Conversation>;deleted?:string}>("conversations/"+savedId+"/manage",{action,...(action==="rename"?{title}:{})}):null;
+   if(action==="delete"){
+     if(savedId&&!demo&&result?.deleted!==savedId)throw Error("Deletion was not confirmed.");
+     setItems(old=>old.filter(item=>item.id!==id));serverIds.current.delete(id);
+     if(activeView.current===id){++selection.current;select("");setSources([]);setRef(false);setLoading(false)}
+   }else{
+     if(savedId&&!demo){
+       const row=result?.conversation;
+       if(row?.id!==savedId || (action==="rename"?(row.title!==title||row.title_custom!==true):row.pinned!==(action==="pin")))throw Error("Save was not confirmed.");
+     }
+     setItems(old=>old.map(item=>item.id!==id?item:{...item,...(action==="rename"?{title:title!,title_custom:true}:{pinned:action==="pin"}),...result?.conversation,id}));
+   }
+ }
  return <div className={"workspace"+(dark?" dark":"")+(ref?" has-ref":"")}>
- <Sidebar openSettings={setSettings} items={items} active={active} open={side} onClose={()=>setSide(false)} onNew={()=>void openChat("")} onSelect={openChat} onFeedback={()=>{setSide(false);setFeedbackId(serverIds.current.get(active)||"");setNote("");setFeedbackStatus("");feedback.current?.showModal()}}/>
+ <Sidebar guest={guestMode} canManage={id=>demo||serverIds.current.has(id)} manage={manageChat} disabled={Boolean(pending)} openSettings={guestMode?()=>setGuestError("Sign in to use account settings."):setSettings} items={guestMode?[]:items} active={active} open={side} onClose={()=>setSide(false)} onNew={()=>void openChat("")} onSelect={openChat} onFeedback={()=>{if(guestMode){setGuestError("Sign in to send conversation feedback.");setSide(false);return}setSide(false);setFeedbackId(serverIds.current.get(active)||"");setNote("");setFeedbackStatus("");feedback.current?.showModal()}}/>
  <Wave/>
  <header className="tools"><button className="mobile" aria-label="Show history" onClick={()=>setSide(true)}><Menu/></button></header>
  <section className="center">{!ref&&<button className="showRef" onClick={()=>setRef(true)} aria-label="Open reference"><PanelRightOpen/>Reference</button>}
  {current?.turns.length?<div className="thread">{current.turns.map((turn,i)=><Message showSource={page=>showSource(turn.sources,page)} key={active+":"+i} turn={turn} processing={active===pending&&i===current.turns.length-1}/>)}<div ref={end}/></div>:<div className="welcome"><img src={logo} alt="UniFlyleaf"/><h1>Ready to assist you</h1><p>Ask me anything about your courses, handbook, or university policies.</p></div>}
- {quota&&<small className="allowance">{quota.remaining} of {quota.limit} messages remaining today</small>}
- <Composer demo={demo} key={active} value={draft} change={setDraft} send={send} busy={Boolean(pending)||loading||quota?.remaining===0} options={options} university={university} chooseUniversity={chooseUniversity} error={error} retry={()=>retry(n=>n+1)}/></section>
+ {guestMode&&<GuestNotice used={quota?.remaining===0} error={guestError}/> }
+ {!guestMode&&quota&&<small className="allowance">{quota.remaining} of {quota.limit} messages remaining today</small>}
+ <Composer demo={demo} key={active} value={draft} change={setDraft} send={send} busy={Boolean(pending)||loading||quota?.remaining===0||(guestMode&&!guestReady)} options={options} university={university} chooseUniversity={chooseUniversity} error={error} retry={()=>retry(n=>n+1)}/></section>
  <div className="refslot" hidden={!ref}>{ref&&<ReferencePanel sources={sources} page={page} setPage={setPage} close={()=>setRef(false)}/>}</div>
  {settings&&<SettingsDialog currentQuota={quota} initial={settings} dark={dark} close={()=>setSettings(null)} theme={value=>{setDark(value);localStorage.setItem("uniflyleaf.theme",value?"dark":"light")}}/>}
  <dialog className="conversation-feedback" ref={feedback}><form onSubmit={async e=>{

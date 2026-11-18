@@ -25,3 +25,9 @@ node_modules/
 
 # Private local submissions; never publish uploaded handbooks or request metadata.
 .local/
+
+# Disposable browser captures from local Phase 2 reviews.
+# Keep official web assets and historical evaluation figures eligible for Git.
+/outputs/landing-refinements/*.jpg
+/outputs/phase2-combined/*.jpg
+/outputs/phase2-frontend/*.jpg
