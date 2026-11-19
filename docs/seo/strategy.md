@@ -1,6 +1,6 @@
 # Phase 2C Part 1 — SEO strategy
 
-Canonical public page: https://uniflyleaf.vercel.app/landing/ . The existing root URL redirects there; the sitemap lists the final 200 URL rather than the redirect. English remains the interface language, with a short visible Arabic introduction in the existing About section. There is no separate Arabic version or `hreflang` claim.
+Canonical public page: https://uniflyleaf.vercel.app/landing/ . The existing root URL redirects there; the sitemap lists the final 200 URL rather than the redirect. English remains the interface language. The owner explicitly requested restoring all original visible landing-page copy; no Arabic introduction or additional visible keyword copy remains. There is no separate Arabic version or `hreflang` claim.
 
 ## Brand and general query families
 
@@ -37,7 +37,7 @@ Arabic research inventory:
 - لوائح جامعة سيتي
 - دليل الطالب جامعة سيتي
 
-The visible description prioritizes the actual International Student Handbook collection and source-page checking. The query variants do not assert that a separate Academic Handbook has been ingested or that every edition is current. Public text includes the institution, handbook, rules, academic policies and independent status without stuffing all variants into the page.
+The existing FAQ prioritizes the actual International Student Handbook collection and source-page checking. The query variants do not assert that a separate Academic Handbook has been ingested or that every edition is current. The original visible copy is preserved. Additional wording proposed for City-related queries remains research only, not published keyword text.
 
 ## Arabic brand and discovery
 
@@ -45,7 +45,7 @@ Exact brand: **يوني فلاي ليف**.
 
 Candidate query families: يوني فلاي ليف الذكاء الاصطناعي؛ يوني فلاي ليف مساعد الطلاب؛ يوني فلاي ليف دليل الجامعات؛ مساعد جامعي بالذكاء الاصطناعي؛ مساعد الطلاب الجامعيين؛ دليل الجامعات الماليزية؛ دليل الطالب الجامعي؛ كتيب تعليمات الجامعة؛ أنظمة ولوائح الجامعات؛ مساعد لفهم دليل الجامعة.
 
-The useful Arabic introduction is UTF-8, marked `lang="ar" dir="rtl"`, and visible in About. It describes the available collection and references. It does not promise that the entire interface or every answer supports Arabic.
+At the owner’s request, the Arabic introduction was removed and original visible copy restored. The exact Arabic brand remains a UTF-8 `alternateName` in WebSite structured data; Arabic query families remain documentation only. No hidden keyword block, separate Arabic page or full Arabic-interface claim is published.
 
 ## Fifty-university expansion
 

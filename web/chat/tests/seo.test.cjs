@@ -17,12 +17,14 @@ test('landing exposes complete SEO metadata before JavaScript and one canonical 
  const image=new URL(value('meta[property="og:image"]'));assert.equal(image.host,'uniflyleaf.vercel.app');assert.ok(existsSync(resolve(web,'.'+image.pathname)));
  assert.ok(read('favicon.svg').includes('viewBox="0 0 64 64"'));
 });
-test('Arabic content is visible, scoped and keeps the approved section order and guest link',()=>{
- const arabic=doc.querySelector('[lang="ar"][dir="rtl"]');assert.ok(arabic.textContent.includes('يوني فلاي ليف'));assert.equal(arabic.closest('section').id,'about');assert.equal(arabic.hidden,false);
+test('approved visible copy is preserved while Arabic brand metadata and existing links remain',()=>{
+ assert.equal(doc.querySelector('[lang="ar"][dir="rtl"]'),null);
+ assert.ok(doc.querySelector('script[type="application/ld+json"]').textContent.includes('يوني فلاي ليف'));
  assert.deepEqual([...doc.querySelector('main').children].filter(x=>x.tagName==='SECTION').map(x=>x.id),['how','experience','about','comparison','faq','request']);
  assert.equal(doc.querySelector('.hero-trial').getAttribute('href'),'../chat/?guest=1');
- assert.match(doc.querySelector('#faq').textContent,/not\s+affiliated with or endorsed/);
- assert.match(doc.querySelector('#faq').textContent,/not available yet/);
+ const normalized=doc.querySelector('#about .lead').textContent.replace(/\s+/g,' ').trim();
+ assert.equal(normalized,'An AI platform that helps students get answers from university handbooks.');
+ assert.match(doc.querySelector('#faq').textContent,/Other universities on the shelf are marked\s+as unavailable/);
 });
 test('structured data describes only the supported independent application without fabricated ratings',()=>{
  const data=JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent);
