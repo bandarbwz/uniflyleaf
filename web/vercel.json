@@ -20,8 +20,72 @@
         {
           "key": "Cache-Control",
           "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
         }
       ]
+    },
+    {
+      "source": "/chat/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/api/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/landing/library.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/landing/UniFlyleaf-Landing.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "university-student-assistant.vercel.app"
+        }
+      ],
+      "destination": "https://uniflyleaf.vercel.app/landing/",
+      "permanent": true
+    },
+    {
+      "source": "/landing/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "university-student-assistant.vercel.app"
+        }
+      ],
+      "destination": "https://uniflyleaf.vercel.app/landing/:path*",
+      "permanent": true
     }
   ]
 }
