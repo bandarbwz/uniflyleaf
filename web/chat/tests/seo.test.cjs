@@ -40,6 +40,12 @@ test('sitemap lists only the final public URL and private routes receive noindex
  assert.equal(config.rewrites.find(x=>x.source==='/api/:path*').destination,'https://university-handbook-pilot.onrender.com/api/:path*');
  assert.ok(config.redirects.every(x=>x.permanent&&x.has[0].value==='university-student-assistant.vercel.app'&&!x.source.includes('auth')));
 });
+test('auth and chat directory pages carry HTML noindex independently of platform headers',()=>{
+ for(const path of ['auth/index.html','auth/sign-in/index.html','auth/sign-up/index.html','auth/reset-password/index.html','auth/verify-email/index.html','auth/create-new-password/index.html','auth/signin/index.html','auth/signup/index.html','auth/reset/index.html','auth/password/index.html','auth/verify/index.html','chat/index.html','chat/preview.html']){
+  const html=new JSDOM(read(path)).window.document;
+  assert.match(html.head.querySelector('meta[name="robots"]')?.content||'',/noindex/);
+ }
+});
 test('university inventory is exactly fifty distinct institutions with five phrases, sources and honest availability',()=>{
  const rows=JSON.parse(readFileSync(resolve(root,'docs/seo/malaysian-universities.json'),'utf8')).universities;
  assert.equal(rows.length,50);assert.equal(new Set(rows.map(x=>x.official_name.toLowerCase())).size,50);
