@@ -271,8 +271,9 @@ class ChatHandler(ClassificationHandler):
                     raise
                 return self.send_json(429, {"error": str(exc), "quota": store.quota()})
         if store and getattr(store,"is_guest",False) and status != 200:
-            # A reserved guest attempt is consumed even on provider failure, preventing free retry loops.
-            quota = store.save(cid, revision, question.strip(), payload, chat.last_query)
+            # Failed generation does not consume the guest's message. The SQL attempt cap
+            # and HTTP limiter still bound provider requests, including failed attempts.
+            store.release()
         if store:
             payload["quota"] = quota
         payload["timing_ms"] = {key: round(value * 1000, 1) for key, value in totals.items()}

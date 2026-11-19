@@ -39,14 +39,25 @@ def verification_runtime():
         if token=='student' and url.endswith('/handbook_quota'):return response(200,{'remaining':10,'used':0,'limit':10})
         if not uid:raise AssertionError('Unvalidated fixture identity')
         row=state['trials'].get(uid)
-        if url.endswith('/guest_trial_status'):return response(200,{'limit':1,'used':int(row is not None),'remaining':int(row is None),'turn':row.get('turn') if row else None})
+        if url.endswith('/guest_trial_status'):
+            completed = bool(row and row.get('turn') and row['turn']['answer'].get('status') != 'unavailable')
+            return response(200,{'limit':1,'used':int(completed),'remaining':int(not completed),'turn':row.get('turn') if completed else None})
         if url.endswith('/claim_guest_trial'):
             with lock:
-                if uid in state['trials']:return response(429,{'code':'PT429'})
-                state['trials'][uid]={}
+                row=state['trials'].setdefault(uid,{})
+                if row.get('turn'):return response(429,{'code':'PT429'})
+                if row.get('lease'):return response(409,{'code':'PT409'})
+                row['lease']=kwargs['json']['request_id']
+            return response(200,None)
+        if url.endswith('/release_guest_trial'):
+            with lock:
+                if row and row.get('lease')==kwargs['json']['request_id']:row.pop('lease')
             return response(200,None)
         if url.endswith('/finish_guest_trial'):
-            row['turn']={'question':kwargs['json']['question'],'answer':kwargs['json']['answer']}
+            with lock:
+                if not row or row.get('lease')!=kwargs['json']['request_id']:return response(409,{'code':'PT409'})
+                row['turn']={'question':kwargs['json']['question'],'answer':kwargs['json']['answer']}
+                row.pop('lease')
             return response(200,None)
         raise AssertionError('Unexpected fixture storage path')
     class Chat:

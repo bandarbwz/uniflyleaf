@@ -46,7 +46,7 @@ def test_guest_uses_actual_http_answer_pipeline_once_then_refresh_and_second_mes
 def test_concurrent_guest_submissions_cannot_run_two_model_requests(guest_api):
     send,state,_=guest_api;cookie=start(send)
     with ThreadPoolExecutor(2) as pool:results=list(pool.map(lambda _:send('/api/guest/chat',{'question':'Exam entry?'},cookie)[0],range(2)))
-    assert sorted(results)==[200,403] and state['model_calls']==1
+    assert sorted(results) in ([200,403],[200,409]) and state['model_calls']==1
 
 @pytest.mark.parametrize('path',['/api/conversations','/api/profile','/api/quota'])
 def test_guest_session_cannot_read_account_routes(guest_api,path):
@@ -97,10 +97,13 @@ def test_provider_rate_limit_remains_distinct_and_is_not_retried(guest_api):
     from university_api.groq_client import GroqError
     send,state,_=guest_api;cookie=start(send);state['failure']=GroqError('limited',category='rate_limit')
     status,data,_=send('/api/guest/chat',{'question':'Exam?'},cookie)
-    assert status==429 and data['reason']=='rate_limit' and data['quota']['remaining']==0
+    assert status==429 and data['reason']=='rate_limit' and data['quota']['remaining']==1
     assert state['model_calls']==1
-    assert send('/api/guest/chat',{'question':'Retry?'},cookie)[0]==403
-    assert state['model_calls']==1
+    assert send('/api/guest/status',cookie=cookie,method='GET')[1]['turn'] is None
+    state['failure']=None
+    status,retried,_=send('/api/guest/chat',{'question':'Retry?'},cookie)
+    assert status==200 and retried['quota']['remaining']==0
+    assert state['model_calls']==2
 
 
 def test_production_cookie_is_secure_host_only_and_http_only(guest_api,monkeypatch):
@@ -117,3 +120,14 @@ def test_malformed_auth_json_fails_closed_without_model_request(guest_api,monkey
     monkeypatch.setattr(guest_trials.requests,'post',Mock(return_value=Mock(status_code=200,ok=True,json=lambda:[])))
     assert send()[0]==503
     assert state['model_calls']==0
+
+
+@pytest.mark.parametrize('category',['network','timeout','provider_output','invalid_contract'])
+def test_failed_guest_generation_preserves_allowance_and_releases_lease(guest_api,category):
+    from university_api.groq_client import GroqError
+    send,state,_=guest_api;cookie=start(send)
+    state['failure']=GroqError('Fixture failure',category=category)
+    status,data,_=send('/api/guest/chat',{'question':'Exam?'},cookie)
+    assert status!=200 and data['quota']['remaining']==1
+    assert state['model_calls']==1 and not state['trials']['guest-1'].get('lease')
+    assert send('/api/guest/status',cookie=cookie,method='GET')[1]['remaining']==1

@@ -1,10 +1,10 @@
 export function wireDigits(form) {
   const cells = [...form.querySelectorAll(".otp input")];
   function distribute(i, text) {
-    const nums = text.replace(/\D/g, "").slice(0, 6 - i);
+    const nums = text.replace(/\D/g, "").slice(0, cells.length - i);
     cells[i].value = "";
     [...nums].forEach((n, j) => (cells[i + j].value = n));
-    cells[Math.min(5, i + nums.length)].focus();
+    cells[Math.min(cells.length - 1, i + nums.length)].focus();
   }
   cells.forEach((cell, i) => {
     cell.oninput = () => distribute(i, cell.value);

@@ -277,7 +277,7 @@ a,
 }
 .otp {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 44px));
+  grid-template-columns: repeat(8, minmax(0, 44px));
   gap: clamp(5px, 1vw, 12px);
 }
 .otp input {

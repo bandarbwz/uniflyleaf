@@ -1,15 +1,15 @@
 import { email, field, primary, google } from "../fields.js";
 export const details = [
   "Verify Your Email",
-  "Enter the 6-digit code we sent to your email address.",
+  "Enter the 8-digit code we sent to your email address.",
   "Check Your Inbox",
-  "We’ve sent a 6-digit verification code to your email address.",
+  "We’ve sent a 8-digit verification code to your email address.",
   "mail",
 ];
 export const fields =
   '<div class="otp">' +
   Array.from(
-    { length: 6 },
+    { length: 8 },
     (_, i) =>
       '<input required type="text" inputmode="numeric" pattern="[0-9]" aria-label="Digit ' +
       (i + 1) +

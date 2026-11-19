@@ -1,6 +1,7 @@
 import { auth, destination, rememberSession } from "./session.js";
 import { icon } from "./fields.js";
 import { wireDigits } from "./otp.js";
+import { verifyAuthCallback } from "./callback.js";
 import * as signin from "./pages/signin.js";
 import * as signup from "./pages/signup.js";
 import * as reset from "./pages/reset.js";
@@ -215,13 +216,13 @@ async function render() {
 }
 
 const params = new URLSearchParams(location.search);
-if (params.has("code")) {
+if (params.has("code") || params.has("token_hash")) {
+  // Remove one-time credentials before any subsequent navigation or request.
+  history.replaceState(null, "", location.pathname);
   try {
-    check(await auth.exchangeCodeForSession(params.get("code")));
-    const recovery =
-      params.get("flow") === "recovery" ||
-      sessionStorage.getItem(flowKey) === "recovery";
-    history.replaceState(null, "", location.pathname);
+    const recovery = await verifyAuthCallback(
+      auth, params, sessionStorage.getItem(flowKey) === "recovery",
+    );
     if (recovery) {
       sessionStorage.setItem("uniflyleaf.recovery", "1");
       location.replace(pageUrl("password"));

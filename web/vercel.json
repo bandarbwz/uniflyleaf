@@ -1,6 +1,27 @@
 {
   "rewrites": [
-    {"source": "/", "destination": "/landing/index.html"},
-    {"source": "/api/:path*", "destination": "https://university-handbook-pilot.onrender.com/api/:path*"}
+    {
+      "source": "/",
+      "destination": "/landing/index.html"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://university-handbook-pilot.onrender.com/api/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/auth/:path*",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
   ]
 }

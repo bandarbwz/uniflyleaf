@@ -1,12 +1,14 @@
 """One-use anonymous trials. Supabase validates identity; PostgreSQL owns the allowance."""
 import base64
 import json
+import logging
 import os
 import time
 from collections import OrderedDict
 from http.cookies import SimpleCookie, CookieError
 from threading import Lock
 from urllib.parse import urlsplit
+from uuid import uuid4
 
 import requests
 from university_api.private_chats import AccountError, StudentChats
@@ -37,6 +39,7 @@ class GuestStore(StudentChats):
         super().__init__("Bearer " + tokens["access_token"], allow_guest=True)
         if not self.is_guest:
             raise AccountError(403, "Use your signed-in student chat instead.")
+        self.request_id = None
 
     def status(self):
         return self.request("POST", "/rest/v1/rpc/guest_trial_status", json={})
@@ -48,12 +51,37 @@ class GuestStore(StudentChats):
     def restore(self, chat, cid):
         if cid is not None:
             raise AccountError(400, "Guest trials cannot open another conversation.")
-        self.request("POST", "/rest/v1/rpc/claim_guest_trial", json={})
+        self.request_id = str(uuid4())
+        try:
+            self.request("POST", "/rest/v1/rpc/claim_guest_trial", json={"request_id": self.request_id})
+        except AccountError as error:
+            if error.status == 409:
+                raise AccountError(409, "A trial request is already in progress. Please wait and try again.") from error
+            if error.status == 429:
+                raise AccountError(403, LIMIT_TEXT) from error
+            self.release()
+            if error.status == 503:
+                raise AccountError(503, "The free trial is temporarily unavailable. Please try later or sign in.") from error
+            raise
         return "guest", 0
 
     def save(self, cid, revision, question, answer, last_query):
-        self.request("POST", "/rest/v1/rpc/finish_guest_trial", json={"question":question,"answer":answer})
+        try:
+            self.request("POST", "/rest/v1/rpc/finish_guest_trial", json={
+                "question": question, "answer": answer, "request_id": self.request_id})
+        except AccountError:
+            self.release()
+            raise
         return self.quota()
+
+    def release(self):
+        """Release only this request's lease. A crashed request also expires in SQL."""
+        if self.request_id is None:
+            return
+        try:
+            self.request("POST", "/rest/v1/rpc/release_guest_trial", json={"request_id": self.request_id})
+        except AccountError:
+            logging.getLogger(__name__).warning("guest lease release unavailable")
 
 class GuestSessions:
     def __init__(self, server):
