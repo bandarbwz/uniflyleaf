@@ -1,0 +1,108 @@
+{
+  "/": {
+    "status": 307,
+    "location": "/landing/",
+    "robots_header": null,
+    "content_type": "text/plain"
+  },
+  "/landing/": {
+    "status": 200,
+    "location": null,
+    "robots_header": null,
+    "content_type": "text/html; charset=utf-8"
+  },
+  "/robots.txt": {
+    "status": 200,
+    "location": null,
+    "robots_header": null,
+    "content_type": "text/plain; charset=utf-8"
+  },
+  "/sitemap.xml": {
+    "status": 200,
+    "location": null,
+    "robots_header": null,
+    "content_type": "application/xml",
+    "urls": [
+      "https://uniflyleaf.vercel.app/landing/"
+    ]
+  },
+  "/favicon.svg": {
+    "status": 200,
+    "location": null,
+    "robots_header": null,
+    "content_type": "image/svg+xml"
+  },
+  "/landing/assets/social-wordmark.png": {
+    "status": 200,
+    "location": null,
+    "robots_header": null,
+    "content_type": "image/png"
+  },
+  "/auth/sign-in/": {
+    "status": 200,
+    "location": null,
+    "robots_header": null,
+    "content_type": "text/html; charset=utf-8",
+    "robots_meta": "noindex,nofollow,noarchive"
+  },
+  "/auth/sign-up/": {
+    "status": 200,
+    "location": null,
+    "robots_header": null,
+    "content_type": "text/html; charset=utf-8",
+    "robots_meta": "noindex,nofollow,noarchive"
+  },
+  "/auth/reset-password/": {
+    "status": 200,
+    "location": null,
+    "robots_header": null,
+    "content_type": "text/html; charset=utf-8",
+    "robots_meta": "noindex,nofollow,noarchive"
+  },
+  "/chat/": {
+    "status": 200,
+    "location": null,
+    "robots_header": null,
+    "content_type": "text/html; charset=utf-8",
+    "robots_meta": "noindex,nofollow,noarchive"
+  },
+  "/api/chat/options": {
+    "status": 200,
+    "location": null,
+    "robots_header": "noindex, nofollow, noarchive",
+    "content_type": "application/json; charset=utf-8"
+  },
+  "/api/profile": {
+    "status": 401,
+    "location": null,
+    "robots_header": "noindex, nofollow, noarchive",
+    "content_type": "application/json; charset=utf-8"
+  },
+  "/api/quota": {
+    "status": 401,
+    "location": null,
+    "robots_header": "noindex, nofollow, noarchive",
+    "content_type": "application/json; charset=utf-8"
+  },
+  "old_host/": {
+    "status": 308,
+    "location": "https://uniflyleaf.vercel.app/landing/"
+  },
+  "old_host/landing/": {
+    "status": 308,
+    "location": "https://uniflyleaf.vercel.app/landing/"
+  },
+  "old_host/auth/sign-in/": {
+    "status": 200,
+    "location": null
+  },
+  "old_host/api/chat/options": {
+    "status": 200,
+    "location": null
+  },
+  "googlebot_access": {
+    "status": 200,
+    "verification_tag": true
+  },
+  "auth_javascript_unchanged": true
+}

@@ -1,0 +1,28 @@
+{
+  "purpose": "Record the existing-project routing dependency for old-host static directory redirects; this is documentation, not an automatically applied deployment manifest.",
+  "project_id": "prj_YjXq1rvp0jdDbnXlvCYQPyFvpuXQ",
+  "team_slug": "devbandar",
+  "root_directory": "web",
+  "production_routing_version": "13131134-753a-44e2-ad37-c66e82c804d5",
+  "previous_routing_version": "b0112a5f-2a62-4d5f-af6a-6c65fc2754e9",
+  "routes_in_order": [
+    {
+      "id": "b3dba3e4-a9ed-4a86-96a4-d5a833c07b55",
+      "name": "Canonical UniFlyleaf public landing hostname",
+      "srcSyntax": "regex",
+      "route": {
+        "src": "^/(?:landing/?)?$",
+        "has": [{"type": "host", "value": "university-student-assistant.vercel.app"}],
+        "dest": "https://uniflyleaf.vercel.app/landing/",
+        "status": 308
+      }
+    },
+    {
+      "id": "b2f92b36-382f-45b2-afbd-b2b2b5c43c80",
+      "name": "Landing page canonical directory",
+      "srcSyntax": "equals",
+      "route": {"src": "/", "dest": "/landing/", "status": 307}
+    }
+  ],
+  "rollback_note": "If required, remove only the new old-host canonical rule or restore the recorded previous routing version. Preserve the existing root-to-landing rule, authentication callbacks, domains and API proxy."
+}
