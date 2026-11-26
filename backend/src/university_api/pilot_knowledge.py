@@ -61,16 +61,22 @@ def unavailable():
 
 def extract_pdf(raw, limits):
     script = Path(__file__).with_name("pilot_knowledge_extract.py")
+    # Render's shared CPU can spend more wall time on the same bounded work.
+    # The subprocess still enforces the same CPU, address-space, and PDF budgets.
+    wall_seconds = 45 if os.getenv("PILOT_HOSTED_ENABLED") == "true" else 8
     try:
         result = subprocess.run(
             [sys.executable, "-I", "-B", str(script), str(limits["pdf_bytes"]), str(limits["pdf_pages"])],
-            input=raw, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True, timeout=8,
+            input=raw, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True, timeout=wall_seconds,
             env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"},
         )
         pages = json.loads(result.stdout)
         if not pages:
             raise ValueError()
         return pages
+    except subprocess.TimeoutExpired:
+        raise failure(503, "pdf_processing_timeout",
+                      "The PDF took too long to process. The original was not saved. Try again in a moment.") from None
     except (ValueError, subprocess.SubprocessError, OSError):
         raise failure(400, "invalid_pdf",
                       f"Choose a readable, unencrypted PDF with up to {limits['pdf_pages']} pages.") from None
