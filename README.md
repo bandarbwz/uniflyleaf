@@ -8,6 +8,14 @@ The local release candidate includes the interactive handbook landing page, emai
 - [Phase 2 release handoff](PHASE2_HANDOFF.md)
 - [Historical answer evaluation](docs/hybrid-retrieval-v3.md) and [data review](docs/data-review-v3.md)
 
+## Multi-tenant Pilot
+
+See the [Pilot hosting handoff](docs/pilot-hosting-readiness.md) for the
+existing Vercel, Render and Supabase integration, and the
+[administration UI design system](docs/uniflyleaf-ui-design-system.md).
+The historical single-university chat and assignment commands below do not
+start the multi-tenant Pilot.
+
 ## Local setup
 
 Run commands from the repository root. Use Python 3.12 and Node.js with npm.

@@ -13,21 +13,27 @@ function setup(reduce=true){
  return{win,doc:win.document,reduced,timers,tick:()=>{const callback=[...timers.values()][0];assert.ok(callback);timers.clear();callback()},close:()=>win.close(),active:()=>win.document.querySelector('.feature-card[data-active=true] h3').textContent};
 }
 test('landing contains the requested hero, five real product previews and approved comparison',()=>{
- const app=setup();try{const {doc}=app;assert.equal(doc.querySelector('.hero-trial').textContent.trim(),'Try Now for Free');assert.equal(doc.querySelector('.hero-trial').getAttribute('href'),'../chat/?guest=1');
- assert.equal(doc.querySelectorAll('.feature-card').length,5);assert.equal(doc.querySelectorAll('.feature-dots button').length,5);assert.ok(doc.querySelector('a[href="#comparison"]'));
- const expected=['Handbook Access','Answer Source','Focus','User Effort','Target Users'];
+ const app=setup();try{const {doc}=app;assert.equal(doc.querySelector('.hero-intro h1').firstChild.textContent.trim(),'Smarter Knowledge');
+ assert.equal(doc.querySelector('.hero-intro h1 span').textContent,'Better Student Support');
+ assert.deepEqual([...doc.querySelector('.account-actions').children].map(item=>item.textContent.trim()),['Login','Request a Demo','Get Started']);
+ assert.equal(doc.querySelector('.hero-trial').textContent.trim(),'Request a Demo');
+ assert.equal(doc.querySelector('.hero-trial').getAttribute('href'),'mailto:dev.bandar.k@gmail.com?subject=UniFlyleaf%20Demo%20Request');
+ for(const selector of ['.account-actions .demo-link','.glassnav .compact-demo'])assert.equal(doc.querySelector(selector).getAttribute('href'),doc.querySelector('.hero-trial').getAttribute('href'));
+ assert.equal(doc.querySelectorAll('#feature-student .feature-card').length,5);assert.equal(doc.querySelectorAll('#feature-student .feature-dots button').length,5);assert.ok(doc.querySelector('a[href="#comparison"]'));
+ const expected=['Policy Governance','Page Citations','Knowledge Gaps','Student Eligibility','AI Credits & Limits'];
  for(const card of doc.querySelectorAll('.comparison-card'))assert.deepEqual([...card.querySelectorAll('dt')].map(el=>el.textContent),expected);
- assert.match(doc.querySelectorAll('.comparison-card')[1].textContent,/Can reference uploaded files; check page references/);
- assert.doesNotMatch(doc.querySelectorAll('.comparison-card')[1].textContent,/General answers without direct references/);
+ assert.equal(doc.querySelector('#comparison-title').textContent,'UniFlyleaf vs Ocelot');
+ assert.equal(doc.querySelectorAll('.comparison-card')[1].querySelectorAll('dd').length,5);
+ for(const dd of doc.querySelectorAll('.comparison-card dd'))assert.ok(dd.textContent.length<=42);
  assert.ok(doc.querySelector('.comparison-official img[src="assets/uniflyleaf-logo.png"]'));
- assert.ok(doc.querySelector('#about .about-card'));assert.ok(doc.querySelector('#request form'));assert.equal(doc.querySelectorAll('#how .step').length,3);
+ assert.ok(doc.querySelector('#about .about-card'));assert.equal(doc.querySelector('#request'),null);assert.equal(doc.querySelectorAll('#how .step').length,3);
  }finally{app.close()}
 });
 test('all carousel dots, arrows, side-card activation and keyboard navigation work',()=>{
  const app=setup();try{const{doc,win}=app;assert.equal(app.active(),'Clear Answers');
  doc.querySelector('.feature-next').click();assert.equal(app.active(),'Direct Handbook References');doc.querySelector('.feature-prev').click();assert.equal(app.active(),'Clear Answers');
  const titles=['Ask Your Question','Smart AI Assistance','Clear Answers','Direct Handbook References','Made for Your University'];
- for(const [index,dot] of [...doc.querySelectorAll('.feature-dots button')].entries()){dot.click();assert.equal(app.active(),titles[index]);assert.equal(dot.getAttribute('aria-pressed'),'true')}
+ for(const [index,dot] of [...doc.querySelectorAll('#feature-student .feature-dots button')].entries()){dot.click();assert.equal(app.active(),titles[index]);assert.equal(dot.getAttribute('aria-pressed'),'true')}
  doc.querySelector('.feature-card[data-index="1"] button').click();assert.equal(app.active(),titles[1]);
  doc.querySelector('.feature-stage').dispatchEvent(new win.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));assert.equal(app.active(),titles[2]);assert.equal(doc.activeElement.getAttribute('aria-label'),'Show Clear Answers');
  doc.querySelector('.feature-stage').dispatchEvent(new win.KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true}));assert.equal(app.active(),titles[1]);
@@ -57,5 +63,55 @@ test('automatic rotation pauses for hover and focus, and reduced motion disables
  const reduced=setup();try{assert.equal(reduced.doc.querySelector('#experience').dataset.autoplay,'reduced');assert.equal(reduced.timers.size,0)}finally{reduced.close()}
 });
 test('section and navigation order match, and the official comparison logo is preserved',()=>{
- const app=setup();try{assert.deepEqual([...app.doc.querySelectorAll('main>section')].map(e=>e.id),['how','experience','about','comparison','faq','request']);assert.deepEqual([...app.doc.querySelectorAll('.glassnav .links a')].map(e=>e.textContent),['How It Works','Inside','About','Comparison','FAQ','Request']);assert.equal(app.doc.querySelector('.openai-logo').getAttribute('src'),'assets/openai-logo.svg')}finally{app.close()}
+ const app=setup();try{assert.deepEqual([...app.doc.querySelectorAll('main>section')].map(e=>e.id),['how','experience','about','comparison','faq']);assert.deepEqual([...app.doc.querySelectorAll('.glassnav .links a[href^="#"]')].map(e=>e.textContent),['How It Works','Inside','About','Comparison','FAQ']);assert.equal(app.doc.querySelector('#comparison img[alt="Ocelot"]').getAttribute('src'),'assets/ocelot-logo.svg')}finally{app.close()}
+});
+
+test('Student and Management reuse the carousel with independent selections and accessible tabs',()=>{
+ const app=setup();
+ try{
+  const {doc,win}=app;
+  const student=doc.querySelector('#feature-student'),management=doc.querySelector('#feature-management');
+  const [st,mt]=doc.querySelectorAll('#experience [role="tab"]');
+  const current=panel=>panel.querySelector('.feature-card[data-active="true"] h3').textContent;
+  assert.equal(st.getAttribute('aria-selected'),'true');
+  assert.equal(student.hidden,false);assert.equal(management.hidden,true);
+  assert.equal(current(student),'Clear Answers');
+  student.querySelector('.feature-prev').click();assert.equal(current(student),'Smart AI Assistance');
+  st.focus();st.dispatchEvent(new win.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));
+  assert.equal(doc.activeElement,mt);assert.equal(mt.getAttribute('aria-selected'),'true');
+  assert.equal(student.hidden,true);assert.equal(management.hidden,false);
+  assert.equal(student.hasAttribute("inert"),true);assert.equal(student.getAttribute("aria-hidden"),"true");
+  assert.equal(management.hasAttribute("inert"),false);assert.equal(management.getAttribute("aria-hidden"),null);
+  assert.equal(current(management),'Dashboard Overview');
+  assert.equal(management.querySelectorAll('img[src^="assets/product/management/"]').length,5);
+  assert.doesNotMatch(management.textContent,/City University/i);
+  management.querySelector('.feature-next').click();assert.equal(current(management),'Academic Catalog');
+  [...management.querySelectorAll('[data-feature]')][0].click();assert.equal(current(management),'Knowledge Base');
+  st.click();assert.equal(current(student),'Smart AI Assistance');
+  mt.click();assert.equal(current(management),'Knowledge Base');
+  for(let i=0;i<3;i++){st.click();mt.click();}
+  assert.equal(doc.querySelectorAll('.feature-panels > .feature-panel:not([hidden]):not([inert])').length,1);
+ }finally{app.close()}
+});
+
+test('five university FAQs preserve the original toggles and answer relationships',()=>{
+ const app=setup();
+ try{
+  const {doc}=app;
+  vm.runInNewContext(readFileSync(resolve(root,'web/landing/scripts/faq.js'),'utf8'),{document:doc});
+  const qas=[...doc.querySelectorAll('#faq .qa')];
+  assert.equal(qas.length,5);
+  assert.equal(doc.querySelector('a[href="#request-section"]'),null);
+  const ids=new Set();
+  for(const qa of qas){
+   const button=qa.querySelector('button');
+   const id=button.getAttribute('aria-controls');
+   const answer=doc.getElementById(id);
+   assert.ok(!ids.has(id));ids.add(id);
+   assert.equal(answer,qa.querySelector('.answer'));
+   assert.equal(button.getAttribute('aria-expanded'),'false');
+   button.click();assert.equal(button.getAttribute('aria-expanded'),'true');assert.equal(answer.inert,false);
+   button.click();assert.equal(button.getAttribute('aria-expanded'),'false');assert.equal(answer.inert,true);
+  }
+ }finally{app.close()}
 });

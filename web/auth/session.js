@@ -1,4 +1,9 @@
 import { createClient } from "./vendor/supabase.js";
+import deployment from "./deployment-config.js";
+import {validateRuntimeConfig,guardAuthRedirects,verifyStagingBackend} from "./runtime-config.js";
+const config=validateRuntimeConfig(deployment,location.origin);
+await verifyStagingBackend(config);
+export const authStorageKey=config.storageKey;
 
 const remember = "uniflyleaf.remember";
 const storage = {
@@ -18,11 +23,9 @@ const storage = {
 export function rememberSession(enabled) {
   localStorage.setItem(remember, enabled ? "yes" : "no");
 }
-export const { auth } = createClient(
-  "https://qxowsytjuqrlwxdlkexk.supabase.co",
-  "sb_publishable_yUbLWe642jj0RGlz1ig1ZQ_0o8KF8hu",
-  { auth: { storage, flowType: "pkce", detectSessionInUrl: false } },
-);
+const client=createClient(config.supabaseUrl,config.publishableKey,
+ {auth:{storage,storageKey:config.storageKey,flowType:"pkce",detectSessionInUrl:false}});
+export const auth=guardAuthRedirects(client.auth,config);
 export function destination() {
   return new URL(sessionStorage.getItem("uniflyleaf.intent") === "request"
     ? "../landing/#request"

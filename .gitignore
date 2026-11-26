@@ -31,3 +31,6 @@ node_modules/
 /outputs/landing-refinements/*.jpg
 /outputs/phase2-combined/*.jpg
 /outputs/phase2-frontend/*.jpg
+
+# Generated hosted Pilot bundle; builds reuse the maintained templates and TSX.
+/web/pilot/

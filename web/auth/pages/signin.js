@@ -13,4 +13,4 @@ export const fields =
   primary("Sign In") +
   '<div class="divider">Or continue with</div><button class="google" type="button">' +
   google +
-  'Continue with Google</button><p class="bottom">New to our platform? <button type="button" class="link register">Create Account</button></p>';
+  'Continue with Google</button>';

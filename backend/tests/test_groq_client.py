@@ -132,3 +132,17 @@ def test_complete_json_with_truncated_finish_is_still_rejected(client):
 def test_untrusted_provider_detail_is_not_logged():
     error = GroqError("Unavailable", "provider_output", "private payload")
     assert error.detail == ""
+
+
+
+@pytest.mark.parametrize("reported", [None, "different-version", "unapproved/model"])
+def test_guarded_inference_rejects_missing_or_wrong_model(client, reported):
+    client.require_exact_response_model = True
+    payload = {"choices": [{"finish_reason": "stop", "message": {"content": "unapproved answer"}}]}
+    if reported:
+        payload["model"] = reported
+    client.opener.open.return_value = io.BytesIO(json.dumps(payload).encode())
+    with pytest.raises(GroqError) as caught:
+        client.complete([{"role": "user", "content": "Hello"}])
+    assert caught.value.category == "provider_output" and caught.value.detail == "model_identity"
+    assert "unapproved answer" not in str(caught.value)

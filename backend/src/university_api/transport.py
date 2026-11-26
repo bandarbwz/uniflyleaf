@@ -31,13 +31,15 @@ class ClassificationHandler(BaseHTTPRequestHandler):
 
     service_name = "Classifier"
 
-    def send_json(self, status: int, body: dict) -> None:
+    def send_json(self, status: int, body: dict, *, headers=None) -> None:
         data = json.dumps(body, allow_nan=False).encode()
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Content-Length", str(len(data)))
+        for name, value in (headers or {}).items():
+            self.send_header(name, value)
         self.end_headers()
         self.wfile.write(data)
 

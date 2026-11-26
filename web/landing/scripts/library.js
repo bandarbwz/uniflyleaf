@@ -1,97 +1,67 @@
-const sheets = {
-    sp0: ["assets/books/sp0.jpg", 142, 840],
-    cv0: ["assets/books/cv0.jpg", 474, 900],
-    sp1: ["assets/books/sp1.jpg", 142, 840],
-    cv1: ["assets/books/cv1.jpg", 474, 900],
-    sp2: ["assets/books/sp2.jpg", 142, 840],
-    cv2: ["assets/books/cv2.jpg", 474, 900],
-    sp3: ["assets/books/sp3.jpg", 142, 840],
-    cv3: ["assets/books/cv3.jpg", 474, 900],
-    sp4: ["assets/books/sp4.jpg", 142, 840],
-    cv4: ["assets/books/cv4.jpg", 474, 900],
-    sp5: ["assets/books/sp5.jpg", 142, 840],
-    cv5: ["assets/books/cv5.jpg", 474, 900],
-    sp6: ["assets/books/sp6.jpg", 142, 840],
-    cv6: ["assets/books/cv6.jpg", 474, 900],
-    sp7: ["assets/books/sp7.jpg", 142, 840],
-    cv7: ["assets/books/cv7.jpg", 474, 900],
-    sp8: ["assets/books/sp8.jpg", 142, 840],
-    cv8: ["assets/books/cv8.jpg", 474, 900],
-    sp9: ["assets/books/sp9.jpg", 142, 840],
-    cv9: ["assets/books/cv9.jpg", 474, 900],
-    sp10: ["assets/books/sp10.jpg", 142, 840],
-    cv10: ["assets/books/cv10.jpg", 474, 900],
-    sp11: ["assets/books/sp11.jpg", 142, 840],
-    cv11: ["assets/books/cv11.jpg", 474, 900],
+const services = [
+  {
+    id: "assistant",
+    title: "AI Student Assistant",
+    summary: "Source-backed student support",
+    badge: "Source-backed answers",
+    description: "Students can ask questions in plain language and get answers grounded in published university sources. They can open a reference to see the supporting excerpt or original page when access is allowed.",
   },
-  films = [
-    {
-      title: "Al-Madinah International University",
-      sp: ["sp0", 0, 0, 142, 840],
-      cv: ["cv0", 0, 0, 474, 900],
-    },
-    {
-      title: "ALFA University College",
-      sp: ["sp1", 0, 0, 142, 840],
-      cv: ["cv1", 0, 0, 474, 900],
-    },
-    {
-      title: "Curtin University Malaysia",
-      sp: ["sp2", 0, 0, 142, 840],
-      cv: ["cv2", 0, 0, 474, 900],
-    },
-    {
-      title: "Universiti Geomatika Malaysia",
-      sp: ["sp3", 0, 0, 142, 840],
-      cv: ["cv3", 0, 0, 474, 900],
-    },
-    {
-      title: "HELP University",
-      sp: ["sp4", 0, 0, 142, 840],
-      cv: ["cv4", 0, 0, 474, 900],
-    },
-    {
-      title: "City University Malaysia",
-      sp: ["sp5", 0, 0, 142, 840],
-      cv: ["cv5", 0, 0, 474, 900],
-    },
-    {
-      title: "International Islamic University Malaysia",
-      sp: ["sp6", 0, 0, 142, 840],
-      cv: ["cv6", 0, 0, 474, 900],
-    },
-    {
-      title: "IMU University",
-      sp: ["sp7", 0, 0, 142, 840],
-      cv: ["cv7", 0, 0, 474, 900],
-    },
-    {
-      title: "Lincoln University College",
-      sp: ["sp8", 0, 0, 142, 840],
-      cv: ["cv8", 0, 0, 474, 900],
-    },
-    {
-      title: "Nilai University",
-      sp: ["sp9", 0, 0, 142, 840],
-      cv: ["cv9", 0, 0, 474, 900],
-    },
-    {
-      title: "Kings University College",
-      sp: ["sp10", 0, 0, 142, 840],
-      cv: ["cv10", 0, 0, 474, 900],
-    },
-    {
-      title: "Multimedia University (Melaka)",
-      sp: ["sp11", 0, 0, 142, 840],
-      cv: ["cv11", 0, 0, 474, 900],
-    },
-  ],
+  {
+    id: "knowledge",
+    title: "Knowledge Base",
+    summary: "Manage institutional knowledge",
+    badge: "Review and publish",
+    description: "Organize handbooks, policies, images and written instructions in one place. University teams can review drafts, check extracted content and publish approved versions for student use.",
+  },
+  {
+    id: "analytics",
+    title: "Analytics & Insights",
+    summary: "Question activity and knowledge gaps",
+    badge: "Question outcomes",
+    description: "See question activity and answer outcomes over time. Review unanswered questions and distinguish gaps in university knowledge from technical failures.",
+  },
+  {
+    id: "documents",
+    title: "Document Intelligence",
+    summary: "Searchable document content",
+    badge: "PDF and image extraction",
+    description: "Extract text from PDFs and supported images, then review it before publication. Approved content is searchable and remains linked to the original source and page where applicable.",
+  },
+  {
+    id: "portal",
+    title: "Institutional Portal",
+    summary: "University administration",
+    badge: "Role-based access",
+    description: "Manage university branding, announcements and student access in one workspace. University owners can delegate access to administrators while keeping permissions specific to their roles.",
+  },
+  {
+    id: "catalog",
+    title: "Academic Catalog",
+    summary: "Faculties, programmes and intakes",
+    badge: "Academic records",
+    description: "Organize faculties, programmes and intakes and maintain their relationships. Review suggestions extracted from knowledge sources before adding them to the catalog.",
+  },
+];
+const sheets = Object.fromEntries(
+    services.flatMap(({ id }) => [
+      [id + "-sp", ["assets/service-books/" + id + "-spine.jpg", 142, 840]],
+      [id + "-cv", ["assets/service-books/" + id + "-cover.jpg", 474, 900]],
+    ]),
+  ),
+  // Keep all twelve original positions. The featured service occupies the original centre slot.
+  films = Array.from({ length: 12 }, (_, index) => {
+    const service = services[(index + 1) % services.length];
+    return {
+      ...service,
+      sp: [service.id + "-sp", 0, 0, 142, 840],
+      cv: [service.id + "-cv", 0, 0, 474, 900],
+    };
+  }),
   $ = (s) => document.querySelector(s),
   mod = (v, n) => ((v % n) + n) % n,
   smooth = (t) => t * t * (3 - 2 * t),
   ease = "cubic-bezier(.2,.8,.2,1)",
   reduce = matchMedia("(prefers-reduced-motion:reduce)");
-const universities = films.map((f) => f.title);
 const tapes = [],
   masks = [...document.querySelectorAll(".mask")],
   drops = [
@@ -215,10 +185,8 @@ function caption(f, dir) {
   sizeCaption();
   [
     f.title,
-    "University handbook",
-    f.title === "City University Malaysia"
-      ? "Available"
-      : "Not available right now",
+    "UniFlyleaf service",
+    f.summary,
   ].forEach((text, index) => {
     const mask = masks[index];
     if (mask.textContent === text) return;
@@ -236,6 +204,43 @@ function caption(f, dir) {
       );
   });
 }
+const BOOK_HOLD_MS = 4_000;
+const shelf = $("#shelf");
+const shelfControls = "#play, #prev, #next";
+const hoveredShelfParts = new Set();
+const nextBook = () => (T = Math.round(T) + 1);
+let shelfVisible = false;
+let nextTurnAt = null;
+
+function resetShelfDwell() {
+  nextTurnAt = null;
+}
+
+function advanceShelfAtRest(now) {
+  if (
+    !shelfVisible ||
+    document.hidden ||
+    reduce.matches ||
+    hoveredShelfParts.size ||
+    (document.activeElement?.matches(":focus-visible") &&
+      document.activeElement.closest("#shelf, " + shelfControls)) ||
+    opened ||
+    closing ||
+    drag ||
+    gesture ||
+    !Number.isInteger(T) ||
+    Math.abs(T - s) >= 0.005
+  ) {
+    resetShelfDwell();
+    return;
+  }
+  if (nextTurnAt === null) nextTurnAt = now + BOOK_HOLD_MS;
+  else if (now >= nextTurnAt) {
+    nextBook();
+    resetShelfDwell();
+  }
+}
+
 let captionVisibility = 1;
 function draw(now) {
   const dt = Math.min(0.05, (now - prevTime) / 1000);
@@ -342,6 +347,7 @@ function draw(now) {
         : Math.min(1, Math.max(0, (now - inkTime - 520 - drops[i][2]) / 1250));
       dots[i].setAttribute("r", 720 * (1 - (1 - p) ** 3));
     }
+  advanceShelfAtRest(now);
   requestAnimationFrame(draw);
 }
 function clip() {
@@ -364,24 +370,19 @@ function openDetail() {
     f = films[i],
     [id, x, y, b, h] = f.cv,
     [src, W, L] = sheets[id];
-  $("#uni").textContent = universities[i];
-  $("#bio").textContent =
-    i === 5
-      ? "Students can explore this university’s international student handbook and find answers with page references."
-      : "Explore the campus and identity of " +
-        universities[i] +
-        ". Its handbook is not yet in the UniFlyleaf collection.";
+  $("#uni").textContent = f.title;
+  $("#bio").textContent = f.description;
   $("#bookNote").textContent = "";
-  $("#bookAction").textContent = i === 5 ? "Start" : "Request your university";
+  const studentAssistant = f.id === "assistant";
+  $("#bookAction").textContent = studentAssistant ? "Start" : "Back to services";
   $("#bookAction").onclick = () => {
-    if (i === 5) {
+    if (studentAssistant) {
       parent.accountAction("chat");
       return;
     }
     closeDetail();
-    parent.requestUniversity(universities[i]);
   };
-  $("#badge").textContent = i === 5 ? "Available" : "Not available right now";
+  $("#badge").textContent = f.badge;
   for (const [key, val] of Object.entries({
     href: src,
     x: (-x * 474) / b,
@@ -431,7 +432,7 @@ function closeDetail() {
 $("#play").onclick = openDetail;
 $("#close").onclick = closeDetail;
 $("#prev").onclick = () => (T = Math.round(T) - 1);
-$("#next").onclick = () => (T = Math.round(T) + 1);
+$("#next").onclick = nextBook;
 window.onkeydown = (e) => {
   if (opened) {
     if (e.key === "Escape") closeDetail();
@@ -496,8 +497,28 @@ new ResizeObserver(() => {
   if ($("#shelf").offsetHeight - 100 !== H) measure();
 }).observe($("#shelf"));
 window.onresize = measure;
-requestAnimationFrame(draw);
+
+for (const part of [shelf, ...document.querySelectorAll(shelfControls)]) {
+  part.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "mouse") return;
+    hoveredShelfParts.add(part);
+    resetShelfDwell();
+  });
+  part.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "mouse") return;
+    hoveredShelfParts.delete(part);
+    resetShelfDwell();
+  });
+}
+new IntersectionObserver(([entry]) => {
+  shelfVisible = entry.intersectionRatio >= 0.5;
+  resetShelfDwell();
+}, { threshold: 0.5 }).observe(shelf);
+document.addEventListener("visibilitychange", resetShelfDwell);
+reduce.addEventListener("change", resetShelfDwell);
+
 let gesture = null;
+requestAnimationFrame(draw);
 window.addEventListener(
   "touchstart",
   (e) => {

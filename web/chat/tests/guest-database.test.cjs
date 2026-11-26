@@ -7,7 +7,7 @@ test('guest PostgreSQL allowance is one, atomic, durable, capped and separate fr
  create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb $$;
  grant usage on schema public,auth to anon,authenticated;grant execute on function auth.uid(),auth.jwt() to anon,authenticated;
  insert into auth.users values('${student}'),('${guest}');`);
- for(const file of ['202611100001_private_chats.sql','202611110001_daily_quota.sql','202611110002_student_features.sql','202611180001_chat_management.sql','202611180002_guest_trial.sql','202611190001_guest_retry_leases.sql'])await db.exec(readFileSync(resolve(root,'supabase/migrations',file),'utf8'));
+ for(const file of ['202611100001_private_chats.sql','202611110001_daily_quota.sql','202611110002_student_features.sql','202611180001_chat_management.sql','202611180002_guest_trial.sql','202611190001_guest_retry_leases.sql','202611190002_guest_content_retention.sql'])await db.exec(readFileSync(resolve(root,'supabase/migrations',file),'utf8'));
  const as=async(id,anonymous)=>{await db.exec(`reset role;set role authenticated;select set_config('request.jwt.claim.sub','${id}',false);select set_config('request.jwt.claims','{"is_anonymous":${anonymous}}',false)`)};
  const status=async()=>(await db.query('select public.guest_trial_status() as value')).rows[0].value;
  await as(student,false);

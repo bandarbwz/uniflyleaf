@@ -23,6 +23,8 @@
 .uf-columns ul{list-style:none;padding:0;margin-bottom:0}
 .uf-columns li{white-space:nowrap}
 .uf-columns li+li{margin-top:10px}
+.uf-university-links a{color:inherit;text-decoration:none}
+.uf-university-links a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.18em}
 .uf-columns>div:first-child p{max-width:27ch;font-size:15px}
 .uf-brand{text-align:center}
 .uf-brand img{display:block;width:min(230px,100%);height:auto;margin:auto;}

@@ -4,6 +4,7 @@
   "description": "",
   "scripts": {
     "build": "tsc --noEmit && node build.cjs",
+    "build:pilot": "tsc --noEmit && node build-pilot.cjs",
     "test": "node tests/run.cjs"
   },
   "keywords": [],

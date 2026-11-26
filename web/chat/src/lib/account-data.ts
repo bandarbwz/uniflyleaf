@@ -49,6 +49,13 @@ export async function signOut(){
  const {error}=await (await client()).signOut({scope:"local"});
  if(error)throw error;
  profiles.clear();
+ sessionStorage.removeItem("uniflyleaf.deletion.oauth");
+ sessionStorage.removeItem("uniflyleaf.deletion.error");
+ // Preserve a confirmed deletion receipt so the operation can be recovered after sign-out.
  sessionStorage.removeItem("uniflyleaf.intent");
+ sessionStorage.removeItem("uniflyleaf.export.pending");
+ sessionStorage.removeItem("uniflyleaf.export.oauth");
+ sessionStorage.removeItem("uniflyleaf.export.error");
+ sessionStorage.removeItem("uniflyleaf.export.multipart");
  location.replace(new URL("../landing/",document.baseURI).href);
 }

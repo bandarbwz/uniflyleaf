@@ -2,10 +2,12 @@
 import {getDocument,GlobalWorkerOptions,TextLayer,type PDFDocumentProxy} from "pdfjs-dist";
 GlobalWorkerOptions.workerSrc=new URL("pdf.worker.min.mjs",import.meta.url).href;
 let documentPromise:Promise<PDFDocumentProxy>|undefined;
-export type RenderPDFOptions={canvas:HTMLCanvasElement;text:HTMLDivElement;url:string;page:number;width:number;zoom:number|null;signal:AbortSignal};
-export async function renderPage({canvas,text,url,page,width,zoom,signal}:RenderPDFOptions){
- if(!documentPromise)documentPromise=getDocument({url}).promise.catch(error=>{documentPromise=undefined;throw error});
- const pdf=await documentPromise;if(signal.aborted)return;
+export type RenderPDFOptions={canvas:HTMLCanvasElement;text:HTMLDivElement;url:string;page:number;width:number;zoom:number|null;signal:AbortSignal;ephemeral?:boolean};
+export async function renderPage({canvas,text,url,page,width,zoom,signal,ephemeral}:RenderPDFOptions){
+ const isolated=ephemeral?getDocument({url}):undefined;
+ if(!isolated&&!documentPromise)documentPromise=getDocument({url}).promise.catch(error=>{documentPromise=undefined;throw error});
+ try{
+ const pdf=await (isolated?.promise??documentPromise!);if(signal.aborted)return;
  const sheet=await pdf.getPage(page);if(signal.aborted)return;
  const base=sheet.getViewport({scale:1}),scale=Math.max(200,width-20)/base.width*(zoom??100)/100;
  const viewport=sheet.getViewport({scale}),ratio=Math.min(devicePixelRatio||1,2);
@@ -17,4 +19,5 @@ export async function renderPage({canvas,text,url,page,width,zoom,signal}:Render
  const layer=new TextLayer({textContentSource:sheet.streamTextContent(),container:text,viewport});
  const cancel=()=>{rendering.cancel();layer.cancel()};signal.addEventListener("abort",cancel,{once:true});
  try{await Promise.all([rendering.promise,layer.render()])}finally{signal.removeEventListener("abort",cancel)}
+ }finally{if(isolated)await isolated.destroy()}
 }

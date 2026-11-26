@@ -177,11 +177,12 @@ def inactive_defaults(value):
 class GroqV3(GroqClient):
     """Reuse HTTPS/redaction/no-redirect protection; replace only budget measurement."""
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, *, opener=None, allow_wait=True, api_key=None):
+        super().__init__(api_key=api_key)
+        self.allow_wait = allow_wait
         self.budget = TokenBudget()
         self.last_usage = {}
-        original = self.opener
+        original = self.opener if opener is None else opener
         owner = self
 
         class Observed:
@@ -270,7 +271,7 @@ class GroqV3(GroqClient):
             return super().complete(messages, max_tokens=max_tokens, json_schema=json_schema)
         except GroqError as error:
             wait = re.fullmatch(r"Please wait (\d+) seconds; no request sent\.", str(error))
-            if not wait or not 1 <= int(wait[1]) <= 65:
+            if not self.allow_wait or not wait or not 1 <= int(wait[1]) <= 65:
                 raise
             print(
                 f"Quota available in about {wait[1]} seconds. Your question is queued.", flush=True

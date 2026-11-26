@@ -4,7 +4,13 @@ import {useRef,useState} from "react";
 import GlassmorphismCta from "./ui/glassmorphism-cta";
 import footerWordmark from "./footer-wordmark.png";
 
-const universities = ["Universiti Malaya (UM)", "Universiti Putra Malaysia (UPM)", "Universiti Kebangsaan Malaysia (UKM)", "Universiti Teknologi Malaysia (UTM)"];
+const demoLink = document.querySelector<HTMLAnchorElement>(".hero-trial")!;
+const universityLinks = [
+  { label: "How It Works", href: "#how" },
+  { label: "Explore the Platform", href: "#experience" },
+  { label: "University FAQs", href: "#faq" },
+  { label: "Request a Demo", href: demoLink.href },
+];
 const logo = document.querySelector<HTMLImageElement>(".home img")!.src;
 const profiles=[
  {name:"Bandar Bawazir",href:"https://www.linkedin.com/in/bandarbawazir?utm_source=share_via&utm_content=profile&utm_medium=member_ios"},
@@ -38,13 +44,13 @@ function LandingEnding() {
         <path d="M13 235q144-64 234-8 49-47 103-53v29q-63 3-103 31Q143 193 13 235z"/>
       </svg>
       <img className="uf-watermark" src={logo} alt="UniFlyleaf"/>
-      <h2 id="uf-invitation">Ask your university handbook, anytime.</h2>
-      <GlassmorphismCta onClick={() => document.querySelector<HTMLButtonElement>(".account-actions .auth")?.click()} />
+      <h2 id="uf-invitation">Bring trusted student support to your university</h2>
+      <GlassmorphismCta onClick={() => demoLink.click()}>Request a Demo</GlassmorphismCta>
     </section>
     <footer className="uf-footer"><div className="uf-columns">
       <div><h3>Contact Us</h3><p>Get in touch with our team for support or inquiries.</p>
       <ContactLinks/></div>
-      <div><h3>Universities</h3><ul>{universities.map(name=><li key={name}>{name}</li>)}</ul></div>
+      <div className="uf-university-links"><h3>For Universities</h3><ul>{universityLinks.map(({label,href})=><li key={href}><a href={href}>{label}</a></li>)}</ul></div>
       <div className="uf-brand"><img src={footerWordmark} alt="UniFlyleaf"/><p>Your university handbook, made easier.</p></div>
     </div><div className="uf-bottom"><span>© 2026 UniFlyleaf. All rights reserved.</span></div></footer>
   </>;

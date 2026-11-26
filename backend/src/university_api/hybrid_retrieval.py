@@ -107,12 +107,42 @@ class HybridRetriever:
         self.views = [self.views[i] for i in keep] + [
             {"unit": row["id"], "text": row["title"] + ": " + row["table"]} for row in rows
         ]
+        self.by_id = {**self.source.by_id, **{row["id"]: row for row in rows}}
+        self._prepare_views()
+
+    @classmethod
+    def from_units(cls, units, *, owner_tenant=None, published=False):
+        """Build the same ranker from an already verified, nonempty corpus."""
+        index = cls.__new__(cls)
+        index.by_id = {unit["id"]: unit for unit in units}
+        if not units or len(index.by_id) != len(units):
+            raise ValueError("Invalid retrieval units.")
+        index.views = [{"unit": unit["id"], "text": text} for unit in units for text in search_views(unit)]
+        texts = [view["text"] for view in index.views]
+        if os.environ.get("HANDBOOK_RUNTIME", "torch") == "onnx":
+            from university_api.onnx_retrieval import owner_source_vectors, query_vectors
+
+            if owner_tenant:
+                index.vectors = owner_source_vectors(
+                    owner_tenant, [(v["unit"], v["text"]) for v in index.views], published=published)
+            else:
+                index.vectors = np.concatenate([query_vectors(texts[i:i + 8]) for i in range(0, len(texts), 8)])
+        else:
+            index.vectors = encode(texts)
+        if index.vectors.shape != (len(texts), 384) or not np.isfinite(index.vectors).all():
+            raise ValueError("Invalid source embeddings.")
+        index._prepare_views()
+        return index
+
+    def _prepare_views(self):
         self.terms = [Counter(terms(v["text"])) for v in self.views]
+        self.views_by_unit = {}
+        for v in self.views:
+            self.views_by_unit.setdefault(v["unit"], []).append(v["text"])
         self.lengths = np.array([sum(c.values()) for c in self.terms])
         self.average = max(float(self.lengths.mean()), 1)
         df = Counter(t for row in self.terms for t in row)
         self.idf = {t: math.log(1 + (len(self.terms) - n + 0.5) / (n + 0.5)) for t, n in df.items()}
-        self.by_id = {**self.source.by_id, **{row["id"]: row for row in rows}}
         self.last_ranking = []
 
     def bm25(self, query):
@@ -128,10 +158,19 @@ class HybridRetriever:
             )
         return scores
 
-    def rank(self, question, previous="", limit=16):
+    def rank(self, question, previous="", limit=16, *, policy_candidates=(), exclude_candidates=()):
         """Keep current wording primary; add a bounded conversational query for follow-ups."""
         if not question.strip() or len(question) > 1500:
             raise ValueError("Question must contain 1–1,500 characters.")
+        if len(policy_candidates) > 6 or any(key not in self.by_id for key in policy_candidates):
+            raise ValueError("Policy candidates must be bounded and present in this verified index.")
+        excluded = frozenset(exclude_candidates)
+        if excluded - self.by_id.keys() or excluded.intersection(policy_candidates):
+            raise ValueError("Exclusions must come from this index and cannot remove pinned policy evidence.")
+        searchable = np.array([i for i, view in enumerate(self.views) if view["unit"] not in excluded],
+                              dtype=np.intp) if excluded else None
+        if searchable is not None and not len(searchable):
+            return []
         queries = [normalize_query(question)]
         if previous:
             queries.append(normalize_query(previous[-500:] + " " + question))
@@ -153,21 +192,23 @@ class HybridRetriever:
             for q, vector in zip(queries, vectors):
                 for scores in (self.bm25(q), self.vectors @ vector):
                     channel = {}
-                    for rank, i in enumerate(np.argsort(-scores)[:60]):
+                    ordered_views = (np.argsort(-scores)[:60] if searchable is None else
+                                     searchable[np.argsort(-scores[searchable])[:60]])
+                    for rank, i in enumerate(ordered_views):
                         if scores[i] <= 0:
                             continue
                         uid = self.views[i]["unit"]
                         channel[uid] = max(channel.get(uid, 0), 1 / (30 + rank))
                     for uid, value in channel.items():
                         fused[uid] = fused.get(uid, 0) + value
-            candidates = sorted(fused, key=lambda uid: -fused[uid])[:RERANK_CANDIDATES]
+            ordinary = sorted(fused, key=lambda uid: -fused[uid])[:RERANK_CANDIDATES]
+            candidates = list(dict.fromkeys((*ordinary, *policy_candidates)))
         if not candidates:
             return []
         # Rerank short views rather than truncating the end of a long governing rule.
         pairs, owners = [], []
         for uid in candidates:
-            views = [v["text"] for v in self.views if v["unit"] == uid]
-            for text in views:
+            for text in self.views_by_unit[uid]:
                 pairs.append((queries[-1], text))
                 owners.append(uid)
         with stage("rerank"):

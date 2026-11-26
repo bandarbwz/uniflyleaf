@@ -34,7 +34,7 @@ export function Sidebar({items,active,open,openSettings,onClose,onNew,onSelect,o
  <button className="chat-more" aria-label={"Manage "+displayTitle(chat)} aria-haspopup="menu" aria-expanded={menu?.chat.id===chat.id} disabled={disabled||busy||canManage?.(chat.id)===false} onClick={event=>menu?.chat.id===chat.id?setMenu(null):showMenu(chat,event.currentTarget,event.currentTarget)}><MoreHorizontal/></button>
  </div>)}</nav>
  {!dialog&&error&&<p className="history-error" role="alert">{error}</p>}
- {guest?<div className="guest-account"><a onClick={()=>sessionStorage.setItem("uniflyleaf.intent","chat")} href="../auth/sign-in/">Sign In</a><a onClick={()=>sessionStorage.setItem("uniflyleaf.intent","chat")} href="../auth/sign-up/">Sign Up</a></div>:<AccountMenu openSettings={openSettings}/>}
+ {guest?<div className="guest-account"><a onClick={()=>sessionStorage.setItem("uniflyleaf.intent","chat")} href="../auth/sign-in/">Sign In</a></div>:<AccountMenu openSettings={openSettings}/>}
  {menu&&<PopoverPortal><div className="chat-popover chat-context" style={position} ref={popup} role="menu" aria-label={"Manage "+displayTitle(menu.chat)} onKeyDown={event=>{
   const buttons=Array.from(popup.current!.querySelectorAll<HTMLButtonElement>("[role=menuitem]"));const index=buttons.indexOf(document.activeElement as HTMLButtonElement);
   if(["ArrowDown","ArrowUp","Home","End"].includes(event.key)){event.preventDefault();buttons[event.key==="Home"?0:event.key==="End"?buttons.length-1:(index+(event.key==="ArrowDown"?1:-1)+buttons.length)%buttons.length]?.focus()}

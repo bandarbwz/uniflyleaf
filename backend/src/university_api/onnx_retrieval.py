@@ -70,8 +70,44 @@ def query_vectors(queries):
     return pooled / np.linalg.norm(pooled, axis=1, keepdims=True)
 
 
+@lru_cache(maxsize=1024)
+def _owner_batch(tenant, passages):
+    # Called only with freshly authorized in-memory source text. The tenant,
+    # immutable chunk IDs and exact text bind numerical features to this run.
+    values = query_vectors([text for _, text in passages])
+    values.setflags(write=False)
+    return values
+
+
+_published_vectors = None
+
+
+def configure_published_vectors(state, instance):
+    from university_api.pilot_source_vectors import PublishedSourceVectors
+    global _published_vectors
+    _published_vectors = PublishedSourceVectors(state, instance)
+
+
+def owner_source_vectors(tenant, passages, *, published=False):
+    if not tenant or not passages:
+        raise ValueError("An admitted university source is required.")
+    if published and _published_vectors is not None:
+        return _published_vectors.vectors(tenant, passages, MODELS["encoder"][2], query_vectors)
+    return np.concatenate([_owner_batch(tenant, tuple(passages[i:i + 8]))
+                           for i in range(0, len(passages), 8)])
+
+
 def pair_scores(pairs):
-    # Small batches bound activation memory for long passages.
-    return np.concatenate([
-        infer("reranker", pairs[i:i + 4])[0].reshape(-1) for i in range(0, len(pairs), 4)
-    ])
+    # Keep the original batches and padding. The dynamically quantized
+    # cross-encoder can give a pair different scores with different neighbors.
+    # Only reuse a whole identical batch within the same request, while
+    # returning a score for every occurrence in original order.
+    ranked_batches = {}
+    result = []
+    for i in range(0, len(pairs), 4):
+        batch = pairs[i:i + 4]
+        key = tuple(tuple(pair) if isinstance(pair, list) else pair for pair in batch)
+        if key not in ranked_batches:
+            ranked_batches[key] = infer("reranker", batch)[0].reshape(-1)
+        result.append(ranked_batches[key])
+    return np.concatenate(result)

@@ -1,7 +1,12 @@
 import { signedIn } from "../auth/session.js";
 const authenticated = await signedIn().catch(() => false);
-if(authenticated && new URLSearchParams(location.search).has("guest")){const url=new URL(location.href);url.searchParams.delete("guest");history.replaceState(null,"",url.href)}
-if (authenticated || new URLSearchParams(location.search).get("guest")==="1")
+const currentUrl = new URL(location.href);
+if (currentUrl.searchParams.has("deletion") || (authenticated && currentUrl.searchParams.has("guest"))) {
+  currentUrl.searchParams.delete("deletion");
+  if (authenticated) currentUrl.searchParams.delete("guest");
+  history.replaceState(null, "", currentUrl.href);
+}
+if (authenticated || currentUrl.searchParams.get("guest") === "1")
   await import("./preview-assets/chat.js");
 else {
   sessionStorage.setItem("uniflyleaf.intent", "chat");

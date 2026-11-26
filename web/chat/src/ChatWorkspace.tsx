@@ -20,7 +20,7 @@ function Workspace(){
  const [items,setItems]=useState<Conversation[]>(()=>demo?previewChats():[]);
  const [active,setActive]=useState(""),[draft,setDraft]=useState(""),[pending,setPending]=useState(""),[ref,setRef]=useState(false),[side,setSide]=useState(false),[dark,setDark]=useState(()=>localStorage.getItem("uniflyleaf.theme")==="dark");
  const feedback=useRef<HTMLDialogElement>(null),end=useRef<HTMLDivElement>(null);
- const [settings,setSettings]=useState<SettingsTab|null>(null);
+ const [settings,setSettings]=useState<SettingsTab|null>(()=>!guestMode&&new URLSearchParams(location.search).get("export")==="1"?"Account":null);
  const activeView=useRef(active);activeView.current=active;
  const current=items.find(i=>i.id===active);
  const [options,setOptions]=useState<ChatOptions|null>(null);
@@ -49,7 +49,7 @@ function Workspace(){
    return ()=>{alive=false};
  },[]);
  async function openChat(id:string){
-   if(guestMode){setGuestError("Sign up or sign in to start another conversation or access account features.");return}
+   if(guestMode){setGuestError("Sign in to start another conversation or access account features.");return}
    if(sending.current)return;
    const generation=++selection.current;
    select(id);setSources([]);setPage(1);setRef(false);setLoading(false);

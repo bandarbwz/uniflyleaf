@@ -10,3 +10,69 @@
 
 /* Initial fan before the interaction bundle mounts. */
 .feature-card:nth-child(1){transform:translateX(-110%) translateY(30px) rotateZ(-9deg) scale(.87);z-index:8}.feature-card:nth-child(2){transform:translateX(-55%) translateY(15px) rotateZ(-4.5deg) scale(.935);z-index:9}.feature-card:nth-child(3){z-index:10}.feature-card:nth-child(4){transform:translateX(55%) translateY(15px) rotateZ(4.5deg) scale(.935);z-index:9}.feature-card:nth-child(5){transform:translateX(110%) translateY(30px) rotateZ(9deg) scale(.87);z-index:8}
+
+/* Inside UniFlyleaf only: two views using the same card presentation. */
+#experience .feature-mode {
+  display:inline-flex;
+  gap:3px;
+  margin-top:18px;
+  padding:3px;
+  border:1px solid var(--product-line);
+  border-radius:999px;
+  background:var(--product-surface);
+}
+#experience .feature-mode[hidden],
+#experience .feature-panel[hidden] { display:none; }
+#experience .feature-mode button {
+  min-height:37px;
+  padding:7px 17px;
+  border:1px solid transparent;
+  border-radius:999px;
+  background:transparent;
+  color:var(--product-ink);
+  font:550 14px/1.25 "Inter Tight",system-ui,sans-serif;
+  transition:color .16s,background-color .16s;
+}
+#experience .feature-mode button[aria-selected=true] {
+  border-color:#263c65;
+  background:#263c65;
+  color:#fff;
+}
+#experience .feature-mode button[aria-selected=false]:hover { background:#edf4fc; }
+#experience .feature-mode button:focus-visible { outline:2px solid var(--product-accent);outline-offset:2px; }
+#experience .management-preview img {
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:11px;
+}
+#experience .feature-panels[data-ready] {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  isolation:isolate;
+}
+#experience .feature-panels[data-ready] > .feature-panel {
+  grid-area:1 / 1;
+  min-width:0;
+  opacity:1;
+  visibility:visible;
+}
+#experience .feature-panels[data-ready] > .feature-panel:not([hidden]) { z-index:1; }
+#experience .feature-panels[data-ready] > .feature-panel[hidden] {
+  display:block;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+@media (prefers-reduced-motion:no-preference) {
+  #experience .feature-panels[data-ready] > .feature-panel {
+    transition:opacity .28s cubic-bezier(.23,1,.32,1),transform .28s cubic-bezier(.23,1,.32,1),visibility 0s;
+  }
+  #experience .feature-panels[data-ready] > .feature-panel[hidden] {
+    transform:translateY(8px);
+    transition-delay:0s,0s,.28s;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #experience .feature-mode button { transition:none; }
+}

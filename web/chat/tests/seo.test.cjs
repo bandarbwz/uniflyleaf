@@ -20,11 +20,12 @@ test('landing exposes complete SEO metadata before JavaScript and one canonical 
 test('approved visible copy is preserved while Arabic brand metadata and existing links remain',()=>{
  assert.equal(doc.querySelector('[lang="ar"][dir="rtl"]'),null);
  assert.ok(doc.querySelector('script[type="application/ld+json"]').textContent.includes('يوني فلاي ليف'));
- assert.deepEqual([...doc.querySelector('main').children].filter(x=>x.tagName==='SECTION').map(x=>x.id),['how','experience','about','comparison','faq','request']);
- assert.equal(doc.querySelector('.hero-trial').getAttribute('href'),'../chat/?guest=1');
+ assert.deepEqual([...doc.querySelector('main').children].filter(x=>x.tagName==='SECTION').map(x=>x.id),['how','experience','about','comparison','faq']);
+ assert.equal(doc.querySelector('.hero-trial').getAttribute('href'),'mailto:dev.bandar.k@gmail.com?subject=UniFlyleaf%20Demo%20Request');
  const normalized=doc.querySelector('#about .lead').textContent.replace(/\s+/g,' ').trim();
- assert.equal(normalized,'An AI platform that helps students get answers from university handbooks.');
- assert.match(doc.querySelector('#faq').textContent,/Other universities on the shelf are marked\s+as unavailable/);
+ assert.equal(normalized,'Built for university teams. Designed to give students answers they can verify.');
+ assert.match(doc.querySelector('#faq').textContent,/How does our university get started/);
+ assert.equal(doc.querySelectorAll('#faq .qa').length,5);
 });
 test('structured data describes only the supported independent application without fabricated ratings',()=>{
  const data=JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent);

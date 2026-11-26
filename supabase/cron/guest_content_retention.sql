@@ -1,0 +1,11 @@
+-- TEMPLATE ONLY. Entire file is comments; running it does not schedule anything.
+-- First verify production migration history, pg_cron availability, execution role,
+-- dry-run counts, legacy policy, batch capacity and owner activation approval.
+-- Owner/maintenance connection only:
+-- select public.cleanup_guest_content(true,100);
+-- Proposed hourly schedule, only after separate approval:
+-- select cron.schedule('uniflyleaf-guest-content-retention','17 * * * *',
+--   $job$select public.cleanup_guest_content(false,100);$job$);
+-- Monitor aggregate result and cron.job_run_details without recording personal content.
+-- Paused Supabase databases cannot execute cron: monitor missed runs and catch up.
+-- Do not enable pg_cron, execute this schedule or change production in local preparation.

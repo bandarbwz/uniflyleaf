@@ -1,6 +1,7 @@
 """Disposable verification doubles. NEVER imported by the deployed application."""
 import json
 import os
+import time
 from contextlib import contextmanager
 from threading import Lock
 from unittest.mock import Mock, patch
@@ -11,7 +12,7 @@ ANSWER = 'You may enter within the first 30 minutes. No additional examination t
 
 @contextmanager
 def verification_runtime():
-    state = {'users': {}, 'refresh': {}, 'trials': {}, 'signups': 0, 'model_calls': 0, 'failure': None}
+    state = {'users': {}, 'refresh': {}, 'trials': {}, 'signups': 0, 'model_calls': 0, 'failure': None, 'now': time.time()}
     lock = Lock()
     def response(status, data):
         result = Mock(status_code=status, ok=200<=status<300, content=json.dumps(data).encode())
@@ -40,12 +41,13 @@ def verification_runtime():
         if not uid:raise AssertionError('Unvalidated fixture identity')
         row=state['trials'].get(uid)
         if url.endswith('/guest_trial_status'):
-            completed = bool(row and row.get('turn') and row['turn']['answer'].get('status') != 'unavailable')
-            return response(200,{'limit':1,'used':int(completed),'remaining':int(not completed),'turn':row.get('turn') if completed else None})
+            completed = bool(row and row.get('completed'))
+            visible = completed and row.get('completed_at') is not None and row['completed_at'] > state['now'] - 30*86400 and not row.get('content_deleted_at')
+            return response(200,{'limit':1,'used':int(completed),'remaining':int(not completed),'turn':row.get('turn') if visible else None})
         if url.endswith('/claim_guest_trial'):
             with lock:
                 row=state['trials'].setdefault(uid,{})
-                if row.get('turn'):return response(429,{'code':'PT429'})
+                if row.get('completed'):return response(429,{'code':'PT429'})
                 if row.get('lease'):return response(409,{'code':'PT409'})
                 row['lease']=kwargs['json']['request_id']
             return response(200,None)
@@ -57,6 +59,8 @@ def verification_runtime():
             with lock:
                 if not row or row.get('lease')!=kwargs['json']['request_id']:return response(409,{'code':'PT409'})
                 row['turn']={'question':kwargs['json']['question'],'answer':kwargs['json']['answer']}
+                row['completed']=True
+                row['completed_at']=state['now']
                 row.pop('lease')
             return response(200,None)
         raise AssertionError('Unexpected fixture storage path')

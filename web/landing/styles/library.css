@@ -382,9 +382,9 @@ article span {
 }
 #bio {
   font:
-    400 19px/1.5 Newsreader,
-    Georgia,
-    serif;
+    400 19px/1.5 "Inter Tight",
+    system-ui,
+    sans-serif;
   max-width: 42ch;
 }
 #badge {

@@ -131,3 +131,23 @@ def test_failed_guest_generation_preserves_allowance_and_releases_lease(guest_ap
     assert status!=200 and data['quota']['remaining']==1
     assert state['model_calls']==1 and not state['trials']['guest-1'].get('lease')
     assert send('/api/guest/status',cookie=cookie,method='GET')[1]['remaining']==1
+
+
+def test_expired_guest_content_hidden_by_http_status_without_restoring_allowance(guest_api):
+    send,state,_=guest_api
+    cookie=start(send)
+    assert send('/api/guest/chat',{'question':'Exam?'},cookie)[0]==200
+    row=state['trials']['guest-1']
+    state['now']=row['completed_at']+30*86400-1
+    assert send('/api/guest/status',cookie=cookie,method='GET')[1]['turn'] is not None
+    state['now']+=1
+    for path,method in [('/api/guest/status','GET'),('/api/guest/session','POST')]:
+        status,data,_=send(path,cookie=cookie,method=method)
+        assert status==200 and data['turn'] is None
+        assert data['used']==1 and data['remaining']==0
+    # Simulate maintenance removal; SQL behavior is independently tested with migrations.
+    row['turn']=None
+    row['content_deleted_at']=state['now']
+    assert send('/api/guest/status',cookie=cookie,method='GET')[1]['remaining']==0
+    assert send('/api/guest/chat',{'question':'Retry after expiry?'},cookie)[0]==403
+    assert state['model_calls']==1

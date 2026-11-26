@@ -1,13 +1,3 @@
-document.querySelector("form").onsubmit = (e) => {
-  e.preventDefault();
-  const form = e.currentTarget;
-  document.querySelector("#message").textContent =
-    "Preview: " +
-    form.elements.name.value +
-    " · " +
-    form.elements.pdf.files[0].name +
-    ". No request has been sent.";
-};
 const heading = document.querySelector(".uf-head"),
   bar = document.querySelector(".glassnav"),
   toggle = bar.querySelector("button");
@@ -32,7 +22,7 @@ document.addEventListener("keydown", (e) => {
     toggle.focus();
   }
 });
-const sectionLinks = [...bar.querySelectorAll(".links a")];
+const sectionLinks = [...bar.querySelectorAll('.links a[href^="#"]')];
 function markSection() {
   const line = Math.min(innerHeight * 0.38, 240);
   for (const link of sectionLinks) {
@@ -79,7 +69,7 @@ const revealObserver = new IntersectionObserver(
   { threshold: 0.03 },
 );
 const revealTargets =
-  "#how h2,#how .sub,#how .tilt-slot,#request h2,#request form,#about h2,#about .lead,#about .tilt-slot,#faq h2,#faq .qa,.uf-invite,.uf-footer .uf-columns";
+  "#how h2,#how .sub,#how .tilt-slot,#about h2,#about .lead,#about .tilt-slot,#faq h2,#faq .qa,.uf-invite,.uf-footer .uf-columns";
 function registerReveals() {
   document.querySelectorAll(revealTargets).forEach((el) => {
     if (el.classList.contains("reveal")) return;
@@ -105,22 +95,10 @@ window.addEventListener("load", registerReveals);
 document.addEventListener("focusin", (e) =>
   e.target.closest(".waiting")?.classList.remove("waiting"),
 );
-function showRequest(name) {
-  const input = document.querySelector("input[name=name]");
-  if (name) input.value = name;
-  document
-    .querySelector("#request")
-    .scrollIntoView({
-      behavior: matchMedia("(prefers-reduced-motion:reduce)").matches
-        ? "instant"
-        : "smooth",
-    });
-  input.focus({ preventScroll: true });
-};
-document.querySelectorAll(".auth").forEach(button => {
+document.querySelectorAll("button.auth").forEach(button => {
   button.onclick = () => {
     menu(false);
-    window.accountAction("chat", button.classList.contains("signup") ? "signup" : "signin");
+    window.accountAction(button.classList.contains("signup") ? "apply" : "login");
   };
 });
 const heroIntro = document.querySelector(".hero-intro");

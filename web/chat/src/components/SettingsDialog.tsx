@@ -1,3 +1,4 @@
+import {ExportDataAction} from "./ExportDataAction";
 import {useEffect,useRef,useState} from "react";
 import {ChartColumn,Check,Moon,Settings,Sun,UserRound,X} from "lucide-react";
 import type {SettingsTab} from "./AccountMenu";
@@ -36,7 +37,7 @@ export function SettingsDialog({initial,dark,theme,close,currentQuota}:{currentQ
  {tab==="Account"&&<><p>Manage your account information.</p><label>Full Name<input value={name} placeholder={!profile?"Loading saved profile…":undefined} maxLength={100} disabled={!profile||busy} onChange={e=>{++generation.current;setName(e.target.value);status("")}}/></label>
  {profile&&name.trim()!==profile.name&&<button disabled={busy||!name.trim()} onClick={()=>action(async()=>{const saved=await saveName(name.trim(),profile.university);setProfile(saved);setName(saved.name);status("Name saved.")})}>Save name</button>}
  <label>Email<input readOnly value={email}/></label><label>University<select disabled value={profile?.university||""}><option>{profile?.university||""}</option></select></label>
- <div className="password-row"><div><h4>Password</h4><p>Reset your password.</p></div><button disabled={!email||busy} onClick={()=>action(async()=>{await resetPassword(email);status("Check your email for password recovery instructions.")})}>Reset Password</button></div><button disabled={busy} onClick={()=>action(signOut)}>Sign out</button></>}
+ <ExportDataAction/><div className="password-row"><div><h4>Password</h4><p>Reset your password.</p></div><button disabled={!email||busy} onClick={()=>action(async()=>{await resetPassword(email);status("Check your email for password recovery instructions.")})}>Reset Password</button></div><button disabled={busy} onClick={()=>action(signOut)}>Sign out</button></>}
  {tab==="Usage"&&quota&&<><p>Daily message usage</p><h4>{quota.used} of {quota.limit} messages used</h4><progress max={quota.limit} value={quota.used}/><p>{quota.remaining} remaining · {Math.round(quota.used*100/quota.limit)}% used</p><p>Resets {new Date(quota.resets_at).toLocaleString("en-MY",{timeZone:"Asia/Kuala_Lumpur"})} (Malaysia time)</p></>}
  {tab==="Appearance"&&<><p>Choose your chat appearance.</p><div className="appearance">{[false,true].map(n=><button key={String(n)} aria-pressed={dark===n} onClick={()=>theme(n)}>{n?<Moon/>:<Sun/>}{n?"Dark Mode":"Light Mode"}{dark===n&&<Check/>}</button>)}</div></>}
  <p role="status">{message}</p></section></div></dialog>

@@ -1,5 +1,8 @@
 # University Inquiry Assistant Architecture
 
+> Historical assignment and Version 1 architecture. For the integrated
+> English-first multi-tenant application, use the [as-built UniFlyleaf MVP architecture](uniflyleaf-mvp-architecture.md).
+
 **7 November 2026 — local candidate:** Hybrid source retrieval, reranking and a normally one-call answer path are implemented. The matching expected source reached the prompt in 20/20 development and 10/10 reserved wording cases. This is not answer accuracy. Live source review already identified unsupported generated detail; do not release. See [implementation, evaluation and limits](hybrid-retrieval-v3.md). No new deployment or push.
 
 

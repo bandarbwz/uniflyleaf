@@ -6,9 +6,11 @@ import re
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from university_api.pilot_provider_policy import GROQ_GPT_OSS_120B
 from university_api.request_budget import RequestBudget, retry_seconds
 
 ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
+APPLICATION_USER_AGENT = "UniversityStudentAssistant/0.1"
 DEFAULT_MODEL = "openai/gpt-oss-120b"
 
 
@@ -56,7 +58,7 @@ class GroqError(RuntimeError):
         } else ""
         self.detail = detail if detail in {
             "truncated", "empty_content", "invalid_envelope", "invalid_json",
-            "invalid_contract", "provider_schema", "response_too_large",
+            "invalid_contract", "provider_schema", "response_too_large", "model_identity",
         } else ""
 
 
@@ -67,14 +69,30 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+def groq_request_bytes(model, messages, max_tokens, json_schema, grounded):
+    """Serialize exactly the body that the local guard will admit and send."""
+    payload = {"model": model, "messages": messages,
+               "max_completion_tokens": max_tokens}
+    if json_schema is not None:
+        payload["response_format"] = {"type": "json_schema", "json_schema": json_schema}
+    if grounded and model == GROQ_GPT_OSS_120B:
+        payload.update(reasoning_effort="low", include_reasoning=False)
+    return json.dumps(payload, ensure_ascii=False,
+                      separators=(",", ":") if grounded else None).encode()
+
+
 class GroqClient:
     """Read the exported key from this process, not files or shell history."""
 
-    def __init__(self):
-        self.key = os.environ.get("GROQ_API_KEY", "").strip()
+    request_timeout = 30
+
+    def __init__(self, *, api_key=None):
+        self.key = (os.environ.get("GROQ_API_KEY", "") if api_key is None else api_key).strip()
         if not re.fullmatch(r"gsk_[A-Za-z0-9]+", self.key):
             raise GroqError("Missing or malformed GROQ_API_KEY in this terminal.", "provider_auth")
         self.model = configured_model()
+        self.require_exact_response_model = False
+        self.pilot_grounded_protocol = False
         self.opener = build_opener(NoRedirect())
         self.budget = RequestBudget()
 
@@ -95,11 +113,7 @@ class GroqClient:
             raise GroqError("Conversation exceeds the local input limit.")
         if type(max_tokens) is not int or not 1 <= max_tokens <= 2048:
             raise GroqError("Output limit must be between 1 and 2048 tokens.")
-        payload = {"model": self.model, "messages": messages,
-                   "max_completion_tokens": max_tokens}
-        if json_schema is not None:
-            payload["response_format"] = {"type": "json_schema", "json_schema": json_schema}
-        body = json.dumps(payload, ensure_ascii=False).encode()
+        body = groq_request_bytes(self.model, messages, max_tokens, json_schema, self.pilot_grounded_protocol)
         try:
             self.budget.reserve(len(body) + max_tokens + 256)
         except ValueError as error:
@@ -108,14 +122,16 @@ class GroqClient:
             "Authorization": "Bearer " + self.key,
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "UniversityStudentAssistant/0.1",
+            "User-Agent": APPLICATION_USER_AGENT,
         })
         try:
-            with self.opener.open(request, timeout=30) as response:
+            with self.opener.open(request, timeout=self.request_timeout) as response:
                 raw = response.read(262145)
             if len(raw) > 262144:
                 raise GroqError("Provider response exceeded the local limit.", "provider_output", "response_too_large")
             result = json.loads(raw)
+            if self.require_exact_response_model and (not isinstance(result, dict) or result.get("model") != self.model):
+                raise GroqError("Groq returned an unapproved model identity.", "provider_output", "model_identity")
             choice = result["choices"][0]
             content = choice["message"]["content"]
             if choice.get("finish_reason") != "stop":

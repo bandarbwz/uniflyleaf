@@ -1,0 +1,337 @@
+"""Describe a student's question using controlled facets and screened source vocabulary.
+
+This is a lossy, fail-closed disclosure boundary, not a translation service. Only
+the application uses the original wording. Provider output cannot alter this view.
+"""
+
+import re
+
+from university_api.pilot_disclosure_privacy import _AR_SOURCE_TERMS, _public_word_forms
+from university_api.pilot_intent import academic_intents, nonacademic, normalize
+from university_api.pilot_procedure import _FACULTY_SEARCH, procedure_request
+
+
+# Preserve the direction of a relationship. Sorted topic terms across both sides
+# alone cannot distinguish 'orientation before access' from 'access before orientation'.
+_RELATIONS = (
+    ("only if", r"only if|provided that|بشرط(?: ان)?"),
+    ("except", r"unless|except(?: for)?|باستثناء|ما لم|الا اذا"),
+    ("without", r"without|من دون|بدون|دون"),
+    ("before", r"before|prior to|قبل"),
+    ("after", r"after|following|بعد"),
+    ("per", r"per|for each|لكل"),
+    ("if", r"if|when (?:i|we) have|in the event of|(?:و|ف)?اذا|في حال(?:ه)?"),
+    ("not", r"not|never|cannot|can['’]t|(?:do|does|is|are|would|should|did)n['’]t|لا|لم|لن|ليس|لست"),
+)
+_RELATION = re.compile(r"(?<!\w)(?:" + "|".join(f"(?P<r{i}>{expr})" for i, (_, expr) in enumerate(_RELATIONS)) + r")(?!\w)")
+
+# Labels describe requests, never the university's policy. Each can occur in any
+# topic, including subjects first introduced in a newly published source.
+_FACETS = (
+    ("Processing time.", r"how (?:long|soon)|processing time|turnaround|(?:و)?كم (?:ياخذ|تستغرق|يستغرق|مده)|مده (?:المعالجه|الانتظار)"),
+    ("Timetable clash.", r"timetable (?:clash|conflict)|schedul(?:e|ing) conflict|(?:when )?(?:my |two )?(?:classes|subjects|courses) (?:overlap|clash|conflict)|بنفس الوقت|في نفس الوقت|تعارض (?:الجدول|المواد)|تداخل (?:المواد|المواعيد)"),
+    # Match compound questions before consuming their modal ("how can", "who can").
+    ("Authority.", r"who (?:can |must |should )?(?:approv\w*|sign\w*)|whose (?:approval|permission)|من (?:يعتمد|يوافق|صاحب الصلاحيه)"),
+    ("Procedure.", r"how (?:do|can|should|to)|(?:و)?كيف|(?:اقدم|اتقدم) (?:ب?طلب)?"),
+    ("Permission.", r"can|could|may|allowed|permitted|(?:هل )?(?:اقدر|يمكنني|يجوز لي|يسمح لي)"),
+    ("Requirement.", r"(?:do|does) (?:i|we|a student|students) need to|must|required|mandatory|supposed to|هل (?:يجب|يلزم)|مطلوب"),
+    ("Quantity.", r"how many|how much|(?:و)?كم|عدد"),
+    ("Deadline.", r"by when|until when|deadline|last (?:date|day)|اخر (?:تاريخ|موعد)|الموعد النهايي"),
+    ("Timing.", r"when|(?:و)?متي"),
+    ("Location.", r"where|(?:و)?اين|(?:و)?وين"),
+    ("Duty.", r"obligation|obliged|obligated|يلزم|يجب"),
+    ("Subjects.", r"subjects?|مادتين|مادتان|المادتين|مقررين"),
+    ("Timetable.", r"جدولي|الجدول|جدول"),
+    ("Above normal.", r"more than|(?:want|take|need) more|exceed\w*|overload|اكثر(?: من)?|تجاوز"),
+    ("Below.", r"less than|fewer than|اقل من"),
+    ("Minimum.", r"at least|minimum|علي الاقل|الحد الادني"),
+    ("Maximum.", r"at most|maximum|علي الاكثر|الحد الاقصي"),
+    ("Full-time.", r"full[ -]time|دوام كامل"),
+    ("Part-time.", r"part[ -]time|دوام جزيي"),
+)
+
+# Participant order can reverse an otherwise identical question. Preserve it
+# for simple institutional actions; withhold more complex unparsed assignments.
+_ROLES = r"faculty|committee|office|registrar|dean|department|board|coordinator|director|instructor"
+_ROLE = re.compile(rf"\b(?:{_ROLES})\b")
+_ROLE_ACTION = re.compile(
+    rf"\b(?:the )?(?P<actor>{_ROLES}) (?P<verb>approve|review|submit|sign|authorize|process|accept|reject) "
+    rf"(?:the )?(?P<owner>{_ROLES})['’]s (?P<object>request|application|form|appeal)\b"
+)
+# If the question names a different ordinary campus facility, preserve that
+# constraint rather than silently treating it as the facility in the evidence.
+_LOCATIONS = frozenset("laboratory studio campus classroom hall workshop pool library office clinic gym".split())
+
+_WORD = re.compile(r"[a-z]+|[\u0621-\u064a]+")
+_FILLER = frozenset("""
+a about am an and are as at be been being by could did do does for from get had has have help how i i'm in into
+is it its me my need of on or our ourselves please should some supposed student students take tell that the their them
+there these they this those to use us want was we were what whether which who whom will with would you your
+انا ان اني في فيه طلب هل هي هو عن من علي الي لي ما ماذا عندي اذا كان كانت كانه وماذا و ومتي وكم لو سمحت فضلا رجاء
+""".split())
+# A detached personal signature is irrelevant to a preceding complete question.
+# Unrecognized or interleaved personal text remains unrepresentable.
+_SIGNATURE = re.compile(r"(?:my (?:private )?(?:email(?: address)?|address) is|contact me at) "
+                        r"[^\s@]+@[^\s@]+\.[^\s@.]+[.]?", re.I)
+_STUDENT_INTRO = re.compile(
+    r"^(?:i am|i['’]m) (?:an? )?(?:(?:international|local|full[ -]time|part[ -]time) )?student"
+    r"(?: (?:at|of) [a-z][a-z '-]{0,60})?[.!]\s*", re.I,
+)
+_SOURCE_REQUEST = re.compile(
+    r"(?:[.!?]\s*|^)(?:please\s+)?(?:provide|cite|include|show(?: me)?)"
+    r" (?:the )?(?:official |university )?(?:sources?|references?)[.!?]?\s*$", re.I,
+)
+_NUMBER = re.compile(r"\d+(?:[.,٫]\d+)?")
+_UNIT = re.compile(r"(?<![\w.,])(?:(\d{1,2})\s*(?:to|[–-]|الي)\s*)?(\d{1,2})[ ]+"
+                   r"(credit hours?|working days?|business days?|days?|weeks?|months?|hours?|credits?|books?|courses?|"
+                   r"ايام|اسابيع|اشهر|ساعات|مقررات|كتب)(?!\w)")
+_UNIT_MAP = {"ايام": "day", "اسابيع": "week", "اشهر": "month", "ساعات": "hour", "مقررات": "course", "كتب": "book"}
+
+
+def _unit(match):
+    lower, upper, name = match.groups()
+    count = str(int(upper)) if lower is None else f"{int(lower)}–{int(upper)}"
+    return count, _UNIT_MAP.get(name, name.removesuffix("s"))
+
+
+def _word_stems(word):
+    yield word
+    if word.endswith("ies") and len(word) > 4:
+        yield word[:-3] + "y"
+    elif word.endswith("s") and len(word) > 3:
+        yield word[:-1]
+    for ending in ("ing", "ed"):
+        if word.endswith(ending) and len(word) > len(ending) + 2:
+            yield word[:-len(ending)]
+            yield word[:-len(ending)] + "e"
+
+
+_REQUIREMENTS_FOLLOWUP = re.compile(
+    r"^(?:and )?(?:what (?:other|additional) (?:requirements?|conditions?|criteria)(?: (?:are there|apply|"
+    r"do i need(?: to (?:meet|complete|fulfill|satisfy))?))?|"
+    r"what else (?:do i need(?: to (?:meet|complete|fulfill|satisfy))?|is required)|"
+    r"are there any other requirements)[.!?]*$", re.I,
+)
+_CONTEXT_SUBJECT = {"graduation": "Graduation requirements"}
+
+
+def contextual_academic_query(question, previous):
+    """Resolve an otherwise topic-less follow-up using the owned, answered turn."""
+    if (not previous or not _REQUIREMENTS_FOLLOWUP.fullmatch(normalize(question).strip())
+            or academic_intents(question)):
+        return question
+    prior = {topic.key for topic in academic_intents(previous)} - {"assessment"}
+    if len(prior) != 1:
+        return question
+    subject = _CONTEXT_SUBJECT.get(next(iter(prior)))
+    return f"{subject}. {question}" if subject else question
+
+
+def published_intent(question, passages):
+    """Build a compact view for a packet of already privacy-screened university text."""
+    if not isinstance(question, str) or not 1 <= len(question) <= 2000 or nonacademic(question):
+        return None
+    # A conversational introduction is not an eligibility assertion. The
+    # authenticated profile supplies that context, and citations are automatic.
+    prepared = _SOURCE_REQUEST.sub("", _STUDENT_INTRO.sub("", question, count=1))
+    sections = re.split(r"[?؟]", normalize(prepared))
+    if len(sections) >= 2 and _SIGNATURE.fullmatch(sections[-1].strip()):
+        sections.pop()
+    query = " ? ".join(sections).replace("i'm", "i am").replace("i’m", "i am")
+    if not re.fullmatch(r"[a-z\d\u0621-\u064a\s'’%,.!?؟؛;،:()–—/-]+", query) or re.search(r"(?:https?|mailto|tel):", query):
+        return None
+
+    vocabulary = {}
+    approved_quantities = set()
+    screened = normalize(" ".join(passages))
+    arabic_terms = {word: pattern.search(screened).group() for pattern, translations in _AR_SOURCE_TERMS
+                    if pattern.search(screened) for word in translations}
+    for passage in passages:
+        text = normalize(passage)
+        approved_quantities.update(_unit(m) for m in _UNIT.finditer(text))
+        for word in sorted(set(_WORD.findall(text)) - _FILLER):
+            for stem in _word_stems(word):
+                vocabulary.setdefault(stem, word)
+
+    topics = academic_intents(query)
+    frames = [item.key.replace("_", " ") for item in topics]
+    source_terms_used = False
+    scoped = procedure_request(query)
+    scoped_name = scoped[2] if scoped else None
+    if scoped_name:
+        initials = "".join(w[0] for w in scoped_name.split())
+        # A student can arrange public words into a different private phrase.
+        # Copy only the exact label found within one vetted passage. An acronym
+        # alone can stand for a pre-existing controlled institutional alias.
+        name = re.compile(r"(?<!\w)" + re.escape(scoped_name) + r"(?!\w)")
+        matches = (name.search(normalize(passage)) for passage in passages)
+        exact = next((match for match in matches if match), None)
+        if exact:
+            frames.append(exact[0])
+        elif scoped_name in _FACULTY_SEARCH.values() and initials in _WORD.findall(screened):
+            frames.append(initials.upper())
+        else:
+            return None
+
+    def describe(fragment, *, conditional):
+        nonlocal source_terms_used
+        if not fragment.strip(" ,،.;!"):
+            return []
+        labels = []
+        remainder = fragment
+        for label, expr in _FACETS:
+            pattern = r"(?<!\w)(?:" + expr + r")(?!\w)"
+            if re.search(pattern, remainder):
+                labels.append("overload." if label == "Above normal." and any(t.key == "credit_load" for t in topics) else label)
+                remainder = re.sub(pattern, " ", remainder)
+        if len(_ROLE.findall(remainder)) >= 2:
+            assignment = _ROLE_ACTION.search(remainder)
+            if not assignment or len(_ROLE.findall(remainder)) != 2:
+                return None
+            actor, action, owner, subject = assignment.groups()
+            if any(term not in vocabulary for term in (actor, owner)):
+                return None
+            source_terms_used = True
+            labels.append(f"actor[{actor}] action[{action}] {subject}-owner[{owner}]")
+            remainder = remainder[:assignment.start()] + " " + remainder[assignment.end():]
+        quantities = list(_UNIT.finditer(remainder))
+        if any(_unit(m) not in approved_quantities for m in quantities) or _NUMBER.search(_UNIT.sub(" ", remainder)):
+            return None
+        labels.extend(" ".join(_unit(m)) for m in quantities)
+        remainder = _UNIT.sub(" ", remainder)
+        # Source terms always come from the screened evidence, never from
+        # copying a student's clause. Retain order only between semantic frames.
+        if scoped_name:
+            # Only consume the faculty phrase that the existing retrieval resolver
+            # identified and that the screened material just confirmed.
+            for phrase in (scoped_name, *(key for key, value in _FACULTY_SEARCH.items() if value == scoped_name)):
+                remainder = remainder.replace(phrase, " ")
+        topic_words = set()
+        for topic in topics:
+            for match in re.finditer(topic.pattern, remainder):
+                topic_words.update(_WORD.findall(match[0]))
+        terms = set()
+        for word in _WORD.findall(remainder):
+            if word in _FILLER:
+                continue
+            evidence_terms = {vocabulary[s] for s in _word_stems(word) if s in vocabulary}
+            evidence_terms.update(arabic_terms[s] for s in _public_word_forms(word) if s in arabic_terms)
+            if evidence_terms:
+                terms.update(evidence_terms)
+            elif word not in topic_words:
+                named_locations = set(_word_stems(word)) & _LOCATIONS
+                if not named_locations:
+                    return None
+                labels.append("location[" + sorted(named_locations)[0] + "]")
+        if len(terms) > 12:
+            return None
+        if terms:
+            source_terms_used = True
+            labels.append("terms[" + ", ".join(sorted(terms)) + "]")
+        # A conditional whose subject cannot be represented must stay local.
+        if conditional and not labels:
+            return None
+        return labels
+
+    for sentence in re.split(r"[?؟;؛.!]", query):
+        if not sentence.strip():
+            continue
+        start, relation = 0, ""
+        parts = []
+        for match in _RELATION.finditer(sentence):
+            fragment = describe(sentence[start:match.start()], conditional=bool(relation))
+            if fragment is None or relation and not fragment:
+                return None
+            if fragment:
+                parts.append((relation + " " + " ".join(fragment)).strip())
+            relation = _RELATIONS[int(match.lastgroup[1:])][0]
+            start = match.end()
+        fragment = describe(sentence[start:], conditional=bool(relation))
+        if fragment is None or relation and not fragment:
+            return None
+        if fragment:
+            parts.append((relation + " " + " ".join(fragment)).strip())
+        if not parts and not academic_intents(sentence):
+            return None
+        frames.extend(parts)
+
+    if not topics and not source_terms_used:
+        return None
+    result = " | ".join(frames)
+    return result if 0 < len(result.encode()) <= 600 else None
+
+
+# These describe information the student asked for. They carry no source facts,
+# student text, or answers. Keep labels local when presenting a partial answer.
+_REVIEW_NEEDS = {
+    "applies": ("Does this situation qualify?", "eligibility in this situation", "الأهلية في هذه الحالة"),
+    "quantity": ("Usual amount or range and unit?", "the applicable amount", "المقدار المطبّق"),
+    "procedure": ("Required action, form or route?",
+                  "the procedure", "الإجراء المطلوب"),
+    "duration": ("Processing time and unit?", "the duration", "المدة"),
+    "excess": ("Excess conditions and approval?",
+               "the conditions for exceeding the usual amount", "شروط تجاوز المقدار المعتاد"),
+    "below": ("Conditions for a lower amount?",
+              "the conditions for a lower amount", "شروط خفض المقدار"),
+    "requirements": ("Requirements or prerequisites?", "the requirements", "الشروط المطلوبة"),
+    "authority": ("Who approves?", "who approves the request", "الجهة المخوّلة بالموافقة"),
+    "deadline": ("Applicable deadline?", "the deadline", "الموعد النهائي"),
+    "timing": ("When does it take place?", "the timing", "التوقيت"),
+    "place": ("Where can it be accessed?", "the location", "المكان"),
+    "condition": ("How does this condition apply?",
+                  "the stated condition", "الشرط المذكور"),
+    "general": ("What does the request ask?", "this detail", "هذه المعلومة"),
+}
+
+
+def review_aspects(intent: str) -> dict[str, str]:
+    """Turn the already minimized description into distinct review obligations.
+
+    The original descriptor preserves topic, scope, actors, units and order.
+    Only fixed objective text is emitted here. The labels come from the same
+    facets used to build the disclosure-safe description above.
+    """
+    frames = intent.split(" | ") if isinstance(intent, str) else []
+    facets = {label for label, _ in _FACETS if any(label in frame for frame in frames)}
+    above = "Above normal." in facets or any("overload." in frame for frame in frames)
+    quantity = bool(facets & {"Quantity.", "Minimum.", "Maximum."})
+    procedure = "Procedure." in facets
+    duration = "Processing time." in facets
+    keys = []
+    explicit_permission = any("Permission." in frame and not any(
+        label in frame for label in ("Quantity.", "Minimum.", "Maximum.", "Processing time.")
+    ) for frame in frames)
+    if "Permission." in facets and not above and (procedure or explicit_permission):
+        keys.append("applies")
+    if quantity:
+        keys.append("quantity")
+    if procedure:
+        keys.append("procedure")
+    if duration:
+        keys.append("duration")
+    if above:
+        keys.append("excess")
+    if "Below." in facets:
+        keys.append("below")
+    if facets & {"Requirement.", "Duty."} and not above:
+        keys.append("requirements")
+    for label, key in (("Authority.", "authority"), ("Deadline.", "deadline"),
+                       ("Timing.", "timing"), ("Location.", "place")):
+        if label in facets and not (key == "authority" and above or key == "timing" and "deadline" in keys):
+            keys.append(key)
+    conditions = ("if ", "only if ", "except ", "before ", "after ", "without ", "not ")
+    # A profile condition qualifies a quantity (e.g. the study mode). An
+    # additional substantive condition or exception deserves its own answer.
+    if not above and any(frame.startswith(conditions) and "terms[" in frame for frame in frames):
+        keys.append("condition")
+    keys = keys or ["general"]
+    goals = [_REVIEW_NEEDS[key][0] for key in keys[:6]]
+    if len(keys) > 6:
+        goals[-1] = "Address " + ", ".join(_REVIEW_NEEDS[key][1] for key in keys[5:]) + "."
+    return {f"a{index}": goal for index, goal in enumerate(goals, 1)}
+
+
+def review_aspect_label(objective: str, language: str) -> str:
+    """Safe, localized label for an unconfirmed answer aspect."""
+    item = next((need for need in _REVIEW_NEEDS.values() if need[0] == objective), _REVIEW_NEEDS["general"])
+    return item[2] if language == "ar" else item[1]

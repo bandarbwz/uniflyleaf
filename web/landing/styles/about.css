@@ -84,3 +84,27 @@
     min-height: 185px;
   }
 }
+
+/* Keep the original card height and effects while sharing text rows across columns. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 701px) {
+    #about .about-grid {
+      grid-template-rows: 1fr auto auto;
+      min-block-size: clamp(210px, 23vw, 300px);
+      row-gap: 0;
+    }
+    #about .about-grid > :is(.tilt-slot, .about-card) {
+      grid-row: 1 / span 3;
+    }
+    #about .about-grid > .tilt-slot,
+    #about .about-grid .about-card {
+      display: grid;
+      grid-template-rows: subgrid;
+    }
+    #about .tilt-slot > .about-card {
+      grid-row: 1 / span 3;
+    }
+    #about .about-card > h3 { grid-row: 2; }
+    #about .about-card > p { grid-row: 3; }
+  }
+}

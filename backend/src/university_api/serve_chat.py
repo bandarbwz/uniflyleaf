@@ -4,6 +4,7 @@ import argparse
 import json
 import logging
 import os
+import re
 import resource
 import secrets
 import sys
@@ -16,7 +17,15 @@ from university_api.grounded_chat import GroundedChat
 from university_api.hybrid_retrieval import RERANK_CANDIDATES, HybridRetriever
 from university_api.guest_trials import GuestSessions, LIMIT_TEXT
 from university_api.private_chats import AccountError, StudentChats
+from university_api.pilot_access import UNIVERSITIES_PATH, pilot_request
+from university_api.pilot_chat import is_local_configuration, route_pilot_chat
+from university_api.personal_export import ExportLimiter, export_request
+from university_api.account_deletion import deletion_request, allowed_origin
+from university_api.deployment_environment import (
+    descriptor, hosted_database_ready, hosted_pilot_config, hosted_pilot_request_allowed, validate_environment,
+)
 from university_api.stage_timing import capture, stage
+from university_api.pilot_runtime import ApplicationRuntime
 from university_api.student_features import read_profile, write_feature
 from university_api.transport import MAX_BODY, ClassificationHandler
 from university_api.university_requests import universities
@@ -47,28 +56,136 @@ class SharedRetrieval:
 class ChatServer(ThreadingHTTPServer):
     """Serial processing preserves turn order and keeps local inference memory bounded."""
 
-    def __init__(self, port=8082, host="127.0.0.1"):
-        super().__init__((host, port), ChatHandler)
-        self.turn_lock = Lock()
-        self.capacity = BoundedSemaphore(3)
+    def __init__(self, port=8082, host="127.0.0.1", *, pilot_only=False):
+        validate_environment()
+        self.pilot_hosted_config = hosted_pilot_config()
+        self._hosted_probe_lock = Lock()
+        self._hosted_probe = None
+        self.pilot_application_runtime = ApplicationRuntime.from_environment()
         self.accounts = bool(os.getenv("SUPABASE_URL") or os.getenv("SUPABASE_PUBLISHABLE_KEY"))
         if self.accounts and not all(os.getenv(k) for k in ("SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY")):
             raise RuntimeError("Both Supabase settings are required.")
+        if self.pilot_application_runtime is not None and not pilot_only:
+            # The legacy chat adapter must never spend the application's live
+            # provider keys outside Pilot's authorization and budget ledger.
+            raise RuntimeError("The real Pilot application requires --pilot-only.")
+        if not self.pilot_hosted_config and self.pilot_application_runtime is not None and host not in {"127.0.0.1", "::1"}:
+            raise RuntimeError("Use loopback unless hosted Pilot is explicitly enabled.")
+        if self.pilot_hosted_config and self.pilot_application_runtime is None:
+            raise RuntimeError("Hosted Pilot requires a valid application runtime.")
+        super().__init__((host, port), PilotOnlyHandler if pilot_only else ChatHandler)
+        if pilot_only:
+            return
+        self.turn_lock = Lock()
+        self.capacity = BoundedSemaphore(3)
         self.sessions = {}
         self.retriever = SharedRetrieval()
         self.guests = GuestSessions(self)
+        self.export_limiter = ExportLimiter()
+        self.export_capacity = BoundedSemaphore(1)
+        self.deletion_limiter = ExportLimiter()
+        self.deletion_capacity = BoundedSemaphore(2)
 
 
-class ChatHandler(ClassificationHandler):
+    def hosted_schema_ready(self):
+        if self.pilot_hosted_config is None:
+            return False
+        with self._hosted_probe_lock:
+            if self._hosted_probe is None or time.monotonic() - self._hosted_probe[0] >= 20:
+                result = hosted_database_ready(self.pilot_hosted_config)
+                self._hosted_probe = (time.monotonic(), result)
+            return self._hosted_probe[1]
+
+
+class PilotHTTPGuard:
+    """Route the same Pilot handlers behind a strict optional hosted boundary."""
+
+    _UNCOMMISSIONED = re.compile(
+        r"/api/pilot/universities/[0-9a-fA-F-]+/(?:invitations|"
+        r"admin/(?:students|settings)/invitations(?:/[^/]+)?|onboarding/(?:domains|preview(?:/.*)?))"
+    )
+
+    def route_pilot_request(self):
+        path, _, query = self.path.partition("?")
+        if not path.startswith("/api/pilot/"):
+            return False
+        config = self.server.pilot_hosted_config
+        if config is not None:
+            if any(path == prefix or path.startswith(prefix+"/") for prefix in (
+                "/api/pilot/local", "/api/pilot/local-auth", "/api/pilot/dev"
+            )):
+                self.send_json(404, {"code": "not_found", "error": "Route not found."})
+                return True
+            if not hosted_pilot_request_allowed(self):
+                self.send_json(403, {"code": "origin_denied", "error": "This browser origin is unavailable."})
+                return True
+            if path == "/api/pilot/hosted-config" and self.command == "GET" and not query:
+                if not self.server.hosted_schema_ready():
+                    self.send_json(503, {"code":"not_ready","error":"University authentication is unavailable."})
+                else:
+                    self.send_json(200, config.browser_config(), headers={"Referrer-Policy": "no-referrer"})
+                return True
+            if path == "/api/pilot/applications" or (self._UNCOMMISSIONED.fullmatch(path) and self.command == "POST"):
+                # Never emit local invitation codes or accept synthetic DNS
+                # proofs from hosted requests. Existing invites can be accepted.
+                self.send_json(503, {"code": "onboarding_not_configured",
+                                     "error": "This hosted onboarding operation is not commissioned."})
+                return True
+        if path == "/api/pilot/hosted-config":
+            self.send_json(404, {"code": "not_found", "error": "Route not found."})
+            return True
+        if route_pilot_chat(self):
+            return True
+        if path == UNIVERSITIES_PATH or path.startswith(UNIVERSITIES_PATH + "/"):
+            if not is_local_configuration(self) and not hosted_pilot_request_allowed(self):
+                self.send_json(503, {"code": "local_only", "error": "Pilot access is unavailable for this deployment."})
+            else:
+                pilot_request(self)
+            return True
+        return False
+
+
+class PilotOnlyHandler(PilotHTTPGuard, ClassificationHandler):
+    """Dedicated listener for the owner-managed system. No legacy retrieval routes."""
+
+    def handle_pilot(self):
+        if self.command == "GET" and self.path == "/health":
+            return self.send_json(200, {"status": "alive", "service": "pilot"})
+        if self.command == "GET" and self.path == "/ready":
+            config = self.server.pilot_hosted_config
+            if config is None:
+                return self.send_json(404, {"code": "not_found", "error": "Route not found."})
+            if not self.server.hosted_schema_ready():
+                return self.send_json(503, {"status": "not_ready", "service": "pilot"})
+            return self.send_json(200, {"status": "ready", "service": "pilot"})
+        if self.route_pilot_request():
+            return
+        self.send_error(404)
+
+    do_GET = do_POST = do_HEAD = handle_pilot
+
+
+class ChatHandler(PilotHTTPGuard, ClassificationHandler):
     service_name = "Handbook chat"
 
     def end_headers(self):
+        if self.path.startswith("/api/account/delete/"):
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("Pragma", "no-cache")
         if getattr(self, "guest_cookie", None):
             self.send_header("Set-Cookie", self.guest_cookie)
             self.guest_cookie = None
         super().end_headers()
 
+    def do_HEAD(self):
+        if not self.route_pilot_request():
+            self.send_error(501)
+
     def do_GET(self):
+        if self.route_pilot_request():
+            return
+        if self.path == "/api/deployment":
+            return self.send_json(200, descriptor())
         if self.path == "/api/guest/status":
             try:
                 store = self.server.guests.load(self)
@@ -97,6 +214,12 @@ class ChatHandler(ClassificationHandler):
         self.send_json(404, {"error": "Route not found."})
 
     def do_POST(self):
+        if self.route_pilot_request():
+            return
+        if self.path in ("/api/account/delete/start", "/api/account/delete/confirm", "/api/account/delete/resume", "/api/account/delete/status"):
+            return self.delete_account()
+        if self.path in ("/api/account/export/start", "/api/account/export", "/api/account/export/part", "/api/account/export/manifest"):
+            return self.personal_export()
         guest = self.path in ("/api/guest/session", "/api/guest/chat")
         feature = self.path in ("/api/profile", "/api/feedback", "/api/university-requests") and self.server.accounts
         management = self.server.accounts and self.path.startswith("/api/conversations/") and self.path.endswith("/manage")
@@ -188,6 +311,74 @@ class ChatHandler(ClassificationHandler):
                     self.server.turn_lock.release()
         finally:
             self.server.capacity.release()
+
+    def delete_account(self):
+        # Bearer-only plus exact Origin and JSON; no cookie-only authorization or CORS grants.
+        if not allowed_origin(self.headers.get("Origin")):
+            return self.send_json(403, {"error":"Deletion requires an approved website origin."})
+        if self.headers.get_content_type() != "application/json":
+            return self.send_json(415, {"error":"Use application/json."})
+        if self.headers.get("Transfer-Encoding"):
+            return self.send_json(400, {"error":"Unsupported transfer encoding."})
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+            if not 0 < size <= 1024:
+                return self.send_json(413, {"error":"Invalid deletion request size."})
+            body = json.loads(self.rfile.read(size))
+            if not self.server.deletion_capacity.acquire(blocking=False):
+                return self.send_json(503, {"error":"Deletion busy. Preserve your recovery state and retry later."})
+            try:
+                result = deletion_request(self.headers.get("Authorization"), self.path, body,
+                                          self.server.deletion_limiter, self.client_address[0])
+            finally:
+                self.server.deletion_capacity.release()
+            status = 202 if result.get("status") == "pending" else 409 if result.get("status") == "blocked" else 200
+            return self.send_json(status, result)
+        except AccountError as exc:
+            return self.send_json(exc.status, {"error":str(exc)})
+        except (ValueError, UnicodeError, RecursionError):
+            return self.send_json(400, {"error":"Invalid deletion request."})
+        except Exception:
+            return self.send_json(503, {"error":"Deletion could not be verified. Preserve your recovery state."})
+
+    def personal_export(self):
+        if not self.server.accounts:
+            return self.send_json(503, {"error":"Account export is unavailable."})
+        if self.headers.get_content_type() != "application/json":
+            return self.send_json(415, {"error":"Use application/json."})
+        if self.headers.get("Transfer-Encoding"):
+            return self.send_json(400, {"error":"Unsupported transfer encoding."})
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+            if not 0 < size <= 1024:
+                return self.send_json(413, {"error":"Invalid export request size."})
+            body = json.loads(self.rfile.read(size))
+            if not self.server.export_capacity.acquire(blocking=False):
+                return self.send_json(503, {"error":"Export is busy. No file was created. Try again shortly."})
+            try:
+                data = export_request(self.headers.get("Authorization"), self.path, body, self.server.export_limiter)
+                # Serialize completely before sending headers; no partial JSON download.
+                raw = json.dumps(data, allow_nan=False, ensure_ascii=False).encode()
+            finally:
+                self.server.export_capacity.release()
+        except AccountError as exc:
+            return self.send_json(exc.status, {"error":str(exc)})
+        except (ValueError, UnicodeError, RecursionError):
+            return self.send_json(400, {"error":"Invalid export request."})
+        except Exception:
+            # No exception text, body, credentials or exported content is logged.
+            return self.send_json(503, {"error":"Export is unavailable. No file was created."})
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store, private")
+        self.send_header("Pragma", "no-cache")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Content-Length", str(len(raw)))
+        if self.path == "/api/account/export":
+            self.send_header("Content-Disposition", 'attachment; filename="uniflyleaf-my-data.json"')
+        self.end_headers()
+        self.wfile.write(raw)
 
     def process_turn(self, body, question, totals, store):
         # Expired IDs cannot silently create a different conversation.
@@ -285,9 +476,11 @@ def main():
     parser.add_argument("--port", type=int, default=os.environ.get("PORT", "8082"))
     # The preview stays on loopback unless the host explicitly opts into public binding.
     parser.add_argument("--host", default=os.environ.get("CHAT_HOST", "127.0.0.1"))
+    parser.add_argument("--pilot-only", action="store_true", help="disable legacy routes on this Pilot listener")
     args = parser.parse_args()
-    with ChatServer(args.port, args.host) as server:
-        print(f"Handbook chat: http://{args.host}:{server.server_port}/api/chat", flush=True)
+    with ChatServer(args.port, args.host, pilot_only=args.pilot_only) as server:
+        target = "/health" if args.pilot_only else "/api/chat"
+        print(f"UniFlyleaf: http://{args.host}:{server.server_port}{target}", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

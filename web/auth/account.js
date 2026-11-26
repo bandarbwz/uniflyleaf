@@ -1,7 +1,7 @@
-import { auth, destination, rememberSession } from "./session.js";
 import { icon } from "./fields.js";
 import { wireDigits } from "./otp.js";
 import { verifyAuthCallback } from "./callback.js";
+import { verifyExportReturn } from "./export-return.js";
 import * as signin from "./pages/signin.js";
 import * as signup from "./pages/signup.js";
 import * as reset from "./pages/reset.js";
@@ -9,9 +9,36 @@ import * as verify from "./pages/verify.js";
 import * as password from "./pages/password.js";
 const pages = { signin, signup, reset, verify, password };
 import { pageUrl } from "./routes.js";
-const callback = new URL("./", import.meta.url).href;
-const emailKey = "uniflyleaf.email";
-const flowKey = "uniflyleaf.flow";
+const pilotHosted = document.body.dataset.pilotHosted === "true";
+const joiningUniversity = pilotHosted && new URLSearchParams(location.search).get("next") === "join";
+const registrationRetired = document.body.dataset.page === "signup" && !joiningUniversity;
+let auth, destination, rememberSession, callback;
+try {
+  if (registrationRetired) {
+    location.replace(pilotHosted ? pageUrl("signin") : "/pilot/login/");
+  } else if (pilotHosted) {
+    const session = await import("./pilot-hosted-session.js");
+    session.rememberDestination(location.search);
+    auth = await session.hostedAuth();
+    ({destination, rememberSession} = session);
+    callback = session.callbackUrl();
+  } else {
+    ({auth, destination, rememberSession} = await import("./session.js"));
+    callback = new URL("./", import.meta.url).href;
+  }
+} catch {
+  if (pilotHosted) {
+    const notice = document.createElement("p");
+    notice.setAttribute("role", "alert");
+    notice.textContent = "Hosted university authentication is unavailable.";
+    document.querySelector("#form-area")?.replaceChildren(notice);
+  }
+  throw new Error("Authentication is unavailable.");
+}
+const storagePrefix = pilotHosted ? "uniflyleaf.pilot.hosted." : "uniflyleaf.";
+const emailKey = storagePrefix + "email";
+const flowKey = storagePrefix + "flow";
+const recoveryKey = storagePrefix + "recovery";
 let cooldown;
 function go(route) {
   location.assign(pageUrl(route));
@@ -23,7 +50,7 @@ function check(result) {
 function finish() {
   sessionStorage.removeItem(emailKey);
   sessionStorage.removeItem(flowKey);
-  sessionStorage.removeItem("uniflyleaf.recovery");
+  sessionStorage.removeItem(recoveryKey);
   location.replace(destination());
 }
 async function render() {
@@ -84,9 +111,20 @@ async function render() {
       }),
   );
   if (route === "signin") {
-    form.querySelector(".register").onclick = () => go("signup");
+    if (pilotHosted) form.querySelector("a[href='../reset-password/']").href = pageUrl("reset");
+    if (joiningUniversity) {
+      const invite = document.createElement("a");
+      invite.className = "link";
+      invite.href = pageUrl("signup") + "?next=join";
+      invite.textContent = "Create an invited university account";
+      const row = document.createElement("p");
+      row.className = "bottom";
+      row.append(invite);
+      status.before(row);
+    }
     form.querySelector(".google").onclick = () =>
       perform(async () => {
+        if (!pilotHosted) sessionStorage.removeItem("uniflyleaf.export.oauth");
         rememberSession(form.querySelector('[type="checkbox"]').checked);
         sessionStorage.removeItem(flowKey);
         check(
@@ -155,6 +193,7 @@ async function render() {
       const email = get("email")?.value.trim();
       if (email) sessionStorage.setItem(emailKey, email);
       if (route === "signin") {
+        if (!pilotHosted) sessionStorage.removeItem("uniflyleaf.export.oauth");
         rememberSession(form.querySelector('[type="checkbox"]').checked);
         check(
           await auth.signInWithPassword({
@@ -195,11 +234,11 @@ async function render() {
           }),
         );
         if (recovery) {
-          sessionStorage.setItem("uniflyleaf.recovery", "1");
+          sessionStorage.setItem(recoveryKey, "1");
           go("password");
         } else finish();
       } else if (route === "password") {
-        if (!sessionStorage.getItem("uniflyleaf.recovery"))
+        if (!sessionStorage.getItem(recoveryKey))
           throw Error(
             "Open your recovery link or verify your recovery code first.",
           );
@@ -216,24 +255,48 @@ async function render() {
 }
 
 const params = new URLSearchParams(location.search);
-if (params.has("code") || params.has("token_hash")) {
+if (!pilotHosted) {
+  sessionStorage.removeItem("uniflyleaf.deletion.oauth");
+  sessionStorage.removeItem("uniflyleaf.deletion.error");
+}
+if (params.has("deletion") && !params.has("code") && !params.has("token_hash")) {
+  params.delete("deletion");
+  history.replaceState(null, "", location.pathname + (params.size ? "?" + params : "") + location.hash);
+}
+if (!registrationRetired && (params.has("code") || params.has("token_hash"))) {
   // Remove one-time credentials before any subsequent navigation or request.
   history.replaceState(null, "", location.pathname);
+  const exportReturn = !pilotHosted && sessionStorage.getItem("uniflyleaf.export.oauth") === "1"
+    && !params.has("token_hash") && params.get("flow") !== "recovery"
+    && sessionStorage.getItem(flowKey) !== "recovery";
+  if (!exportReturn) sessionStorage.removeItem("uniflyleaf.export.oauth");
   try {
     const recovery = await verifyAuthCallback(
       auth, params, sessionStorage.getItem(flowKey) === "recovery",
     );
-    if (recovery) {
-      sessionStorage.setItem("uniflyleaf.recovery", "1");
+    if (exportReturn) {
+      sessionStorage.removeItem("uniflyleaf.export.oauth");
+      if (recovery || params.has("token_hash")) throw Error("Use Google sign-in from Export My Data.");
+      await verifyExportReturn(auth, JSON.parse(sessionStorage.getItem("uniflyleaf.export.pending") || "null"));
+      location.replace(new URL("../chat/?export=1", import.meta.url).href);
+    } else if (recovery) {
+      sessionStorage.setItem(recoveryKey, "1");
       location.replace(pageUrl("password"));
     } else finish();
   } catch (error) {
-    sessionStorage.setItem("uniflyleaf.authError", error.message);
-    location.replace(pageUrl("reset"));
+    if (exportReturn) {
+      sessionStorage.removeItem("uniflyleaf.export.oauth");
+      sessionStorage.removeItem("uniflyleaf.export.pending");
+      sessionStorage.setItem("uniflyleaf.export.error", "Google export verification did not complete for the same account. No file was created. Start again from Export My Data.");
+      location.replace(new URL("../chat/?export=1", import.meta.url).href);
+    } else {
+      sessionStorage.setItem("uniflyleaf.authError", error.message);
+      location.replace(pageUrl("reset"));
+    }
   }
 } else if (!document.body.dataset.page) {
   location.replace(pageUrl(location.hash.slice(1)));
-} else {
+} else if (!registrationRetired) {
   await render();
   const error = sessionStorage.getItem("uniflyleaf.authError");
   if (error) {

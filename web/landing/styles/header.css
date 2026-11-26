@@ -25,6 +25,10 @@
   justify-self: start;
   line-height: 0;
 }
+.uf-head .home img {
+  width: clamp(92px, 10.25vw, 152px);
+  max-width: 100%;
+}
 .uf-head .glassnav {
   justify-self: center;
   max-width: none;
@@ -53,11 +57,11 @@ body.reading .uf-head {
     justify-content: space-between;
     padding: 0 10px;
   }
+  .uf-head .home {
+    min-width: 0;
+  }
   .uf-head .account-actions {
     gap: 4px;
-  }
-  .uf-head .home img {
-    width: 80px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
