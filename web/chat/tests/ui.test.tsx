@@ -5,6 +5,7 @@ import {resolve} from 'node:path';
 import {render,fireEvent,cleanup,waitFor,act,within} from '@testing-library/react';
 import {useState} from 'react';
 import {Sidebar} from '../src/components/Sidebar';
+import {Composer} from '../src/components/Composer';
 import {Selector} from '../src/components/Selector';
 import {ReferencePanel} from '../src/components/ReferencePanel';
 import {PilotStudentSurface,StudentReference,studentCitationLabel,type StudentCitation} from '../src/pilot/PilotStudentSurface';
@@ -15,6 +16,7 @@ import {SettingsDialog} from '../src/components/SettingsDialog';
 import {Message} from '../src/components/Message';
 import {ClarificationContinuation,ownedActiveChat,rememberActiveChat} from '../src/pilot/PilotChatClarification';
 import {providerModeLabel} from '../src/pilot/PilotProviderMode';
+import {PilotRequestError,readPilotJson,withPilotDeadline} from '../src/pilot/PilotJsonResponse';
 import {ConfirmedProfiles} from '../src/lib/confirmed-profile';
 import {automaticTitle,displayTitle,orderedChats} from '../src/lib/conversations';
 import {saveName} from '../src/lib/account-data';
@@ -2021,4 +2023,50 @@ test("student citations are inline and keep distinct identities on the same page
  fireEvent.click(within(paragraph).getByRole("button",{name:"Image"}));
  assert.deepEqual(opened,["doc2-page7","doc1-page7","image"]);
  assert.doesNotMatch(ui.container.textContent||"",/Restricted title|Version|doc1-page7/);
+});
+
+
+test('Pilot proxy response stays safe for gateway text and malformed JSON',async()=>{
+ for(const response of [
+  new Response('An error occurred in the upstream gateway',{status:504}),
+  new Response('<!doctype html><h1>Gateway failed</h1>',{status:502,headers:{'Content-Type':'text/html'}}),
+  new Response('An error occurred',{status:502,headers:{'Content-Type':'application/json'}}),
+  new Response('null',{headers:{'Content-Type':'application/json'}})
+ ])await assert.rejects(readPilotJson(response),error=>error instanceof PilotRequestError&&
+  error.code==='unavailable'&&!error.message.includes('Gateway')&&!error.message.includes('JSON'));
+ const ready=await readPilotJson<{index:string}>(new Response('{"index":"ready"}',{
+  headers:{'Content-Type':'application/json; charset=utf-8'}}));
+ assert.equal(ready.index,'ready');
+ await assert.rejects(readPilotJson(new Response('{"error":"Please sign in","code":"sign_in_required"}',{
+  status:401,headers:{'Content-Type':'application/json'}})),
+  error=>error instanceof PilotRequestError&&error.code==='sign_in_required'&&error.status===401);
+});
+
+test('Pilot proxy response deadline cancels the transport and returns a retryable failure',async()=>{
+ let used:AbortSignal|undefined;
+ await assert.rejects(withPilotDeadline(signal=>{
+  used=signal;
+  return new Promise(()=>{});
+ },5),error=>error instanceof PilotRequestError&&error.code==='unavailable');
+ assert.equal(used?.aborted,true);
+ assert.equal(await withPilotDeadline(async()=>17,500),17);
+});
+
+test('Pilot proxy response composer can keep a draft while the index warms',()=>{
+ let sent=0;
+ const props={demo:false,value:'How can I withdraw?',change:()=>{},send:()=>{sent++},
+  busy:false,options:{model:'Live AI',universities:[{id:'city',name:'City'}]},university:'city',
+  chooseUniversity:()=>{},error:'',retry:()=>{}};
+ const view=render(<Composer {...props} sendPaused status="Preparing your university sources."/>);
+ const field=view.getByRole('textbox',{name:'Message'}) as HTMLTextAreaElement;
+ const button=view.getByRole('button',{name:'Send message'}) as HTMLButtonElement;
+ assert.equal(field.disabled,false);
+ assert.equal(field.value,props.value);
+ assert.equal(button.disabled,true);
+ assert.match(view.getByRole('status').textContent??'',/Preparing/);
+ fireEvent.keyDown(field,{key:'Enter'});
+ assert.equal(sent,0);
+ view.rerender(<Composer {...props}/>);
+ fireEvent.click(button);
+ assert.equal(sent,1);
 });

@@ -2,6 +2,7 @@ import {useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEve
 import {createRoot} from "react-dom/client";
 import {Message,type MessageCitation} from "../components/Message";
 import {providerModeLabel} from "./PilotProviderMode";
+import {PilotRequestError,readPilotJson,withPilotDeadline} from "./PilotJsonResponse";
 import {ClarificationContinuation,ownedActiveChat,rememberActiveChat,type Clarification} from "./PilotChatClarification";
 import {PilotStudentSurface,StudentReference,studentCitationLabel,type StudentAcademicProfile,type StudentCitation,type StudentReferenceSelection} from "./PilotStudentSurface";
 import {usePresentedUniversityLogo} from "./UniversityLogoPresentation";
@@ -40,10 +41,6 @@ const timeMYT = (value:string) => new Intl.DateTimeFormat("en-MY", {
 }).format(new Date(value))+" MYT";
 const rootFor = (session:Session) => "/api/pilot/universities/"+session.university_id;
 
-class PilotRequestError extends Error {
- constructor(message:string,readonly code?:string,readonly status?:number){super(message)}
-}
-
 async function pilotFetch(url:string|URL, options:RequestInit) {
  if(!hostedSession)return fetch(url,options);
  const target=new URL(url,location.origin);
@@ -65,9 +62,7 @@ async function request<T>(url:string, session?:Identity, body?:unknown, requestI
             ...(body===undefined?{}:{"Content-Type":"application/json"}),
             ...(requestId?{"Idempotency-Key":requestId}:{})},
    body:body===undefined?undefined:JSON.stringify(body)});
- const data=await response.json();
- if(!response.ok) throw new PilotRequestError(data.error || "Request unavailable.",data.code,response.status);
- return data as T;
+ return readPilotJson<T>(response);
 }
 async function original(url:string, session:Session, onDenied?:()=>void) {
  const parsed=new URL(url,location.origin);
@@ -365,6 +360,30 @@ function Student({session,signOut,onSwitch,universities,chooseUniversity}:{
  const pendingKey=useRef<{question:string;conversation:string|null;key:string;resume:boolean}|null>(null);
  const [studentUsage,setStudentUsage]=useState<StudentUsage>();
  const [providerMode,setProviderMode]=useState<unknown>();
+ const [indexState,setIndexState]=useState<"ready"|"preparing"|"unavailable">("ready");
+ const [indexCheck,setIndexCheck]=useState(0);
+ useEffect(()=>{
+  if(!hostedSession)return;
+  let mounted=true,timer:ReturnType<typeof setTimeout>|undefined,tries=0;
+  const poll=async()=>{
+   try{
+    const {index}=await withPilotDeadline(signal=>request<{index:unknown}>(
+     root+"/chat-readiness",session,undefined,undefined,signal),12_000);
+    if(!mounted)return;
+    if(index==="ready"||index==="preparing"||index==="unavailable")setIndexState(index);
+    if(index!=="ready"){
+     if(++tries<60)timer=setTimeout(()=>void poll(),5_000);
+     else setIndexState("unavailable");
+    }
+   }catch{
+    if(!mounted)return;
+    if(++tries<6)timer=setTimeout(()=>void poll(),5_000);
+    else setIndexState(current=>current==="preparing"?"unavailable":current);
+   }
+  };
+  void poll();
+  return()=>{mounted=false;clearTimeout(timer)};
+ },[root,session.token,indexCheck]);
  useLayoutEffect(()=>{if(thread.current)thread.current.scrollTop=thread.current.scrollHeight},[turns,pending]);
  useLayoutEffect(()=>{
   const list=thread.current;
@@ -411,7 +430,8 @@ function Student({session,signOut,onSwitch,universities,chooseUniversity}:{
   return ()=>{mounted=false;selection.current++};
  },[root]);
  async function load(id:string, selected=++selection.current, freshReferenceRequest?:number){
-  const result=await request<{turns:ChatTurn[]}>(root+"/conversations/"+id,session);
+  const result=await withPilotDeadline(signal=>request<{turns:ChatTurn[]}>(
+   root+"/conversations/"+id,session,undefined,undefined,signal),12_000);
   if(selected!==selection.current)return;
   setTurns(result.turns);setActive(id);
   rememberActiveChat(session.university_id,id);
@@ -420,25 +440,31 @@ function Student({session,signOut,onSwitch,universities,chooseUniversity}:{
    void show(citations,0,{automatic:true});
  }
  async function send(resume=false){
-  if(busy||(!resume&&!question.trim()))return;
+  if(busy||indexState==="preparing"||(!resume&&!question.trim()))return;
   selection.current++;
   const text=resume?"Continue after updating my academic profile":question.trim();setQuestion("");setBusy(true);setPending(text);setError("");clearReference();
   const freshReferenceRequest=referenceRequest.current;
   if(pendingKey.current?.question!==text||pendingKey.current.conversation!==active||pendingKey.current.resume!==resume)
    pendingKey.current={question:text,conversation:active,key:crypto.randomUUID(),resume};
   try{
-   const answer=await request<Answer>(root+"/chat",session,{question:text,...(active?{conversation_id:active}:{}),...(resume?{resume_context:true}:{})},pendingKey.current.key);
+   const requestId=pendingKey.current.key;
+   const answer=await withPilotDeadline(signal=>request<Answer>(root+"/chat",session,
+    {question:text,...(active?{conversation_id:active}:{}),...(resume?{resume_context:true}:{})},
+    requestId,signal),45_000);
    if(answer.conversation_id)await load(answer.conversation_id,undefined,freshReferenceRequest);
    pendingKey.current=null;
-   await refresh();
+   void refresh().catch(()=>{/* A history refresh cannot turn a displayed answer into a failed send. */});
   }catch(err){
    if(err instanceof PilotRequestError&&err.code&&!["unavailable","in_progress"].includes(err.code))pendingKey.current=null;
    const code=err instanceof PilotRequestError?err.code:undefined;
    const noEvidence=["provider_disclosure_withheld","candidate_disclosure_withheld","provider_input_limit"].includes(code??"");
+   const preparing=code==="index_preparing"||code==="index_unavailable";
+   if(preparing){setIndexState(code==="index_preparing"?"preparing":"unavailable");setIndexCheck(n=>n+1);}
    const temporary=["provider_configuration","provider_timeout","provider_output","provider_unavailable","required_review_unavailable",
     "inference_failed","inference_disabled","capacity_busy","dispatch_rate","groq_budget","gemini_budget","unavailable"].includes(code??"");
-   setError(noEvidence&&providerMode==="live"?"I couldn’t confirm that from the university sources I can use right now.":
-    temporary||noEvidence?"I couldn’t finish that answer just now. Please try again in a moment.":(err as Error).message);
+   setError(preparing?"":
+    noEvidence&&providerMode==="live"?"I couldn’t confirm that from the university sources I can use right now.":
+    temporary||noEvidence?"I couldn’t finish that answer just now. Your question is still here so you can try again.":(err as Error).message);
    if(!resume)setQuestion(text);
   }
   finally{setBusy(false);setPending(null)}
@@ -518,7 +544,10 @@ function Student({session,signOut,onSwitch,universities,chooseUniversity}:{
    university:session.university_id,chooseUniversity:id=>{
     const chosen=universities.find(university=>university.id===id);
     if(chosen&&id!==session.university_id)chooseUniversity(chosen);
-   },error,retry:()=>void refresh()}}
+   },error,sendPaused:indexState==="preparing",
+   status:indexState==="preparing"?"Preparing your university sources. You can write your question while they load.":
+    indexState==="unavailable"?"University sources are temporarily unavailable. You can try again.":"",
+   retry:()=>void refresh()}}
   reference={reference?<StudentReference selection={reference} university={brandedName} close={closeReference}
    select={index=>void show(reference.citations,index)} openOriginal={openOriginal}/>:undefined}/>;
 

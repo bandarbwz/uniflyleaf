@@ -62,6 +62,11 @@ class ChatServer(ThreadingHTTPServer):
         self._hosted_probe_lock = Lock()
         self._hosted_probe = None
         self.pilot_application_runtime = ApplicationRuntime.from_environment()
+        self.pilot_index_warmup = None
+        if pilot_only and self.pilot_hosted_config and self.pilot_application_runtime is not None:
+            from university_api.pilot_index_warmup import PilotIndexWarmup
+
+            self.pilot_index_warmup = PilotIndexWarmup()
         self.accounts = bool(os.getenv("SUPABASE_URL") or os.getenv("SUPABASE_PUBLISHABLE_KEY"))
         if self.accounts and not all(os.getenv(k) for k in ("SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY")):
             raise RuntimeError("Both Supabase settings are required.")

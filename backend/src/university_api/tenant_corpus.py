@@ -249,6 +249,10 @@ def managed_units(university, row, manifest):
 
 @lru_cache(maxsize=16)
 def tenant_index(university_id, revision, chunks, owner_publications_only=False):
+    return build_tenant_index(university_id, revision, chunks, owner_publications_only)
+
+
+def build_tenant_index(university_id, revision, chunks, owner_publications_only=False):
     if not revision or not chunks or any(chunk.university_id != university_id or (
             owner_publications_only and not chunk.kind.startswith("managed_")) for chunk in chunks):
         raise ValueError("Mixed university corpus.")
@@ -489,15 +493,17 @@ def unambiguous_contents(chunk):
 
 
 def select_evidence(university_id, versions, authorized, question, previous, topics, published=(), managed=None,
-                    *, owner_publications_only=False):
+                    *, owner_publications_only=False, prepared=None):
     """Use the existing hybrid ranker. Reviewed topic aliases constrain extractive output."""
-    if not versions or not (topics or managed):
+    if not versions or not (topics or managed or prepared is not None):
         return ()
     if owner_publications_only:
         # Legacy topics can never select a canned answer in the new experience.
         topics, published = set(), ()
-    chunks = scoped_chunks(university_id, versions, authorized, published, managed,
-                           owner_publications_only=owner_publications_only)
+    chunks, ready_index = prepared if prepared is not None else (
+        scoped_chunks(university_id, versions, authorized, published, managed,
+                      owner_publications_only=owner_publications_only), None
+    )
     if not chunks:
         return ()
     condition = borrowing_condition(question) if owner_publications_only else None
@@ -518,7 +524,8 @@ def select_evidence(university_id, versions, authorized, question, previous, top
     if (condition is not None or credit is not None or attendance is not None or procedure and procedure[1]) and not policy_groups:
         return ()
     with stage("corpus_index"):
-        index = tenant_index(*revision_key(university_id, versions), tuple(chunks.values()), owner_publications_only)
+        index = ready_index if ready_index is not None else tenant_index(
+            *revision_key(university_id, versions), tuple(chunks.values()), owner_publications_only)
     # Add an English search view for reviewed local aliases in other languages.
     expansion = " ".join(TOPICS[topic][1] for topic in sorted(topics) if topic in TOPICS)
     aliases = search_aliases(question)

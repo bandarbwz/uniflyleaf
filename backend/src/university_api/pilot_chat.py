@@ -42,14 +42,15 @@ from university_api.pilot_settings import (
 )
 from university_api.pilot_students import REGISTRATION, STUDENT_ROUTES, handle_registration, handle_students
 from university_api.tenant_corpus import (
-    LANGUAGES, language_for, requested_topics, revision_key, scoped_chunks, search_terms, select_evidence, visible_bundle,
+    LANGUAGES, build_tenant_index, language_for, requested_topics, revision_key, scoped_chunks, search_terms, select_evidence,
+    visible_bundle,
 )
 
 KNOWLEDGE_REFERENCE = re.compile(r"conversations/([^/]+)/turns/([1-9][0-9]{0,8})/citations/([^/]+)(/pdf|/poster|/image)?")
 PILOT_ROUTE = re.compile(
     UNIVERSITIES_PATH + r"/([^/]+)/(chat|conversations(?:/[^/]+(?:/(?:feedback|delete))?)?|"
     r"sources/[^/]+|documents/[^/]+/[^/]+/pdf|saved-references(?:/[^/]+)?|"
-    r"usage|admin/(?:overview|usage|usage-limit-request|ai-disclosure|questions-analytics(?:/drafts)?)|"
+    r"usage|chat-readiness|admin/(?:overview|usage|usage-limit-request|ai-disclosure|questions-analytics(?:/drafts)?)|"
     + EVENT_ROUTES.pattern + "|" + ANNOUNCEMENT_ROUTES.pattern + "|" + KNOWLEDGE_ROUTES.pattern + "|" + ACADEMIC_ROUTES.pattern
     + "|" + SETTINGS_ROUTES.pattern + "|" + ADMIN_INVITATION_ACCEPT + "|" + STUDENT_ROUTES.pattern + "|" + BRANDING_ROUTES.pattern + "|" + AUDIT_ROUTES.pattern + r"|conversations/[^/]+/turns/[1-9][0-9]{0,8}/citations/[^/]+(?:/pdf|/poster|/image)?)"
 )
@@ -346,8 +347,34 @@ def current_answer(store, status, language, chunks, conversation, turn, *, ignor
     return answer
 
 
+def hosted_index_snapshot(server, store):
+    """Use only the authenticated student's current publication and claim registry."""
+    store.require_student(store.university)
+    if not store.owner_publications_only():
+        raise error("provider_configuration", 503, "Student AI is not available here.")
+    versions = store._versions(True)
+    registrations = store._registrations(versions, True)
+    if not versions or not registrations:
+        store.authorize_current(versions, registrations)
+        return "ready", (versions, registrations, ({}, None))
+    revision = revision_key(store.university, versions)
+    scope = (revision, tuple(sorted(registrations)))
+    def build():
+        material = store.managed_material(versions)
+        store.authorize_current(versions, registrations)
+        chunks = scoped_chunks(store.university, versions, registrations, (), material,
+                               owner_publications_only=True)
+        if not chunks:
+            return {}, None
+        index = build_tenant_index(*revision, tuple(chunks.values()), True)
+        store.authorize_current(versions, registrations)
+        return chunks, index
+    state, result = server.pilot_index_warmup.prepare(scope, build)
+    return state, (versions, registrations, result) if state == "ready" else None
+
+
 def ask(store, usage, question, language=None, conversation=None, *, providers=None, timings=None,
-        resume_context=False, live_run=None, application_runtime=None):
+        resume_context=False, live_run=None, application_runtime=None, hosted_snapshot=None):
     timings = {} if timings is None else timings
     retrieval_started = perf_counter()
     owner_only = store.owner_publications_only()
@@ -418,8 +445,14 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
         intent = academic_intent(question)
     # Read one initial registry for this tenant. authorize_current independently
     # reloads membership and scope before retrieval, each disclosure and delivery.
-    versions = store._versions(owner_only)
-    registrations = store._registrations(versions, owner_only)
+    if hosted_snapshot is not None:
+        if not owner_only:
+            raise error("source_changed", 409, "Handbook sources changed. Please try again.")
+        versions, registrations, prepared = hosted_snapshot
+    else:
+        versions = store._versions(owner_only)
+        registrations = store._registrations(versions, owner_only)
+        prepared = None
     published = () if owner_only else events(store)
     topics = set() if owner_only else (event_topics(question, published) or requested_topics(question, previous))
     language = language_for(question, language, previous)
@@ -431,7 +464,8 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
     with stage("evidence_retrieval"):
         evidence = () if ignored or reason else select_evidence(
             store.university, versions, registrations, question, previous, topics, published,
-            store.managed_material(versions), owner_publications_only=owner_only,
+            None if prepared is not None else store.managed_material(versions),
+            owner_publications_only=owner_only, prepared=prepared,
         )
         if not evidence and not reason and not ignored and owner_only:
             intents = audience_policy_topics(question)
@@ -469,7 +503,7 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
                     # A ranked page can contain a complete official rule even
                     # when OCR splits its list into incomplete individual lines.
                     # Only use a fully checked same-page list and bound chunk IDs.
-                    indexed = scoped_chunks(
+                    indexed = prepared[0] if prepared is not None else scoped_chunks(
                         store.university, versions, registrations, published,
                         store.managed_material(versions), owner_publications_only=True,
                     )
@@ -852,6 +886,12 @@ def handle_get(handler, store, path, query):
         return handler.send_json(200, store.rpc("pilot_questions_analytics", store.university, **analytics_filters(query)))
     if path == "admin/questions-analytics/drafts":
         raise not_found()
+    if path == "chat-readiness":
+        warmup = getattr(handler.server, "pilot_index_warmup", None)
+        if warmup is None:
+            raise not_found()
+        state, _ = hosted_index_snapshot(handler.server, store)
+        return handler.send_json(200, {"index": state}, headers={"Cache-Control": "private, no-store"})
     if path in {"usage", "admin/usage"}:
         if path == "admin/usage":
             store.require_owner(store.university)
@@ -959,6 +999,13 @@ def handle_post(handler, store, path):
         if ((application_runtime is None and os.getenv("PILOT_RUNTIME_MODE") == "application")
                 or (application_runtime is not None and live_run is not None)):
             raise ProviderFailure("provider_configuration")
+        hosted_snapshot = None
+        if getattr(handler.server, "pilot_index_warmup", None) is not None:
+            state, hosted_snapshot = hosted_index_snapshot(handler.server, store)
+            if state != "ready":
+                raise error("index_preparing" if state == "preparing" else "index_unavailable",
+                            503, "University sources are being prepared. Please try again shortly."
+                            if state == "preparing" else "University sources are temporarily unavailable.")
         usage = PilotUsage(store, application_runtime=application_runtime)
         question = question.strip()
         timings = {}
@@ -981,7 +1028,7 @@ def handle_post(handler, store, path):
                         result = ask(store, usage, question, language, conversation,
                                      providers=getattr(handler.server, "pilot_providers", None), timings=timings,
                                      resume_context=resume_context, live_run=live_run,
-                                     application_runtime=application_runtime)
+                                     application_runtime=application_runtime, hosted_snapshot=hosted_snapshot)
         except Exception as exc:
             usage.fail(getattr(exc, "code", "inference_failed"))
             # Only a freshly reserved student question may report provider failure timings.
