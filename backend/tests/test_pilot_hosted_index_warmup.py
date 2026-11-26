@@ -98,3 +98,25 @@ def test_hot_hosted_chat_passes_prepared_snapshot_into_existing_answer_path(monk
     monkeypatch.setattr(pilot_chat, "ask", answer)
     assert pilot_chat.handle_post(handler, store, "chat") == (
         200, {"status": "answered", "sources": [{"pdf_page": 19}]})
+
+
+def test_prepared_and_first_use_managed_search_choose_same_sources(monkeypatch):
+    from university_api import tenant_corpus as tc
+
+    chunk = tc.Chunk("city", "school-manual", 1, "id", 19, "International Student Handbook",
+                     "managed:school-manual", "id", "deadline",
+                     ("Students who wish to withdraw must submit a written request.",) * len(tc.LANGUAGES),
+                     "managed_pdf", False)
+    chunks = {chunk.id: chunk}
+    def rank(*args, **kwargs):
+        assert kwargs["limit"] == 32
+        return [{"id": chunk.id}]
+    index = SimpleNamespace(rank=rank)
+    monkeypatch.setattr(tc, "tenant_index", lambda *a: index)
+    monkeypatch.setattr(tc, "scoped_chunks", lambda *a, **kw: chunks)
+    version = [{"document_id": "school-manual", "version": 1, "bundle_sha256": "digest"}]
+    q = "I want to withdraw. Do students submit a written request?"
+    first_use = tc.select_evidence("city", version, {}, q, "", (), managed=True, owner_publications_only=True)
+    prepared = tc.select_evidence("city", version, {}, q, "", (),
+                                  prepared=(chunks, index), owner_publications_only=True)
+    assert first_use == prepared == (chunk,)

@@ -495,7 +495,8 @@ def unambiguous_contents(chunk):
 def select_evidence(university_id, versions, authorized, question, previous, topics, published=(), managed=None,
                     *, owner_publications_only=False, prepared=None):
     """Use the existing hybrid ranker. Reviewed topic aliases constrain extractive output."""
-    if not versions or not (topics or managed or prepared is not None):
+    managed_available = bool(managed) or prepared is not None
+    if not versions or not (topics or managed_available):
         return ()
     if owner_publications_only:
         # Legacy topics can never select a canned answer in the new experience.
@@ -558,12 +559,12 @@ def select_evidence(university_id, versions, authorized, question, previous, top
         if omitted:
             rank_filters["exclude_candidates"] = omitted
     ranked = index.rank(question, f"{expansion} {expanded_aliases} {previous[-250:]}",
-                        limit=32 if managed else 16, **rank_filters)
+                        limit=32 if managed_available else 16, **rank_filters)
     selected = tuple(chunks[row["id"]] for row in ranked if chunks[row["id"]].topic in topics)
     eligible = {chunk.id for chunk in chunks.values() if chunk.topic in topics}
     if {chunk.id for chunk in selected} != eligible or {chunk.topic for chunk in selected} != topics:
         return ()
-    if managed:
+    if managed_available:
         requested = search_terms(question)
         dynamic = []
         for result in ranked:
