@@ -20,7 +20,15 @@
       "destination": "/pilot/hosted-assets/login.html"
     },
     {
+      "source": "/pilot/login/",
+      "destination": "/pilot/hosted-assets/login.html"
+    },
+    {
       "source": "/pilot/register",
+      "destination": "/pilot/hosted-assets/register.html"
+    },
+    {
+      "source": "/pilot/register/",
       "destination": "/pilot/hosted-assets/register.html"
     },
     {
@@ -28,7 +36,15 @@
       "destination": "/pilot/hosted-assets/verify-registration.html"
     },
     {
+      "source": "/pilot/verify-registration/",
+      "destination": "/pilot/hosted-assets/verify-registration.html"
+    },
+    {
       "source": "/pilot/recover",
+      "destination": "/pilot/hosted-assets/recover.html"
+    },
+    {
+      "source": "/pilot/recover/",
       "destination": "/pilot/hosted-assets/recover.html"
     },
     {
@@ -36,7 +52,15 @@
       "destination": "/pilot/hosted-assets/reset-password.html"
     },
     {
+      "source": "/pilot/reset-password/",
+      "destination": "/pilot/hosted-assets/reset-password.html"
+    },
+    {
       "source": "/pilot/admin",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
+      "source": "/pilot/admin/",
       "destination": "/pilot/hosted-assets/workspace.html"
     },
     {
@@ -44,7 +68,15 @@
       "destination": "/pilot/hosted-assets/workspace.html"
     },
     {
+      "source": "/pilot/access/",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
       "source": "/pilot/apply",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
+      "source": "/pilot/apply/",
       "destination": "/pilot/hosted-assets/workspace.html"
     },
     {
@@ -52,7 +84,15 @@
       "destination": "/pilot/hosted-assets/workspace.html"
     },
     {
+      "source": "/pilot/onboarding/",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
       "source": "/pilot/platform",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
+      "source": "/pilot/platform/",
       "destination": "/pilot/hosted-assets/workspace.html"
     },
     {
@@ -60,11 +100,23 @@
       "destination": "/pilot/hosted-assets/workspace.html"
     },
     {
+      "source": "/pilot/admin/invitation/",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
       "source": "/pilot/join",
       "destination": "/pilot/hosted-assets/workspace.html"
     },
     {
+      "source": "/pilot/join/",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
       "source": "/pilot/chat",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
+      "source": "/pilot/chat/",
       "destination": "/pilot/hosted-assets/workspace.html"
     }
   ],
