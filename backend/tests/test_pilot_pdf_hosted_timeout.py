@@ -1,5 +1,6 @@
 """Exercise the hosted PDF deadline without making an external request."""
 
+import signal
 import subprocess
 from types import SimpleNamespace
 
@@ -8,7 +9,7 @@ import pytest
 from university_api import pilot_knowledge
 
 
-@pytest.mark.parametrize("hosted,timeout", [(False, 8), (True, 45)])
+@pytest.mark.parametrize("hosted,timeout", [(False, 8), (True, 95)])
 def test_pdf_wall_clock_allows_host_cpu_throttling(monkeypatch, hosted, timeout):
     if hosted:
         monkeypatch.setenv("PILOT_HOSTED_ENABLED", "true")
@@ -17,7 +18,7 @@ def test_pdf_wall_clock_allows_host_cpu_throttling(monkeypatch, hosted, timeout)
 
     def worker(cmd, **kwargs):
         assert cmd[1:3] == ["-I", "-B"]
-        assert cmd[-2:] == ["1000", "80"]
+        assert cmd[4:] == ["1000", "80"] + (["hosted"] if hosted else [])
         assert kwargs["timeout"] == timeout
         assert kwargs["check"] is True
         assert kwargs["env"] == {"PATH": "/usr/bin:/bin", "LC_ALL": "C"}
@@ -32,8 +33,10 @@ def test_pdf_wall_clock_allows_host_cpu_throttling(monkeypatch, hosted, timeout)
 @pytest.mark.parametrize(
     "process_error,status,code",
     [
-        (subprocess.TimeoutExpired(["worker"], 45), 503, "pdf_processing_timeout"),
+        (subprocess.TimeoutExpired(["worker"], 95), 503, "pdf_processing_timeout"),
         (subprocess.CalledProcessError(1, ["worker"]), 400, "invalid_pdf"),
+        (subprocess.CalledProcessError(-signal.SIGXCPU, ["worker"]), 503, "pdf_processing_resource_limit"),
+        (subprocess.CalledProcessError(-signal.SIGKILL, ["worker"]), 503, "pdf_processing_resource_limit"),
     ],
 )
 def test_pdf_timeout_does_not_look_like_a_malformed_file(monkeypatch, process_error, status, code):

@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import signal
 import subprocess
 import sys
 from threading import BoundedSemaphore
@@ -61,12 +62,14 @@ def unavailable():
 
 def extract_pdf(raw, limits):
     script = Path(__file__).with_name("pilot_knowledge_extract.py")
-    # Render's shared CPU can spend more wall time on the same bounded work.
-    # The subprocess still enforces the same CPU, address-space, and PDF budgets.
-    wall_seconds = 45 if os.getenv("PILOT_HOSTED_ENABLED") == "true" else 8
+    # Shared hosted CPUs need both a wall-clock allowance for throttling and
+    # a bounded CPU allowance for full handbooks. Local limits stay unchanged.
+    hosted = os.getenv("PILOT_HOSTED_ENABLED") == "true"
+    wall_seconds = 95 if hosted else 8
     try:
         result = subprocess.run(
-            [sys.executable, "-I", "-B", str(script), str(limits["pdf_bytes"]), str(limits["pdf_pages"])],
+            [sys.executable, "-I", "-B", str(script), str(limits["pdf_bytes"]), str(limits["pdf_pages"])]
+            + (["hosted"] if hosted else []),
             input=raw, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True, timeout=wall_seconds,
             env={"PATH": "/usr/bin:/bin", "LC_ALL": "C"},
         )
@@ -77,6 +80,12 @@ def extract_pdf(raw, limits):
     except subprocess.TimeoutExpired:
         raise failure(503, "pdf_processing_timeout",
                       "The PDF took too long to process. The original was not saved. Try again in a moment.") from None
+    except subprocess.CalledProcessError as exc:
+        if exc.returncode in (-signal.SIGXCPU, -signal.SIGKILL):
+            raise failure(503, "pdf_processing_resource_limit",
+                          "The PDF worker reached a processing limit. The original was not saved.") from None
+        raise failure(400, "invalid_pdf",
+                      f"Choose a readable, unencrypted PDF with up to {limits['pdf_pages']} pages.") from None
     except (ValueError, subprocess.SubprocessError, OSError):
         raise failure(400, "invalid_pdf",
                       f"Choose a readable, unencrypted PDF with up to {limits['pdf_pages']} pages.") from None

@@ -7,13 +7,16 @@ import sys
 
 
 def main():
-    resource.setrlimit(resource.RLIMIT_CPU, (4, 5))
+    if len(sys.argv) not in (3, 4) or (len(sys.argv) == 4 and sys.argv[3] != "hosted"):
+        return 1
+    hosted = len(sys.argv) == 4
+    resource.setrlimit(resource.RLIMIT_CPU, (8, 9) if hosted else (4, 5))
     memory_limit = 512 * 1024 * 1024
     if sys.platform != "darwin":
         resource.setrlimit(resource.RLIMIT_AS, (memory_limit, memory_limit))
     from pypdf import PdfReader, overwrite_configuration
 
-    size_limit, page_limit = map(int, sys.argv[1:])
+    size_limit, page_limit = map(int, sys.argv[1:3])
     data = sys.stdin.buffer.read(size_limit + 1)
     if len(data) > size_limit or not data.startswith(b"%PDF-"):
         return 1
