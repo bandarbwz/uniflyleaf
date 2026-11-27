@@ -39,6 +39,8 @@ def main(require_linux):
         passage("library", 22, 9, "The university library is open on weekdays during university terms."),
         passage("registration", 7, 10, "Adding and Dropping Subject Students may add or drop subjects within the fifth (5) week of the semester."),
         passage("processing", 29, 11, "The academic office processes add/drop requests within three working days."),
+        passage("attendance", 16, 12, "Students are expected to attend a minimum of 77% of all classes."),
+        passage("visa", 13, 13, "Visa students must achieve a minimum of 92% attendance."),
         passage("wrong-edition", 4, 0, "Students may arrive late for the examination without losing time.", "other-edition", "Example University Local Student Handbook"),
     )
     corpus = {c.id: c for c in rows}
@@ -48,7 +50,7 @@ def main(require_linux):
     by_page = {c.id: (c.document_id, c.version) for c in rows}
 
     def admit(_, ids):
-        return set(ids) <= {"entry", "timing", "restriction", "library", "registration"}
+        return set(ids) <= {"entry", "timing", "restriction", "library", "registration", "attendance"}
 
     runtime = SimpleNamespace(authorize_evidence=admit)
     cases = (
@@ -56,11 +58,13 @@ def main(require_linux):
          "Will I get extra time to finish? Please cite the handbook page.", 20),
         ("According to the International Student Handbook, can I arrive late to the exam? Do I get more time?", 20),
         ("According to the International Student Handbook, what are the rules for arriving late to the examination?", 20),
-        ("According to the International Student Handbook, when is the library open? Please cite the handbook page.", 22),
+        ("When is the library open? Please cite the corresponding section in the International Student Handbook.", 22),
         ("How long after the semester starts can I add or drop a subject? Please cite the page in the International Student Handbook.", 7),
         ("According to the International Student Handbook, when can I drop a subject during the semester?", 7),
+        ("What proportion of classes do I need to attend as an international student at Example University? "
+         "Please cite the exact PDF page in the International Student Handbook.", 16),
     )
-    expected_ids = {20: {"entry", "timing", "restriction"}, 22: {"library"}, 7: {"registration"}}
+    expected_ids = {20: {"entry", "timing", "restriction"}, 22: {"library"}, 7: {"registration"}, 16: {"attendance"}}
     for index_case, (question, page) in enumerate(cases, 1):
         evidence = select_evidence(TENANT, [True], {}, question, "", set(),
                                    owner_publications_only=True, prepared=(corpus, index))
@@ -81,6 +85,9 @@ def main(require_linux):
         if page == 7:
             check(any("registration window" in objective for objective in review_aspects(intent).values()),
                   "Registration window was confused with processing time.")
+        if page == 16:
+            check(any("percentage" in objective for objective in review_aspects(intent).values()),
+                  "The attendance question lost its requested percentage objective.")
     blocked = (
         passage("named", 1, 1, "Student Maria Smith must arrive early for the examination."),
         passage("contact", 1, 1, "Students must contact staff at test@example.invalid to register."),

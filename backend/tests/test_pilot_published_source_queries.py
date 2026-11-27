@@ -100,3 +100,45 @@ def test_suffix_source_filter_is_generic_and_authorization_preserving():
     view = published_intent(direct, ["Students are expected to attend a minimum of 85% of all classes."],
                             published_titles=[TITLE])
     assert view and "Minimum." in view and "International Student Handbook" not in view
+
+
+@pytest.mark.parametrize("suffix", (
+    "Please cite the exact page in the {title}.",
+    "Show me the original PDF page from the {title}.",
+    "Please provide a relevant page reference from the {title}.",
+    "Please cite the corresponding section of the {title}.",
+))
+def test_citation_format_never_becomes_part_of_source_identity(suffix):
+    gen = suffix.format(title="International Student Handbook")
+    assert source_question("What are the course requirements? " + gen, [TITLE]) == (
+        "What are the course requirements", TITLE.lower())
+    blocked = suffix.format(title="Local Student Handbook")
+    assert source_question("What are the course requirements? " + blocked, [TITLE]) == ("", None)
+    named = "According to the Student Finance Guide, what are the course requirements? " + gen
+    assert source_question(named, [TITLE, "Student Finance Guide"]) == ("", None)
+
+
+def test_percentage_is_an_objective_without_copying_tenant_or_student_wording():
+    campus = "Example University"
+    q = ("What percentage of my classes do I need to attend as an international student at Example University? "
+         "Please cite the exact page in the International Student Handbook.")
+    text = "Students are expected to attend a minimum of 77% of all classes."
+    intent = published_intent(q, [text], published_titles=[TITLE], institution=campus)
+    assert "Percentage." in intent and "International student scope." in intent
+    assert campus not in intent and "77" not in intent
+    assert any("percentage" in goal for goal in review_aspects(intent).values())
+    assert published_intent(q.replace(campus, "Another University"), [text],
+                            published_titles=[TITLE], institution=campus) is None
+    assert published_intent(q.replace(campus, campus + " my private email is person@example.invalid"), [text],
+                            published_titles=[TITLE], institution=campus) is None
+    e = chunk("threshold", text, page=16, position=5)
+    unrelated = chunk("visa", "Visa students must achieve a minimum of 92% attendance.", page=13, position=3)
+    assert select(q, [unrelated, e]) == (e,)
+
+
+def test_percentage_semantics_are_not_limited_to_attendance():
+    text = "The scholarship covers 40% of tuition fees."
+    intent = published_intent("What percentage of tuition fees does the scholarship cover? "
+                              "Please cite the exact page.", [text])
+    assert intent and "Percentage." in intent
+    assert any("percentage" in goal for goal in review_aspects(intent).values())

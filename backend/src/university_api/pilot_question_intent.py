@@ -35,6 +35,7 @@ _FACETS = (
     ("Procedure.", r"how (?:do|can|should|to)|(?:official |required )?procedures?|(?:و)?كيف|(?:اقدم|اتقدم) (?:ب?طلب)?"),
     ("Permission.", r"can|could|may|allowed|permitted|(?:هل )?(?:اقدر|يمكنني|يجوز لي|يسمح لي)"),
     ("Requirement.", r"(?:do|does) (?:i|we|a student|students) need(?: to)?|must|required|requirements?|mandatory|supposed to|هل (?:يجب|يلزم)|مطلوب"),
+    ("Percentage.", r"(?:what )?(?:percentage|percent|proportion)|كم النسبه|نسبه"),
     ("Quantity.", r"how many|how much|(?:و)?كم|عدد"),
     ("Term start.", r"from academic term start"),
     ("During academic term.", r"term window"),
@@ -55,6 +56,8 @@ _FACETS = (
     ("Maximum.", r"at most|maximum|علي الاكثر|الحد الاقصي"),
     ("Full-time.", r"full[ -]time|دوام كامل"),
     ("Part-time.", r"part[ -]time|دوام جزيي"),
+    ("International student scope.", r"(?:as (?:an? )?|for )international students?"),
+    ("Local student scope.", r"(?:as (?:an? )?|for )local students?"),
 )
 
 # Participant order can reverse an otherwise identical question. Preserve it
@@ -85,10 +88,12 @@ _STUDENT_INTRO = re.compile(
     r"(?: (?:at|of) [a-z][a-z '-]{0,60}?)?"
     r"(?:[.!]\s*|,\s*(?:and\s+)?(?=(?:i|we|what|how|when|where|can|may|do|could|is|are)\b))", re.I,
 )
+_CITATION_WORD = r"(?:(?:exact|specific|relevant|official|original|corresponding|university|pdf|handbook) ){0,3}"
+_CITATION_TARGET = _CITATION_WORD + r"(?:(?:page )?(?:sources?|references?|citations?)|(?:pages?|sections?|clauses?)(?: numbers?)?)"
 _SOURCE_REQUEST = re.compile(
     r"(?:[.!?]\s*|^)(?:please\s+)?(?:provide|cite|include|show(?: me)?)"
-    r" (?:the )?(?:(?:relevant |official )?(?:university )?policy and )?"
-    r"(?:relevant |official |university )?(?:(?:page )?(?:sources?|references?)|handbook page(?: number)?|(?:pdf )?page(?: number)?)[.!?]?\s*$", re.I,
+    r" (?:(?:the|an?) )?(?:(?:relevant |official )?(?:university )?policy and )?"
+    + _CITATION_TARGET + r"[.!?]?\s*$", re.I,
 )
 # Source metadata is selected locally. Only recognize a title that matches the
 # student's authorized publications, never a name inferred from their wording.
@@ -97,9 +102,8 @@ _SOURCE_LEAD = re.compile(
     r"(?:according to|in) (?:the )?(?P<according>[^!?\n,]{2,100}?),\s*)", re.I,
 )
 _SOURCE_TAIL = re.compile(
-    r"[.!?]\s*(?:please\s+)?(?:cite|provide|include|show(?: me)?) (?:the )?"
-    r"(?:(?:original |pdf |handbook )?page(?: number)?|sources?|references?) "
-    r"(?:in|from|of) (?:the )?(?P<title>[^.!?\n]{2,100})[.!?]?\s*$", re.I,
+    r"[.!?]\s*(?:please\s+)?(?:cite|provide|include|show(?: me)?) (?:(?:the|an?) )?"
+    + _CITATION_TARGET + r" (?:in|from|of) (?:the )?(?P<title>[^.!?\n]{2,100})[.!?]?\s*$", re.I,
 )
 _DIRECT_SOURCE_TAIL = re.compile(
     r"[.!?]\s*(?:please\s+)?cite (?:the )?(?P<title>[^.!?\n]{2,100})[.!?]?\s*$", re.I,
@@ -201,7 +205,7 @@ _ACADEMIC_PERIODS = {
 }
 
 
-def published_intent(question, passages, *, published_titles=()):
+def published_intent(question, passages, *, published_titles=(), institution=None):
     """Build a compact view for a packet of already privacy-screened university text."""
     if not isinstance(question, str) or not 1 <= len(question) <= 2000 or nonacademic(question):
         return None
@@ -211,6 +215,14 @@ def published_intent(question, passages, *, published_titles=()):
     prepared = re.sub(r"^\s*what (?:is|are) (?:the )?(?:rules?|polic(?:y|ies)|guidelines?) (?:for|on|about)\s+",
                       "", prepared, flags=re.I)
     raw_query = normalize(prepared)
+    if isinstance(institution, str) and institution.strip():
+        # The institutional alias must come from the authenticated tenant, not
+        # from the question. Retain the requested student category as a facet.
+        label = re.escape(normalize(institution).strip()).replace(r"\ ", r"\s+")
+        raw_query = re.sub(
+            r"(?P<cohort>\bas (?:an? )?(?:(?:international|local|full[ -]time|part[ -]time) )?student)"
+            r" (?:at|of) " + label + r"(?=\s|[.!?,؟؛;]|$)", r"\g<cohort>", raw_query,
+        )
     window = bool(registration_window(raw_query))
     sections = re.split(r"[?؟]", canonical_application_window(raw_query))
     if len(sections) >= 2 and _SIGNATURE.fullmatch(sections[-1].strip()):
@@ -360,6 +372,8 @@ def published_intent(question, passages, *, published_titles=()):
 _REVIEW_NEEDS = {
     "applies": ("Does this situation qualify?", "eligibility in this situation", "الأهلية في هذه الحالة"),
     "quantity": ("Usual amount or range and unit?", "the applicable amount", "المقدار المطبّق"),
+    "percentage": ("What percentage or proportion does the source require or specify?",
+                   "the applicable percentage", "النسبة المطبّقة"),
     "procedure": ("Required action, form or route?",
                   "the procedure", "الإجراء المطلوب"),
     "duration": ("Processing time and unit?", "the duration", "المدة"),
@@ -400,6 +414,7 @@ def review_aspects(intent: str) -> dict[str, str]:
     frames = intent.split(" | ") if isinstance(intent, str) else []
     facets = {label for label, _ in _FACETS if any(label in frame for frame in frames)}
     above = "Above normal." in facets or any("overload." in frame for frame in frames)
+    percentage = "Percentage." in facets
     quantity = bool(facets & {"Quantity.", "Minimum.", "Maximum."})
     procedure = "Procedure." in facets
     duration = "Processing time." in facets
@@ -409,11 +424,13 @@ def review_aspects(intent: str) -> dict[str, str]:
     if "Additional time." in facets:
         keys.append("extra_time")
     explicit_permission = any("Permission." in frame and not any(
-        label in frame for label in ("Quantity.", "Minimum.", "Maximum.", "Processing time.")
+        label in frame for label in ("Quantity.", "Minimum.", "Maximum.", "Percentage.", "Processing time.")
     ) for frame in frames)
     if "Permission." in facets and not above and not ({"exam_entry", "window"} & set(keys)) and (procedure or explicit_permission):
         keys.append("applies")
-    if quantity:
+    if percentage:
+        keys.append("percentage")
+    elif quantity:
         keys.append("quantity")
     if procedure:
         keys.append("procedure")

@@ -572,9 +572,10 @@ def select_evidence(university_id, versions, authorized, question, previous, top
             return dates
     policy_groups = (borrowing_evidence(chunks, condition) if condition is not None
                      else credit_load_evidence(chunks, credit) if credit is not None
-                     else attendance_evidence(chunks) if attendance == "requirements"
+                     else attendance_evidence(chunks, threshold_only=attendance == "threshold")
+                     if attendance in {"requirements", "threshold"}
                      else procedure_evidence(chunks, procedure) if procedure is not None else {})
-    if (condition is not None or credit is not None or attendance is not None or procedure and procedure[1]) and not policy_groups:
+    if (condition is not None or credit is not None or attendance == "requirements" or procedure and procedure[1]) and not policy_groups:
         return ()
     with stage("corpus_index"):
         index = ready_index if ready_index is not None else tenant_index(
