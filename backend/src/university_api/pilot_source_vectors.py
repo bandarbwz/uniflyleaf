@@ -65,3 +65,57 @@ class PublishedSourceVectors:
                         db.execute("insert or replace into features values (?,?,?)",
                                    (key, raw, sha256(key + raw).digest()))
         return np.concatenate(results)
+
+
+class HostedPublishedVectors:
+    """Cross-restart numerical cache, scoped by current database authorization."""
+
+    _MAX_PAYLOAD = 4_500_000
+    _MAX_ROWS = 1280
+
+    def __init__(self, store, scope_guard, worker):
+        self.store, self.guard, self.worker = store, scope_guard, worker
+
+    def vectors(self, tenant, passages, model_digest, encode):
+        import base64
+        import binascii
+        import zlib
+        from university_api.pilot_access import PilotError
+        from university_api.private_chats import AccountError
+
+        if tenant != self.store.university or not 1 <= len(passages) <= self._MAX_ROWS:
+            return encode(passages)
+        material = ["hosted-vectors-v1", tenant, self.guard, model_digest, passages]
+        key = sha256(json.dumps(material, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+        expected = len(passages) * WIDTH * 8
+        args = {"p_worker": self.worker, "p_guard": self.guard, "p_key": key}
+        cached = None
+        try:
+            reply = self.store.rpc("pilot_hosted_source_cache", tenant, **args, p_payload=None)
+            cached = reply.get("payload")
+        except (PilotError, AccountError):
+            # An absent/unavailable cache is never a source-authorization decision.
+            return encode(passages)
+        if isinstance(cached, str) and 80 <= len(cached) <= self._MAX_PAYLOAD:
+            try:
+                packed = base64.b64decode(cached, validate=True)
+                inflater = zlib.decompressobj()
+                raw = inflater.decompress(packed[32:], expected+1)
+                if (len(raw) == expected and inflater.eof and not inflater.unused_data
+                        and sha256(key.encode()+raw).digest() == packed[:32]):
+                    matrix = np.frombuffer(raw, dtype="<f8").reshape(len(passages), WIDTH)
+                    if np.isfinite(matrix).all():
+                        return matrix
+            except (ValueError, binascii.Error, zlib.error):
+                pass
+        matrix = np.asarray(encode(passages), dtype="<f8")
+        if matrix.shape != (len(passages), WIDTH) or not np.isfinite(matrix).all():
+            raise ValueError("Invalid hosted source vectors.")
+        raw = matrix.tobytes()
+        packed = base64.b64encode(sha256(key.encode()+raw).digest() + zlib.compress(raw, level=1)).decode("ascii")
+        if len(packed) <= self._MAX_PAYLOAD:
+            try:
+                self.store.rpc("pilot_hosted_source_cache", tenant, **args, p_payload=packed)
+            except (PilotError, AccountError):
+                pass
+        return matrix

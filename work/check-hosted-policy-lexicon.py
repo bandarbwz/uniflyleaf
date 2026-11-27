@@ -37,6 +37,8 @@ def main(require_linux):
         passage("restriction", 20, 7, "Students who arrive more than thirty minutes after the examination has commenced will not be allowed to take the examination."),
         passage("appeal", 21, 8, "Students may submit an examination appeal form within seven days."),
         passage("library", 22, 9, "The university library is open on weekdays during university terms."),
+        passage("registration", 7, 10, "Adding and Dropping Subject Students may add or drop subjects within the fifth (5) week of the semester."),
+        passage("processing", 29, 11, "The academic office processes add/drop requests within three working days."),
         passage("wrong-edition", 4, 0, "Students may arrive late for the examination without losing time.", "other-edition", "Example University Local Student Handbook"),
     )
     corpus = {c.id: c for c in rows}
@@ -46,7 +48,7 @@ def main(require_linux):
     by_page = {c.id: (c.document_id, c.version) for c in rows}
 
     def admit(_, ids):
-        return set(ids) <= {"entry", "timing", "restriction", "library"}
+        return set(ids) <= {"entry", "timing", "restriction", "library", "registration"}
 
     runtime = SimpleNamespace(authorize_evidence=admit)
     cases = (
@@ -55,11 +57,14 @@ def main(require_linux):
         ("According to the International Student Handbook, can I arrive late to the exam? Do I get more time?", 20),
         ("According to the International Student Handbook, what are the rules for arriving late to the examination?", 20),
         ("According to the International Student Handbook, when is the library open? Please cite the handbook page.", 22),
+        ("How long after the semester starts can I add or drop a subject? Please cite the page in the International Student Handbook.", 7),
+        ("According to the International Student Handbook, when can I drop a subject during the semester?", 7),
     )
+    expected_ids = {20: {"entry", "timing", "restriction"}, 22: {"library"}, 7: {"registration"}}
     for index_case, (question, page) in enumerate(cases, 1):
         evidence = select_evidence(TENANT, [True], {}, question, "", set(),
                                    owner_publications_only=True, prepared=(corpus, index))
-        expected = {"entry", "timing", "restriction"} if page == 20 else {"library"}
+        expected = expected_ids[page]
         check({c.id for c in evidence} == expected, f"Policy smoke case {index_case} returned incorrect evidence.")
         try:
             wire, intent = approved_live_input(TENANT, evidence, "en", None, question=question,
@@ -73,10 +78,15 @@ def main(require_linux):
         if index_case <= 2:
             check("Is additional time available in this situation?" in review_aspects(intent).values(),
                   "Compound examination question lost the second review objective.")
+        if page == 7:
+            check(any("registration window" in objective for objective in review_aspects(intent).values()),
+                  "Registration window was confused with processing time.")
     blocked = (
         passage("named", 1, 1, "Student Maria Smith must arrive early for the examination."),
         passage("contact", 1, 1, "Students must contact staff at test@example.invalid to register."),
         passage("locked", 1, 1, rows[0].wording("en"), restricted=True),
+        passage("named-heading", 1, 1,
+                "Maria Smith Dropping Subject Students may add or drop subjects within the fifth week of the semester."),
     )
     check(all(not bound_passages_clear((row,), "en") for row in blocked),
           "Privacy smoke test accepted a named, contact-bearing, or restricted passage.")

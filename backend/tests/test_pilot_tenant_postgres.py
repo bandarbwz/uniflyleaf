@@ -269,7 +269,7 @@ def db_cluster():
 
 
 def seed_database(query, worker=WORKER, *, include_anonymous_member=True):
-    query("""truncate pilot_private.ai_runtime_egress,pilot_private.ai_runtime_policy,pilot_private.ai_runtime_source_grants,
+    query("""truncate pilot_private.hosted_source_vectors,pilot_private.ai_runtime_egress,pilot_private.ai_runtime_policy,pilot_private.ai_runtime_source_grants,
         pilot_private.audience_policy_topics,pilot_private.claim_replacements,pilot_private.legacy_preview_tenants,pilot_private.student_eligibility,
           pilot_private.publication_origins,pilot_private.platform_command_keys,pilot_private.platform_application_notes,
           pilot_private.platform_audit,pilot_private.commercial_credit_events,pilot_private.subscription_versions,

@@ -65,3 +65,38 @@ def test_policy_request_framing_does_not_require_the_literal_word_rules_in_the_s
                 "arriving late to the examination?")
     desc = published_intent(question, EXAM, published_titles=[TITLE])
     assert review_aspects(desc) == {"a1": "What is the exam entry cutoff and what happens after it?"}
+
+
+def test_registration_deadline_uses_published_window_not_processing_time():
+    from university_api.pilot_procedure import procedure_request
+    from university_api.pilot_disclosure_privacy import bound_passages_clear
+
+    window = chunk("dated-window", "Adding and Dropping Subject Students may add or drop subjects "
+                   "within the second (2) weeks of the semester.", page=7, position=80)
+    process = chunk("processing", "Students may submit the add or drop form through the portal. "
+                    "The academic staff will process each form within five working days.", page=9, position=83)
+    q = ("How long after the semester starts can I add or drop a subject? "
+         "Please cite the page in the International Student Handbook.")
+    assert procedure_request(source_question(q, [TITLE])[0]) is None
+    assert procedure_request("How long does the office take to process an add or drop request?")
+    assert select(q, [process, window]) == (window,)
+    view = published_intent(q, [window.wording("en")], published_titles=[TITLE])
+    assert "Term start." in view and "Processing time." not in view
+    assert any("registration window" in v for v in review_aspects(view).values())
+    assert bound_passages_clear((window,), "en")
+    named = chunk("named", "Maria Smith Dropping Subject Students may add or drop subjects "
+                  "within the second (2) weeks of the semester.", page=7, position=81)
+    assert not bound_passages_clear((named,), "en")
+
+
+def test_suffix_source_filter_is_generic_and_authorization_preserving():
+    title = "Example University Library Guide"
+    q = "When does the library open? Please cite the page in the Library Guide."
+    assert source_question(q, [title]) == ("When does the library open", title.lower())
+    assert source_question(q, [TITLE]) == ("", None)
+    direct = "How many classes do I have to attend at minimum? Please cite the International Student Handbook."
+    assert source_question(direct, [TITLE]) == ("How many classes do I have to attend at minimum", TITLE.lower())
+    assert source_question(direct, ["University Local Student Handbook"]) == ("", None)
+    view = published_intent(direct, ["Students are expected to attend a minimum of 85% of all classes."],
+                            published_titles=[TITLE])
+    assert view and "Minimum." in view and "International Student Handbook" not in view

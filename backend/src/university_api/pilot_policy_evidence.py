@@ -96,8 +96,19 @@ def requirements_evidence(question, ranked, visible, language):
         (c.university_id, c.document_id, c.version, c.page) for c in ranked
         if c.kind == "managed_pdf" and c.external_restricted is False
     ))
+    visible = tuple(visible)
+    editions = {loc[:3] for loc in locations}
+    # Retrieval sometimes ranks a table of contents or a notice above a
+    # numbered policy in the same cited edition. Scan the already authorized
+    # edition for exact typed requirements headings, never other sources.
+    alternatives = tuple(dict.fromkeys(
+        (c.university_id, c.document_id, c.version, c.page) for c in visible
+        if (c.university_id, c.document_id, c.version) in editions and c.kind == "managed_pdf"
+        and c.external_restricted is False and _HEADING.fullmatch(c.wording("en"))
+        and (c.university_id, c.document_id, c.version, c.page) not in locations
+    ))[:8]
     groups = []
-    for location in locations:
+    for location in locations + alternatives:
         rows = sorted(
             (c for c in visible if c.kind == "managed_pdf" and type(c.full_manifest_position) is int
              and (c.university_id, c.document_id, c.version, c.page) == location),

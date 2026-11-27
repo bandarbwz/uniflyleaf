@@ -111,7 +111,7 @@ class HybridRetriever:
         self._prepare_views()
 
     @classmethod
-    def from_units(cls, units, *, owner_tenant=None, published=False):
+    def from_units(cls, units, *, owner_tenant=None, published=False, published_cache=None):
         """Build the same ranker from an already verified, nonempty corpus."""
         index = cls.__new__(cls)
         index.by_id = {unit["id"]: unit for unit in units}
@@ -120,11 +120,20 @@ class HybridRetriever:
         index.views = [{"unit": unit["id"], "text": text} for unit in units for text in search_views(unit)]
         texts = [view["text"] for view in index.views]
         if os.environ.get("HANDBOOK_RUNTIME", "torch") == "onnx":
-            from university_api.onnx_retrieval import owner_source_vectors, query_vectors
+            from university_api.onnx_retrieval import MODELS, owner_source_vectors, query_vectors
 
             if owner_tenant:
-                index.vectors = owner_source_vectors(
-                    owner_tenant, [(v["unit"], v["text"]) for v in index.views], published=published)
+                rows = [(v["unit"], v["text"]) for v in index.views]
+                if published and published_cache is not None:
+                    model_digest = MODELS["encoder"][2]
+                    manifest = json.loads((ROOT / "configs/minilm-v3.json").read_text())
+                    tokenizer_digest = manifest["files"][str(Path(manifest["local_path"]) / "tokenizer.json")]
+                    index.vectors = published_cache.vectors(
+                        owner_tenant, rows, model_digest + ":" + tokenizer_digest,
+                        lambda items: owner_source_vectors(owner_tenant, items, published=True),
+                    )
+                else:
+                    index.vectors = owner_source_vectors(owner_tenant, rows, published=published)
             else:
                 index.vectors = np.concatenate([query_vectors(texts[i:i + 8]) for i in range(0, len(texts), 8)])
         else:

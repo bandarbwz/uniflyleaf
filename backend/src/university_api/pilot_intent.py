@@ -37,7 +37,9 @@ INTENTS = (
            r"\bre.?check(?:ing)?\b|مراجعه? الدرجات|اعاده? تصحيح|(?:اعتراض|تظلم).{0,22}(?:الدرجه|النتيجه|الدرجات)",
            (("exam", "rechecking"), ("examination", "rechecking"), ("paper", "recheck"))),
     Intent("add_drop", "Registration", "What are the requirements for adding or dropping subjects?",
-           r"\badd(?:\s*(?:&|and|/|or)\s*|\s+)drop\b|(?:حذف|اسقاط|اضافه|تسجيل).{0,24}(?:ماده|مواد|المقرر|الشعبه)|(?:حذف|اضافه).{0,10}(?:واضافه|وحذف)",
+           r"\badd(?:\s*(?:&|and|/|or)\s*|\s+)drop\b|"
+           r"\b(?:add(?:ing)?|drop(?:ping)?) (?:a |an |my |the )?(?:subjects?|courses?|modules?)\b|"
+           r"(?:حذف|اسقاط|اضافه|تسجيل).{0,24}(?:ماده|مواد|المقرر|الشعبه)|(?:حذف|اضافه).{0,10}(?:واضافه|وحذف)",
            (("add", "drop"), ("subject", "registration", "request"), ("subject", "timetable", "conflict"))),
     Intent("programme_contact", "Academic support", "How can a student contact their Head of Programme?",
            r"\bhead of program(?:me)?\b|\bhop\b|ر[يئ]يس.{0,12}(?:البرنامج|القسم)|مسوول.{0,16}(?:البرنامج|التخصص)",

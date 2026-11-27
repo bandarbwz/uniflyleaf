@@ -29,6 +29,7 @@ from university_api.pilot_question_intent import contextual_academic_query, revi
 from university_api.pilot_answer_contract import inspect_answer_draft, reviewed_answer
 from university_api.pilot_policy_evidence import requirements_evidence
 from university_api.pilot_evidence_recovery import recover_published_passages
+from university_api.pilot_source_vectors import HostedPublishedVectors
 from university_api.pilot_grounding import inspect_generated_claims, inspect_grounded_verdicts
 from university_api.stage_timing import PILOT_PUBLIC_TIMING_NAMES, capture, stage
 from university_api.pilot_academic import (
@@ -100,6 +101,7 @@ class PilotChatStore(PilotAccess):
         membership = self.require_membership(self.university)
         self.membership_role = membership["role"]
         self.university_display_name = membership.get("display_name")
+        self.hosted_snapshot_enabled = False
 
     def rows(self, table, fields, **filters):
         result = self.store.request("GET", "/rest/v1/pilot_" + table, params={
@@ -145,15 +147,27 @@ class PilotChatStore(PilotAccess):
             rows = self.rows("source_chunks", "id,university_id,document_id,version,pdf_page", order="id")
             return {row["id"]: row for row in rows}
 
+        rows = self.rpc("pilot_current_chunk_registry", self.university).get("chunks") if versions else []
+        return self._validate_registrations(versions, rows)
+
+    def hosted_publications(self):
+        """Read scope and current source registry together for the same student."""
+        if self.membership_role != "student":
+            raise error("forbidden", 403, "Student access is required.")
+        snapshot = self.rpc("pilot_hosted_source_snapshot", self.university)
+        versions, guard = snapshot.get("versions"), snapshot.get("guard")
+        if not isinstance(versions, list) or not isinstance(guard, str) or not re.fullmatch("[a-f0-9]{64}", guard):
+            raise error("unavailable", 503, "Pilot storage is unavailable.")
+        registrations = self._validate_registrations(versions, snapshot.get("chunks"))
+        return versions, registrations, guard
+
+    def _validate_registrations(self, versions, rows):
         if any(not isinstance(v, dict) or v.get("university_id") != self.university
                or not isinstance(v.get("document_id"), str)
                or type(v.get("version")) is not int or v["version"] < 1 for v in versions):
             raise error("unavailable", 503, "Pilot storage is unavailable.")
         managed = {(v["document_id"], v["version"]) for v in versions if v.get("effective_at")}
-        if not managed:
-            return {}
-        rows = self.rpc("pilot_current_chunk_registry", self.university).get("chunks")
-        if not isinstance(rows, list):
+        if not isinstance(rows, list) or not managed and rows:
             raise error("unavailable", 503, "Pilot storage is unavailable.")
 
         # Keep only registrations in this exact caller snapshot. A version
@@ -181,12 +195,17 @@ class PilotChatStore(PilotAccess):
 
     def authorize_current(self, versions, registrations=None, *, status=409):
         with stage("authorization"):
-            self.require_membership(self.university)
-            owner_only = self.owner_publications_only()
-            current_versions = self._versions(owner_only)
-            changed = revision_key(self.university, current_versions) != revision_key(self.university, versions)
-            if registrations is not None and not changed:
-                changed = self._registrations(current_versions, owner_only) != registrations
+            if getattr(self, "hosted_snapshot_enabled", False):
+                current_versions, current_registry, _ = self.hosted_publications()
+                changed = (revision_key(self.university, current_versions) != revision_key(self.university, versions)
+                           or registrations is not None and current_registry != registrations)
+            else:
+                self.require_membership(self.university)
+                owner_only = self.owner_publications_only()
+                current_versions = self._versions(owner_only)
+                changed = revision_key(self.university, current_versions) != revision_key(self.university, versions)
+                if registrations is not None and not changed:
+                    changed = self._registrations(current_versions, owner_only) != registrations
         if changed:
             if status == 404:
                 raise not_found()
@@ -354,10 +373,21 @@ def hosted_index_snapshot(server, store):
     """Use only the authenticated student's current publication and claim registry."""
     if store.membership_role != "student":
         raise error("forbidden", 403, "Student access is required.")
-    if not store.owner_publications_only():
-        raise error("provider_configuration", 503, "Student AI is not available here.")
-    versions = store._versions(True)
-    registrations = store._registrations(versions, True)
+    guard = None
+    # One authenticated DB snapshot replaces separate membership, eligibility
+    # and registry reads. Old deployments can still use the unchanged checks.
+    if isinstance(store, PilotChatStore):
+        try:
+            versions, registrations, guard = store.hosted_publications()
+        except AccountError:
+            pass
+        else:
+            store.hosted_snapshot_enabled = True
+    if guard is None:
+        if not store.owner_publications_only():
+            raise error("provider_configuration", 503, "Student AI is not available here.")
+        versions = store._versions(True)
+        registrations = store._registrations(versions, True)
     if not versions or not registrations:
         store.authorize_current(versions, registrations)
         return "ready", (versions, registrations, ({}, None))
@@ -370,7 +400,10 @@ def hosted_index_snapshot(server, store):
                                owner_publications_only=True)
         if not chunks:
             return {}, None
-        index = build_tenant_index(*revision, tuple(chunks.values()), True)
+        worker = os.getenv("PILOT_USAGE_WORKER_SECRET", "")
+        cache = HostedPublishedVectors(store, guard, worker) if guard and len(worker) >= 32 else None
+        options = {"published_cache": cache} if cache is not None else {}
+        index = build_tenant_index(*revision, tuple(chunks.values()), True, **options)
         store.authorize_current(versions, registrations)
         return chunks, index
     state, result = server.pilot_index_warmup.prepare(scope, build)

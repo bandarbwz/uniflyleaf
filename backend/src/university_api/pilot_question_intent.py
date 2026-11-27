@@ -8,7 +8,7 @@ import re
 
 from university_api.pilot_disclosure_privacy import _AR_SOURCE_TERMS, _public_word_forms
 from university_api.pilot_intent import academic_intents, nonacademic, normalize
-from university_api.pilot_procedure import _FACULTY_SEARCH, procedure_request
+from university_api.pilot_procedure import _FACULTY_SEARCH, canonical_application_window, procedure_request, registration_window
 
 
 # Preserve the direction of a relationship. Sorted topic terms across both sides
@@ -34,8 +34,10 @@ _FACETS = (
     ("Authority.", r"who (?:can |must |should )?(?:approv\w*|sign\w*)|whose (?:approval|permission)|من (?:يعتمد|يوافق|صاحب الصلاحيه)"),
     ("Procedure.", r"how (?:do|can|should|to)|(?:official |required )?procedures?|(?:و)?كيف|(?:اقدم|اتقدم) (?:ب?طلب)?"),
     ("Permission.", r"can|could|may|allowed|permitted|(?:هل )?(?:اقدر|يمكنني|يجوز لي|يسمح لي)"),
-    ("Requirement.", r"(?:do|does) (?:i|we|a student|students) need to|must|required|mandatory|supposed to|هل (?:يجب|يلزم)|مطلوب"),
+    ("Requirement.", r"(?:do|does) (?:i|we|a student|students) need(?: to)?|must|required|requirements?|mandatory|supposed to|هل (?:يجب|يلزم)|مطلوب"),
     ("Quantity.", r"how many|how much|(?:و)?كم|عدد"),
+    ("Term start.", r"from academic term start"),
+    ("During academic term.", r"term window"),
     ("Deadline.", r"by when|until when|deadlines?|last (?:date|day)|اخر (?:تاريخ|موعد)|الموعد النهايي"),
     ("Additional time.", r"(?:extra|additional|more) (?:exam(?:ination)? )?time(?: to (?:finish|complete|write))?|وقت (?:اضافي|زياده)"),
     ("Current semester.", r"(?:this|(?:the |my |our )?current) semester|(?:هذا|الفصل) (?:الفصل الدراسي|الحالي|الدراسي الحالي)"),
@@ -94,27 +96,49 @@ _SOURCE_LEAD = re.compile(
     r"^\s*(?:what (?:does|do) (?:the )?(?P<about>[^!?\n]{2,100}?) (?:say|state|mention) (?:about|on)\s+|"
     r"(?:according to|in) (?:the )?(?P<according>[^!?\n,]{2,100}?),\s*)", re.I,
 )
+_SOURCE_TAIL = re.compile(
+    r"[.!?]\s*(?:please\s+)?(?:cite|provide|include|show(?: me)?) (?:the )?"
+    r"(?:(?:original |pdf |handbook )?page(?: number)?|sources?|references?) "
+    r"(?:in|from|of) (?:the )?(?P<title>[^.!?\n]{2,100})[.!?]?\s*$", re.I,
+)
+_DIRECT_SOURCE_TAIL = re.compile(
+    r"[.!?]\s*(?:please\s+)?cite (?:the )?(?P<title>[^.!?\n]{2,100})[.!?]?\s*$", re.I,
+)
 _GENERIC_SOURCE = frozenset(("handbook", "student handbook", "university handbook", "university policy"))
 
 
 def source_question(question, published_titles=()):
     """Remove citation-only instructions and scope an exact published title."""
     core = _SOURCE_REQUEST.sub("", question).strip()
+    sources = {normalize(title).strip() for title in published_titles}
+
+    def resolve(label):
+        requested = normalize(label).strip(" \"'“”")
+        matches = {title for title in sources if title == requested
+                   or requested.count(" ") >= 1 and title.endswith(" " + requested)}
+        if len(matches) == 1:
+            return True, matches.pop()
+        return requested in _GENERIC_SOURCE, None
+
+    tail = _SOURCE_TAIL.search(core) or _DIRECT_SOURCE_TAIL.search(core)
+    chosen = None
+    if tail:
+        ok, chosen = resolve(tail["title"])
+        if not ok:
+            return "", None
+        core = core[:tail.start()].strip()
     lead = _SOURCE_LEAD.match(core)
     if not lead:
-        return core, None
-    requested = normalize(lead["about"] or lead["according"]).strip(" \"'“”")
-    titles = {normalize(title).strip() for title in published_titles}
-    matches = {title for title in titles if title == requested
-               or requested.count(" ") >= 2 and title.endswith(" " + requested)}
-    if len(matches) == 1:
-        return core[lead.end():], matches.pop()
-    if requested in _GENERIC_SOURCE:
-        return core[lead.end():], None
-    if re.search(r"\b(?:handbook|manual|guide|catalog(?:ue)?)\b", requested):
-        # An explicit but unavailable edition should not be substituted.
+        return core, chosen
+    label = lead["about"] or lead["according"]
+    ok, leading = resolve(label)
+    if ok:
+        if leading and chosen and leading != chosen:
+            return "", None
+        return core[lead.end():], leading or chosen
+    if re.search(r"\b(?:handbook|manual|guide|catalog(?:ue)?)\b", normalize(label)):
         return "", None
-    return core, None
+    return core, chosen
 
 
 _NUMBER = re.compile(r"\d+(?:[.,٫]\d+)?")
@@ -136,10 +160,15 @@ def _word_stems(word):
         yield word[:-3] + "y"
     elif word.endswith("s") and len(word) > 3:
         yield word[:-1]
+        if word.endswith(("sses", "shes", "ches", "xes", "zes")):
+            yield word[:-2]
     for ending in ("ing", "ed"):
         if word.endswith(ending) and len(word) > len(ending) + 2:
-            yield word[:-len(ending)]
-            yield word[:-len(ending)] + "e"
+            stem = word[:-len(ending)]
+            yield stem
+            yield stem + "e"
+            if len(stem) > 3 and stem[-1] == stem[-2] and stem[-1] not in "aeiou":
+                yield stem[:-1]
 
 
 _REQUIREMENTS_FOLLOWUP = re.compile(
@@ -181,7 +210,9 @@ def published_intent(question, passages, *, published_titles=()):
     prepared, _ = source_question(_STUDENT_INTRO.sub("", question, count=1), published_titles)
     prepared = re.sub(r"^\s*what (?:is|are) (?:the )?(?:rules?|polic(?:y|ies)|guidelines?) (?:for|on|about)\s+",
                       "", prepared, flags=re.I)
-    sections = re.split(r"[?؟]", normalize(prepared))
+    raw_query = normalize(prepared)
+    window = bool(registration_window(raw_query))
+    sections = re.split(r"[?؟]", canonical_application_window(raw_query))
     if len(sections) >= 2 and _SIGNATURE.fullmatch(sections[-1].strip()):
         sections.pop()
     query = " ? ".join(sections).replace("i'm", "i am").replace("i’m", "i am")
@@ -203,6 +234,8 @@ def published_intent(question, passages, *, published_titles=()):
 
     topics = academic_intents(query)
     frames = [item.key.replace("_", " ") for item in topics]
+    if window:
+        frames.append("Application window.")
     source_terms_used = False
     scoped = procedure_request(query)
     scoped_name = scoped[2] if scoped else None
@@ -337,6 +370,8 @@ _REVIEW_NEEDS = {
     "requirements": ("Requirements or prerequisites?", "the requirements", "الشروط المطلوبة"),
     "authority": ("Who approves?", "who approves the request", "الجهة المخوّلة بالموافقة"),
     "deadline": ("Applicable deadline?", "the deadline", "الموعد النهائي"),
+    "window": ("What is the permitted application or registration window, including its timing and limitations?",
+               "the applicable submission window", "الفترة المسموح فيها بالتقديم"),
     "timing": ("When does it take place?", "the timing", "التوقيت"),
     "tuition_refund": ("Does a tuition fee refund apply in this situation, with its scope and exceptions?",
                        "whether a tuition fee refund applies", "استحقاق استرداد الرسوم الدراسية"),
@@ -368,7 +403,7 @@ def review_aspects(intent: str) -> dict[str, str]:
     quantity = bool(facets & {"Quantity.", "Minimum.", "Maximum."})
     procedure = "Procedure." in facets
     duration = "Processing time." in facets
-    keys = []
+    keys = ["window"] if "Application window." in frames else []
     if "exam lateness" in frames:
         keys.append("exam_entry")
     if "Additional time." in facets:
@@ -376,7 +411,7 @@ def review_aspects(intent: str) -> dict[str, str]:
     explicit_permission = any("Permission." in frame and not any(
         label in frame for label in ("Quantity.", "Minimum.", "Maximum.", "Processing time.")
     ) for frame in frames)
-    if "Permission." in facets and not above and "exam_entry" not in keys and (procedure or explicit_permission):
+    if "Permission." in facets and not above and not ({"exam_entry", "window"} & set(keys)) and (procedure or explicit_permission):
         keys.append("applies")
     if quantity:
         keys.append("quantity")
@@ -393,7 +428,9 @@ def review_aspects(intent: str) -> dict[str, str]:
     for label, key in (("Authority.", "authority"), ("Deadline.", "deadline"),
                        ("Tuition refund.", "tuition_refund"), ("Refund.", "refund"), ("Penalty.", "penalty"),
                        ("Timing.", "timing"), ("Location.", "place")):
-        if label in facets and not (key == "authority" and above or key == "timing" and "deadline" in keys):
+        if label in facets and not (key == "authority" and above
+                                    or key in {"deadline", "timing"} and "window" in keys
+                                    or key == "timing" and "deadline" in keys):
             keys.append(key)
     conditions = ("if ", "only if ", "except ", "before ", "after ", "without ", "not ")
     # A profile condition qualifies a quantity (e.g. the study mode). An

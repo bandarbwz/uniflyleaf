@@ -48,3 +48,40 @@ def test_private_numerical_features_recheck_identity_and_survive_restart(tmp_pat
             assert row_count() == before + 1
         finally:
             onnx_retrieval._owner_batch.cache_clear()
+
+
+def test_hosted_vectors_rehydrate_after_reboot_and_bind_model_edition_and_scope():
+    from types import SimpleNamespace
+    import numpy as np
+    from university_api.pilot_source_vectors import HostedPublishedVectors
+
+    rows, calls, encoded = {}, [], []
+    def rpc(name, tenant, *, p_worker, p_guard, p_key, p_payload):
+        assert name == "pilot_hosted_source_cache" and p_worker == "synthetic"
+        calls.append((tenant, p_guard, p_key, p_payload))
+        key = tenant, p_guard, p_key
+        if p_payload is None:
+            return {"payload": rows.get(key)}
+        rows[key] = p_payload
+        return {"stored": True}
+    def encode(passages):
+        encoded.append(passages)
+        return np.stack([np.full(384, len(text) * 0.009, dtype=float) for _, text in passages])
+    alpha = SimpleNamespace(university="city", rpc=rpc)
+    passages = [("a", "Exact authorized public test wording"), ("b", "another current policy")]
+    expected = HostedPublishedVectors(alpha, "a"*64, "synthetic").vectors("city", passages, "model", encode)
+    actual = HostedPublishedVectors(alpha, "a"*64, "synthetic").vectors("city", passages, "model", encode)
+    assert np.array_equal(expected, actual) and len(encoded) == 1
+    assert "Exact authorized" not in str(calls)
+    HostedPublishedVectors(alpha, "b"*64, "synthetic").vectors("city", passages, "model", encode)
+    HostedPublishedVectors(alpha, "a"*64, "synthetic").vectors("city", passages[::-1], "model", encode)
+    HostedPublishedVectors(alpha, "a"*64, "synthetic").vectors("city", passages, "model2", encode)
+    assert len(encoded) == 4
+    key = next(iter(rows))
+    rows[key] = "A"*100
+    assert np.array_equal(expected,
+        HostedPublishedVectors(alpha, "a"*64, "synthetic").vectors("city", passages, "model", encode))
+    assert len(encoded) == 5
+    before = len(calls)
+    HostedPublishedVectors(alpha, "a"*64, "synthetic").vectors("other-tenant", passages, "model", encode)
+    assert len(calls) == before

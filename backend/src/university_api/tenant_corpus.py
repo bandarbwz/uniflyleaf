@@ -13,7 +13,7 @@ from threading import Lock
 from university_api.hybrid_retrieval import HybridRetriever, terms as hybrid_terms
 from university_api.pilot_access import PilotError
 from university_api.pilot_attendance import attendance_evidence, attendance_relation
-from university_api.pilot_procedure import procedure_evidence, procedure_request
+from university_api.pilot_procedure import procedure_evidence, procedure_request, registration_window, window_evidence
 from university_api.pilot_intent import FOLLOWUP_ALIASES, academic_intents, normalize, original_language, search_aliases
 from university_api.pilot_question_intent import source_question
 from university_api.stage_timing import stage
@@ -253,7 +253,7 @@ def tenant_index(university_id, revision, chunks, owner_publications_only=False)
     return build_tenant_index(university_id, revision, chunks, owner_publications_only)
 
 
-def build_tenant_index(university_id, revision, chunks, owner_publications_only=False):
+def build_tenant_index(university_id, revision, chunks, owner_publications_only=False, *, published_cache=None):
     if not revision or not chunks or any(chunk.university_id != university_id or (
             owner_publications_only and not chunk.kind.startswith("managed_")) for chunk in chunks):
         raise ValueError("Mixed university corpus.")
@@ -261,7 +261,8 @@ def build_tenant_index(university_id, revision, chunks, owner_publications_only=
         {"id": chunk.id, "pdf_page": chunk.page, "title": chunk.title, "chapter": chunk.topic,
          "quote": chunk.wording("en"), "kind": "passage"}
         for chunk in chunks
-    ], owner_tenant=university_id if owner_publications_only else None, published=owner_publications_only)
+    ], owner_tenant=university_id if owner_publications_only else None, published=owner_publications_only,
+       **({"published_cache": published_cache} if published_cache is not None else {}))
 
 
 def scoped_chunks(university_id, versions, authorized, published=(), managed=None, *, owner_publications_only=False):
@@ -562,6 +563,13 @@ def select_evidence(university_id, versions, authorized, question, previous, top
     if attendance == "exception":
         # A documentation requirement alone does not establish a waiver.
         return ()
+    window = registration_window(question) if owner_publications_only and not any((condition, credit, attendance, procedure)) else ()
+    if window:
+        dates = window_evidence(chunks, window)
+        if dates and len(academic_intents(question)) == 1:
+            # These are exact current clauses for the requested action, not the
+            # time that a different department takes to process its web form.
+            return dates
     policy_groups = (borrowing_evidence(chunks, condition) if condition is not None
                      else credit_load_evidence(chunks, credit) if credit is not None
                      else attendance_evidence(chunks) if attendance == "requirements"

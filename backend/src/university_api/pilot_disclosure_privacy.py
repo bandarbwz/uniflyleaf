@@ -778,12 +778,54 @@ def _source_institution_roles(text, institution):
     return spans
 
 
+# PDF extraction sometimes removes the separator between a short title and
+# its first sentence. Identify the title only when every content word is
+# repeated in the published policy body in a compatible grammatical form.
+_INLINE_HEADING = re.compile(
+    r"^(?P<heading>[A-Z][a-z]{2,23}(?: (?:[A-Z][a-z]{2,23}|and|or|of|the|for|in)){1,7}) "
+    r"(?P<body>(?:Students|Applicants|Graduates|Participants) "
+    r"(?:may|must|can|shall|should|will|are) .{10,})$",
+)
+_INLINE_CONNECTIVES = frozenset("and or of the for in".split())
+
+
+def _heading_forms(word):
+    root = _heading_token(word)
+    forms = {root}
+    for suffix in ("ing", "ed"):
+        if root.endswith(suffix) and len(root) > len(suffix) + 2:
+            stem = root[:-len(suffix)]
+            forms.update((stem, stem + "e"))
+            if stem[-1:] == stem[-2:-1]:
+                forms.add(stem[:-1])
+    return forms
+
+
+def _inline_heading_spans(text):
+    match = _INLINE_HEADING.fullmatch(text)
+    if not match or _CAPTION_PRIVATE_OR_COMMAND.search(match["heading"].casefold()):
+        return ()
+    dictionary, known_names = _local_lexicon()
+    heading = list(_ENGLISH_WORD.finditer(text, *match.span("heading")))
+    body = set().union(*(_heading_forms(item.group()) for item in _ENGLISH_WORD.finditer(match["body"])))
+    anchors = 0
+    for term in heading:
+        word = term.group().casefold()
+        if word in _INLINE_CONNECTIVES:
+            continue
+        if (word in known_names or word in _HEADING_AMBIGUOUS_NAMES or not _word_allowed(term.group(), dictionary)
+                or not _heading_forms(word) & body):
+            return ()
+        anchors += 1
+    return tuple(term.span() for term in heading) if anchors >= 2 else ()
+
+
 def _exact_published_prose_clear(text, institution):
     if passages_clear([text]):
         return True
     if _MIXED.search(text) or _ARABIC.search(text) or _direct_risk(text):
         return False
-    spans = _source_institution_roles(text, institution)
+    spans = (*_source_institution_roles(text, institution), *_inline_heading_spans(text))
     return bool(spans and _english_policy(text, bound_role_spans=spans))
 
 

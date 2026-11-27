@@ -139,3 +139,37 @@ def test_paraphrased_threshold_needs_semantic_overlap_and_same_passage():
     assert amount_anchored_paraphrase("Library borrowing is blocked when unpaid charges reach RM10.", original, .606)
     assert not amount_anchored_paraphrase("Library borrowing is blocked when unpaid charges reach RM1.", original, .606)
     assert not amount_anchored_paraphrase("The graduation ceremony costs RM10.", original, .70)
+
+
+def test_hosted_cache_checks_role_worker_current_scope_and_visibility(client, db):
+    from test_pilot_tenant_postgres import CITY_OWNER, WORKER
+
+    send, _ = client
+    db(f"delete from pilot_private.legacy_preview_tenants where university_id='{CITY}'")
+    student_endpoint = ROOT_ROUTE + CITY + "/admin/students/" + CITY_STUDENT["id"] + "/eligibility"
+    assert send(student_endpoint, "city-owner", {"audience": "international"})[0] == 200
+    src = prepare(send, "Academic registration", "Students may register during the second week.", "international")
+    assert publish(send, src)[0] == 200
+
+    def snapshot(user):
+        return json.loads(db(claims(user, f"select public.pilot_hosted_source_snapshot('{CITY}')")))
+    snap = snapshot(CITY_STUDENT)
+    assert {v["document_id"] for v in snap["versions"]} == {src}
+    assert {v["document_id"] for v in snap["chunks"]} == {src}
+    assert snapshot(CITY_OWNER)["error"] == "forbidden"
+    assert snapshot(MERANTI_STUDENT)["error"] == "forbidden"
+
+    def cache(user, worker=WORKER, scope=snap["guard"], payload=None):
+        return json.loads(db(claims(user, "select public.pilot_hosted_source_cache("
+                                    f"'{CITY}',{literal(worker)},'{scope}','{'d'*64}',{literal(payload)})")))
+    assert cache(CITY_STUDENT) == {"payload": None}
+    assert cache(CITY_STUDENT, worker="wrong") == {"error": "forbidden"}
+    assert cache(MERANTI_STUDENT) == {"error": "forbidden"}
+    assert cache(CITY_STUDENT, scope="c"*64) == {"error": "source_changed"}
+    assert cache(CITY_STUDENT, payload="A"*100) == {"stored": True}
+    assert cache(CITY_STUDENT) == {"payload": "A"*100}
+    assert send(student_endpoint, "city-owner", {"audience": "local"})[0] == 200
+    assert snapshot(CITY_STUDENT)["guard"] != snap["guard"]
+    assert cache(CITY_STUDENT) == {"error": "source_changed"}
+    assert db(claims(CITY_STUDENT,
+               "select has_table_privilege(current_user,'pilot_private.hosted_source_vectors','SELECT')")) == "f"
