@@ -28,6 +28,7 @@ from university_api.pilot_intent import academic_intent, nonacademic, original_l
 from university_api.pilot_question_intent import contextual_academic_query, review_aspects
 from university_api.pilot_answer_contract import inspect_answer_draft, reviewed_answer
 from university_api.pilot_policy_evidence import requirements_evidence
+from university_api.pilot_evidence_recovery import recover_published_passages
 from university_api.pilot_grounding import inspect_generated_claims, inspect_grounded_verdicts
 from university_api.stage_timing import PILOT_PUBLIC_TIMING_NAMES, capture, stage
 from university_api.pilot_academic import (
@@ -96,7 +97,9 @@ class PilotChatStore(PilotAccess):
     def __init__(self, authorization, university):
         super().__init__(authorization)
         self.university = uuid_value(university)
-        self.membership_role = self.require_membership(self.university)["role"]
+        membership = self.require_membership(self.university)
+        self.membership_role = membership["role"]
+        self.university_display_name = membership.get("display_name")
 
     def rows(self, table, fields, **filters):
         result = self.store.request("GET", "/rest/v1/pilot_" + table, params={
@@ -349,7 +352,8 @@ def current_answer(store, status, language, chunks, conversation, turn, *, ignor
 
 def hosted_index_snapshot(server, store):
     """Use only the authenticated student's current publication and claim registry."""
-    store.require_student(store.university)
+    if store.membership_role != "student":
+        raise error("forbidden", 403, "Student access is required.")
     if not store.owner_publications_only():
         raise error("provider_configuration", 503, "Student AI is not available here.")
     versions = store._versions(True)
@@ -377,7 +381,7 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
         resume_context=False, live_run=None, application_runtime=None, hosted_snapshot=None):
     timings = {} if timings is None else timings
     retrieval_started = perf_counter()
-    owner_only = store.owner_publications_only()
+    owner_only = hosted_snapshot is not None or store.owner_publications_only()
     input_question = question
     previous = ""
     origin = None
@@ -443,11 +447,9 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
             question = contextual_academic_query(question, previous)
         ignored = nonacademic(question)
         intent = academic_intent(question)
-    # Read one initial registry for this tenant. authorize_current independently
-    # reloads membership and scope before retrieval, each disclosure and delivery.
+    # Hosted readiness has already read a fresh, authenticated, owner-only
+    # registry. The local ranker may use it; egress and settlement recheck it.
     if hosted_snapshot is not None:
-        if not owner_only:
-            raise error("source_changed", 409, "Handbook sources changed. Please try again.")
         versions, registrations, prepared = hosted_snapshot
     else:
         versions = store._versions(owner_only)
@@ -456,7 +458,8 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
     published = () if owner_only else events(store)
     topics = set() if owner_only else (event_topics(question, published) or requested_topics(question, previous))
     language = language_for(question, language, previous)
-    store.authorize_current(versions, registrations)
+    if hosted_snapshot is None:
+        store.authorize_current(versions, registrations)
     if not ignored and needs_programme_context(question):
         profile = profile or store.rpc("pilot_academic_context", store.university)
         if profile["state"] in {"missing", "ambiguous"}:
@@ -520,6 +523,20 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
                         provider_question = group.intent
                     else:
                         package = ()
+                        recovered = recover_published_passages(
+                            question, evidence, indexed.values(), language,
+                            institution=getattr(store, "university_display_name", None),
+                        )
+                        if recovered and recovered != evidence:
+                            try:
+                                package, provider_question = approved_live_input(
+                                    store.university, recovered, language, intent, question=question,
+                                    application_runtime=application_runtime, store=store,
+                                )
+                            except DisclosureWithheld:
+                                package = ()
+                            else:
+                                evidence = recovered
                 elif semantic:
                     raise
                 else:
@@ -574,7 +591,10 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
             if not semantic and not claims:
                 verification_detail = {"stage": "generation_validation", "reason": detail}
             else:
-                store.authorize_current(versions, registrations)
+                # Application dispatch reauthorizes both the student and every
+                # exact bound chunk atomically before the second provider.
+                if hosted_snapshot is None:
+                    store.authorize_current(versions, registrations)
                 if semantic:
                     review_input = fit_answer_review(
                         {**draft_input, "evidence": review_context, "candidate_claims": claims}, reviewer,
@@ -1012,7 +1032,7 @@ def handle_post(handler, store, path):
         phase_times = None
         started = perf_counter()
         try:
-            if live_run or application_runtime is not None:
+            if hosted_snapshot is None and (live_run or application_runtime is not None):
                 store.require_student(store.university)
             with (live_run.admit(store.university, store.store.user_id, question, key, resume_context,
                                  conversation=conversation)

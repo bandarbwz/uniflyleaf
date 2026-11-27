@@ -7,6 +7,19 @@ from uuid import UUID, uuid4
 import requests
 
 
+# Keep TLS connections warm between authorization and storage RPCs. A fresh
+# Session builds each request, so neither cookies nor student auth are pooled.
+_hosted_transport = requests.adapters.HTTPAdapter(pool_connections=4, pool_maxsize=16, max_retries=0)
+
+
+def _hosted_request(method, url, **kwargs):
+    client = requests.Session()
+    client.mount("https://", _hosted_transport)
+    # The shared adapter owns its sockets. Closing the disposable Session
+    # would close that pool for every other in-flight student request.
+    return client.request(method, url, **kwargs)
+
+
 class AccountError(Exception):
     def __init__(self, status, message):
         super().__init__(message)
@@ -30,8 +43,10 @@ class StudentChats:
 
     def request(self, method, path, **kwargs):
         try:
-            response = requests.request(method, self.base + path, headers=kwargs.pop("headers", self.headers),
-                                        timeout=12, allow_redirects=False, **kwargs)
+            fetch = (_hosted_request if self.base.startswith("https://")
+                     and os.getenv("PILOT_HOSTED_ENABLED") == "true" else requests.request)
+            response = fetch(method, self.base + path, headers=kwargs.pop("headers", self.headers),
+                             timeout=12, allow_redirects=False, **kwargs)
             if response.status_code in (401, 403):
                 raise AccountError(401, "Sign in again.")
             if response.status_code == 429 and response.json().get("code") == "PT429":

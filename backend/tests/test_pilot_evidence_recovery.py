@@ -1,0 +1,36 @@
+"""Fallback uses same-tenant complete policy facts, never guesses a missing clause."""
+from university_api.pilot_evidence_recovery import recover_published_passages
+from university_api.pilot_question_intent import published_intent, review_aspects
+from university_api.tenant_corpus import Chunk, LANGUAGES
+
+
+def clause(identifier, page, text, *, tenant="campus", version=1, kind="managed_pdf", restricted=False):
+    return Chunk(tenant, "handbook", version, identifier, page, "Student Handbook",
+                 "", identifier, "deadline", (text,) * len(LANGUAGES), kind, restricted)
+
+
+def test_compound_policy_selects_related_clauses_only():
+    procedure = clause("procedure", 7, "Students submit the academic appeal form to the Registrar.")
+    timing = clause("timing", 7, "The academic appeal must be submitted within 5 days.")
+    unrelated = clause("library", 11, "Return overdue library books within 14 days.")
+    other = clause("other-campus", 7, "Students submit the academic appeal form to the Registrar.", tenant="other")
+    old = clause("old", 7, "Students submit the academic appeal form to the Registrar.", version=2)
+    private = clause("private", 7, "Students submit the academic appeal form to the Registrar.", restricted=True)
+    q = "What is the procedure for an academic appeal, and what is the deadline?"
+    found = recover_published_passages(q, (unrelated,), (other, old, private, unrelated, timing, procedure), "en",
+                                       institution="Campus University")
+    assert {c.id for c in found} == {"procedure", "timing"}
+    intent = published_intent(q, [c.wording("en") for c in found])
+    assert list(review_aspects(intent).values()) == ["Required action, form or route?", "Applicable deadline?"]
+
+
+def test_question_scope_survives_and_interleaved_private_input_is_not_forwarded():
+    source = ["Students withdraw from their studies by submitting a written request to the Registrar.",
+              "A tuition refund may apply for withdrawal before the semester begins."]
+    question = ("I want to withdraw from my current semester. What is the procedure, "
+                "will I receive a tuition fee refund, and are there any deadlines or penalties I should be aware of?")
+    result = published_intent(question, source)
+    assert "Current semester." in result and "Tuition refund." in result
+    assert len(review_aspects(result)) == 4
+    assert published_intent(question.replace("my current semester", "my current semester if Fictional Person approves"),
+                            source) is None

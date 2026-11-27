@@ -100,16 +100,13 @@ def approved_live_input(university_id, evidence, language, intent, *, question=N
         not chunk.kind.startswith("managed_") or chunk.university_id != university_id for chunk in evidence
     ):
         raise ProviderFailure("provider_configuration")
-    if application_runtime is not None and not application_runtime.authorize_evidence(
-        store, [chunk.id for chunk in evidence],
-    ):
-        raise DisclosureWithheld()
     # Keep the entire retrieved context together: an omitted passage could contain
     # a condition or exception that changes the answer.
     if dynamic:
         from university_api.pilot_disclosure_privacy import bound_passages_clear
         texts = [chunk.wording(language) for chunk in evidence]
-        if not bound_passages_clear(evidence, language):
+        institution = getattr(store, "university_display_name", None) if application_runtime is not None else None
+        if not bound_passages_clear(evidence, language, institution=institution):
             raise DisclosureWithheld()
         summary = published_intent(question, texts)
         if not summary:
@@ -122,6 +119,10 @@ def approved_live_input(university_id, evidence, language, intent, *, question=N
         ):
             raise DisclosureWithheld()
         summary = intent.summary
+    if application_runtime is not None and not application_runtime.authorize_evidence(
+        store, [chunk.id for chunk in evidence],
+    ):
+        raise DisclosureWithheld()
     package = evidence_payload(university_id, evidence, language)
     return [
         {"source_id": row["source_id"], "pdf_page": row["pdf_page"], "text": row["text"]} for row in package

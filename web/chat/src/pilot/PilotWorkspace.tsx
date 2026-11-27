@@ -32,8 +32,8 @@ const hostedSession=(window as Window&{uniflyleafHostedPilot?:HostedPilotSession
 const identityKey = "uniflyleaf-pilot-identity";
 const contextKey = "uniflyleaf-pilot-context";
 type Session = {token:string; name:string; role:"student"|"university_admin"; university_id:string; university:string; onboarding_status?:string|null};
-type Answer = {text:string;status:string;sources:StudentCitation[];conversation_id?:string;language?:string;academic_context?:Clarification};
-type ChatTurn = {question:string;answer:Answer};
+type Answer = {text:string;status:string;sources:StudentCitation[];conversation_id?:string;revision?:number;language?:string;academic_context?:Clarification};
+type ChatTurn = {turn?:number;question:string;answer:Answer};
 type HistoryEntry = {id:string;updated_at:string;opening_question?:string|null};
 type Usage = {daily_attempts:number;daily_limit:number;rolling_attempts:number;rolling_limit:number;limit_request_pending:boolean};
 const timeMYT = (value:string) => new Intl.DateTimeFormat("en-MY", {
@@ -441,7 +441,7 @@ function Student({session,signOut,onSwitch,universities,chooseUniversity}:{
  }
  async function send(resume=false){
   if(busy||indexState==="preparing"||(!resume&&!question.trim()))return;
-  selection.current++;
+  const submittedSelection=++selection.current;
   const text=resume?"Continue after updating my academic profile":question.trim();setQuestion("");setBusy(true);setPending(text);setError("");clearReference();
   const freshReferenceRequest=referenceRequest.current;
   if(pendingKey.current?.question!==text||pendingKey.current.conversation!==active||pendingKey.current.resume!==resume)
@@ -451,7 +451,26 @@ function Student({session,signOut,onSwitch,universities,chooseUniversity}:{
    const answer=await withPilotDeadline(signal=>request<Answer>(root+"/chat",session,
     {question:text,...(active?{conversation_id:active}:{}),...(resume?{resume_context:true}:{})},
     requestId,signal),45_000);
-   if(answer.conversation_id)await load(answer.conversation_id,undefined,freshReferenceRequest);
+   if(answer.conversation_id&&submittedSelection===selection.current){
+    const id=answer.conversation_id;
+    // The canonical POST already carries the committed answer and citations.
+    // Do not postpone first paint to a second conversation round trip.
+    const previous=active===id?turns:[];
+    const last=previous.at(-1)?.turn??0;
+    const turn=answer.revision;
+    if(!turn||turn>last+1||turn<last){
+     // If another tab committed a turn, resync instead of appending over it.
+     await load(id,submittedSelection,freshReferenceRequest);
+    }else{
+     setTurns([...(turn===last?previous.slice(0,-1):previous),{turn,question:text,answer}]);
+     setActive(id);
+     rememberActiveChat(session.university_id,id);
+     // The committed reply already includes the exact authorized excerpt.
+     // Clicking another citation or opening the original still reauthorizes it.
+     if(freshReferenceRequest===referenceRequest.current&&answer.sources?.length)
+      setReference({source:answer.sources[0],citations:answer.sources,index:0});
+    }
+   }
    pendingKey.current=null;
    void refresh().catch(()=>{/* A history refresh cannot turn a displayed answer into a failed send. */});
   }catch(err){

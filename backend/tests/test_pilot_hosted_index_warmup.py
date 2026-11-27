@@ -71,8 +71,7 @@ def test_cold_hosted_chat_does_not_reserve_or_call_a_provider(monkeypatch, state
 def test_preparation_cannot_read_sources_for_a_non_student():
     class Store:
         university = "city"
-        def require_student(self, _):
-            raise PilotError(403, "forbidden", "Forbidden")
+        membership_role = "university_admin"
         def owner_publications_only(self):
             pytest.fail("must not inspect source metadata")
     with pytest.raises(PilotError) as raised:

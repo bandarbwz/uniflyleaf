@@ -749,7 +749,45 @@ def _public_heading(text):
     return frozenset(_heading_token(word) for word in folded if len(word) >= 4 and word not in _NONANCHOR)
 
 
-def bound_passages_clear(evidence, language) -> bool:
+# Only the display name read from authenticated institutional membership
+# can identify an institution here. The question cannot introduce an alias.
+_INSTITUTION_NAME = re.compile(r"[A-Za-z]+(?: [A-Za-z]+){1,9}")
+_PUBLIC_SUBMISSION_ROLE = re.compile(
+    r"\b(?:to|from|with|by)\s+the\s+(?P<role>registrar|head of program(?:me)?(?: \(HOP\))?)"
+    r"(?=$|[.;,](?:\s|$)|\s+(?:to|for|when|before|after|with|if)\s)", re.I,
+)
+
+
+def _source_institution_roles(text, institution):
+    if not isinstance(institution, str) or not _INSTITUTION_NAME.fullmatch(institution):
+        return ()
+    words = institution.split()
+    if "University" not in words or words.index("University") < 1:
+        return ()
+    at = words.index("University")
+    aliases = {institution, " ".join(words[:at + 1]), " ".join([*words[:at], "U"])}
+    spans = []
+    for name in sorted(aliases, key=len, reverse=True):
+        for match in re.finditer(
+            r"\b" + re.escape(name) + r"(?=$|[.,;]|\s+(?:must|may|shall|should|can|is|has|will|for|to|and|in)\b)",
+            text,
+        ):
+            spans.extend(word.span() for word in _ENGLISH_WORD.finditer(text, *match.span()))
+    for match in _PUBLIC_SUBMISSION_ROLE.finditer(text):
+        spans.extend(word.span() for word in _ENGLISH_WORD.finditer(text, *match.span("role")))
+    return spans
+
+
+def _exact_published_prose_clear(text, institution):
+    if passages_clear([text]):
+        return True
+    if _MIXED.search(text) or _ARABIC.search(text) or _direct_risk(text):
+        return False
+    spans = _source_institution_roles(text, institution)
+    return bool(spans and _english_policy(text, bound_role_spans=spans))
+
+
+def bound_passages_clear(evidence, language, *, institution=None) -> bool:
     """Validate exact managed excerpts with tightly bound structural context.
 
     The caller supplies only immutable, currently authorized chunks. Ordinary
@@ -779,7 +817,7 @@ def bound_passages_clear(evidence, language) -> bool:
                 if not comma or not _PROCEDURE_PREDICATE.search(main_clause.casefold()):
                     return False
             if (not normalized.rstrip().endswith(":") and (_PROCEDURE_PREDICATE.search(normalized.casefold())
-                    or _PUBLIC_PROCEDURE.search(normalized)) and passages_clear([normalized])):
+                    or _PUBLIC_PROCEDURE.search(normalized)) and _exact_published_prose_clear(normalized, institution)):
                 ready.setdefault(binding, []).append({_heading_token(word) for word in _ENGLISH_WORD.findall(normalized)})
             else:
                 anchors = _public_heading(normalized)

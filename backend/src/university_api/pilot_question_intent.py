@@ -32,11 +32,15 @@ _FACETS = (
     ("Timetable clash.", r"timetable (?:clash|conflict)|schedul(?:e|ing) conflict|(?:when )?(?:my |two )?(?:classes|subjects|courses) (?:overlap|clash|conflict)|بنفس الوقت|في نفس الوقت|تعارض (?:الجدول|المواد)|تداخل (?:المواد|المواعيد)"),
     # Match compound questions before consuming their modal ("how can", "who can").
     ("Authority.", r"who (?:can |must |should )?(?:approv\w*|sign\w*)|whose (?:approval|permission)|من (?:يعتمد|يوافق|صاحب الصلاحيه)"),
-    ("Procedure.", r"how (?:do|can|should|to)|(?:و)?كيف|(?:اقدم|اتقدم) (?:ب?طلب)?"),
+    ("Procedure.", r"how (?:do|can|should|to)|(?:official |required )?procedures?|(?:و)?كيف|(?:اقدم|اتقدم) (?:ب?طلب)?"),
     ("Permission.", r"can|could|may|allowed|permitted|(?:هل )?(?:اقدر|يمكنني|يجوز لي|يسمح لي)"),
     ("Requirement.", r"(?:do|does) (?:i|we|a student|students) need to|must|required|mandatory|supposed to|هل (?:يجب|يلزم)|مطلوب"),
     ("Quantity.", r"how many|how much|(?:و)?كم|عدد"),
-    ("Deadline.", r"by when|until when|deadline|last (?:date|day)|اخر (?:تاريخ|موعد)|الموعد النهايي"),
+    ("Deadline.", r"by when|until when|deadlines?|last (?:date|day)|اخر (?:تاريخ|موعد)|الموعد النهايي"),
+    ("Current semester.", r"(?:this|(?:the |my |our )?current) semester|(?:هذا|الفصل) (?:الفصل الدراسي|الحالي|الدراسي الحالي)"),
+    ("Tuition refund.", r"(?:receive|get|claim|request|qualify for|be eligible for)(?: a| an)? tuition(?: fee)? refunds?|tuition(?: fee)? refunds?"),
+    ("Refund.", r"(?:receive|get|claim|request|qualify for|be eligible for)(?: a| an)? (?:fee )?refunds?|refunds?|استرداد|استرجاع"),
+    ("Penalty.", r"penalt(?:y|ies)|late fees?|غرام(?:ه|ات)|عقوب(?:ه|ات)"),
     ("Timing.", r"when|(?:و)?متي"),
     ("Location.", r"where|(?:و)?اين|(?:و)?وين"),
     ("Duty.", r"obligation|obliged|obligated|يلزم|يجب"),
@@ -64,7 +68,7 @@ _LOCATIONS = frozenset("laboratory studio campus classroom hall workshop pool li
 
 _WORD = re.compile(r"[a-z]+|[\u0621-\u064a]+")
 _FILLER = frozenset("""
-a about am an and are as at be been being by could did do does for from get had has have help how i i'm in into
+a about am an and any are as at be been being by could did do does for from get had has have help how i i'm in into
 is it its me my need of on or our ourselves please should some supposed student students take tell that the their them
 there these they this those to use us want was we were what whether which who whom will with would you your
 انا ان اني في فيه طلب هل هي هو عن من علي الي لي ما ماذا عندي اذا كان كانت كانه وماذا و ومتي وكم لو سمحت فضلا رجاء
@@ -75,11 +79,13 @@ _SIGNATURE = re.compile(r"(?:my (?:private )?(?:email(?: address)?|address) is|c
                         r"[^\s@]+@[^\s@]+\.[^\s@.]+[.]?", re.I)
 _STUDENT_INTRO = re.compile(
     r"^(?:i am|i['’]m) (?:an? )?(?:(?:international|local|full[ -]time|part[ -]time) )?student"
-    r"(?: (?:at|of) [a-z][a-z '-]{0,60})?[.!]\s*", re.I,
+    r"(?: (?:at|of) [a-z][a-z '-]{0,60}?)?"
+    r"(?:[.!]\s*|,\s*(?:and\s+)?(?=(?:i|we|what|how|when|where|can|may|do|could|is|are)\b))", re.I,
 )
 _SOURCE_REQUEST = re.compile(
     r"(?:[.!?]\s*|^)(?:please\s+)?(?:provide|cite|include|show(?: me)?)"
-    r" (?:the )?(?:official |university )?(?:sources?|references?)[.!?]?\s*$", re.I,
+    r" (?:the )?(?:(?:relevant |official )?(?:university )?policy and )?"
+    r"(?:relevant |official |university )?(?:page )?(?:sources?|references?)[.!?]?\s*$", re.I,
 )
 _NUMBER = re.compile(r"\d+(?:[.,٫]\d+)?")
 _UNIT = re.compile(r"(?<![\w.,])(?:(\d{1,2})\s*(?:to|[–-]|الي)\s*)?(\d{1,2})[ ]+"
@@ -138,6 +144,7 @@ def published_intent(question, passages):
     if len(sections) >= 2 and _SIGNATURE.fullmatch(sections[-1].strip()):
         sections.pop()
     query = " ? ".join(sections).replace("i'm", "i am").replace("i’m", "i am")
+    query = re.sub(r"\b(?:that )?(?:i|we) should be aware of(?=[,.!?]|\s*$|\s+\?)", "", query)
     if not re.fullmatch(r"[a-z\d\u0621-\u064a\s'’%,.!?؟؛;،:()–—/-]+", query) or re.search(r"(?:https?|mailto|tel):", query):
         return None
 
@@ -277,6 +284,12 @@ _REVIEW_NEEDS = {
     "authority": ("Who approves?", "who approves the request", "الجهة المخوّلة بالموافقة"),
     "deadline": ("Applicable deadline?", "the deadline", "الموعد النهائي"),
     "timing": ("When does it take place?", "the timing", "التوقيت"),
+    "tuition_refund": ("Does a tuition fee refund apply in this situation, with its scope and exceptions?",
+                       "whether a tuition fee refund applies", "استحقاق استرداد الرسوم الدراسية"),
+    "refund": ("Does a refund apply in this situation, with its scope and exceptions?",
+               "whether a refund applies", "استحقاق الاسترداد"),
+    "penalty": ("What penalties or deductions apply in this situation?",
+                "any applicable penalties", "الغرامات المطبّقة"),
     "place": ("Where can it be accessed?", "the location", "المكان"),
     "condition": ("How does this condition apply?",
                   "the stated condition", "الشرط المذكور"),
@@ -316,6 +329,7 @@ def review_aspects(intent: str) -> dict[str, str]:
     if facets & {"Requirement.", "Duty."} and not above:
         keys.append("requirements")
     for label, key in (("Authority.", "authority"), ("Deadline.", "deadline"),
+                       ("Tuition refund.", "tuition_refund"), ("Refund.", "refund"), ("Penalty.", "penalty"),
                        ("Timing.", "timing"), ("Location.", "place")):
         if label in facets and not (key == "authority" and above or key == "timing" and "deadline" in keys):
             keys.append(key)
