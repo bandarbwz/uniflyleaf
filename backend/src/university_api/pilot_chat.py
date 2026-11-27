@@ -979,7 +979,7 @@ def send_provider_failure(handler, exc, headers=None):
     return handler.send_json(status, payload, headers=headers)
 
 
-def handle_post(handler, store, path):
+def handle_post(handler, store, path, *, request_started=None):
     body = body_json(handler)
     if path == "admin/ai-disclosure":
         store.require_owner(store.university)
@@ -1028,9 +1028,10 @@ def handle_post(handler, store, path):
                             if state == "preparing" else "University sources are temporarily unavailable.")
         usage = PilotUsage(store, application_runtime=application_runtime)
         question = question.strip()
-        timings = {}
-        phase_times = None
         started = perf_counter()
+        request_started = started if request_started is None else request_started
+        timings = {"pre_admission": (started - request_started) * 1000}
+        phase_times = None
         try:
             if hosted_snapshot is None and (live_run or application_runtime is not None):
                 store.require_student(store.university)
@@ -1059,10 +1060,10 @@ def handle_post(handler, store, path):
                         "provider_output", "required_review_unavailable",
                     }):
                 return send_provider_failure(handler, exc, chat_timing_headers(
-                    timings, phase_times, started, public_only=True,
+                    timings, phase_times, request_started, public_only=True,
                 ))
             raise
-        return handler.send_json(200, result, headers=chat_timing_headers(timings, phase_times, started))
+        return handler.send_json(200, result, headers=chat_timing_headers(timings, phase_times, request_started))
     if path == "admin/usage-limit-request" and body.keys() == {"daily", "rolling"}:
         store.require_owner(store.university)
         if type(body["daily"]) is int and type(body["rolling"]) is int and (
@@ -1086,6 +1087,7 @@ def handle_post(handler, store, path):
 
 
 def route_pilot_chat(handler):
+    request_started = perf_counter()
     path, _, query = handler.path.partition("?")
     route = PILOT_ROUTE.fullmatch(path)
     onboarding = onboarding_route(path)
@@ -1152,7 +1154,7 @@ def route_pilot_chat(handler):
         elif handler.command in {"GET", "HEAD"}:
             handle_get(handler, store, action, query)
         elif handler.command == "POST":
-            handle_post(handler, store, action)
+            handle_post(handler, store, action, request_started=request_started)
         else:
             raise not_found()
     except PilotError as exc:

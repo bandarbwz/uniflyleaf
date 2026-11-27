@@ -133,6 +133,15 @@ def contextual_academic_query(question, previous):
     return f"{subject}. {question}" if subject else question
 
 
+# Academic time scopes can be represented independently of a retrieved quote.
+# The reviewer must still establish whether the supplied rule applies to the
+# requested period. Never turn an unbound date or number into a general period.
+_ACADEMIC_PERIODS = {
+    "semester": "semester", "term": "term", "academic year": "academic year",
+    "فصل دراسي": "semester", "فصل": "semester", "سنه دراسيه": "academic year",
+}
+
+
 def published_intent(question, passages):
     """Build a compact view for a packet of already privacy-screened university text."""
     if not isinstance(question, str) or not 1 <= len(question) <= 2000 or nonacademic(question):
@@ -180,8 +189,13 @@ def published_intent(question, passages):
         else:
             return None
 
-    def describe(fragment, *, conditional):
+    def describe(fragment, *, relation):
         nonlocal source_terms_used
+        conditional = bool(relation)
+        if relation == "per":
+            period = _ACADEMIC_PERIODS.get(fragment.strip(" ,،.;!"))
+            if period:
+                return [period]
         if not fragment.strip(" ,،.;!"):
             return []
         labels = []
@@ -246,14 +260,14 @@ def published_intent(question, passages):
         start, relation = 0, ""
         parts = []
         for match in _RELATION.finditer(sentence):
-            fragment = describe(sentence[start:match.start()], conditional=bool(relation))
+            fragment = describe(sentence[start:match.start()], relation=relation)
             if fragment is None or relation and not fragment:
                 return None
             if fragment:
                 parts.append((relation + " " + " ".join(fragment)).strip())
             relation = _RELATIONS[int(match.lastgroup[1:])][0]
             start = match.end()
-        fragment = describe(sentence[start:], conditional=bool(relation))
+        fragment = describe(sentence[start:], relation=relation)
         if fragment is None or relation and not fragment:
             return None
         if fragment:

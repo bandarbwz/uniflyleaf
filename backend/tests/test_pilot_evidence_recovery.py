@@ -34,3 +34,11 @@ def test_question_scope_survives_and_interleaved_private_input_is_not_forwarded(
     assert len(review_aspects(result)) == 4
     assert published_intent(question.replace("my current semester", "my current semester if Fictional Person approves"),
                             source) is None
+
+
+def test_normal_academic_periods_survive_when_passage_uses_short_form():
+    source = ["The total credit hours for full-time students are between 12 to 18 credit hours."]
+    for period in ("semester", "term", "academic year"):
+        answer = published_intent(f"How many credit hours should a full-time student take per {period}?", source)
+        assert answer and f"per {period}" in answer
+    assert published_intent("How many credit hours should a full-time student take per 60 days?", source) is None

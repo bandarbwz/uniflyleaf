@@ -4,7 +4,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from time import perf_counter
 
-PILOT_PUBLIC_TIMING_NAMES = frozenset(("reserve", "retrieve", "intent", "corpus_index", "model_load", "search", "rerank",
+PILOT_PUBLIC_TIMING_NAMES = frozenset(("pre_admission", "reserve", "retrieve", "intent", "corpus_index", "model_load", "search", "rerank",
                           "groq", "groq_request", "gemini", "gemini_request", "generation_validation", "grounding_validation", "verified_extractive",
                           "verify_write_refs", "authorization", "source_material", "privacy", "persistence", "references", "total"))
 
