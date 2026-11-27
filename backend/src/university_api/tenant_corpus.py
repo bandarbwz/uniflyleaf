@@ -10,11 +10,12 @@ import re
 from textwrap import wrap
 from threading import Lock
 
-from university_api.hybrid_retrieval import HybridRetriever
+from university_api.hybrid_retrieval import HybridRetriever, terms as hybrid_terms
 from university_api.pilot_access import PilotError
 from university_api.pilot_attendance import attendance_evidence, attendance_relation
 from university_api.pilot_procedure import procedure_evidence, procedure_request
-from university_api.pilot_intent import FOLLOWUP_ALIASES, normalize, original_language, search_aliases
+from university_api.pilot_intent import FOLLOWUP_ALIASES, academic_intents, normalize, original_language, search_aliases
+from university_api.pilot_question_intent import source_question
 from university_api.stage_timing import stage
 
 BUNDLES = Path(__file__).resolve().parents[3] / "data/knowledge/pilot-synthetic.json"
@@ -492,6 +493,39 @@ def unambiguous_contents(chunk):
             and not any(_DIRECTORY_COMMAND.match(row[2]) for row in rows))
 
 
+_QUALIFIER = re.compile(r"^\s*(?:(?:\d{1,3})[.)]\s*)?(?:however|but|unless|except|provided that|subject to|nevertheless)\b", re.I)
+
+
+def _concepts(text):
+    return set(hybrid_terms(" ".join(sorted(search_terms(text)))))
+
+
+def _extend_policy_context(chunks, selected, ranked, match, cap, *, linked_block=False):
+    """Rejoin linked qualifications without collecting an entire unrelated page."""
+    if not selected or cap <= len(selected):
+        return selected
+    by_position = {(c.document_id, c.version, c.page, c.full_manifest_position): c
+                   for c in chunks.values() if c.full_manifest_position is not None}
+    # Only consider immediate neighbors inside the audience-filtered edition.
+    for anchor in tuple(selected):
+        n = anchor.full_manifest_position
+        if n is None:
+            continue
+        for pos in (n - 1, n + 1):
+            related = by_position.get((anchor.document_id, anchor.version, anchor.page, pos))
+            if not related or related in selected or related.external_restricted != anchor.external_restricted:
+                continue
+            wording = related.wording("en")
+            if not (match(wording) or pos > n and (linked_block or related.id in ranked) and _QUALIFIER.match(wording)):
+                continue
+            if sum(len(c.wording("en").encode()) for c in (*selected, related)) > 4200:
+                continue
+            selected.append(related)
+            if len(selected) >= cap:
+                return selected
+    return selected
+
+
 def select_evidence(university_id, versions, authorized, question, previous, topics, published=(), managed=None,
                     *, owner_publications_only=False, prepared=None):
     """Use the existing hybrid ranker. Reviewed topic aliases constrain extractive output."""
@@ -507,6 +541,16 @@ def select_evidence(university_id, versions, authorized, question, previous, top
     )
     if not chunks:
         return ()
+    source_excluded = ()
+    if owner_publications_only:
+        question, chosen_title = source_question(question, {c.title for c in chunks.values()})
+        if not question:
+            return ()
+        if chosen_title:
+            allowed = {key: c for key, c in chunks.items() if normalize(c.title).strip() == chosen_title}
+            if ready_index is not None:
+                source_excluded = tuple(chunks.keys() - allowed.keys())
+            chunks = allowed
     condition = borrowing_condition(question) if owner_publications_only else None
     if condition is not None and len(condition) > 1:
         return ()  # Do not collapse distinct accounts into one obligation.
@@ -553,19 +597,28 @@ def select_evidence(university_id, versions, authorized, question, previous, top
         ) > 6000:
             return ()
         return exact
-    rank_filters = {}
+    omitted = source_excluded
     if owner_publications_only and not _DIRECTORY_QUESTION.search(normalize(question)):
-        omitted = tuple(chunk.id for chunk in chunks.values() if unambiguous_contents(chunk))
-        if omitted:
-            rank_filters["exclude_candidates"] = omitted
+        omitted += tuple(chunk.id for chunk in chunks.values() if unambiguous_contents(chunk))
+    rank_filters = {"exclude_candidates": omitted} if omitted else {}
     ranked = index.rank(question, f"{expansion} {expanded_aliases} {previous[-250:]}",
                         limit=32 if managed_available else 16, **rank_filters)
+    ranked = [row for row in ranked if row["id"] in chunks]
     selected = tuple(chunks[row["id"]] for row in ranked if chunks[row["id"]].topic in topics)
     eligible = {chunk.id for chunk in chunks.values() if chunk.topic in topics}
     if {chunk.id for chunk in selected} != eligible or {chunk.topic for chunk in selected} != topics:
         return ()
     if managed_available:
         requested = search_terms(question)
+        clause_concepts = [_concepts(part) for part in re.split(r"[?؟;]\s*", question) if part.strip()]
+        alias_concepts = [_concepts(" ".join(words)) for words in aliases]
+
+        def related(text):
+            if not alias_concepts:
+                return False
+            passages = [_concepts(part) for part in re.split(r"[.!?؟;\n]", text) if part.strip()]
+            return any(want and want <= have for want in alias_concepts for have in passages)
+
         dynamic = []
         for result in ranked:
             candidate = chunks[result["id"]]
@@ -583,15 +636,43 @@ def select_evidence(university_id, versions, authorized, question, previous, top
                                            and not word.endswith("ss")} for terms in sentence_terms]
             bridge_match = any(search_terms(" ".join(option)) <= terms
                                for option in aliases for terms in sentence_terms)
+            coarse = _concepts(candidate.wording("en")) if owner_publications_only else set()
+            clause_match = any(len(need & coarse) >= 2 and len(need & coarse) * 3 >= len(need) * 2
+                               for need in clause_concepts if 2 <= len(need) <= 16)
             title_overlap = requested & search_terms(candidate.title)
             named_announcement = candidate.kind == "managed_announcement" and (
                 len(title_overlap) >= 2 and title_overlap == search_terms(candidate.title)
             )
-            if named_announcement or bridge_match or (len(overlap) >= 2 and len(overlap) * 2 >= len(requested)) or (
+            if named_announcement or bridge_match or (owner_publications_only and related(candidate.wording("en"))) or clause_match or (len(overlap) >= 2 and len(overlap) * 2 >= len(requested)) or (
                 len(requested) == 1 and overlap and title_overlap
             ):
                 dynamic.append(candidate)
-        selected += tuple(dynamic[:max(0, 6-len(selected))])
+        cap = max(0, 6 - len(selected))
+        anchored = dynamic[:cap]
+        linked_block = False
+        if owner_publications_only and aliases and len(academic_intents(question)) == 1:
+            # A strongly grounded policy block beats loose word matches elsewhere.
+            # Require two independent anchors close together in one edition and
+            # page, so a single coincidental hit never suppresses other sources.
+            blocks = {}
+            for chunk in dynamic:
+                if chunk.full_manifest_position is not None and related(chunk.wording("en")):
+                    key = chunk.document_id, chunk.version, chunk.page
+                    blocks.setdefault(key, []).append(chunk)
+            nearby = []
+            for entries in blocks.values():
+                for item in entries:
+                    cluster = [entry for entry in entries
+                               if abs(entry.full_manifest_position - item.full_manifest_position) <= 3]
+                    if len(cluster) >= 2:
+                        nearby.append(cluster)
+            if nearby:
+                anchored = max(nearby, key=len)[:cap]
+                linked_block = True
+        if owner_publications_only and aliases:
+            anchored = _extend_policy_context(chunks, anchored, {row["id"] for row in ranked}, related, cap,
+                                              linked_block=linked_block)
+        selected += tuple(anchored)
     if len(selected) > 6 or sum(len(chunk.wording("en").encode()) for chunk in selected) > 6000:
         return ()
     return selected

@@ -26,6 +26,13 @@ class Intent:
 # Each search alternative contains separate concepts which must all be present
 # on the same passage before it may qualify as lexical evidence.
 INTENTS = (
+    Intent("exam_lateness", "Examinations", "What are the exam entry rules for late arrivals?",
+           r"\b(?:arriv\w*|enter\w*|entry|get in|let in)\b[^?.!]{0,38}\blate\b[^?.!]{0,52}\bexam(?:ination)?s?\b|"
+           r"\b(?:arriv\w*|enter\w*|entry|get in|let in)\b[^?.!]{0,38}\bexam(?:ination)?s?\b[^?.!]{0,32}\blate\b|"
+           r"\blate\b[^?.!]{0,33}\bexam(?:ination)?s?\b|"
+           r"\b(?:arriv\w*|enter\w*)\b[^?.!]{0,40}\bafter\b[^?.!]{0,36}\bexam(?:ination)?s?\b|"
+           r"(?:تاخر|متاخر).{0,28}(?:الاختبار|الامتحان)",
+           (("arrive", "examination"),)),
     Intent("recheck_marks", "Examinations", "How can a student request an examination mark recheck?",
            r"\bre.?check(?:ing)?\b|مراجعه? الدرجات|اعاده? تصحيح|(?:اعتراض|تظلم).{0,22}(?:الدرجه|النتيجه|الدرجات)",
            (("exam", "rechecking"), ("examination", "rechecking"), ("paper", "recheck"))),

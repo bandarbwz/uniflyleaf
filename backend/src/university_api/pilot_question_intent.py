@@ -37,6 +37,7 @@ _FACETS = (
     ("Requirement.", r"(?:do|does) (?:i|we|a student|students) need to|must|required|mandatory|supposed to|هل (?:يجب|يلزم)|مطلوب"),
     ("Quantity.", r"how many|how much|(?:و)?كم|عدد"),
     ("Deadline.", r"by when|until when|deadlines?|last (?:date|day)|اخر (?:تاريخ|موعد)|الموعد النهايي"),
+    ("Additional time.", r"(?:extra|additional|more) (?:exam(?:ination)? )?time(?: to (?:finish|complete|write))?|وقت (?:اضافي|زياده)"),
     ("Current semester.", r"(?:this|(?:the |my |our )?current) semester|(?:هذا|الفصل) (?:الفصل الدراسي|الحالي|الدراسي الحالي)"),
     ("Tuition refund.", r"(?:receive|get|claim|request|qualify for|be eligible for)(?: a| an)? tuition(?: fee)? refunds?|tuition(?: fee)? refunds?"),
     ("Refund.", r"(?:receive|get|claim|request|qualify for|be eligible for)(?: a| an)? (?:fee )?refunds?|refunds?|استرداد|استرجاع"),
@@ -85,8 +86,37 @@ _STUDENT_INTRO = re.compile(
 _SOURCE_REQUEST = re.compile(
     r"(?:[.!?]\s*|^)(?:please\s+)?(?:provide|cite|include|show(?: me)?)"
     r" (?:the )?(?:(?:relevant |official )?(?:university )?policy and )?"
-    r"(?:relevant |official |university )?(?:page )?(?:sources?|references?)[.!?]?\s*$", re.I,
+    r"(?:relevant |official |university )?(?:(?:page )?(?:sources?|references?)|handbook page(?: number)?|(?:pdf )?page(?: number)?)[.!?]?\s*$", re.I,
 )
+# Source metadata is selected locally. Only recognize a title that matches the
+# student's authorized publications, never a name inferred from their wording.
+_SOURCE_LEAD = re.compile(
+    r"^\s*(?:what (?:does|do) (?:the )?(?P<about>[^!?\n]{2,100}?) (?:say|state|mention) (?:about|on)\s+|"
+    r"(?:according to|in) (?:the )?(?P<according>[^!?\n,]{2,100}?),\s*)", re.I,
+)
+_GENERIC_SOURCE = frozenset(("handbook", "student handbook", "university handbook", "university policy"))
+
+
+def source_question(question, published_titles=()):
+    """Remove citation-only instructions and scope an exact published title."""
+    core = _SOURCE_REQUEST.sub("", question).strip()
+    lead = _SOURCE_LEAD.match(core)
+    if not lead:
+        return core, None
+    requested = normalize(lead["about"] or lead["according"]).strip(" \"'“”")
+    titles = {normalize(title).strip() for title in published_titles}
+    matches = {title for title in titles if title == requested
+               or requested.count(" ") >= 2 and title.endswith(" " + requested)}
+    if len(matches) == 1:
+        return core[lead.end():], matches.pop()
+    if requested in _GENERIC_SOURCE:
+        return core[lead.end():], None
+    if re.search(r"\b(?:handbook|manual|guide|catalog(?:ue)?)\b", requested):
+        # An explicit but unavailable edition should not be substituted.
+        return "", None
+    return core, None
+
+
 _NUMBER = re.compile(r"\d+(?:[.,٫]\d+)?")
 _UNIT = re.compile(r"(?<![\w.,])(?:(\d{1,2})\s*(?:to|[–-]|الي)\s*)?(\d{1,2})[ ]+"
                    r"(credit hours?|working days?|business days?|days?|weeks?|months?|hours?|credits?|books?|courses?|"
@@ -142,13 +172,15 @@ _ACADEMIC_PERIODS = {
 }
 
 
-def published_intent(question, passages):
+def published_intent(question, passages, *, published_titles=()):
     """Build a compact view for a packet of already privacy-screened university text."""
     if not isinstance(question, str) or not 1 <= len(question) <= 2000 or nonacademic(question):
         return None
     # A conversational introduction is not an eligibility assertion. The
     # authenticated profile supplies that context, and citations are automatic.
-    prepared = _SOURCE_REQUEST.sub("", _STUDENT_INTRO.sub("", question, count=1))
+    prepared, _ = source_question(_STUDENT_INTRO.sub("", question, count=1), published_titles)
+    prepared = re.sub(r"^\s*what (?:is|are) (?:the )?(?:rules?|polic(?:y|ies)|guidelines?) (?:for|on|about)\s+",
+                      "", prepared, flags=re.I)
     sections = re.split(r"[?؟]", normalize(prepared))
     if len(sections) >= 2 and _SIGNATURE.fullmatch(sections[-1].strip()):
         sections.pop()
@@ -205,6 +237,14 @@ def published_intent(question, passages):
             if re.search(pattern, remainder):
                 labels.append("overload." if label == "Above normal." and any(t.key == "credit_load" for t in topics) else label)
                 remainder = re.sub(pattern, " ", remainder)
+        if any(topic.key == "exam_lateness" for topic in topics):
+            # Canonicalize the source-backed examination concept, not its
+            # conditions, duration or outcome.
+            remainder = re.sub(
+                r"\b(?:arriv\w* late (?:to|for|at) (?:an? |the )?exam(?:ination)?|"
+                r"(?:access|entry|enter(?:ing)?) (?:to )?(?:the )?exam(?:ination)?(?: hall)? late|"
+                r"late (?:to |for )?(?:an? |the )?exam(?:ination)?)\b",
+                " examination ", remainder)
         if len(_ROLE.findall(remainder)) >= 2:
             assignment = _ROLE_ACTION.search(remainder)
             if not assignment or len(_ROLE.findall(remainder)) != 2:
@@ -300,6 +340,10 @@ _REVIEW_NEEDS = {
     "timing": ("When does it take place?", "the timing", "التوقيت"),
     "tuition_refund": ("Does a tuition fee refund apply in this situation, with its scope and exceptions?",
                        "whether a tuition fee refund applies", "استحقاق استرداد الرسوم الدراسية"),
+    "exam_entry": ("What is the exam entry cutoff and what happens after it?",
+                   "the late-entry cutoff", "حد السماح بالدخول بعد بدء الاختبار"),
+    "extra_time": ("Is additional time available in this situation?",
+                    "whether additional time is allowed", "هل يُمنح وقت إضافي"),
     "refund": ("Does a refund apply in this situation, with its scope and exceptions?",
                "whether a refund applies", "استحقاق الاسترداد"),
     "penalty": ("What penalties or deductions apply in this situation?",
@@ -325,10 +369,14 @@ def review_aspects(intent: str) -> dict[str, str]:
     procedure = "Procedure." in facets
     duration = "Processing time." in facets
     keys = []
+    if "exam lateness" in frames:
+        keys.append("exam_entry")
+    if "Additional time." in facets:
+        keys.append("extra_time")
     explicit_permission = any("Permission." in frame and not any(
         label in frame for label in ("Quantity.", "Minimum.", "Maximum.", "Processing time.")
     ) for frame in frames)
-    if "Permission." in facets and not above and (procedure or explicit_permission):
+    if "Permission." in facets and not above and "exam_entry" not in keys and (procedure or explicit_permission):
         keys.append("applies")
     if quantity:
         keys.append("quantity")

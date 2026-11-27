@@ -108,7 +108,7 @@ def approved_live_input(university_id, evidence, language, intent, *, question=N
         institution = getattr(store, "university_display_name", None) if application_runtime is not None else None
         if not bound_passages_clear(evidence, language, institution=institution):
             raise DisclosureWithheld()
-        summary = published_intent(question, texts)
+        summary = published_intent(question, texts, published_titles=(chunk.title for chunk in evidence))
         if not summary:
             raise DisclosureWithheld()
     else:
