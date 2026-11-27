@@ -7,6 +7,7 @@ acceptance-case maps. A false result means the text must stay local.
 """
 
 from functools import lru_cache
+from hashlib import sha256
 from datetime import date
 from pathlib import Path
 import gzip
@@ -201,41 +202,40 @@ _AR_POLICY = re.compile(r"(?:الطالب|الطلاب|الطلبه|الجامع
 _AR_ACTION = re.compile(r"(?:يجب|يمكن|يقدم|تقديم|ارسال|ارفاق|يلزم|يسمح|ينبغي|يحق|مطلوب|يتم|تخضع|التقديم|الدفع|السداد|ينتهي|تفتح|استكمال|خلال|يطلب|يوجد)")
 
 
-# Local general-language lexicon only. The source is the OS dictionary when
-# available; never download a package or consult a user/profile file here.
-# Apple’s web2 contains upper-case proper words as distinct entries. Only the
-# verified lowercase words improve coverage; unknown title case still holds.
-_SYSTEM_ENGLISH = (Path("/usr/share/dict/web2"), Path("/usr/share/dict/american-english"))
-_SYSTEM_NAMES = Path("/usr/share/dict/propernames")
+# Pinned general-language resources. Host packages, OS dictionaries and user
+# files cannot change the disclosure decision for the same exact source.
+_EN_LEXICONS = {
+    "en-common.txt.gz": (210778, "46540e2036ec120133de1c147b992e77dfd022517b73650854e7b945374cd1d4"),
+    "en-names.txt.gz": (1306, "c3424103f5f82400d78142683cfb038276231c552909608a9dac9aec42d11e97"),
+}
 _EN_RULE = re.compile(r"\b(?:must|may|should|shall|can|will|permitted|required|eligible|limited|expires|opens|closes|(?:is|are)\s+(?:available|open|reserved|limited|closed))\b")
 _EN_FOLLOWING_POLICY = re.compile(r"^(?:students?|applicants?|workshops?|sessions?|bookings?|studios?|classes?|"
     r"lessons?|access|services?|visits?|reservations?|equipment|applications?|requests?|"
     r"loans?|periods?|fees?|hours?|submission|deadlines?)$")
 
 
-def _local_words(path, maximum, *, names=False):
+def _read_pinned_english_words(asset):
+    count, digest = _EN_LEXICONS[asset]
+    path = Path(__file__).with_name("lexicons") / asset
     try:
-        if not path.is_file() or path.stat().st_size > maximum:
-            return frozenset()
-        found = set()
-        with path.open(encoding="ascii", errors="ignore") as source:
-            for line in source:
-                word = line.strip()
-                if re.fullmatch(r"[A-Za-z]{2,32}" if names else r"[a-z]{2,32}", word):
-                    found.add(word.lower())
-        return frozenset(found)
-    except OSError:
-        return frozenset()
+        with gzip.open(path, "rb") as source:
+            data = source.read(8_000_001)
+        if len(data) > 8_000_000 or sha256(data).hexdigest() != digest:
+            raise ValueError("Lexicon digest mismatch.")
+        words = frozenset(data.decode("ascii").splitlines())
+        if len(words) != count:
+            raise ValueError("Lexicon word count mismatch.")
+        return words
+    except (OSError, EOFError, ValueError) as exc:
+        raise RuntimeError("Pinned privacy lexicon is unavailable.") from exc
 
 
 @lru_cache(maxsize=1)
 def _local_lexicon():
-    words = next((valid for file in _SYSTEM_ENGLISH if (valid := _local_words(file, 8_000_000))), frozenset())
-    names = _local_words(_SYSTEM_NAMES, 64_000, names=True)
-    # The OS list is only an additional clue. Exclude everyday policy/grammar
-    # words such as "The" and "No", which the list can also contain.
+    words = _read_pinned_english_words("en-common.txt.gz")
+    names = _read_pinned_english_words("en-names.txt.gz")
+    # The existing name exclusion remains active even for dictionary words.
     return words, names.difference(_EN_WORDS)
-
 
 def _normalize(value, maximum):
     if not isinstance(value, str) or not 0 < len(value) <= maximum:

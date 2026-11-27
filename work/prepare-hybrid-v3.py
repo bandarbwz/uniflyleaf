@@ -5,6 +5,7 @@ import json
 import os
 import sys
 import shutil
+import subprocess
 from pathlib import Path
 
 import tiktoken
@@ -50,4 +51,8 @@ if __name__ == "__main__":
     os.environ["TIKTOKEN_CACHE_DIR"] = str(ROOT / ".cache/tokenizer")
     tiktoken.get_encoding(manifest["encoding"])
     verify(manifest)
-    print("Verified local encoder, reranker and token encoding.")
+    print("Verified local encoder, reranker and token encoding.", flush=True)
+    # Test on Render's Linux build image, before a new instance can take traffic.
+    if sys.platform == "linux" and os.getenv("PILOT_HOSTED_ENABLED") == "true":
+        subprocess.run([sys.executable, "-B", str(ROOT / "work/check-hosted-policy-lexicon.py"), "--require-linux"],
+                       cwd=ROOT, check=True, timeout=120)

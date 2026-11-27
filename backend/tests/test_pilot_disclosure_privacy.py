@@ -150,7 +150,7 @@ def test_general_handbook_not_restricted_by_footer_blank_form_or_term_student():
     "Students may reserve equipment for the astronomy workshop using the library form.",
     "Aquarium workshops may be reserved during university orientation.",
 ])
-def test_system_lexicon_allows_new_public_topics_without_source_specific_words(text):
+def test_bundled_lexicon_allows_new_public_topics_without_source_specific_words(text):
     assert passages_clear([text])
     assert candidate_clear(text)
 
@@ -349,3 +349,15 @@ def test_all_withheld_claims_yield_only_stage_codes_without_source_or_candidate_
     expected = (safe,), "draft_valid"
     assert inspect_answer_draft(draft, sources) == expected
     assert inspect_answer_draft(draft, sources, privacy_reasons=set()) == expected
+
+
+
+def test_supplied_lexicon_is_verified_and_never_falls_back_to_system_words(monkeypatch):
+    from io import BytesIO
+    from university_api import pilot_disclosure_privacy as privacy
+
+    assert {"commencement", "arrive", "additional"} <= privacy._local_lexicon()[0]
+    assert {"maria", "ahmed"} <= privacy._local_lexicon()[1]
+    monkeypatch.setattr(privacy.gzip, "open", lambda *args, **kwargs: BytesIO(b"tampered\n"))
+    with pytest.raises(RuntimeError, match="Pinned privacy lexicon is unavailable"):
+        privacy._read_pinned_english_words("en-common.txt.gz")
