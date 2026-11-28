@@ -497,11 +497,13 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
         profile = profile or store.rpc("pilot_academic_context", store.university)
         if profile["state"] in {"missing", "ambiguous"}:
             reason = "programme_ambiguous" if profile["state"] == "ambiguous" else "programme"
+    recovery_candidates = []
     with stage("evidence_retrieval"):
         evidence = () if ignored or reason else select_evidence(
             store.university, versions, registrations, question, previous, topics, published,
             None if prepared is not None else store.managed_material(versions),
             owner_publications_only=owner_only, prepared=prepared,
+            **({"recovery_candidates": recovery_candidates} if application_runtime is not None else {}),
         )
         if not evidence and not reason and not ignored and owner_only:
             intents = audience_policy_topics(question)
@@ -559,6 +561,7 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
                         recovered = recover_published_passages(
                             question, evidence, indexed.values(), language,
                             institution=getattr(store, "university_display_name", None),
+                            candidates=recovery_candidates,
                         )
                         if recovered and recovered != evidence:
                             try:
@@ -598,6 +601,7 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
                     review = "conflict_review_unavailable"
         elif live and not package:
             status = "unverified"
+            verification_detail = {"stage": "provider_admission", "reason": "passage_or_intent_not_admitted"}
         elif live:
             draft_ids = evidence_ids
             if semantic:

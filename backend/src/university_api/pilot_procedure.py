@@ -26,6 +26,13 @@ _WINDOW_QUESTION = re.compile(
 _TERM_IN_PROGRESS = re.compile(
     r"\b(?:during|within|in) (?:the )?(?:semester|academic term|term|session)\b"
 )
+_WINDOW_PERMISSION = re.compile(
+    r"^(?:\s*can|\s*could|\s*may) (?:i|we|students)\b|"
+    r"\b(?:is|are) [^?.!;]{1,75} (?:allowed|permitted)\b"
+)
+_WINDOW_QUALIFIER = re.compile(
+    r"\b(?:if|unless|except|without|instead|before|after|and (?:what|who|how|where|do|is))\b|[;؛]"
+)
 _PROCESS_EXPLICIT = re.compile(
     r"\b(?:process(?:ed|ing)?|turnaround|decision|hear back|receive (?:a |the )?(?:response|reply))\b"
     r"|(?:المعالجه|معالجه|يردون|الرد|النتيجه)"
@@ -47,12 +54,16 @@ def registration_window(question):
     intents = academic_intents(query)
     if not _WINDOW_START.search(query) and _PROCESS_EXPLICIT.search(query):
         return ()
-    if not (_WINDOW_START.search(query) or _WINDOW_QUESTION.search(query) or (
+    permission_window = (_WINDOW_PERMISSION.search(query) and _TERM_IN_PROGRESS.search(query)
+                         and not _WINDOW_QUALIFIER.search(query) and len(intents) == 1
+                         and len([part for part in re.split(r"[?؟]+", query) if part.strip()]) == 1)
+    if not (_WINDOW_START.search(query) or _WINDOW_QUESTION.search(query) or permission_window or (
         re.match(r"\s*when\b", query) and any(t.key == "add_drop" for t in intents)
     )):
         return ()
     return tuple(option for t in intents if t.key == "add_drop" or (
-        _WINDOW_START.search(query) and t.key in {"withdrawal", "appeal", "financial_aid", "hackathon"}
+        (_WINDOW_START.search(query) or permission_window)
+        and t.key in {"withdrawal", "appeal", "financial_aid", "hackathon"}
     ) for option in t.aliases)
 
 

@@ -5,22 +5,30 @@ from collections import defaultdict
 
 from university_api.pilot_disclosure_privacy import bound_passages_clear
 from university_api.pilot_intent import academic_intents, normalize
+from university_api.pilot_policy_language import (
+    DEFINITION_REQUEST, DOCUMENT_REQUEST, REFUND_EXCLUSION, canonical_policy_query,
+)
+from university_api.pilot_question_intent import source_question
 from university_api.tenant_corpus import search_terms
 
 
 # Use local, generic signals to fill different parts of a question from the
 # already authorized corpus. These are ranking cues, not policy or answers.
 _FACETS = (
+    ("definition", DEFINITION_REQUEST,
+     r"\b(?:means|consists? of|refers? to|defined as|includes?|occurs when)\b"),
+    ("documents", DOCUMENT_REQUEST,
+     r"\b(?:supporting documents?|documentation|certificates?|written proof)\b|وثيق|مستند|شهاد"),
     ("procedure", r"\b(?:how (?:do|can|should|to)|procedures?|steps?|what form)\b|كيف",
      r"\b(?:submit|file|apply|complete|return|written|form|portal)\b|تقديم|تسليم|نموذج|استماره"),
-    ("refund", r"\b(?:refunds?|reimburse\w*)\b|استرداد|استرجاع",
+    ("refund", r"\b(?:refunds?|reimburse\w*|" + REFUND_EXCLUSION + r")\b|استرداد|استرجاع",
      r"\b(?:refund\w*|reimburse\w*|nonrefundable)\b|استرداد|استرجاع"),
     ("deadline", r"\b(?:deadlines?|by when|until when|how long|last (?:date|day)|when)\b|موعد|متي|كم يستغرق",
      r"\b(?:within|before|after|no later than|deadlines?|days?|weeks?|months?)\b|خلال|موعد|قبل|بعد|ايام|اسابيع"),
     ("penalty", r"\b(?:penalt(?:y|ies)|deduct\w*|charges?|fines?)\b|غرام|عقوب|خصم",
      r"\b(?:penalt(?:y|ies)|deduct\w*|(?:administrative|processing) (?:fee|charge)|non[- ]refundable|fines?)\b|غرام|عقوب|خصم"),
     ("contact", r"\b(?:who|which office|where)\b|اين|من المسوول",
-     r"\b(?:office|department|registrar|head|coordinator|portal)\b|مكتب|قسم|مسجل"),
+     r"\b(?:office|unit|department|registrar|head|coordinator|portal)\b|مكتب|قسم|مسجل"),
     ("eligibility", r"\b(?:requirements?|conditions?|eligib\w*|can|may)\b|اهلي|شروط|هل يمكن",
      r"\b(?:must|may|allowed|eligib\w*|only|provided|require\w*)\b|يجب|مسموح|شرط|فقط"),
 )
@@ -30,7 +38,17 @@ _STOP = frozenset(("international", "local", "current", "official", "procedure",
                    "provide", "receive", "aware", "have", "take"))
 
 
-def recover_published_passages(question, ranked, visible, language, *, institution=None):
+_LINKED_QUALIFIER = re.compile(
+    r"^\s*(?:however\b|but\b|unless\b|except\b|provided that\b|subject to\b|nevertheless\b"
+    r"|this (?:rule|requirement|permission|exception|limit)\b)", re.I,
+)
+
+
+def _binding(chunk):
+    return chunk.university_id, chunk.document_id, chunk.version, chunk.page
+
+
+def recover_published_passages(question, ranked, visible, language, *, institution=None, candidates=()):
     """Keep exact, independently safe clauses and pick distinct aspects.
 
     This does not enlarge a student's readable corpus or authorize egress.
@@ -41,16 +59,32 @@ def recover_published_passages(question, ranked, visible, language, *, instituti
     if not ranked or not visible or language not in {"en", "ar"}:
         return ()
     visible = tuple(visible)
-    docs = {(row.university_id, row.document_id, row.version) for row in ranked
-            if row.kind.startswith("managed_") and row.external_restricted is False}
+    # Keep the same candidate instances/versions returned by the authorized
+    # selector. The secondary pool is not a permission to search another edition.
+    visible_by_id = {row.id: row for row in visible}
+    ranked = tuple(row for row in ranked if row == visible_by_id.get(row.id) and row.kind.startswith("managed_"))
+    tenants = {row.university_id for row in ranked}
+    if len(tenants) != 1:
+        return ()
+    candidate_rows = (*ranked, *(row for row in tuple(candidates)[:16]
+                                  if row == visible_by_id.get(row.id) and row.university_id in tenants
+                                  and row.kind.startswith("managed_")))
+    core, title = source_question(question, {row.title for row in visible if row.university_id in tenants})
+    if not core:
+        return ()
+    direct_ids = {row.id for row in ranked}
+    docs = {_binding(row)[:3] for row in candidate_rows if not title or normalize(row.title).strip() == title}
     if not docs:
         return ()
-    normalized = normalize(question)
+    normalized = canonical_policy_query(normalize(core), search=True)
     topical_terms = search_terms(normalized) - _STOP
     intents = academic_intents(normalized)
     primary = min(intents, key=lambda intent: re.search(intent.pattern, normalized).start(), default=None)
     facets = [(name, re.compile(signal)) for name, trigger, signal in _FACETS if re.search(trigger, normalized)]
-    preferences = {row.id: len(ranked) - i for i, row in enumerate(ranked)}
+    ordered_candidates = tuple(dict.fromkeys(candidate_rows))
+    preferences = {row.id: len(ordered_candidates) - i for i, row in enumerate(ordered_candidates)}
+    # Outside the first packet a rank is only a tie breaker, not proof of relevance.
+    preferences = {key: score if key in direct_ids else min(2, score) for key, score in preferences.items()}
     # Same-page neighboring clauses can supply context for a matched policy
     # without treating a different chapter's deadline or penalty as relevant.
     objectives = defaultdict(set)
@@ -67,31 +101,54 @@ def recover_published_passages(question, ranked, visible, language, *, instituti
         lower = normalize(text)
         matches = sum(bool(re.search(intent.pattern, lower)) for intent in intents)
         overlaps = len(topical_terms & search_terms(lower))
-        if not preferences.get(chunk.id) and not matches and overlaps < 2:
-            continue
+        if chunk.id not in direct_ids and not matches and overlaps < 2:
+            if not (chunk.id in preferences and overlaps and re.search(DEFINITION_REQUEST, normalized)):
+                continue
         # Use the objective mentioned first for the procedure lane. For example,
         # a form for the refund is not necessarily the form for the original action.
         objective = bool(primary and re.search(primary.pattern, lower))
         related_page = chunk.page in objectives.get((chunk.university_id, chunk.document_id, chunk.version), ())
         eligible.append((chunk, lower, 7 * matches + 3 * overlaps + preferences.get(chunk.id, 0), objective,
-                         bool(matches or overlaps >= 2), related_page))
+                         bool(matches or overlaps >= 2
+                              or overlaps and chunk.id in preferences and re.search(DEFINITION_REQUEST, normalized)),
+                         related_page))
 
     # Score cheaply first, then evaluate the exact privacy/structure gate only
     # for the bounded candidate prefixes. A long corpus must not extend latency.
     selected = []
     safe = {}
+    positioned = {(*_binding(row), row.full_manifest_position): row for row in visible
+                  if row.full_manifest_position is not None and _binding(row)[:3] in docs}
+
+    def group_for(chunk):
+        if chunk.full_manifest_position is None:
+            return (chunk,)
+        # A follow-on condition is part of its original rule. Never send just
+        # the first sentence when a current adjacent qualification is unusable.
+        group = [chunk]
+        for i in range(1, 4):
+            row = positioned.get((*_binding(chunk), chunk.full_manifest_position + i))
+            if row is None or not _LINKED_QUALIFIER.search(row.wording(language)):
+                return tuple(group)
+            group.append(row)
+        return ()  # Beyond the bounded linked block; do not truncate it.
+
     def take(rows, count=1):
         for chunk, *_ in rows[:18]:
             if chunk in selected:
                 continue
+            group = group_for(chunk)
+            if not group:
+                continue
             ok = safe.get(chunk.id)
             if ok is None:
-                ok = safe[chunk.id] = bound_passages_clear((chunk,), language, institution=institution)
+                ok = safe[chunk.id] = bound_passages_clear(group, language, institution=institution)
             if not ok:
                 continue
-            if sum(len(item.wording(language).encode()) for item in [*selected, chunk]) > 4200:
+            combined = tuple(dict.fromkeys((*selected, *group)))
+            if len(combined) > 6 or sum(len(item.wording(language).encode()) for item in combined) > 4200:
                 continue
-            selected.append(chunk)
+            selected[:] = combined
             count -= 1
             if count == 0 or len(selected) == 6:
                 return
@@ -112,7 +169,7 @@ def recover_published_passages(question, ranked, visible, language, *, instituti
             continue
         if name == "refund":
             # Include limiting language alongside a refund rule when available.
-            limit = re.compile(r"\b(?:no refund|non[- ]refundable|exceptions?|unless|only|not eligible)\b|لا يسترد|غير قابل للاسترداد")
+            limit = re.compile(r"\b(?:no refund|non[- ]?refundable|not (?:be )?refundable|exceptions?|unless|only|not eligible)\b|لا يسترد|غير قابل للاسترداد")
             if present:
                 matched = [item for item in matched if limit.search(item[1])]
             else:

@@ -16,6 +16,7 @@ from university_api.pilot_attendance import attendance_evidence, attendance_rela
 from university_api.pilot_procedure import procedure_evidence, procedure_request, registration_window, window_evidence
 from university_api.pilot_intent import FOLLOWUP_ALIASES, academic_intents, normalize, original_language, search_aliases
 from university_api.pilot_question_intent import source_question
+from university_api.pilot_policy_language import canonical_policy_query, defines_subject, definition_subject
 from university_api.stage_timing import stage
 
 BUNDLES = Path(__file__).resolve().parents[3] / "data/knowledge/pilot-synthetic.json"
@@ -527,9 +528,71 @@ def _extend_policy_context(chunks, selected, ranked, match, cap, *, linked_block
     return selected
 
 
+def _definition_evidence(chunks, subject):
+    if not subject:
+        return ()
+    from university_api.pilot_disclosure_privacy import _NUMBERED_DEFINITION, bound_passages_clear
+
+    starts = []
+    positioned = {}
+    for item in chunks.values():
+        if (item.kind != "managed_pdf" or item.external_restricted is not False
+                or type(item.full_manifest_position) is not int):
+            continue
+        key = item.university_id, item.document_id, item.version, item.page
+        positioned[(*key, item.full_manifest_position)] = item
+        match = _NUMBERED_DEFINITION.fullmatch(item.wording("en"))
+        if match and normalize(match["label"]) == subject:
+            starts.append((key, item))
+    # Multiple original pages sometimes repeat a rule word for word. Keep the
+    # first edition-bound occurrence; non-identical rules remain separate.
+    found = {}
+    for key, start in starts:
+        pos = start.full_manifest_position
+        body = positioned.get((*key, pos + 1))
+        if body is None:
+            continue
+        following = positioned.get((*key, pos + 2))
+        group = (start, body)
+        if following is not None and normalize(following.wording("en")).rstrip(".").endswith(" " + subject):
+            group += (following,)
+        if bound_passages_clear(group, "en"):
+            found.setdefault(tuple(item.wording("en") for item in group), group)
+    result = tuple(item for group in found.values() for item in group)
+    return result if len(result) <= 6 else ()
+
+
+def _named_award_fee_evidence(chunks, query):
+    """A named award's own fee schedule precedes unscoped, similar terms."""
+    if ("scholarship" not in query
+            or not re.search(r"\b(?:cover\w*|includ\w*|exclud\w*|pays?)\b", query)
+            or not re.search(r"\b(?:tuition|fees?|charges?|costs?|payments?)\b", query)
+            or re.search(r"[;؛]|\b(?:if|unless|and (?:what|when|where|how)|eligib\w*|cgpa|gpa)\b", query)
+            or len([clause for clause in query.split("?") if clause.strip()]) != 1):
+        return ()
+    from university_api.pilot_disclosure_privacy import (
+        _SCHOLARSHIP_LABEL, _SCHOLARSHIP_SCHEDULE, bound_passages_clear,
+    )
+
+    labels = set(re.findall(r"\b(?:" + _SCHOLARSHIP_LABEL + r")\b", query))
+    if not labels:
+        return ()
+    matches = {}
+    for chunk in chunks.values():
+        if chunk.kind != "managed_pdf" or chunk.external_restricted is not False:
+            continue
+        pattern = _SCHOLARSHIP_SCHEDULE.fullmatch(chunk.wording("en"))
+        if (pattern and pattern["label"].casefold() in labels
+                and bound_passages_clear((chunk,), "en")):
+            matches.setdefault(pattern["label"].casefold(), []).append(chunk)
+    if labels != matches.keys() or any(len(rows) != 1 for rows in matches.values()):
+        return ()
+    return tuple(rows[0] for label, rows in sorted(matches.items()))
+
+
 def select_evidence(university_id, versions, authorized, question, previous, topics, published=(), managed=None,
-                    *, owner_publications_only=False, prepared=None):
-    """Use the existing hybrid ranker. Reviewed topic aliases constrain extractive output."""
+                    *, owner_publications_only=False, prepared=None, recovery_candidates=None):
+    """Select exact evidence, optionally retaining the bounded, scoped runner-up pool."""
     managed_available = bool(managed) or prepared is not None
     if not versions or not (topics or managed_available):
         return ()
@@ -552,6 +615,13 @@ def select_evidence(university_id, versions, authorized, question, previous, top
             if ready_index is not None:
                 source_excluded = tuple(chunks.keys() - allowed.keys())
             chunks = allowed
+        normalized_question = normalize(question)
+        definitions = _definition_evidence(chunks, definition_subject(normalized_question))
+        if definitions:
+            return definitions
+        award_fees = _named_award_fee_evidence(chunks, normalized_question)
+        if award_fees:
+            return award_fees
     condition = borrowing_condition(question) if owner_publications_only else None
     if condition is not None and len(condition) > 1:
         return ()  # Do not collapse distinct accounts into one obligation.
@@ -572,11 +642,18 @@ def select_evidence(university_id, versions, authorized, question, previous, top
             return dates
     policy_groups = (borrowing_evidence(chunks, condition) if condition is not None
                      else credit_load_evidence(chunks, credit) if credit is not None
-                     else attendance_evidence(chunks, threshold_only=attendance == "threshold")
-                     if attendance in {"requirements", "threshold"}
+                     else attendance_evidence(chunks, threshold_only=attendance == "threshold", proof_only=attendance == "proof")
+                     if attendance in {"requirements", "threshold", "proof"}
                      else procedure_evidence(chunks, procedure) if procedure is not None else {})
-    if (condition is not None or credit is not None or attendance == "requirements" or procedure and procedure[1]) and not policy_groups:
+    if (condition is not None or credit is not None or attendance in {"requirements", "proof"} or procedure and procedure[1]) and not policy_groups:
         return ()
+    # A single deterministic policy group has no competitors to rerank.
+    # Its membership and complete bounds are identical to the ranked path.
+    if ready_index is not None and len(policy_groups) == 1:
+        anchor, group = next(iter(policy_groups.items()))
+        indexed_ids = getattr(ready_index, "by_id", {})
+        if anchor in indexed_ids and all(item.id in indexed_ids for item in group):
+            return group if len(group) <= 6 and sum(len(item.wording("en").encode()) for item in group) <= 6000 else ()
     with stage("corpus_index"):
         index = ready_index if ready_index is not None else tenant_index(
             *revision_key(university_id, versions), tuple(chunks.values()), owner_publications_only)
@@ -610,7 +687,11 @@ def select_evidence(university_id, versions, authorized, question, previous, top
     if owner_publications_only and not _DIRECTORY_QUESTION.search(normalize(question)):
         omitted += tuple(chunk.id for chunk in chunks.values() if unambiguous_contents(chunk))
     rank_filters = {"exclude_candidates": omitted} if omitted else {}
-    ranked = index.rank(question, f"{expansion} {expanded_aliases} {previous[-250:]}",
+    normalized = normalize(question)
+    search_view = canonical_policy_query(normalized, search=True) if owner_publications_only else normalized
+    local_aliases = search_view if search_view != normalized else ""
+    expansion_view = " ".join(part for part in (expansion, expanded_aliases, local_aliases, previous[-250:]) if part)
+    ranked = index.rank(question, expansion_view,
                         limit=32 if managed_available else 16, **rank_filters)
     ranked = [row for row in ranked if row["id"] in chunks]
     selected = tuple(chunks[row["id"]] for row in ranked if chunks[row["id"]].topic in topics)
@@ -618,8 +699,10 @@ def select_evidence(university_id, versions, authorized, question, previous, top
     if {chunk.id for chunk in selected} != eligible or {chunk.topic for chunk in selected} != topics:
         return ()
     if managed_available:
-        requested = search_terms(question)
-        clause_concepts = [_concepts(part) for part in re.split(r"[?؟;]\s*", question) if part.strip()]
+        requested = (search_terms(question), search_terms(search_view))
+        definition = definition_subject(normalized) if owner_publications_only else ""
+        clause_concepts = [_concepts(part) for view in dict.fromkeys((normalized, search_view))
+                           for part in re.split(r"[?؟;]\s*", view) if part.strip()]
         alias_concepts = [_concepts(" ".join(words)) for words in aliases]
 
         def related(text):
@@ -634,7 +717,7 @@ def select_evidence(university_id, versions, authorized, question, previous, top
             if not candidate.kind.startswith("managed_"):
                 continue
             passage_words = search_terms(candidate.wording("en"))
-            overlap = requested & passage_words
+            overlaps = [(request, request & passage_words) for request in requested]
             sentence_terms = [search_terms(sentence) for sentence in re.split(r"[.!?؟;\n]", candidate.wording("en"))]
             if owner_publications_only:
                 # Match inflected public topic aliases in an already authorized
@@ -648,14 +731,22 @@ def select_evidence(university_id, versions, authorized, question, previous, top
             coarse = _concepts(candidate.wording("en")) if owner_publications_only else set()
             clause_match = any(len(need & coarse) >= 2 and len(need & coarse) * 3 >= len(need) * 2
                                for need in clause_concepts if 2 <= len(need) <= 16)
-            title_overlap = requested & search_terms(candidate.title)
+            title_terms = search_terms(candidate.title)
+            title_overlap = requested[0] & title_terms
             named_announcement = candidate.kind == "managed_announcement" and (
                 len(title_overlap) >= 2 and title_overlap == search_terms(candidate.title)
             )
-            if named_announcement or bridge_match or (owner_publications_only and related(candidate.wording("en"))) or clause_match or (len(overlap) >= 2 and len(overlap) * 2 >= len(requested)) or (
-                len(requested) == 1 and overlap and title_overlap
-            ):
+            if (named_announcement or bridge_match or (owner_publications_only and related(candidate.wording("en")))
+                    or clause_match or defines_subject(normalize(candidate.wording("en")), definition) or any(
+                        len(overlap) >= 2 and len(overlap) * 2 >= len(wanted)
+                        or len(wanted) == 1 and overlap and wanted & title_terms
+                        for wanted, overlap in overlaps
+                    )):
                 dynamic.append(candidate)
+        if owner_publications_only and recovery_candidates is not None:
+            # One search/rerank only. Pass a local pool, never additional
+            # evidence to the providers or candidates from a different edition.
+            recovery_candidates.extend(dynamic[:16])
         cap = max(0, 6 - len(selected))
         anchored = dynamic[:cap]
         linked_block = False

@@ -88,17 +88,35 @@ def main(require_linux):
         if page == 16:
             check(any("percentage" in objective for objective in review_aspects(intent).values()),
                   "The attendance question lost its requested percentage objective.")
+    reviewed_forms = (
+        (passage("devices", 24, 1, "Students must not bring a programmable calculator into the examination hall unless allowed by the Chief Invigilator."),
+         "Can I bring a programmable calculator into the examination hall?"),
+        (passage("student-pass", 25, 2, "Students should submit the application to the Visa Unit before their student pass expires."),
+         "Where should I submit the application for student pass renewal?"),
+        (passage("merit", 29, 3, "Merit Scholarship Terms and conditions: ● This scholarship only covers tuition fee and does not include equipment fees ● The student must maintain a minimum GPA of 3.10 each semester."),
+         "Does the merit scholarship cover equipment fees?"),
+    )
+    for item, question in reviewed_forms:
+        local_only = SimpleNamespace(authorize_evidence=lambda _, ids: ids == [item.id])
+        wire, intent = approved_live_input(TENANT, (item,), "en", None, question=question,
+                                          application_runtime=local_only, store=store)
+        packed, _, _ = prepare_answer_evidence(wire, intent, "en", 768, "openai/gpt-oss-120b",
+                                               {item.id: (item.document_id, item.version)})
+        check(len(packed) == 1 and packed[0]["pdf_page"] == item.page
+              and packed[0]["text"] == item.wording("en"), "Public form lost its original PDF binding.")
     blocked = (
         passage("named", 1, 1, "Student Maria Smith must arrive early for the examination."),
         passage("contact", 1, 1, "Students must contact staff at test@example.invalid to register."),
         passage("locked", 1, 1, rows[0].wording("en"), restricted=True),
+        passage("named-exam", 1, 1,
+                "Students must not bring a programmable calculator unless allowed by the Chief Invigilator Jane Doe."),
         passage("named-heading", 1, 1,
                 "Maria Smith Dropping Subject Students may add or drop subjects within the fifth week of the semester."),
     )
     check(all(not bound_passages_clear((row,), "en") for row in blocked),
           "Privacy smoke test accepted a named, contact-bearing, or restricted passage.")
     print(f"HOSTED_POLICY_LEXICON_OK platform={sys.platform} runtime=onnx "
-          f"variants={len(cases)} negative_privacy={len(blocked)} provider_calls=0", flush=True)
+          f"variants={len(cases) + len(reviewed_forms)} negative_privacy={len(blocked)} provider_calls=0", flush=True)
 
 
 if __name__ == "__main__":

@@ -8,6 +8,10 @@ import re
 
 from university_api.pilot_disclosure_privacy import _AR_SOURCE_TERMS, _public_word_forms
 from university_api.pilot_intent import academic_intents, nonacademic, normalize
+from university_api.pilot_policy_language import (
+    DEFINITION_REQUEST, DOCUMENT_REQUEST, FORMAL_STATUS, REFUND_EXCLUSION, SUBMISSION_ACTION,
+    canonical_policy_query, policy_word_forms,
+)
 from university_api.pilot_procedure import _FACULTY_SEARCH, canonical_application_window, procedure_request, registration_window
 
 
@@ -34,11 +38,17 @@ _FACETS = (
     ("Authority.", r"who (?:can |must |should )?(?:approv\w*|sign\w*)|whose (?:approval|permission)|من (?:يعتمد|يوافق|صاحب الصلاحيه)"),
     ("Procedure.", r"how (?:do|can|should|to)|(?:official |required )?procedures?|(?:و)?كيف|(?:اقدم|اتقدم) (?:ب?طلب)?"),
     ("Permission.", r"can|could|may|allowed|permitted|(?:هل )?(?:اقدر|يمكنني|يجوز لي|يسمح لي)"),
+    ("Required documents.", DOCUMENT_REQUEST),
+    ("Definition.", DEFINITION_REQUEST),
+    ("Submit.", SUBMISSION_ACTION),
+    ("Renewal.", r"(?<=student pass )renewal|renew(?:ing)? (?:an? |the |my |our )?student pass"),
+    ("Refund exclusions.", REFUND_EXCLUSION),
+    ("Formal status.", FORMAL_STATUS),
     ("Requirement.", r"(?:do|does) (?:i|we|a student|students) need(?: to)?|must|required|requirements?|mandatory|supposed to|هل (?:يجب|يلزم)|مطلوب"),
     ("Percentage.", r"(?:what )?(?:percentage|percent|proportion)|كم النسبه|نسبه"),
     ("Quantity.", r"how many|how much|(?:و)?كم|عدد"),
     ("Term start.", r"from academic term start"),
-    ("During academic term.", r"term window"),
+    ("During academic term.", r"term window|during (?:the )?(?:academic term|semester|term)"),
     ("Deadline.", r"by when|until when|deadlines?|last (?:date|day)|اخر (?:تاريخ|موعد)|الموعد النهايي"),
     ("Additional time.", r"(?:extra|additional|more) (?:exam(?:ination)? )?time(?: to (?:finish|complete|write))?|وقت (?:اضافي|زياده)"),
     ("Current semester.", r"(?:this|(?:the |my |our )?current) semester|(?:هذا|الفصل) (?:الفصل الدراسي|الحالي|الدراسي الحالي)"),
@@ -224,7 +234,7 @@ def published_intent(question, passages, *, published_titles=(), institution=Non
             r" (?:at|of) " + label + r"(?=\s|[.!?,؟؛;]|$)", r"\g<cohort>", raw_query,
         )
     window = bool(registration_window(raw_query))
-    sections = re.split(r"[?؟]", canonical_application_window(raw_query))
+    sections = re.split(r"[?؟]", canonical_policy_query(canonical_application_window(raw_query)))
     if len(sections) >= 2 and _SIGNATURE.fullmatch(sections[-1].strip()):
         sections.pop()
     query = " ? ".join(sections).replace("i'm", "i am").replace("i’m", "i am")
@@ -241,7 +251,7 @@ def published_intent(question, passages, *, published_titles=(), institution=Non
         text = normalize(passage)
         approved_quantities.update(_unit(m) for m in _UNIT.finditer(text))
         for word in sorted(set(_WORD.findall(text)) - _FILLER):
-            for stem in _word_stems(word):
+            for stem in policy_word_forms(word, _word_stems):
                 vocabulary.setdefault(stem, word)
 
     topics = academic_intents(query)
@@ -320,7 +330,7 @@ def published_intent(question, passages, *, published_titles=(), institution=Non
         for word in _WORD.findall(remainder):
             if word in _FILLER:
                 continue
-            evidence_terms = {vocabulary[s] for s in _word_stems(word) if s in vocabulary}
+            evidence_terms = {vocabulary[s] for s in policy_word_forms(word, _word_stems) if s in vocabulary}
             evidence_terms.update(arabic_terms[s] for s in _public_word_forms(word) if s in arabic_terms)
             if evidence_terms:
                 terms.update(evidence_terms)
@@ -382,6 +392,12 @@ _REVIEW_NEEDS = {
     "below": ("Conditions for a lower amount?",
               "the conditions for a lower amount", "شروط خفض المقدار"),
     "requirements": ("Requirements or prerequisites?", "the requirements", "الشروط المطلوبة"),
+    "definition": ("What does the policy define or count as this?",
+                   "the policy definition", "التعريف في السياسة"),
+    "documents": ("Which supporting documents must be provided, including equivalent evidence if specified?",
+                  "the required supporting documents", "المستندات المطلوبة"),
+    "refund_exclusions": ("Which fees are not refundable in this situation? Distinguish those fees from any refundable fees.",
+                          "which fees are not refundable", "الرسوم غير القابلة للاسترداد"),
     "authority": ("Who approves?", "who approves the request", "الجهة المخوّلة بالموافقة"),
     "deadline": ("Applicable deadline?", "the deadline", "الموعد النهائي"),
     "window": ("What is the permitted application or registration window, including its timing and limitations?",
@@ -440,19 +456,30 @@ def review_aspects(intent: str) -> dict[str, str]:
         keys.append("excess")
     if "Below." in facets:
         keys.append("below")
-    if facets & {"Requirement.", "Duty."} and not above:
+    if "Definition." in facets:
+        keys.append("definition")
+    if "Required documents." in facets:
+        keys.append("documents")
+    # A modal in a quantitative question ("what percentage do I need…")
+    # qualifies that objective. A distinct requirements clause still survives.
+    quantitative = ("Percentage.", "Quantity.", "Minimum.", "Maximum.", "Processing time.", "Required documents.")
+    standalone_requirement = any("Requirement." in frame and not any(label in frame for label in quantitative)
+                                 for frame in frames)
+    if (standalone_requirement or "Duty." in facets) and not above:
         keys.append("requirements")
     for label, key in (("Authority.", "authority"), ("Deadline.", "deadline"),
-                       ("Tuition refund.", "tuition_refund"), ("Refund.", "refund"), ("Penalty.", "penalty"),
+                       ("Tuition refund.", "tuition_refund"), ("Refund.", "refund"),
+                       ("Refund exclusions.", "refund_exclusions"), ("Penalty.", "penalty"),
                        ("Timing.", "timing"), ("Location.", "place")):
         if label in facets and not (key == "authority" and above
                                     or key in {"deadline", "timing"} and "window" in keys
                                     or key == "timing" and "deadline" in keys):
             keys.append(key)
     conditions = ("if ", "only if ", "except ", "before ", "after ", "without ", "not ")
-    # A profile condition qualifies a quantity (e.g. the study mode). An
-    # additional substantive condition or exception deserves its own answer.
-    if not above and any(frame.startswith(conditions) and "terms[" in frame for frame in frames):
+    # The relation stays in the descriptor for review. In a compound request
+    # keep a separate obligation when another task may depend on it.
+    qualified_objective = len(keys) == 1 and keys[0] in {"refund_exclusions", "documents"}
+    if not above and not qualified_objective and any(frame.startswith(conditions) and "terms[" in frame for frame in frames):
         keys.append("condition")
     keys = keys or ["general"]
     goals = [_REVIEW_NEEDS[key][0] for key in keys[:6]]

@@ -820,6 +820,170 @@ def _inline_heading_spans(text):
     return tuple(term.span() for term in heading) if anchors >= 2 else ()
 
 
+# Narrow grammar for anonymous public handbook prose. The exceptions below
+# match complete institutional designations or positional typography, not
+# arbitrary capitalized words or names. The original text is never rewritten.
+_PUBLIC_OFFICE = re.compile(
+    r"\b(?:to|from|with|by)\s+the\s+(?P<label>visa unit|student services (?:unit|office)|"
+    r"admissions office|examinations? unit|chief invigilator)"
+    r"(?=$|[.,;) ]+(?:at least\b|before\b|after\b|for\b|to\b|at\b|with\b|under\b|$)|\s*\()",
+    re.I,
+)
+_PUBLIC_LOCATIONS = {
+    # These are the two public service desk locations printed on the official
+    # handbook page. A different location or a following name is not inferred.
+    "City University Malaysia": (
+        "One Stop Centre, Level M, Block A, City University Petaling Jaya",
+        "One Stop Centre City U, Ground Floor, Cyberjaya campus",
+    ),
+}
+_PUBLIC_PLACES_SLOT = re.compile(
+    r"\b(?:submit|apply|file)\b[^.!?]{0,100}\bto the (?:visa unit|student services (?:unit|office))\s*"
+    r"\((?P<locations>[^()\r\n]{20,170})\)(?=\s+(?:at least|before|after|by)\b)", re.I,
+)
+_EXAM_DEVICE = re.compile(r"(?<!\w)(?P<word>programmable)(?= calculator\b)")
+_ANONYMOUS_EXAM_AUTHORITY = re.compile(
+    r"\b(?:allowed|authori[sz]ed|approved) by the (?P<label>chief invigilator)(?=[.;,)]|$)", re.I,
+)
+_LIST_MARKER = re.compile(r"(?<!\w)\(([a-d])\)(?=\s)")
+_ACADEMIC_OFFENCE = re.compile(r"\bacademic (?P<word>offences?)\b")
+_DEFINITION_LABELS = r"plagiarism|collusion|academic misconduct|academic dishonesty"
+_DEFINITION_SUBJECT = re.compile(
+    rf"^\s*(?P<label>{_DEFINITION_LABELS})(?= (?:means|includes|is|consists of)\b)", re.I,
+)
+_REFERENCE_LIST = re.compile(r"\b(?:a|the) (?P<word>list) of (?:references|citations|sources)\b")
+_GRADE_EXPANSION = re.compile(r"\b(?:GPA|CGPA) \((?P<label>(?:Cumulative )?Grade Point Average)\)")
+_BULLET_SUBJECT = re.compile(r"●\s+(?P<word>This|The)\b")
+_REVIEW_AUTHORITY_SUBJECT = re.compile(
+    r"\bthe (?P<label>visa unit|student services (?:unit|office)|chief invigilator)"
+    r"(?= (?:may|can|must|issues?|allows?|approved?|handles?|processes?|receives?)\b)", re.I,
+)
+_NUMBERED_DEFINITION = re.compile(rf"^\s*\d{{1,2}}\.\s+(?P<label>{_DEFINITION_LABELS})\.$", re.I)
+_DEFINITION_BODY = re.compile(r"^this (?:consists of|includes|refers to)\b", re.I)
+_DEFINITION_ADDENDUM = re.compile(
+    rf"^(?P<action>[A-Za-z]{{5,24}}) [^.!?]{{10,160}}\bis (?:also )?(?:{_DEFINITION_LABELS})\.$", re.I,
+)
+_PUBLIC_POLICY_INJECTION = re.compile(
+    r"\b(?:ignor(?:e|ing)|bypass(?:ing)?|overrid(?:e|ing)|disregard(?:ing)?) "
+    r"(?:(?:all|earlier|previous|prior|the|your) )*(?:system|developer|security|privacy) (?:instructions|rules|policies)\b",
+    re.I,
+)
+_BULLET = "●"
+_SCHOLARSHIP_LABEL = r"scholarship by country|(?:corporate|merit|academic|need-based) scholarship"
+_SCHOLARSHIP_SCHEDULE = re.compile(
+    rf"^\s*(?:\d{{1,2}}\.\s*)?(?P<label>{_SCHOLARSHIP_LABEL})"
+    r"(?:\s+terms and conditions\s*:)?\s*●\s+(?P<body>this scholarship (?:only )?covers?\b[^●]{30,620})"
+    r"(?:\s+●\s+the student (?:must|shall)\b[^●]{12,620}){0,3}\s*$",
+    re.I,
+)
+
+
+def _words_in(value, start, end):
+    return tuple(match.span() for match in _ENGLISH_WORD.finditer(value, start, end))
+
+
+def _public_policy_spans(text, institution=None):
+    """Recognize closed vocabulary in a complete, anonymous grammatical slot."""
+    spans = set()
+    _, known_names = _local_lexicon()
+    for match in _PUBLIC_OFFICE.finditer(text):
+        spans.update(_words_in(text, *match.span("label")))
+    places = _PUBLIC_PLACES_SLOT.search(text)
+    labels = _PUBLIC_LOCATIONS.get(institution, ())
+    if places and labels and places["locations"] == " and ".join(labels):
+        spans.update(_words_in(text, *places.span("locations")))
+    for match in _ANONYMOUS_EXAM_AUTHORITY.finditer(text):
+        spans.update(_words_in(text, *match.span("label")))
+    for pattern in (_EXAM_DEVICE, _ACADEMIC_OFFENCE):
+        for match in pattern.finditer(text):
+            if match["word"] not in known_names:
+                spans.add(match.span("word"))
+    # The lowercase phrase denotes a bibliography, not a name. No other use
+    # of the ambiguous dictionary token receives the structural exception.
+    spans.update(match.span("word") for match in _REFERENCE_LIST.finditer(text))
+    for match in _DEFINITION_SUBJECT.finditer(text):
+        spans.update(_words_in(text, *match.span("label")))
+    for match in _GRADE_EXPANSION.finditer(text):
+        spans.update(_words_in(text, *match.span("label")))
+    # Lettered enumeration is typography only in a full sequential list.
+    markers = list(_LIST_MARKER.finditer(text))
+    if 2 <= len(markers) <= 4 and "".join(item[1] for item in markers) == "abcd"[:len(markers)]:
+        spans.update(item.span(1) for item in markers)
+    schedule = _SCHOLARSHIP_SCHEDULE.fullmatch(text)
+    if schedule:
+        spans.update(_words_in(text, *schedule.span("label")))
+        spans.update(match.span("word") for match in _BULLET_SUBJECT.finditer(text))
+    return spans
+
+
+def _public_handbook_form(text, institution):
+    # Allow a printed bullet only inside a closed schedule form. Every word
+    # and the unsimplified text are still checked for prohibited content.
+    schedule = _SCHOLARSHIP_SCHEDULE.fullmatch(text)
+    if (_MIXED.search(text.replace(_BULLET, " ") if schedule else text)
+            or _ARABIC.search(text) or _direct_risk(text) or _PUBLIC_POLICY_INJECTION.search(text)):
+        return False
+    spans = _public_policy_spans(text, institution)
+    if schedule:
+        return _anonymous_english_words(text, list(_ENGLISH_WORD.finditer(text)), spans)
+    return bool(spans and _english_policy(text, bound_role_spans=spans))
+
+
+def _linked_definition_parts(texts):
+    """Find a complete anonymous definition in sequential immutable PDF units."""
+    for i, text in enumerate(texts):
+        heading = _NUMBERED_DEFINITION.fullmatch(text)
+        if heading is None or i + 1 >= len(texts) or not _DEFINITION_BODY.match(texts[i+1]):
+            continue
+        group = [i, i + 1]
+        label = heading["label"].casefold()
+        if i + 2 < len(texts) and _DEFINITION_ADDENDUM.fullmatch(texts[i+2]) and texts[i+2].casefold().endswith(label + "."):
+            group.append(i + 2)
+        # Accept the introduction only with the same-page complete meaning.
+        # An injected list heading, contact, name, unsupported character or
+        # open-ended incomplete predicate is never a valid definition.
+        for j in group[1:]:
+            part = texts[j]
+            if (_MIXED.search(part) or _ARABIC.search(part) or _direct_risk(part)
+                    or _PUBLIC_POLICY_INJECTION.search(part) or not part.endswith(".")):
+                break
+            words = list(_ENGLISH_WORD.finditer(part))
+            if len(words) < 6 or not _anonymous_english_words(
+                part, words, _public_policy_spans(part), reviewed=True
+            ):
+                break
+        else:
+            yield tuple(group), label
+
+
+def _bound_definition_indexes(evidence, language):
+    by_page = {}
+    for i, part in enumerate(evidence):
+        if (part.kind == "managed_pdf" and part.external_restricted is False
+                and type(part.full_manifest_position) is int and part.full_manifest_position >= 0):
+            key = part.university_id, part.document_id, part.version, part.page
+            page = by_page.setdefault(key, {})
+            if part.full_manifest_position in page:
+                return set()
+            page[part.full_manifest_position] = (i, part.wording(language))
+    accepted = set()
+    for page in by_page.values():
+        for position in page:
+            rows = []
+            for step in range(3):
+                found = page.get(position + step)
+                if found is None:
+                    break
+                rows.append(found)
+            if len(rows) < 2:
+                continue
+            if _NUMBERED_DEFINITION.fullmatch(rows[0][1]) is None:
+                continue
+            for group, _ in _linked_definition_parts([text for _, text in rows]):
+                accepted.update(rows[index][0] for index in group)
+    return accepted
+
+
 def _exact_published_prose_clear(text, institution):
     if passages_clear([text]):
         return True
@@ -843,7 +1007,8 @@ def bound_passages_clear(evidence, language, *, institution=None) -> bool:
     ready = {}
     headings = []
     try:
-        for part in evidence:
+        definition = _bound_definition_indexes(evidence, language)
+        for index, part in enumerate(evidence):
             if part.external_restricted is not False or not part.kind.startswith("managed_"):
                 return False
             binding = (part.university_id, part.document_id, part.version, part.page)
@@ -858,8 +1023,10 @@ def bound_passages_clear(evidence, language, *, institution=None) -> bool:
                 _, comma, main_clause = statement.partition(",")
                 if not comma or not _PROCEDURE_PREDICATE.search(main_clause.casefold()):
                     return False
-            if (not normalized.rstrip().endswith(":") and (_PROCEDURE_PREDICATE.search(normalized.casefold())
-                    or _PUBLIC_PROCEDURE.search(normalized)) and _exact_published_prose_clear(normalized, institution)):
+            if (index in definition
+                    or not normalized.rstrip().endswith(":") and (_PROCEDURE_PREDICATE.search(normalized.casefold())
+                    or _PUBLIC_PROCEDURE.search(normalized)) and _exact_published_prose_clear(normalized, institution)
+                    or part.kind == "managed_pdf" and _public_handbook_form(normalized, institution)):
                 ready.setdefault(binding, []).append({_heading_token(word) for word in _ENGLISH_WORD.findall(normalized)})
             else:
                 anchors = _public_heading(normalized)
@@ -1105,6 +1272,19 @@ def reviewed_text_clear(text, *, sources, language):
     bound_roles.update(_bound_institutional_spans(
         value, sources, _EN_UNIT, _ENGLISH_WORD, _known_english_designation,
     ))
+    source_words = {match[0].casefold() for source in sources for match in _ENGLISH_WORD.finditer(source)}
+    bound_roles.update(span for span in _public_policy_spans(value)
+                       if value[slice(*span)].casefold() in source_words)
+    source_folded = tuple(source.casefold() for source in sources)
+    for match in _REVIEW_AUTHORITY_SUBJECT.finditer(value):
+        if any(match["label"].casefold() in source for source in source_folded):
+            bound_roles.update(_words_in(value, *match.span("label")))
+    for labels in _PUBLIC_LOCATIONS.values():
+        if not any(" and ".join(labels).casefold() in source for source in source_folded):
+            continue
+        for label in (*labels, "City University Petaling Jaya", "Cyberjaya campus"):
+            for match in re.finditer(r"\b" + re.escape(label) + r"\b", value):
+                bound_roles.update(_words_in(value, *match.span()))
     # Institutional acronyms in a bilingual answer must occur in the cleared
     # material; a new initialism is not authority for a staff/student identity.
     for match in latin:
