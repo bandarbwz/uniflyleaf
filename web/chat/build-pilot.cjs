@@ -1,4 +1,5 @@
 const { build } = require("esbuild");
+const buildPilotOcr = require("./build-pilot-ocr.cjs");
 const { join, resolve } = require("node:path");
 const { mkdir, readFile, writeFile, copyFile } = require("node:fs/promises");
 
@@ -34,6 +35,7 @@ async function main() {
     await writeFile(join(hosted, path + ".html"), page);
   }
   await Promise.all([
+    buildPilotOcr(__dirname, pilot),
     copyFile(join(sources, "pilot.css"), join(pilot, "pilot.css")),
     build({absWorkingDir:__dirname, entryPoints:["src/pilot/PilotWorkspace.tsx"],
            bundle:true, jsx:"automatic", minify:true, outfile:join(pilot, "pilot.js")}),

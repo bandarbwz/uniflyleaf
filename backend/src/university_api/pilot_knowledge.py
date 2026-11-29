@@ -18,7 +18,7 @@ from university_api.pilot_access import PilotError, uuid_value
 from university_api.pilot_publications import original_poster, MAX_POSTER
 from university_api.tenant_corpus import BUNDLES, fixture_bundle
 from university_api.pilot_knowledge_ocr import MAX_OCR_TEXT, local_ocr_available, recognize
-from university_api.pilot_knowledge_review import publication_plan, publish, reason, revision
+from university_api.pilot_knowledge_review import hosted_review, publication_plan, publish, reason, revision
 from university_api.pilot_local_publication import directory_ocr_suggestion
 
 KNOWLEDGE_ROUTES = re.compile(
@@ -390,7 +390,11 @@ def handle_knowledge(handler, store, path, read_body):
             entry = store.rpc("pilot_knowledge_workflow", store.university, p_id=uuid_value(tail[0]))
             data = {"history": entry["review_history"]}
             try:
-                _, fingerprint, flags, _, _ = publication_plan(store, entry)
+                plan = (hosted_review(store, entry) if os.getenv("PILOT_HOSTED_ENABLED") == "true"
+                        else publication_plan(store, entry))
+                if plan is None:
+                    return handler.send_json(200, {**data, "state": "preparing"})
+                _, fingerprint, flags, _, _ = plan
             except PilotError as exc:
                 data["validation_error"] = str(exc)
             else:

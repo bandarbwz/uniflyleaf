@@ -1,13 +1,16 @@
-import {useEffect,useId,useState} from "react";
+import {useEffect,useId,useRef,useState} from "react";
 import {FileText} from "lucide-react";
 import {KnowledgeSelect} from "./KnowledgeBaseControls";
 import type {Detail,Request} from "./KnowledgeBase";
 
 const maxText=16_000;
+const ocrUrl="/pilot/ocr-assets/v1/ocr-image.js";
+const browserCanRead=()=>typeof Worker==="function"&&typeof createImageBitmap==="function"&&typeof WebAssembly==="object";
 
-export function KnowledgeTranscript({detail,path,request,locked,changed,dirty,pending}:{
+export function KnowledgeTranscript({detail,path,request,locked,changed,dirty,pending,loadImage,autoImage=false,onAutoImage}:{
   detail:Detail;path:string;request:Request;locked:boolean;changed:()=>void;
   dirty:(value:boolean)=>void;pending:(value:boolean)=>void;
+  loadImage?:()=>Promise<Blob>;autoImage?:boolean;onAutoImage?:()=>void;
 }){
   const image=detail.kind==="image";
   const initialPage=detail.pages.find(page=>!page.text)?.page??detail.pages[0]?.page??1;
@@ -19,8 +22,18 @@ export function KnowledgeTranscript({detail,path,request,locked,changed,dirty,pe
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState("");
   const textId=useId();
+  const automatic=useRef(autoImage);
+  const canReadImage=!!loadImage&&browserCanRead();
   const canDiscard=()=>value===original(page)||window.confirm("Discard unsaved source text?");
   const unavailable=busy||locked;
+  useEffect(()=>{
+    if(automatic.current && canReadImage && !detail.pages[0]?.text && !locked){
+      automatic.current=false;
+      onAutoImage?.();
+      setOpen(true);
+      void suggest();
+    }
+  },[canReadImage,locked]); // Only newly uploaded, not manually opened, drafts auto-read.
   useEffect(()=>()=>{dirty(false);pending(false);},[dirty,pending]);
 
   function select(next:number){
@@ -35,6 +48,14 @@ export function KnowledgeTranscript({detail,path,request,locked,changed,dirty,pe
     if(unavailable||!canDiscard())return;
     setBusy(true);pending(true);setMessage("");
     try{
+      if(canReadImage && loadImage && !profile){
+        const asset=await loadImage();
+        if(asset.type!==detail.mime)throw Error("The draft file type could not be verified.");
+        const local=await import(ocrUrl) as {readImageText:(image:Blob)=>Promise<string>};
+        change(await local.readImageText(asset));
+        setMessage("Read on this device. Check the text against the original before saving.");
+        return;
+      }
       const reply=await request<{page:number;revision:number;text:string;requires_review:true}>(path+"/ocr-suggestion",{
         page,revision:detail.revision,...(profile?{profile}:{}),
       });
@@ -64,9 +85,9 @@ export function KnowledgeTranscript({detail,path,request,locked,changed,dirty,pe
       change={next=>select(Number(next))} disabled={unavailable}/>}
     <div className="pilot-row">
       <button type="button" className="admin-pill kb-action" disabled={unavailable} onClick={()=>void suggest()}>
-        {busy?"Working…":"Suggest text with local OCR"}
+        {busy?"Reading…":canReadImage?"Read image on this device":"Suggest text with local OCR"}
       </button>
-      {image&&<button type="button" className="admin-pill kb-action" disabled={unavailable}
+      {image&&!canReadImage&&<button type="button" className="admin-pill kb-action" disabled={unavailable}
         onClick={()=>void suggest("fast-english")}>Suggest English poster text</button>}
     </div>
     <label className="qa-field" htmlFor={textId}>

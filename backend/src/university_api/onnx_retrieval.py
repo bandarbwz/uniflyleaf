@@ -6,11 +6,15 @@ import hashlib
 import json
 from functools import lru_cache
 from pathlib import Path
+from threading import RLock
 
 import numpy as np
 import onnxruntime as ort
 from tokenizers import Tokenizer
 
+# Render's 512 MiB limit is shared by chat and Knowledge Base. Keep native
+# inference and pooling from allocating activation buffers simultaneously.
+_MODEL_WORK = RLock()
 ROOT = Path(__file__).resolve().parents[3]
 MODELS = {
     "encoder": ("minilm-v3", 256, "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21"),
@@ -47,27 +51,32 @@ def model(name):
 
 
 def infer(name, texts):
-    tokenizer, session = model(name)
-    batch = tokenizer.encode_batch(texts)
-    inputs = {
-        field: np.array([getattr(row, attribute) for row in batch], dtype=np.int64)
-        for field, attribute in (
-            ("input_ids", "ids"), ("attention_mask", "attention_mask"), ("token_type_ids", "type_ids")
-        )
-    }
-    return session.run(None, inputs)[0], inputs["attention_mask"]
+    with _MODEL_WORK:
+        tokenizer, session = model(name)
+        batch = tokenizer.encode_batch(texts)
+        inputs = {
+            field: np.array([getattr(row, attribute) for row in batch], dtype=np.int64)
+            for field, attribute in (
+                ("input_ids", "ids"), ("attention_mask", "attention_mask"), ("token_type_ids", "type_ids")
+            )
+        }
+        return session.run(None, inputs)[0], inputs["attention_mask"]
 
 
 def query_vectors(queries):
-    # Apply the same 250-wordpiece query bound as the original encoder.
-    tokenizer, _ = model("encoder")
-    bounded = [
-        tokenizer.decode(tokenizer.encode(q, add_special_tokens=False).ids[:250])
-        for q in queries
-    ]
-    hidden, mask = infer("encoder", bounded)
-    pooled = (hidden * mask[:, :, None]).sum(axis=1) / mask.sum(axis=1)[:, None]
-    return pooled / np.linalg.norm(pooled, axis=1, keepdims=True)
+    with _MODEL_WORK:
+        # Preserve the 250-wordpiece limit and mean pooling. The ONNX output
+        # is owned by this request, so mask it in place to avoid a second full
+        # hidden-state tensor at peak memory.
+        tokenizer, _ = model("encoder")
+        bounded = [
+            tokenizer.decode(tokenizer.encode(q, add_special_tokens=False).ids[:250])
+            for q in queries
+        ]
+        hidden, mask = infer("encoder", bounded)
+        np.multiply(hidden, mask[:, :, None], out=hidden, casting="unsafe")
+        pooled = hidden.sum(axis=1, dtype=np.float64) / mask.sum(axis=1)[:, None]
+        return pooled / np.linalg.norm(pooled, axis=1, keepdims=True)
 
 
 @lru_cache(maxsize=1024)
@@ -95,6 +104,15 @@ def owner_source_vectors(tenant, passages, *, published=False):
         return _published_vectors.vectors(tenant, passages, MODELS["encoder"][2], query_vectors)
     return np.concatenate([_owner_batch(tenant, tuple(passages[i:i + 8]))
                            for i in range(0, len(passages), 8)])
+
+
+def publication_vectors(tenant, passages):
+    """Use the same pinned model with a lower peak for editorial work only."""
+    if not tenant or not passages:
+        raise ValueError("An admitted university source is required.")
+    # Separate cache keys from the existing tuned 8-item student batches.
+    return np.concatenate([_owner_batch(tenant, tuple(passages[i:i + 2]))
+                           for i in range(0, len(passages), 2)])
 
 
 def pair_scores(pairs):

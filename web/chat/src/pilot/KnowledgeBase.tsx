@@ -237,6 +237,7 @@ export function KnowledgeBase({request, attachment, initialDraft, academicReques
   const draftDirty=useRef(false);
   const draftPending=useRef(false);
   const [encoding,setEncoding]=useState(false);
+  const autoImageDraft = useRef<string|null>(null);
   const locked=busy||encoding;
   const wide=useKnowledgeSplit();
   const panelId=useId(), searchId=useId();
@@ -338,6 +339,8 @@ export function KnowledgeBase({request, attachment, initialDraft, academicReques
     setBusy(true);
     try {
       const result = await request<{id: string}>(mode === "new" ? "" : selection + "/save", body);
+      if(body && typeof body==="object" && "kind" in body && body.kind==="image" && "file" in body)
+        autoImageDraft.current=result.id;
       setMode("preview");
       setSelection("/" + result.id);
       setNotice("Draft saved.");
@@ -414,6 +417,8 @@ export function KnowledgeBase({request, attachment, initialDraft, academicReques
         {catalogue.can_write&&detail.status==="draft"&&detail.mime&&detail.revision!==undefined&&
           (detail.kind==="pdf"||detail.kind==="image")&&<KnowledgeTranscript
             key={detail.id+":"+detail.revision} detail={detail} path={selection} request={request}
+            loadImage={detail.kind==="image"?()=>attachment(selection+"/file"):undefined}
+            autoImage={autoImageDraft.current===detail.id} onAutoImage={()=>{autoImageDraft.current=null;}}
             locked={busy} changed={()=>{setNotice("Verified source text saved as a draft.");setRefresh(value=>value+1);}}
             dirty={onTranscriptDirty} pending={onPending}/>}
         {catalogue.can_write && detail.status === "draft" && <div className="pilot-row">

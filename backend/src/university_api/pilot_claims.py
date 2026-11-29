@@ -49,21 +49,30 @@ def statement_units(grouped, draft):
     return units
 
 
-def semantic_pairs(tenant, proposed, registered):
+def semantic_pairs(tenant, proposed, registered, *, bounded=False):
     """Embed freshly admitted text only. Return near neighbours, never a policy verdict."""
     if not proposed or not registered:
         return {}
-    from university_api.onnx_retrieval import owner_source_vectors
+    from university_api.onnx_retrieval import owner_source_vectors, publication_vectors
 
     def vectors(rows, *, published=False):
-        return owner_source_vectors(tenant, [(row["id"], row["text"]) for row in rows], published=published)
+        entries = [(row["id"], row["text"]) for row in rows]
+        return (publication_vectors(tenant, entries) if bounded
+                else owner_source_vectors(tenant, entries, published=published))
 
-    # Proposed or mixed publication-plan batches stay in memory until admitted.
-    similarities = vectors(proposed) @ vectors(registered, published=True).T
+    # Both lexical and semantic review still cover every relevant source.
+    # Bound the dense working matrix without selecting a smaller corpus.
+    left, right = vectors(proposed), vectors(registered, published=True)
     candidates = {}
-    for i, row in enumerate(similarities):
-        for j in np.flatnonzero(row >= .60):
-            score = float(row[j])
-            if score >= .77 or amount_anchored_paraphrase(proposed[i]["text"], registered[j]["text"], score):
-                candidates[i, int(j)] = score
+    for start in range(0, len(left), 32):
+        rows = left[start:start + 32] @ right.T
+        for i, row in enumerate(rows, start):
+            for j in np.flatnonzero(row >= .60):
+                score = float(row[j])
+                if score >= .77 or amount_anchored_paraphrase(proposed[i]["text"], registered[j]["text"], score):
+                    candidates[i, int(j)] = score
+                    if len(candidates) > 70:
+                        # Each distinct semantic hit generates a review flag.
+                        # The publisher already refuses more than 70 flags.
+                        return candidates
     return candidates

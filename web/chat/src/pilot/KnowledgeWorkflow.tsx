@@ -11,7 +11,7 @@ type ScopeWarning = {state:"university_wide"} | {state:"protected";known_scoped?
 type Conflict = {type: string; source_claim:string; proposed_claim:string; can_supersede:boolean;
   academic_scope?:ScopeWarning; student_audience?:string; effective_at?:string|null; expires_at?:string|null; proposed_page: number; proposed_text: string; source_title: string;
   source_version: number; source_page: number; source_text: string};
-type Plan = {fingerprint?: string; conflicts?: Conflict[]; validation_error?: string; history: Audit[]};
+type Plan = {state?: "preparing"; fingerprint?: string; conflicts?: Conflict[]; validation_error?: string; history: Audit[]};
 export type Permissions = Partial<Record<"knowledge_write"|"knowledge_submit"|"knowledge_review"|"knowledge_publish"|
   "knowledge_withdraw"|"knowledge_override"|"knowledge_download", boolean>>;
 const dateOptions = {dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kuala_Lumpur"} as const;
@@ -61,8 +61,20 @@ export function KnowledgeWorkflow({detail, path, permissions, sources, request, 
     if (isVersion || !["in_review","approved"].includes(detail.status)) return;
     setReplacements({});
     let active=true;
-    request<Plan>(path+"/review").then(value=>{if(active)setPlan(value);},cause=>{if(active)setError(errorText(cause));});
-    return ()=>{active=false;};
+    let timer:ReturnType<typeof setTimeout>|undefined;
+    const deadline=Date.now()+5*60*1000;
+    function load(){
+      request<Plan>(path+"/review").then(value=>{
+        if(!active)return;
+        setPlan(value);
+        if(value.state==="preparing"){
+          if(Date.now()<deadline)timer=setTimeout(load,3000);
+          else setError("The review is taking longer than expected. Reopen the source to check again.");
+        }
+      },cause=>{if(active)setError(errorText(cause));});
+    }
+    load();
+    return ()=>{active=false;if(timer)clearTimeout(timer);};
   },[isVersion,detail.status,path,request]);
 
   async function mutate(action: string, payload: unknown, next?: (response: {id: string;version?: number}) => void) {
@@ -92,6 +104,9 @@ export function KnowledgeWorkflow({detail, path, permissions, sources, request, 
   return <section className="pilot-knowledge-workflow" aria-label={isVersion?"Version workflow":"Review workflow"}>
     <h3>{isVersion?"Version management":"Review and publication"}</h3>
     {error&&<p className="pilot-notice" role="alert">{error}</p>}
+    {plan?.state==="preparing"&&!error&&<p className="pilot-notice" role="status">
+      Checking the published sources for conflicts. You can keep this page open while the review runs.
+    </p>}
     {isVersion ? <>
       <dl className="pilot-knowledge-facts">
         <div><dt>Version</dt><dd>{detail.version}</dd></div>

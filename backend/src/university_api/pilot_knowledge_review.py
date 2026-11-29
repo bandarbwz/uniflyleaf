@@ -1,11 +1,13 @@
 """Local preparation and conservative passage comparison for reviewed knowledge."""
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from hashlib import sha256
 import json
 import os
 import re
-from threading import BoundedSemaphore
+from threading import BoundedSemaphore, Lock
+from time import monotonic
 from uuid import UUID, uuid5
 from zoneinfo import ZoneInfo
 
@@ -17,6 +19,10 @@ from university_api.pilot_academic import overlaps
 
 TIMEZONE = ZoneInfo("Asia/Kuala_Lumpur")
 INDEX_SLOTS = BoundedSemaphore(1)
+_REVIEW_WORKER = ThreadPoolExecutor(max_workers=1, thread_name_prefix="publication-review")
+_REVIEW_LOCK = Lock()
+_REVIEW_JOB = None
+_REVIEW_TTL = 300
 MAX_PASSAGE = 1350
 QUANTITIES = re.compile(r"\b\d+(?:[.,:/-]\d+)*\b")
 POLARITY = re.compile(r"\b(?:not|never|prohibited|optional|mandatory|required|must|may|cannot|allowed)\b", re.I)
@@ -151,8 +157,8 @@ def compare(left, right, left_terms, right_terms):
     return "overlapping_rule"
 
 
-def publication_plan(store, draft):
-    scope = store.rpc("pilot_academic_comparison", store.university, p_draft=draft["id"])
+def publication_plan(store, draft, *, scope=None, bounded=False):
+    scope = scope if scope is not None else store.rpc("pilot_academic_comparison", store.university, p_draft=draft["id"])
     if scope["draft"] is None:
         raise invalid("Confirm the academic scope before reviewing publication.", "academic_scope_required", 409)
     chunks = publication_units(draft)
@@ -171,7 +177,9 @@ def publication_plan(store, draft):
         and overlaps(scope["draft"], scopes.get((old["source_id"], old["version"]), []), scope["entities"])
     ]
     try:
-        candidates = {} if scope.get("legacy_preview", False) else semantic_pairs(store.university, chunks, [row for row, _ in comparisons])
+        candidates = {} if scope.get("legacy_preview", False) else semantic_pairs(
+            store.university, chunks, [row for row, _ in comparisons], **({"bounded": True} if bounded else {}),
+        )
     except (OSError, RuntimeError, ValueError, ImportError):
         raise invalid("The offline comparison model is unavailable. Review cannot proceed.", "knowledge_index_failed", 503) from None
     for i, candidate in enumerate(chunks):
@@ -207,6 +215,65 @@ def publication_plan(store, draft):
     fingerprint = sha256((draft["snapshot"] + manifest + json.dumps([scope["draft"], flags], sort_keys=True)).encode()).hexdigest()
     owner_tenant = None if scope.get("legacy_preview") is True else store.university
     return manifest, fingerprint, flags, existing, owner_tenant
+
+
+def hosted_review(store, draft):
+    """Poll one comparison, after reading the caller's fresh authorized snapshot.
+
+    No account, session, or API secret enters the worker. The exact corpus,
+    draft revision and complete academic-scope snapshot bind its result.
+    """
+    from types import SimpleNamespace
+
+    global _REVIEW_JOB
+    scope = store.rpc("pilot_academic_comparison", store.university, p_draft=draft["id"])
+    if scope["draft"] is None:
+        raise invalid("Confirm the academic scope before reviewing publication.", "academic_scope_required", 409)
+    if draft["status"] not in {"in_review", "approved"}:
+        raise invalid("Submit the current draft before reviewing publication.", "knowledge_changed", 409)
+    scope_hash = sha256(json.dumps(scope, sort_keys=True).encode()).hexdigest()
+    key = (store.university, draft["id"], draft["revision"], draft["snapshot"], scope_hash)
+    with _REVIEW_LOCK:
+        now = monotonic()
+        if _REVIEW_JOB:
+            previous, job, deadline = _REVIEW_JOB
+            if previous == key and (not job.done() or now < deadline):
+                if not job.done():
+                    return None
+                return job.result()
+            if not job.done():
+                return None  # Do not queue more heavy work against the same RAM.
+        worker_context = SimpleNamespace(university=store.university)
+        job = _REVIEW_WORKER.submit(publication_plan, worker_context, draft, scope=scope, bounded=True)
+        _REVIEW_JOB = (key, job, now + _REVIEW_TTL)
+    return None
+
+
+def validate_hosted_new_index(manifest, owner_tenant):
+    """Check just the new search views before publishing.
+
+    Current registered sources have already passed ingest checks. The normal
+    student warmup prepares the complete newly authorized index after commit.
+    """
+    from university_api.onnx_retrieval import publication_vectors
+    from university_api.hybrid_retrieval import search_views
+
+    if not INDEX_SLOTS.acquire(blocking=False):
+        raise invalid("Another local index is being prepared. Try again.", "knowledge_index_failed", 503)
+    try:
+        data = json.loads(manifest)
+        rows = [(row["id"], text) for row in data["chunks"] for text in search_views(
+            {"id":row["id"], "title":data["title"], "quote":row["text"], "pdf_page":row["page"], "kind":"passage"}
+        )]
+        vectors = publication_vectors(owner_tenant, rows)
+        import numpy as np
+        if len(vectors) != len(rows) or vectors.shape[1] != 384 or not np.isfinite(vectors).all():
+            raise ValueError("Invalid new source embeddings.")
+    except (OSError, RuntimeError, ValueError, LookupError):
+        raise invalid("The new source could not be indexed. The existing version is still in use.",
+                      "knowledge_index_failed", 503) from None
+    finally:
+        INDEX_SLOTS.release()
 
 
 def prepare_index(manifest, existing, source_id, owner_tenant=None):
@@ -245,7 +312,13 @@ def publish(store, draft_id, body):
     open_original = body.get("allow_original") is True
     if open_original and (draft["kind"] not in {"image", "pdf"} or not info["permissions"].get("knowledge_download")):
         raise invalid("Original-file viewing permission is required.", "forbidden", 403)
-    manifest, fingerprint, flags, existing, owner_tenant = publication_plan(store, draft)
+    hosted = os.getenv("PILOT_HOSTED_ENABLED") == "true"
+    plan = hosted_review(store, draft) if hosted else publication_plan(store, draft)
+    if plan is None:
+        raise invalid("The publication review is still preparing. Refresh it before publishing.",
+                      "knowledge_review_preparing", 409)
+    manifest, fingerprint, cached_flags, existing, owner_tenant = plan
+    flags = [dict(flag) for flag in cached_flags]  # Never mutate the shared review result.
     if body["fingerprint"] != fingerprint:
         raise invalid("Sources changed. Recheck publication conflicts.", "knowledge_changed", 409)
     if flags and not body["override_reason"]:
@@ -270,7 +343,10 @@ def publish(store, draft_id, body):
     worker = os.getenv("PILOT_KNOWLEDGE_UPLOAD_SECRET", "")
     if not 24 <= len(worker) <= 128:
         raise invalid("Validated publication is unavailable.", "knowledge_index_failed", 503)
-    prepare_index(manifest, existing, draft["source_id"], owner_tenant)
+    if hosted and owner_tenant:
+        validate_hosted_new_index(manifest, owner_tenant)
+    else:
+        prepare_index(manifest, existing, draft["source_id"], owner_tenant)
     return store.rpc("pilot_knowledge_publish_with_original" if open_original else "pilot_knowledge_publish", store.university, p_id=draft_id, p_revision=expected,
                      p_effective=effective, p_expires=expires, p_snapshot=draft["snapshot"], p_manifest=manifest,
                      p_conflicts=flags, p_override=override, p_worker=worker)
