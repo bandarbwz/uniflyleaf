@@ -25,11 +25,14 @@ from university_api.pilot_publications import (
 from university_api.pilot_knowledge import KNOWLEDGE_ROUTES, handle_knowledge, send_file
 from university_api.pilot_knowledge_review import compare
 from university_api.pilot_intent import academic_intent, nonacademic, original_language
-from university_api.pilot_question_intent import contextual_academic_query, review_aspects
+from university_api.pilot_question_intent import (
+    contextual_academic_query, is_conversational_followup, resolve_verified_followup, review_aspects,
+)
 from university_api.pilot_answer_contract import inspect_answer_draft, reviewed_answer
 from university_api.pilot_policy_evidence import requirements_evidence
-from university_api.pilot_evidence_recovery import recover_published_passages
+from university_api.pilot_evidence_recovery import complete_passage_context, recover_published_passages
 from university_api.pilot_source_vectors import HostedPublishedVectors
+from university_api.pilot_local_publication import directory_request, image_excerpt, resolve_directory
 from university_api.pilot_grounding import inspect_generated_claims, inspect_grounded_verdicts
 from university_api.stage_timing import PILOT_PUBLIC_TIMING_NAMES, capture, stage
 from university_api.pilot_academic import (
@@ -58,6 +61,24 @@ PILOT_ROUTE = re.compile(
 )
 OPERATOR_USAGE = "/api/pilot/operator/usage"
 CONTEXT_RESUME = "Continue after updating my academic profile"
+FOLLOWUP_PROMPT = (
+    "Which policy or service do you mean? Tell me its name and I’ll check the current guidance.",
+    "أي سياسة أو خدمة تقصد؟ اكتب اسمها وأراجع لك الإرشادات المنشورة.",
+    "Dasar atau perkhidmatan yang mana? Beritahu namanya dan saya akan semak panduan terkini.",
+    "你指的是哪项政策或服务？告诉我名称，我会查找现有指引。",
+)
+CONTACT_PROMPT = (
+    "What’s your Head of Programme’s name, or which programme are you in? I can check the university’s published directory.",
+    "وش اسم رئيس البرنامج أو اسم تخصصك؟ أقدر أشيّك لك في دليل التواصل المنشور من الجامعة.",
+    "Siapakah Ketua Program anda, atau apakah nama program anda? Saya boleh semak direktori universiti.",
+    "你的专业负责人叫什么，或者你的专业是什么？我可以查学校公布的联系方式。",
+)
+CONTACT_NOT_FOUND = (
+    "I couldn’t find a unique published match for that contact detail. Check the full name or programme, or ask your faculty office.",
+    "ما لقيت تطابقًا واضحًا للبيانات المطلوبة. تأكد من الاسم الكامل أو اسم التخصص، أو اسأل مكتب الكلية.",
+    "Tiada padanan rasmi yang jelas. Semak nama penuh atau program, atau hubungi pejabat fakulti.",
+    "我没有找到唯一匹配的学校联系方式。请核对全名或专业，或联系学院办公室。",
+)
 MESSAGES = {
     "nonacademic": ("I can help with questions about your university. What would you like to know?",
         "أنا هنا لمساعدتك في أسئلة الجامعة. كيف أقدر أساعدك؟",
@@ -66,13 +87,17 @@ MESSAGES = {
         "أكّد برنامجك أو دفعتك قبل أن أجيب عن هذا السؤال الأكاديمي.",
         "Sahkan program atau ambilan anda sebelum saya menjawab soalan akademik ini.",
         "请先确认你的专业或入学批次，我才能回答这个学术问题。"),
-    "missing_evidence": ("I couldn’t confirm that from the university sources available to you.", "لم أجد في مصادر الجامعة المتاحة لك ما يؤكّد هذه المعلومة.",
-                         "Saya tidak dapat mengesahkannya daripada sumber universiti yang tersedia untuk anda.", "无法从你可查阅的大学资料中确认这项信息。"),
+    "missing_evidence": ("I couldn’t find that in the available university sources. If you know the policy or service name, tell me and I’ll check it. You can also ask Student Services for the current guidance.",
+                         "ما لقيت هذه المعلومة في المصادر المتاحة. إذا تعرف اسم السياسة أو الخدمة، اذكره وأبحث عنه. وتقدر تسأل شؤون الطلاب عن الإجراء الحالي.",
+                         "Saya tidak menemui maklumat itu dalam sumber universiti. Beritahu nama dasar atau perkhidmatan, atau tanya Hal Ehwal Pelajar untuk panduan terkini.",
+                         "我没有在现有大学资料中找到这项信息。请告诉我政策或服务名称，或联系学生事务处了解现行指引。"),
     "source_conflict": ("The available handbook sources disagree. Confirm the rule with the university.",
                         "تتعارض المصادر المتاحة. تحقّق من القاعدة مع الجامعة.",
                         "Sumber panduan bercanggah. Sahkan peraturan dengan universiti.", "现有手册资料相互矛盾，请向学校确认。"),
-    "unverified": ("I could not verify an answer from the available university sources.", "لم أتمكن من تقديم إجابة موثّقة من المصادر المتاحة لك.",
-                   "Saya tidak dapat mengesahkan jawapan daripada sumber universiti yang tersedia.", "无法根据现有的大学资料核实答案。"),
+    "unverified": ("I found related material, but it doesn’t verify the answer. If you know the policy title or have an official notice, share its title so I can check it. Otherwise, Student Services can confirm the current rule.",
+                   "لقيت مواد ذات صلة، لكنها ما تؤكّد الجواب. إذا عندك اسم السياسة أو عنوان إعلان رسمي، اذكره عشان أراجعه. وتقدر تتأكد من شؤون الطلاب.",
+                   "Saya menemui bahan berkaitan, tetapi jawapannya belum dapat disahkan. Beritahu tajuk dasar atau hubungi Hal Ehwal Pelajar.",
+                   "找到了相关资料，但不足以核实答案。请提供政策或正式通知的标题，或联系学生事务处确认。"),
 }
 
 
@@ -410,6 +435,55 @@ def hosted_index_snapshot(server, store):
     return state, (versions, registrations, result) if state == "ready" else None
 
 
+def verified_conversation_query(store, conversation, question, turns, visible):
+    """Only current citations of the owned conversation can name a referent."""
+    if not turns or turns[0]["status"] != "answered":
+        return question, None
+    recent = []
+    for row in turns[:4]:
+        if row["status"] != "answered":
+            break
+        recent.append(row)
+    references = knowledge_archive(store, conversation, [row["turn"] for row in recent])["references"]
+    citing_turns = {}
+    for entry in references:
+        chunk = visible.get(entry["id"])
+        if chunk and chunk.university_id == store.university and entry.get("historical") is False and (
+                entry["document_id"], entry["version"], entry.get("page")
+        ) == (chunk.document_id, chunk.version, chunk.page):
+            citing_turns.setdefault(entry["turn"], []).append(chunk)
+    last = citing_turns.get(recent[0]["turn"], ())
+    last_scope = {(chunk.document_id, chunk.version) for chunk in last}
+    if len(last_scope) != 1 or len(last) != recent[0].get("citation_count"):
+        return question, None
+    for row in recent:
+        current = citing_turns.get(row["turn"], ())
+        if (not current or len(current) != row.get("citation_count") or
+                {(chunk.document_id, chunk.version) for chunk in current} != last_scope):
+            break
+        rewritten, anchor = resolve_verified_followup(question, row["question"], current)
+        if anchor:
+            return rewritten, anchor
+        if not is_conversational_followup(row["question"]):
+            break  # An intervening standalone question may have changed topics.
+    return question, None
+
+
+def settle_local_publication(store, usage, chunk, field, language, question, conversation, cursor,
+                             versions, registrations, timings):
+    store.authorize_current(versions, registrations)
+    started = perf_counter()
+    with stage("persistence"):
+        saved = usage.finish_local_publication(conversation=conversation, cursor=cursor, question=question,
+                                               language=language, chunk=chunk, field=field)
+    with stage("references"):
+        answer = current_answer(store, "answered", language, (chunk,), conversation, saved["revision"],
+                                settled_references=saved["references"])
+    timings["verify_write_refs"] = (perf_counter() - started) * 1000
+    return {**answer, "text": saved["answer"], "review": saved["review"],
+            "conversation_id": conversation, "revision": saved["revision"]}
+
+
 def ask(store, usage, question, language=None, conversation=None, *, providers=None, timings=None,
         resume_context=False, live_run=None, application_runtime=None, hosted_snapshot=None):
     timings = {} if timings is None else timings
@@ -421,6 +495,13 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
     reason = None
     replied_to_audience = False
     profile = None
+    context_chunks = None
+    material = None
+    followup_anchor = None
+    followup_unresolved = False
+    turns_for_followup = ()
+    recent_for_local = ()
+    allow_local = owner_only and live_run is None and hasattr(usage, "finish_local_publication")
     bounded_dialogue = getattr(live_run, "five_scenario_round", False) is True
 
     def dispatch(name, provider, payload, ids):
@@ -434,6 +515,7 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
         cursor = context["revision"]
         turns = store.turns(conversation, limit=4)
         latest = turns[0] if turns and turns[0]["turn"] == cursor else None
+        recent_for_local = turns[:2] if latest else ()
         pending = latest if latest and latest["status"] == "academic_context_required" else None
         if latest and latest["status"] == "answered" and latest.get("clarification_origin_turn") and (
                 resume_context or clarification_reply(input_question, "student_audience")):
@@ -445,7 +527,9 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
         if resume_context and not pending:
             raise error("academic_context_unconfirmed", 409, "No academic clarification is pending.")
         pending_reason = (pending.get("clarification_reason") or "programme") if pending else None
-        if pending and (resume_context or clarification_reply(question, pending_reason)):
+        if allow_local and not resume_context and directory_request(question, recent_for_local):
+            pass  # Treat a directory reply as a lookup, not an academic-profile mutation.
+        elif pending and (resume_context or clarification_reply(question, pending_reason)):
             # The acceptance harness authorizes specific student turns. Applying a
             # reply to a different original must never broaden a fixed live grant.
             if live_run and (live_run.manifest_format == 1 or (getattr(live_run, "proof", None) is not None and not bounded_dialogue)):
@@ -465,6 +549,8 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
                 language = root["language"]
                 if not resume_context and len(input_question.strip()) > 2:
                     language = language_for(input_question)
+        elif latest and owner_only and not live_run and is_conversational_followup(question):
+            turns_for_followup = turns
         elif latest:
             for turn in turns:
                 if turn["status"] != "answered":
@@ -475,11 +561,6 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
                     break
     else:
         conversation, cursor = usage.bound_conversation, 0
-    with stage("intent"):
-        if application_runtime is not None and owner_only:
-            question = contextual_academic_query(question, previous)
-        ignored = nonacademic(question)
-        intent = academic_intent(question)
     # Hosted readiness has already read a fresh, authenticated, owner-only
     # registry. The local ranker may use it; egress and settlement recheck it.
     if hosted_snapshot is not None:
@@ -488,24 +569,62 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
         versions = store._versions(owner_only)
         registrations = store._registrations(versions, owner_only)
         prepared = None
+    contact = directory_request(input_question, recent_for_local) if allow_local and not resume_context else None
+    with stage("intent"):
+        if turns_for_followup and not contact:
+            if prepared is not None:
+                context_chunks = prepared[0]
+            else:
+                material = store.managed_material(versions)
+                context_chunks = scoped_chunks(store.university, versions, registrations, (), material,
+                                               owner_publications_only=True)
+            question, followup_anchor = verified_conversation_query(
+                store, conversation, question, turns_for_followup, context_chunks,
+            )
+            followup_unresolved = followup_anchor is None
+        elif application_runtime is not None and owner_only and not contact:
+            question = contextual_academic_query(question, previous)
+        ignored = nonacademic(question)
+        intent = academic_intent(question)
     published = () if owner_only else events(store)
     topics = set() if owner_only else (event_topics(question, published) or requested_topics(question, previous))
-    language = language_for(question, language, previous)
+    language = language_for(input_question if turns_for_followup else question, language, previous)
     if hosted_snapshot is None:
         store.authorize_current(versions, registrations)
-    if not ignored and needs_programme_context(question):
+    contact_message = None
+    if contact:
+        if prepared is not None:
+            context_chunks = prepared[0]
+        else:
+            material = material if material is not None else store.managed_material(versions)
+            context_chunks = scoped_chunks(store.university, versions, registrations, (), material,
+                                           owner_publications_only=True)
+        field, _ = contact
+        chunk = resolve_directory(context_chunks.values(), contact)
+        timings["retrieve"] = (perf_counter() - retrieval_started) * 1000
+        if chunk is not None:
+            try:
+                return settle_local_publication(store, usage, chunk, field, language, input_question, conversation,
+                                                cursor, versions, registrations, timings)
+            except UsageError as exc:
+                if exc.code != "local_guidance_unavailable":
+                    raise
+        contact_message = (CONTACT_NOT_FOUND if any(
+            item.kind.startswith("managed_") for item in context_chunks.values()
+        ) and (chunk is not None or recent_for_local) else CONTACT_PROMPT)[LANGUAGES.index(language)]
+    if not contact and not ignored and needs_programme_context(question):
         profile = profile or store.rpc("pilot_academic_context", store.university)
         if profile["state"] in {"missing", "ambiguous"}:
             reason = "programme_ambiguous" if profile["state"] == "ambiguous" else "programme"
     recovery_candidates = []
     with stage("evidence_retrieval"):
-        evidence = () if ignored or reason else select_evidence(
+        evidence = () if contact or ignored or reason or followup_unresolved else select_evidence(
             store.university, versions, registrations, question, previous, topics, published,
-            None if prepared is not None else store.managed_material(versions),
+            None if prepared is not None else (material if material is not None else store.managed_material(versions)),
             owner_publications_only=owner_only, prepared=prepared,
             **({"recovery_candidates": recovery_candidates} if application_runtime is not None else {}),
         )
-        if not evidence and not reason and not ignored and owner_only:
+        if not evidence and not reason and not ignored and not followup_unresolved and not contact and owner_only:
             intents = audience_policy_topics(question)
             if intents:
                 profile = profile or store.rpc("pilot_academic_context", store.university)
@@ -518,7 +637,11 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
     selected, status, review = (), "missing_evidence", "none"
     grounded_text = None
     scoped_requirements = None
-    verification_detail = None
+    verification_detail = (
+        {"stage": "intent", "reason": "followup_referent_unresolved"} if followup_unresolved
+        else {"stage": "evidence_retrieval", "reason": "no_current_matching_passage"}
+        if not ignored and not evidence and not reason else None
+    )
     if reason:
         status = "academic_context_required"
     if evidence:
@@ -526,6 +649,7 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
         provider_question, provider_topics = question, sorted(topics)
         live = application_runtime is not None or os.getenv("PILOT_PROVIDER_MODE", "mock") == "live"
         semantic = application_runtime is not None or getattr(live_run, "manifest_format", 1) == 2
+        indexed = prepared[0] if prepared is not None else {}
         if live:
             # The approval can never make the intentionally preserved V1 preview an egress path.
             if not owner_only or not usage.commercial:
@@ -558,21 +682,33 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
                         provider_question = group.intent
                     else:
                         package = ()
-                        recovered = recover_published_passages(
+                        completed = complete_passage_context(
+                            question, evidence, indexed.values(), language,
+                            institution=getattr(store, "university_display_name", None),
+                            anchor=followup_anchor,
+                        )
+                        recovered = () if completed else recover_published_passages(
                             question, evidence, indexed.values(), language,
                             institution=getattr(store, "university_display_name", None),
                             candidates=recovery_candidates,
                         )
                         if recovered and recovered != evidence:
+                            recovered = complete_passage_context(
+                                question, recovered, indexed.values(), language,
+                                institution=getattr(store, "university_display_name", None),
+                                anchor=followup_anchor,
+                            ) or recovered
+                        retry_packet = completed or recovered
+                        if retry_packet and retry_packet != evidence:
                             try:
                                 package, provider_question = approved_live_input(
-                                    store.university, recovered, language, intent, question=question,
+                                    store.university, retry_packet, language, intent, question=question,
                                     application_runtime=application_runtime, store=store,
                                 )
                             except DisclosureWithheld:
                                 package = ()
                             else:
-                                evidence = recovered
+                                evidence = retry_packet
                 elif semantic:
                     raise
                 else:
@@ -583,6 +719,11 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
             package = evidence_payload(store.university, evidence, language)
         else:
             raise ProviderFailure("provider_configuration")
+        if allow_local and live and not package and not contains_conflict(evidence):
+            excerpt = image_excerpt(question, evidence, visible=indexed.values())
+            if excerpt is not None:
+                return settle_local_publication(store, usage, excerpt, "excerpt", language, input_question,
+                                                conversation, cursor, versions, registrations, timings)
         if package:
             if application_runtime is not None:
                 draft_provider, reviewer = configured_providers(application_runtime=application_runtime)
@@ -664,6 +805,7 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
                         status, review = "answered", "reviewed"
                     elif semantic and failed_checks == ("insufficient",):
                         status, review = "missing_evidence", "reviewed"
+                        verification_detail = {"stage": "gemini_verification", "reason": "insufficient_source_support"}
                     else:
                         verification_detail = {"stage": "gemini_verification", "reason": "verdict_not_approved",
                                                "checks": list(failed_checks)}
@@ -728,6 +870,10 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
         answer["verification"] = verification_detail
     if final_answer is not None:
         answer["text"] = final_answer
+    elif contact_message is not None:
+        answer["text"] = contact_message
+    elif followup_unresolved:
+        answer["text"] = FOLLOWUP_PROMPT[LANGUAGES.index(language)]
     return {**answer, "conversation_id": conversation, "revision": saved["revision"], "review": review}
 
 
@@ -925,9 +1071,9 @@ def handle_get(handler, store, path, query):
                                                           p_turn=int(turn), p_source=source))
         if attachment == "/image":
             return send_file(handler, store.rpc("pilot_knowledge_cited_image", store.university, p_conversation=conversation,
-                                                p_turn=int(turn), p_source=source))
+                                                p_turn=int(turn), p_source=source), inline=True)
         if attachment == "/pdf":
-            return send_file(handler, knowledge_archive(store, conversation, [int(turn)], source, True))
+            return send_file(handler, knowledge_archive(store, conversation, [int(turn)], source, True), inline=True)
         if handler.command == "GET":
             found = knowledge_archive(store, conversation, [int(turn)], source)["references"]
             if found:

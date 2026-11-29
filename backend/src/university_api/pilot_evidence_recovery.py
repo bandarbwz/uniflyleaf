@@ -190,3 +190,63 @@ def recover_published_passages(question, ranked, visible, language, *, instituti
         if not selected:
             take(order)
     return tuple(selected)
+
+
+def complete_passage_context(question, ranked, visible, language, *, institution=None, anchor=None):
+    """Complete a partial packet with at most two adjacent current passages.
+
+    A scoped heading or prerequisite can bind wording in a separately chunked
+    rule. Keep only a minimal packet that passes the existing wire checks.
+    """
+    if not ranked or len(ranked) >= 6 or language not in {"en", "ar"}:
+        return ()
+    from university_api.pilot_question_intent import published_intent
+
+    visible = tuple(visible)
+    wanted = {_binding(item) for item in ranked}
+    if len({binding[0] for binding in wanted}) != 1:
+        return ()
+    positions = defaultdict(set)
+    for item in ranked:
+        if item.kind == "managed_instruction" and item.full_manifest_position is not None:
+            positions[_binding(item)].add(item.full_manifest_position)
+    if not positions and not anchor:
+        return ()
+    ranked_ids = {item.id for item in ranked}
+    neighbors = []
+    for item in visible:
+        if (item.id in ranked_ids or item.external_restricted is not False or
+                not item.kind.startswith("managed_") or _binding(item) not in wanted):
+            continue
+        if item.id == anchor:
+            neighbors.append((0, item))
+        elif item.kind == "managed_instruction" and item.full_manifest_position is not None:
+            distance = min((abs(pos - item.full_manifest_position)
+                            for pos in positions.get(_binding(item), ())), default=3)
+            if distance <= 2:
+                neighbors.append((distance, item))
+    neighbors.sort(key=lambda row: (row[0], row[1].full_manifest_position or 0, row[1].id))
+    if not neighbors:
+        return ()
+    extras_and_ranked = tuple(dict.fromkeys((*ranked, *(row for _, row in neighbors[:2]))))
+    instruction_index = instruction_positions(
+        item for item in visible if item.kind == "managed_instruction" and _binding(item) in wanted
+    )
+    required = {item: linked_instruction_block(item, instruction_index) for item in extras_and_ranked
+                if item.kind == "managed_instruction"}
+    extra = []
+    for _, candidate in neighbors[:2]:
+        extra.append(candidate)
+        packet = (*ranked, *extra)
+        if len(packet) > 6 or sum(len(row.wording(language).encode()) for row in packet) > 4200:
+            break
+        # Preserve the existing complete-block check, including qualifiers.
+        packet_set = set(packet)
+        if any(not required[item] or not packet_set.issuperset(required[item])
+               for item in packet if item in required):
+            continue
+        if (bound_passages_clear(packet, language, institution=institution) and
+                published_intent(question, [row.wording(language) for row in packet],
+                                 published_titles=(row.title for row in packet), institution=institution)):
+            return packet
+    return ()

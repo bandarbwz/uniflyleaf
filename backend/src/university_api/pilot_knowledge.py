@@ -19,6 +19,7 @@ from university_api.pilot_publications import original_poster, MAX_POSTER
 from university_api.tenant_corpus import BUNDLES, fixture_bundle
 from university_api.pilot_knowledge_ocr import MAX_OCR_TEXT, local_ocr_available, recognize
 from university_api.pilot_knowledge_review import publication_plan, publish, reason, revision
+from university_api.pilot_local_publication import directory_ocr_suggestion
 
 KNOWLEDGE_ROUTES = re.compile(
     r"admin/knowledge(?:/[^/]+(?:/(?:file|save|delete|review|publish|transition|scope|ocr-suggestion|ocr-correction))?"
@@ -247,7 +248,7 @@ def registered_detail(store, document_id, version):
     return {**row, "body": body, "pages": pages, "scope": scope_info(store, document_id, version)}
 
 
-def send_file(handler, file):
+def send_file(handler, file, *, inline=False):
     mime = file["mime"]
     extension = FILE_TYPES.get(mime)
     if not extension:
@@ -255,7 +256,9 @@ def send_file(handler, file):
     raw = b64decode(file["original"].replace("\n", ""), validate=True)
     handler.send_response(200)
     handler.send_header("Content-Type", mime)
-    handler.send_header("Content-Disposition", f'attachment; filename="knowledge-draft.{extension}"')
+    disposition = "inline" if inline else "attachment"
+    filename = "university-source" if inline else "knowledge-draft"
+    handler.send_header("Content-Disposition", f'{disposition}; filename="{filename}.{extension}"')
     handler.send_header("Cache-Control", "private, no-store")
     handler.send_header("Content-Security-Policy", "default-src 'none'; sandbox")
     handler.send_header("X-Content-Type-Options", "nosniff")
@@ -328,9 +331,9 @@ def knowledge_ocr(store, draft, action, body):
         if not ((record["kind"] == "image" and page == 1) or
                 (record["kind"] == "pdf" and any(item["page"] == page for item in record["pages"]))):
             raise failure(400, "invalid_input", "Choose a valid source page.")
-        return record.get("mime")
+        return record.get("mime"), record.get("title", "")
 
-    mime = check()
+    mime, title = check()
     if profile is not None and mime not in {"image/jpeg", "image/png"}:
         raise failure(400, "invalid_input", "The English poster option requires an image.")
     if not local_ocr_available():
@@ -345,8 +348,12 @@ def knowledge_ocr(store, draft, action, body):
     suggestion = recognize(raw, mime, page, profile=profile) if profile else recognize(raw, mime, page)
     if not store.rpc("pilot_knowledge_access", store.university)["can_write"]:
         raise failure(403, "forbidden", "Knowledge Base editing permission is required.")
-    if check() != mime:
+    if check() != (mime, title):
         raise failure(409, "knowledge_changed", "This draft has changed. Reopen it before reviewing text.")
+    if mime in {"image/png", "image/jpeg"}:
+        grouped = directory_ocr_suggestion(title, suggestion)
+        if len(grouped) <= MAX_OCR_TEXT:
+            suggestion = grouped
     return {"page": page, "revision": expected, "text": suggestion, "requires_review": True}
 
 def handle_knowledge(handler, store, path, read_body):

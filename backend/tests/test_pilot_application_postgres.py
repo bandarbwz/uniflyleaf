@@ -161,7 +161,17 @@ def test_application_with_existing_history_and_one_student_uses_guarded_live_wir
     assert send(ROOT_ROUTE+CITY+"/usage", "city")[1]["provider_mode"] == "live"
     path = version_path(document, 1)
     assert send_knowledge(send, path+"/download", body={"allow_download":True})[0] == 200
-    assert chat(send, question=QUESTION)[1]["code"] == "provider_disclosure_withheld"
+    def assert_no_vendor_disclosure():
+        code, result, _ = chat(send, question=QUESTION)
+        assert code == 200, result
+        if kind == "image":
+            assert result["review"] == "published_image" and POLICY in result["text"]
+            assert result["sources"][0]["document_id"] == document
+        else:
+            assert result["status"] == "unverified" and result["sources"] == []
+            assert result["verification"]["stage"] == "provider_admission"
+
+    assert_no_vendor_disclosure()
     assert consent(send, document, account="city-admin")[0] == 403
     assert consent(send, document, account="meranti-admin")[0] == 403
     assert consent(send, document, version=2)[0] == 404
@@ -179,7 +189,7 @@ def test_application_with_existing_history_and_one_student_uses_guarded_live_wir
     assert chat(send, key=key, question=QUESTION)[1] == answer
     assert [p for p, _ in observed] == ["groq", "gemini"]
     assert consent(send, document, False)[0] == 200
-    assert chat(send, question=QUESTION)[1]["code"] == "provider_disclosure_withheld"
+    assert_no_vendor_disclosure()
     assert [p for p, _ in observed] == ["groq", "gemini"]
     assert balance(db, period)["consumed"] == 1 and balance(db, period)["reserved"] == 0
     assert db("select count(*) from pilot_private.ai_runtime_egress") == "2"

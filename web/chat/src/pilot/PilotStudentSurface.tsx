@@ -213,7 +213,8 @@ async function pdfPageCount(url:string){
 /** Original reference layout and PDF renderer with Pilot citation IDs and no legacy source fallback. */
 export function StudentReference({selection,university,close,select,openOriginal}:StudentReferenceProps){
  const {source,citations,index}=selection;
- const [expanded,setExpanded]=useState(false),[mode,setMode]=useState<"excerpts"|"original">("excerpts");
+ const [expanded,setExpanded]=useState(false),[mode,setMode]=useState<"excerpts"|"original">(
+   source.image_url ? "original" : "excerpts");
  const [page,setPage]=useState(source.pdf_page??1),[zoom,setZoom]=useState<number|null>(null);
  const [loaded,setMedia]=useState<{source:StudentCitation;url:string;type:string;pages:number|null}|null>(null);
  const media=loaded?.source===source&&mode==="original"?loaded:null;
@@ -230,7 +231,8 @@ export function StudentReference({selection,university,close,select,openOriginal
  },[expanded,close]);
  useLayoutEffect(()=>{
   setPage(source.pdf_page??1);
-  if(!isPdf||!source.pdf_url){setMode("excerpts");setZoom(null)}
+  if(source.image_url){setMode("original");setZoom(null)}
+  else if(!isPdf||!source.pdf_url){setMode("excerpts");setZoom(null)}
  },[source,isPdf]);
  useEffect(()=>{
   setMedia(null);setFailure("");
@@ -242,7 +244,17 @@ export function StudentReference({selection,university,close,select,openOriginal
    url=asset.url;
    const pdf=asset.type==="application/pdf";
    if(isPdf!==pdf)throw Error("The original does not match the referenced document type.");
-   const pages=pdf?await pdfPageCount(asset.url):null;
+   let pages:number|null=null;
+   if(pdf){
+    try{pages=await pdfPageCount(asset.url)}
+    catch{
+     if(!disposed){
+      setMedia({source,...asset,pages:null});
+      setFailure("The PDF could not be rendered here. You can still open the authorized file in a new tab.");
+     }
+     return;
+    }
+   }
    if(!disposed){
     if(pages!==null&&(source.pdf_page??1)>pages)throw Error("The cited page is not available in the original PDF.");
     setMedia({source,...asset,pages});
@@ -277,9 +289,12 @@ export function StudentReference({selection,university,close,select,openOriginal
    {source.historical&&<p>Historical citation. Check current university policies before relying on it.</p>}
    <footer>{source.version?`Version ${source.version} · `:""}{isPdf?`PDF page ${source.pdf_page}`:"Source excerpt"}</footer>
   </article>:!allowed?<p role="status">The university has not made this original available. You can still read the cited excerpt.</p>:
-  failure?<div className="student-reference-status"><p role="alert">{failure}</p><button onClick={()=>{setFailure("");setAttempt(n=>n+1)}}>Try again</button></div>:
+  failure?<div className="student-reference-status"><p role="alert">{failure}</p>
+   {media?.type==="application/pdf"&&<a href={media.url+"#page="+page} target="_blank" rel="noopener noreferrer">Open PDF in new tab</a>}
+   <button onClick={()=>{setFailure("");setAttempt(n=>n+1)}}>Try again</button></div>:
   !media?<p role="status">Opening the authorized original…</p>:media.type==="application/pdf"?<>
    <div className="pdf-tools" role="group" aria-label="PDF zoom">
+    <a href={media.url+"#page="+page} target="_blank" rel="noopener noreferrer">Open PDF in new tab</a>
     <button aria-label="Zoom out" disabled={zoom===50} onClick={()=>setZoom(value=>Math.max(50,(value??100)-25))}><ZoomOut/></button>
     <button aria-label="Fit PDF to panel width" onClick={()=>setZoom(null)}>{zoom===null?"Fit width":zoom+"%"}</button>
     <button aria-label="Zoom in" disabled={zoom===200} onClick={()=>setZoom(value=>Math.min(200,(value??100)+25))}><ZoomIn/></button>

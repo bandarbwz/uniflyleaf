@@ -207,7 +207,9 @@ def reviewed_answer(verdict, claims, evidence, bindings, language, *, aspects, s
     if incomplete:
         labels = list(dict.fromkeys(incomplete))
         if language == "ar":
-            sentences.append("لم أتمكن من تأكيد " + " أو ".join(labels) + " من المصادر المتاحة.")
+            sentences.append("لم أتمكن من تأكيد " + " أو ".join(labels) + " من المصادر المتاحة. "
+                             "تقدر تسأل شؤون الطلاب عن التفاصيل الناقصة.")
         else:
-            sentences.append("I couldn’t confirm " + " or ".join(labels) + " from the available sources.")
+            sentences.append("I couldn’t confirm " + " or ".join(labels) + " from the available sources. "
+                             "Student Services can help confirm the missing details.")
     return ("\n".join(sentences), tuple(positions)), ()

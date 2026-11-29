@@ -2006,6 +2006,32 @@ test("restored student reference navigates distinct source IDs and never request
  assert.equal(ui.queryByRole("link"),null);
 });
 
+test("published image references open the authorized original and can switch back to the quote",async()=>{
+ const source:StudentCitation={id:"directory",title:"FOIT contact notice",version:1,kind:"knowledge",
+  quote:"Verified directory entry.",source_url:"/cite/directory",image_url:"/cite/directory/image"};
+ const calls:string[]=[];
+ const ui=render(<StudentReference selection={{source,citations:[source],index:0}} university="City University Malaysia"
+  close={()=>{}} select={()=>{}} openOriginal={async picked=>{
+   calls.push(picked.image_url!);
+   return {url:"blob:local-authorized-image",type:"image/png"};
+  }}/>);
+ const original=await ui.findByRole("img",{name:"Original FOIT contact notice"});
+ assert.equal(original.getAttribute("src"),"blob:local-authorized-image");
+ assert.deepEqual(calls,["/cite/directory/image"]);
+ fireEvent.click(ui.getByRole("button",{name:"UniFlyleaf View"}));
+ assert.ok(ui.getByText("Verified directory entry."));
+});
+
+test("authorized PDF can open at the cited page even if the inline viewer fails",async()=>{
+ const source:StudentCitation={id:"guide",title:"Handbook",version:1,pdf_page:7,quote:"Credit load.",
+  source_url:"/cite/guide",pdf_url:"/cite/guide/pdf"};
+ const ui=render(<StudentReference selection={{source,citations:[source],index:0}} university="City University Malaysia"
+  close={()=>{}} select={()=>{}} openOriginal={async()=>({url:"blob:local-authorized-guide",type:"application/pdf"})}/>);
+ fireEvent.click(ui.getByRole("button",{name:"Original PDF"}));
+ const original=await ui.findByRole("link",{name:"Open PDF in new tab"});
+ assert.equal(original.getAttribute("href"),"blob:local-authorized-guide#page=7");
+});
+
 test("student citations are inline and keep distinct identities on the same page",()=>{
  const opened:string[]=[];
  const first:StudentCitation={id:"doc1-page7",title:"Restricted title 1",quote:"First",source_url:"/one",pdf_page:7,version:3};

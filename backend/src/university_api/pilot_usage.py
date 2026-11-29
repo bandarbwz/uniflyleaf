@@ -14,6 +14,7 @@ from university_api.pilot_access import PilotError
 from university_api.private_chats import AccountError
 
 ERRORS = {
+    "local_guidance_unavailable": (404, "That official contact field is unavailable."),
     "university_credits_exhausted": (409, "This university has no AI credits available. Your history and references are still available."),
     "subscription_changed": (409, "The university subscription changed during this request. Start a new question when access is available."),
     "invalid_input": (400, "Invalid pilot usage request."),
@@ -192,6 +193,13 @@ class PilotUsage:
                 "p_conversation", "p_expected", "p_question", "p_language"
             )}
         result = self.call(action, p_id=self.reservation, **fields)
+        self.reservation = None
+        return result
+
+    def finish_local_publication(self, *, conversation, cursor, question, language, chunk, field):
+        result = self.call("finish_local_publication", p_id=self.reservation, p_conversation=conversation,
+                           p_expected=cursor, p_question=question, p_language=language, p_source=chunk.id,
+                           p_field=field)
         self.reservation = None
         return result
 

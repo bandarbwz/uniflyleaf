@@ -230,7 +230,9 @@ def prepare_index(manifest, existing, source_id, owner_tenant=None):
 
 
 def publish(store, draft_id, body):
-    if set(body) - {"replacements"} != {"revision", "effective", "expires", "fingerprint", "override_reason", "confirm"} or body["confirm"] is not True:
+    required = {"revision", "effective", "expires", "fingerprint", "override_reason", "confirm"}
+    if (set(body) - {"replacements", "allow_original"} != required or body["confirm"] is not True
+            or type(body.get("allow_original", False)) is not bool):
         raise invalid("Provide the reviewed publication plan and validity dates.")
     expected = revision(body["revision"])
     effective, expires = timestamp(body["effective"]), timestamp(body["expires"])
@@ -240,6 +242,9 @@ def publish(store, draft_id, body):
     draft = store.rpc("pilot_knowledge_workflow", store.university, p_id=draft_id)
     if draft["status"] != "approved" or draft["revision"] != expected:
         raise invalid("Approve the current draft before publishing.", "knowledge_changed", 409)
+    open_original = body.get("allow_original") is True
+    if open_original and (draft["kind"] not in {"image", "pdf"} or not info["permissions"].get("knowledge_download")):
+        raise invalid("Original-file viewing permission is required.", "forbidden", 403)
     manifest, fingerprint, flags, existing, owner_tenant = publication_plan(store, draft)
     if body["fingerprint"] != fingerprint:
         raise invalid("Sources changed. Recheck publication conflicts.", "knowledge_changed", 409)
@@ -266,6 +271,6 @@ def publish(store, draft_id, body):
     if not 24 <= len(worker) <= 128:
         raise invalid("Validated publication is unavailable.", "knowledge_index_failed", 503)
     prepare_index(manifest, existing, draft["source_id"], owner_tenant)
-    return store.rpc("pilot_knowledge_publish", store.university, p_id=draft_id, p_revision=expected,
+    return store.rpc("pilot_knowledge_publish_with_original" if open_original else "pilot_knowledge_publish", store.university, p_id=draft_id, p_revision=expected,
                      p_effective=effective, p_expires=expires, p_snapshot=draft["snapshot"], p_manifest=manifest,
                      p_conflicts=flags, p_override=override, p_worker=worker)

@@ -89,6 +89,7 @@ _FILLER = frozenset("""
 a about am an and any are as at be been being by could did do does for from get had has have help how i i'm in into
 is it its me my need of on or our ourselves please should some supposed student students take tell that the their them
 there these they this those to use us want was we were what whether which who whom will with would you your
+so then okay
 انا ان اني في فيه طلب هل هي هو عن من علي الي لي ما ماذا عندي اذا كان كانت كانه وماذا و ومتي وكم لو سمحت فضلا رجاء
 """.split())
 # A detached personal signature is irrelevant to a preceding complete question.
@@ -120,7 +121,16 @@ _SOURCE_TAIL = re.compile(
 _DIRECT_SOURCE_TAIL = re.compile(
     r"[.!?]\s*(?:please\s+)?cite (?:the )?(?P<title>[^.!?\n]{2,100})[.!?]?\s*$", re.I,
 )
-_GENERIC_SOURCE = frozenset(("handbook", "student handbook", "university handbook", "university policy"))
+_GENERIC_SOURCE = frozenset((
+    "handbook", "student handbook", "university handbook", "university policy", "knowledge base",
+    "knowledge base instruction", "knowledge base source",
+))
+_GENERIC_CITATION_LABEL = re.compile(
+    r"(?:(?:knowledge base (?:instruction|source|reference|entry|article))|"
+    r"(?:source|reference|notice)(?= (?:you used|used|for this answer)$))"
+    r"(?: (?:you used|used|for this answer))?",
+    re.I,
+)
 
 
 _CITATION_COMMAND = re.compile(
@@ -198,7 +208,7 @@ def source_question(question, published_titles=()):
                    or requested.count(" ") >= 1 and title.endswith(" " + requested)}
         if len(matches) == 1:
             return True, matches.pop()
-        return requested in _GENERIC_SOURCE, None
+        return requested in _GENERIC_SOURCE or bool(_GENERIC_CITATION_LABEL.fullmatch(requested)), None
 
     core, chosen, scoped = _separate_citation_requests(core, resolve)
     if not scoped:
@@ -227,9 +237,9 @@ def source_question(question, published_titles=()):
 
 _NUMBER = re.compile(r"\d+(?:[.,٫]\d+)?")
 _UNIT = re.compile(r"(?<![\w.,])(?:(\d{1,2})\s*(?:to|[–-]|الي)\s*)?(\d{1,2})[ ]+"
-                   r"(credit hours?|working days?|business days?|days?|weeks?|months?|hours?|credits?|books?|courses?|"
-                   r"ايام|اسابيع|اشهر|ساعات|مقررات|كتب)(?!\w)")
-_UNIT_MAP = {"ايام": "day", "اسابيع": "week", "اشهر": "month", "ساعات": "hour", "مقررات": "course", "كتب": "book"}
+                   r"(credit hours?|working days?|business days?|days?|weeks?|months?|hours?|minutes?|seconds?|credits?|books?|courses?|"
+                   r"ايام|اسابيع|اشهر|ساعات|دقائق|ثوان|مقررات|كتب)(?!\w)")
+_UNIT_MAP = {"ايام": "day", "اسابيع": "week", "اشهر": "month", "ساعات": "hour", "دقائق": "minute", "ثوان": "second", "مقررات": "course", "كتب": "book"}
 
 
 def _unit(match):
@@ -274,6 +284,125 @@ def contextual_academic_query(question, previous):
         return question
     subject = _CONTEXT_SUBJECT.get(next(iter(prior)))
     return f"{subject}. {question}" if subject else question
+
+
+# Conversation resolution is local and opt-in by grammar. A self-contained
+# question, a topic change, or an unbound named entity is never rewritten.
+_CONTEXT_COMMAND = re.compile(
+    r"^(?:(?:so|and|then|okay|ok)[, ]+)?(?:(?:how|when|where|who|what|can|may|could|would|do|does|"
+    r"is|are|will|should)\b|(?:كيف|متي|وين|اين|ايش|وش|هل|كم|طيب)\b)", re.I,
+)
+_CONTEXT_REFERENT = re.compile(
+    r"\b(?:for it|for that|for them|about it|about that|to it|to them|with it|"
+    r"does it(?! matter)|is it(?! (?:possible|okay|ok|legal|necessary|true|mandatory|advisable)\b)|"
+    r"can it|are they|do they|it cost|it take|do that|"
+    r"(?:submit|send|collect|renew|use|complete|get|request|cancel|find|obtain) it|"
+    r"its (?:deadline|requirements?|fee|cost)|their (?:requirements?|fee)|"
+    r"that (?:rule|policy|procedure|source|instruction|programme|award|scholarship|form)|"
+    r"this (?:rule|policy|procedure|instruction|programme|award|scholarship|form))\b"
+    r"|(?<!\w)(?:عليها|عليه|لها|له|عنه|عنها|منها|منه|فيها|فيه|هذا الشرط|هذي التعليمات|هذا النموذج)(?!\w)",
+    re.I,
+)
+_CONTEXT_OPENING = re.compile(r"^(?:(?:and|so|then|okay|ok)[, ]+|(?:طيب|يعني)\s+)", re.I)
+_CONTEXT_TERMS = re.compile(r"[a-z]+|[\u0621-\u064a]+")
+_CONTEXT_AUTH = re.compile(
+    r"\b(?:do|can|may|how|what|does|is|must|are|which|students?|you|i|my|the|a|an|and|or|about|for|from|in|on|at|"
+    r"before|after|except|not|no|only|if|cost|fee|fees|take|cover|requirements?|approval|academic|source|policy|"
+    r"guide|handbook|instruction|instructions|procedures|please|cite|page)\b"
+)
+_PUBLIC_AWARD = re.compile(
+    r"\b(?:scholarship by [a-z]{3,14}|(?:merit|corporate|academic|need based) scholarship)\b"
+)
+
+
+def is_conversational_followup(question):
+    """Recognize explicit references and short, bounded ellipses."""
+    value = normalize(question).strip()
+    first_clause = re.split(r"[.!?؟;؛]", value, maxsplit=1)[0]
+    return bool(_REQUIREMENTS_FOLLOWUP.fullmatch(value)
+                or _CONTEXT_COMMAND.match(first_clause) and _CONTEXT_REFERENT.search(first_clause)
+                or re.fullmatch(r"(?:and |so |then |و)?(?:when|why|how much|how long|متي|ليش|كم)[?؟.! ]*", value))
+
+
+def _subject_from_verified_text(previous, text, title):
+    prev = normalize(previous)
+    passage = normalize(text)
+    # Published designations win over nearby incidental fee or date nouns.
+    awards = {item[0] for item in _PUBLIC_AWARD.finditer(passage) if item[0] in prev}
+    if awards:
+        return next(iter(awards)) if len(awards) == 1 else None
+    # Pick an exact, ordered phrase already present in both the cited source
+    # and the local previous question, rather than guessing from keywords.
+    candidates = {}
+    for value, title_bonus in ((passage, 0), (normalize(title), 3)):
+        words = list(_CONTEXT_TERMS.finditer(value[:1200]))
+        for start, first in enumerate(words):
+            if _CONTEXT_AUTH.fullmatch(first[0]):
+                continue
+            for end in range(start + 1, min(start + 4, len(words))):
+                last = words[end]
+                if _CONTEXT_AUTH.fullmatch(last[0]):
+                    continue
+                phrase = value[first.start():last.end()]
+                if not re.fullmatch(r"[a-z\u0621-\u064a ]{5,65}", phrase):
+                    continue
+                if not re.search(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", prev):
+                    continue
+                # Require at least two informative words. A generic verb plus
+                # pronoun is not a subject, even if it recurs in both texts.
+                useful = [word for word in _CONTEXT_TERMS.findall(phrase) if not _CONTEXT_AUTH.fullmatch(word)]
+                if len(useful) >= 2:
+                    score = 3 * len(useful) + title_bonus + int(len(phrase) >= 15)
+                    candidates[phrase] = max(candidates.get(phrase, 0), score)
+    if not candidates:
+        return None
+    best = max(candidates.values())
+    if len(winners := [p for p, score in candidates.items() if score == best]) != 1:
+        return None
+    return winners[0]
+
+
+def resolve_verified_followup(question, previous, citations):
+    """Resolve one referent from current citations of the same owned chat.
+
+    Returns a locally rewritten question and the ID of the public anchor.
+    No previous message or citation is copied into a provider payload here.
+    """
+    if not previous or not is_conversational_followup(question) or nonacademic(question):
+        return question, None
+    # When the prior answer covered multiple different documents, a vague
+    # follow-up is not permission to assume which one the student means.
+    if len({(chunk.university_id, chunk.document_id, chunk.version) for chunk in citations}) != 1:
+        return question, None
+    matches = [(chunk.id, subject, chunk.document_id) for chunk in citations
+               if (subject := _subject_from_verified_text(previous, chunk.wording("en"), chunk.title))]
+    if len({(subject, document) for _, subject, document in matches}) != 1:
+        return question, None
+    anchor, subject, _ = matches[0]
+    # Keep legacy graduation framing for exact, already-supported follow-ups.
+    if _REQUIREMENTS_FOLLOWUP.fullmatch(normalize(question).strip()):
+        return f"{subject}. {question}", anchor
+    raw = _CONTEXT_OPENING.sub("", question.strip())
+    normalized = normalize(raw)
+    if re.fullmatch(r"(?:when|why|how much|how long|متي|ليش|كم)[?؟.! ]*", normalized):
+        return f"{subject}. {raw}", anchor
+    if _PUBLIC_AWARD.fullmatch(subject):
+        raw = re.sub(r"\b(?:register|sign up) for (?:it|that|this scholarship)\b",
+                     f"apply for the {subject}", raw, count=1, flags=re.I)
+        if not _CONTEXT_REFERENT.search(normalize(raw)):
+            return raw, anchor
+    # Explicit relation words are preserved. Leaving the anaphor intact in
+    # the internal text is safe only when the context is separately anchored.
+    def replace_reference(match):
+        words = match[0].split()
+        if len(words) == 2 and words[0].lower() in {"for", "to", "about", "with", "submit", "send", "collect",
+                                                     "renew", "use", "complete", "get", "request", "cancel",
+                                                     "find", "obtain"}:
+            return f"{words[0]} the {subject}"
+        return match[0]
+
+    scoped = _CONTEXT_REFERENT.sub(replace_reference, raw, count=1)
+    return (scoped if scoped != raw else f"{subject}. {raw}"), anchor
 
 
 # Academic time scopes can be represented independently of a retrieved quote.

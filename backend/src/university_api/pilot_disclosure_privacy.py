@@ -984,11 +984,36 @@ def _bound_definition_indexes(evidence, language):
     return accepted
 
 
+# Anonymous processing times can also be published in the passive voice
+# without the words "student" or "university". This grants no vocabulary
+# exception: names, contact strings and leaky content still fail closed.
+_PUBLIC_PROCESSING_TIME = re.compile(
+    r"^(?:[a-z]+(?:-[a-z]+)? ){1,6}(?:requests?|applications?|submissions?|forms?) "
+    r"(?:are|is|will be) (?:processed|reviewed|completed|approved|issued) within "
+    r"[1-9][0-9]?(?: (?:to|–) [1-9][0-9]?)? "
+    r"(?:(?:working|business|calendar) )?(?:minutes?|hours?|days?|weeks?)\.?$",
+    re.I,
+)
+
+
+_NONPUBLIC_TIMING = re.compile(
+    r"\b(?:internal|private|confidential|classified|sensitive|personal|restricted)\b", re.I,
+)
+
+
 def _exact_published_prose_clear(text, institution):
+    if _PUBLIC_PROCESSING_TIME.fullmatch(text) and _NONPUBLIC_TIMING.search(text):
+        return False
     if passages_clear([text]):
         return True
     if _MIXED.search(text) or _ARABIC.search(text) or _direct_risk(text):
         return False
+    if _PUBLIC_PROCESSING_TIME.fullmatch(text):
+        # Normalize the sentence-initial case only for grammar. The same
+        # dictionary and name detector run on every word, and the wire
+        # still carries the exact immutable source text.
+        grammar = text[0].lower() + text[1:]
+        return _anonymous_english_words(grammar, list(_ENGLISH_WORD.finditer(grammar)))
     spans = (*_source_institution_roles(text, institution), *_inline_heading_spans(text))
     return bool(spans and _english_policy(text, bound_role_spans=spans))
 

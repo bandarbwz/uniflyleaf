@@ -83,6 +83,7 @@ export function KnowledgeWorkflow({detail, path, permissions, sources, request, 
     const data = new FormData(event.currentTarget);
     void mutate("publish",{revision:detail.revision,fingerprint:plan?.fingerprint, effective:data.get("effective"),
       expires:data.get("expires"),override_reason:reviewNote,
+      ...(data.get("allow_original")==="on"?{allow_original:true}:{}),
       ...(Object.keys(replacements).length?{replacements:Object.entries(replacements).map(([previous,replacement])=>({previous,replacement}))}:{}),confirm:data.get("confirm")==="on"},
       result=>open("/sources/"+result.id+"/"+result.version));
   }
@@ -110,13 +111,13 @@ export function KnowledgeWorkflow({detail, path, permissions, sources, request, 
             </select>
           </label>)}
       {(detail.kind==="pdf"||detail.kind==="image")&&
-        <p>Student original-file download {detail.allow_download?"allowed":"disabled"} for this source.</p>}
+        <p>Students {detail.allow_download?"can":"cannot"} open the original file from a chat reference.</p>}
       <div className="pilot-row">
         {permissions.knowledge_write&&<button className={secondary} disabled={busy}
           onClick={()=>void mutate("clone",{},result=>open("/"+result.id))}>Create replacement draft</button>}
         {permissions.knowledge_download&&(detail.kind==="pdf"||detail.kind==="image")&&<button className={secondary} disabled={busy}
           onClick={()=>void mutate("download",{allow_download:!detail.allow_download})}>
-          {detail.allow_download?"Disable Download":"Allow Download"}</button>}
+          {detail.allow_download?"Disable original access":"Allow original access"}</button>}
         {permissions.knowledge_withdraw&&detail.status!=="withdrawn"&&!withdrawing&&
           <button className={secondary} disabled={busy} onClick={()=>setWithdrawing(true)}>Withdraw version</button>}
       </div>
@@ -180,6 +181,9 @@ export function KnowledgeWorkflow({detail, path, permissions, sources, request, 
                 : plan.conflicts?.length?"Override reason":"Resolution note (optional)"}
                 <textarea className={officialControls?"qa-input":undefined} value={reviewNote} onChange={e=>setReviewNote(e.target.value)}
                   required={!!plan.conflicts?.length} maxLength={1000}/></label>
+              {(detail.kind==="pdf" || detail.kind==="image")&&permissions.knowledge_download&&
+                <label className="pilot-knowledge-confirm"><input type="checkbox" name="allow_original"
+                  disabled={busy}/> Let eligible students open the original from chat</label>}
               <label className="pilot-knowledge-confirm"><input type="checkbox" name="confirm" required/> Confirm publication</label>
               <button className={primary} disabled={busy}>Publish version</button>
             </>}

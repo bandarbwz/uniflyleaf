@@ -111,6 +111,7 @@ def test_scoped_claims_and_independently_verified_correction(monkeypatch, review
             assert "alice@example.invalid" not in json.dumps(payload)
         aspects = review_aspects(payload["question"])
         assert len(aspects) >= 2
+        spans = {row["source_id"]: row["span_id"] for row in payload["evidence"]}
         rows = []
         for index, aspect in enumerate(aspects):
             if review_mode == "insufficient" or (index and review_mode == "partial"):
@@ -121,8 +122,7 @@ def test_scoped_claims_and_independently_verified_correction(monkeypatch, review
             if index and review_mode == "private_final":
                 text = "Email alice@example.invalid."
             rows.append({"id": aspect, "state": "supported", "text": text,
-                         "citations": [{"source": "s9" if index and review_mode == "forged_review" else citation,
-                                        "quote": QUOTES["a" if index == 0 else "b"]}]})
+                         "citations": ["p000000000000" if index and review_mode == "forged_review" else spans[citation]]})
         return {"aspects": rows}
 
     with capture() as timing:
@@ -133,16 +133,25 @@ def test_scoped_claims_and_independently_verified_correction(monkeypatch, review
     assert events[events.index("gemini")-1] == "authorize"
     assert events.count("authorize") >= 4
     assert "generation_validation" in timing and "grounding_validation" in timing
-    if review_mode in {"approve", "correction", "all_withheld", "forged_draft", "partial"}:
+    if review_mode == "insufficient":
+        assert saves[0]["p_status"] == "missing_evidence"
+        assert saves[0]["final_answer"] is None and result["sources"] == []
+    else:
         assert result["status"] == saves[0]["p_status"] == "answered"
-        assert result["sources"] == saves[0]["p_citations"] == (["a"] if review_mode == "partial" else ["a", "b"])
         assert result["text"] == saves[0]["final_answer"]
         assert PARAPHRASES["a"] + " [1]" in result["text"]
-        if review_mode != "partial":
+        assert "alice@example.invalid" not in result["text"]
+        if review_mode in {"partial", "forged_review"}:
+            assert result["sources"] == saves[0]["p_citations"] == ["a"]
+            assert "Student Services" in result["text"]
+        elif review_mode == "private_final":
+            # The private draft is dropped. A cited original can still be
+            # used verbatim if the policy-delivery verifier admits it.
+            assert result["sources"] == saves[0]["p_citations"] == ["a", "b"]
+            assert QUOTES["b"] + " [2]" in result["text"]
+        else:
+            assert result["sources"] == saves[0]["p_citations"] == ["a", "b"]
             assert paraphrase + " [2]" in result["text"]
-    else:
-        assert saves[0]["p_status"] == ("missing_evidence" if review_mode == "insufficient" else "unverified")
-        assert saves[0]["final_answer"] is None and result["sources"] == []
 
 
 def test_real_adapter_requests_collective_responsiveness_without_transmitting_internal_mode(monkeypatch):

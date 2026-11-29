@@ -1,0 +1,21 @@
+# Local answers from reviewed publications
+
+This candidate adds a local reply path for campus contact directories and exact excerpts from cited images. It does not enable new provider disclosure, change enrollment scopes, or expose drafts to students. It is not deployed.
+
+## Publish an image or PDF
+
+1. Upload the original under **Knowledge Base**. For an image or a scanned PDF page, generate a local OCR suggestion or enter a transcript. Check the text against the original before confirming it.
+2. Select the intended student audience, review the draft, and publish. For documents that students should be able to open, select **Let eligible students open the original from chat**. For already-published sources, use **Allow original access** in Version management. Opening an asset is independent of provider disclosure permission.
+3. For a contact directory, use a descriptive title such as **Faculty Heads of Programme**. The OCR suggestion groups clear name, programme, email and phone lines in this kind of image. Verify every row against the original, including digits and the programme. If needed, use one row per paragraph in this form, with `-` for unavailable data:
+
+   `Head of Programme: Example Name | Programme: Example Programme | Email: name@university.example | Phone: -`
+
+   Use **Official Contact** instead of **Head of Programme** for entries that refer to a named university office. A verified institutional domain is required for email replies. Only a uniquely matched, available contact field is returned from the current publication. Questions and replies in another student's conversation do not establish context.
+
+Previously published transcripts that omitted the contact information do not gain it automatically. Create a replacement draft from the same original and review the complete text. Original access remains subject to the university's setting and the student's current eligibility.
+
+## Answer and source handling
+
+- Contact replies use the existing authenticated student reservation and its daily question limit. They release the unused model credit and make no model call. The database builds the saved answer from an exact current, authorized source row.
+- General content in published image transcripts can use the same retrieval and reviewed generation flow as other publications. If provider admission is unavailable for a narrowly matched image fact, the local path can cite a complete relevant passage verbatim. Incomplete or ambiguous image evidence does not produce a guessed answer.
+- The attachment is fetched only after checking the exact owned citation and original access permission. PDF citations open on the cited physical page. Images open directly when authorized and still offer the verified text as an alternative.
