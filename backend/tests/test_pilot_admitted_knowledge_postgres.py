@@ -173,3 +173,29 @@ def test_hosted_cache_checks_role_worker_current_scope_and_visibility(client, db
     assert cache(CITY_STUDENT) == {"error": "source_changed"}
     assert db(claims(CITY_STUDENT,
                "select has_table_privilege(current_user,'pilot_private.hosted_source_vectors','SELECT')")) == "f"
+
+
+def test_new_instruction_is_answerable_after_publish_with_unseen_phrasing(client, db):
+    from test_pilot_published_instruction_flow import EXCEPTION, RULE, TITLE, VARIANT
+
+    send, _ = client
+    db(f"delete from pilot_private.legacy_preview_tenants where university_id='{CITY}'")
+    key = prepare(send, TITLE, RULE + " " + EXCEPTION, "international")
+    target = ROOT_ROUTE + CITY + "/admin/students/" + CITY_STUDENT["id"] + "/eligibility"
+    assert send(target, "city-owner", {"audience": "international"})[0] == 200
+    assert corpus(db, CITY_STUDENT)["versions"] == []
+    before, unavailable, _ = chat(send, question=VARIANT)
+    assert before == 200 and unavailable["status"] == "missing_evidence" and unavailable["sources"] == []
+    assert publish(send, key)[0] == 200
+    status, after, _ = chat(send, question=VARIANT + " Please cite the source and explain any exception.")
+    assert status == 200 and after["status"] == "answered"
+    assert after["sources"] and all(
+        ref["document_id"] == key and ref["version"] == 1 and ref["pdf_page"] is None
+        and "/citations/" in ref["source_url"] and "pdf_url" not in ref
+        for ref in after["sources"]
+    )
+    assert RULE in " ".join(ref["quote"] for ref in after["sources"])
+    assert EXCEPTION in " ".join(ref["quote"] for ref in after["sources"])
+    assert send(target, "city-owner", {"audience": "local"})[0] == 200
+    hidden, after_switch, _ = chat(send, question=VARIANT)
+    assert hidden == 200 and after_switch["status"] == "missing_evidence" and after_switch["sources"] == []

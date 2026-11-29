@@ -15,7 +15,7 @@ from university_api.pilot_access import PilotError
 from university_api.pilot_attendance import attendance_evidence, attendance_relation
 from university_api.pilot_procedure import procedure_evidence, procedure_request, registration_window, window_evidence
 from university_api.pilot_intent import FOLLOWUP_ALIASES, academic_intents, normalize, original_language, search_aliases
-from university_api.pilot_question_intent import source_question
+from university_api.pilot_question_intent import policy_operation_view, source_question
 from university_api.pilot_policy_language import canonical_policy_query, defines_subject, definition_subject
 from university_api.stage_timing import stage
 
@@ -528,6 +528,58 @@ def _extend_policy_context(chunks, selected, ranked, match, cap, *, linked_block
     return selected
 
 
+_INSTRUCTION_LINK = re.compile(
+    r"^\s*(?:however\b|but\b|unless\b|except\b|provided that\b|subject to\b|nevertheless\b"
+    r"|this (?:rule|requirement|permission|exception|limit)\b)", re.I,
+)
+
+
+def _instruction_position(chunk):
+    return chunk.university_id, chunk.document_id, chunk.version, chunk.page, chunk.full_manifest_position
+
+
+def instruction_positions(chunks):
+    return {_instruction_position(chunk): chunk for chunk in chunks
+            if chunk.kind == "managed_instruction" and type(chunk.full_manifest_position) is int}
+
+
+def linked_instruction_block(chunk, positions):
+    """Keep instructions and adjoining qualifications from one exact edition."""
+    wording = chunk.wording("en")
+    if type(chunk.full_manifest_position) is not int:
+        return () if _INSTRUCTION_LINK.match(wording) else (chunk,)
+    *key, position = _instruction_position(chunk)
+    first = chunk
+    while _INSTRUCTION_LINK.match(first.wording("en")):
+        position -= 1
+        first = positions.get((*key, position))
+        if first is None or chunk.full_manifest_position - position >= 6:
+            return ()
+    group = [first]
+    for offset in range(1, 7):
+        following = positions.get((*key, position + offset))
+        if following is None or not _INSTRUCTION_LINK.match(following.wording("en")):
+            return tuple(group)
+        if following.external_restricted != first.external_restricted:
+            return ()
+        group.append(following)
+    return ()  # More than six inseparable units: do not send a partial rule.
+
+
+def _complete_instruction_groups(candidates, chunks, cap):
+    if not any(chunk.kind == "managed_instruction" for chunk in candidates):
+        return candidates[:cap]
+    positions = instruction_positions(chunks.values())
+    packet = []
+    for chunk in candidates:
+        if chunk in packet:
+            continue
+        group = linked_instruction_block(chunk, positions) if chunk.kind == "managed_instruction" else (chunk,)
+        combined = tuple(dict.fromkeys((*packet, *group)))
+        if len(combined) <= cap and sum(len(row.wording("en").encode()) for row in combined) <= 6000:
+            packet[:] = combined
+    return packet
+
 def _definition_evidence(chunks, subject):
     if not subject:
         return ()
@@ -689,7 +741,8 @@ def select_evidence(university_id, versions, authorized, question, previous, top
     rank_filters = {"exclude_candidates": omitted} if omitted else {}
     normalized = normalize(question)
     search_view = canonical_policy_query(normalized, search=True) if owner_publications_only else normalized
-    local_aliases = search_view if search_view != normalized else ""
+    operation_view = policy_operation_view(search_view) if owner_publications_only else search_view
+    local_aliases = " ".join(view for view in dict.fromkeys((search_view, operation_view)) if view != normalized)
     expansion_view = " ".join(part for part in (expansion, expanded_aliases, local_aliases, previous[-250:]) if part)
     ranked = index.rank(question, expansion_view,
                         limit=32 if managed_available else 16, **rank_filters)
@@ -701,6 +754,7 @@ def select_evidence(university_id, versions, authorized, question, previous, top
     if managed_available:
         requested = (search_terms(question), search_terms(search_view))
         definition = definition_subject(normalized) if owner_publications_only else ""
+        operation_concepts = (_concepts(operation_view) if operation_view != search_view else set())
         clause_concepts = [_concepts(part) for view in dict.fromkeys((normalized, search_view))
                            for part in re.split(r"[?؟;]\s*", view) if part.strip()]
         alias_concepts = [_concepts(" ".join(words)) for words in aliases]
@@ -731,6 +785,13 @@ def select_evidence(university_id, versions, authorized, question, previous, top
             coarse = _concepts(candidate.wording("en")) if owner_publications_only else set()
             clause_match = any(len(need & coarse) >= 2 and len(need & coarse) * 3 >= len(need) * 2
                                for need in clause_concepts if 2 <= len(need) <= 16)
+            if not clause_match and operation_concepts and candidate.kind.startswith("managed_"):
+                # The local semantic ranker has already selected the candidate.
+                # This extra lexical witness prevents rejecting it solely for
+                # surface wording while requiring multiple specific anchors.
+                bridged = _concepts(policy_operation_view(normalize(candidate.wording("en"))))
+                shared = operation_concepts & bridged
+                clause_match = len(shared) >= 2 and len(shared) * 3 >= len(operation_concepts) * 2
             title_terms = search_terms(candidate.title)
             title_overlap = requested[0] & title_terms
             named_announcement = candidate.kind == "managed_announcement" and (
@@ -772,6 +833,12 @@ def select_evidence(university_id, versions, authorized, question, previous, top
         if owner_publications_only and aliases:
             anchored = _extend_policy_context(chunks, anchored, {row["id"] for row in ranked}, related, cap,
                                               linked_block=linked_block)
+        if owner_publications_only:
+            if not linked_block and any(item.kind == "managed_instruction" for item in anchored):
+                # Preserve the order of the selected candidates, with room for
+                # represented policy groups even when an early group is too big.
+                anchored = [*anchored, *(item for item in dynamic if item not in anchored)]
+            anchored = _complete_instruction_groups(anchored, chunks, cap)
         selected += tuple(anchored)
     if len(selected) > 6 or sum(len(chunk.wording("en").encode()) for chunk in selected) > 6000:
         return ()

@@ -8,8 +8,8 @@ from university_api.pilot_intent import academic_intents, normalize
 from university_api.pilot_policy_language import (
     DEFINITION_REQUEST, DOCUMENT_REQUEST, REFUND_EXCLUSION, canonical_policy_query,
 )
-from university_api.pilot_question_intent import source_question
-from university_api.tenant_corpus import search_terms
+from university_api.pilot_question_intent import policy_operation_view, source_question
+from university_api.tenant_corpus import instruction_positions, linked_instruction_block, search_terms
 
 
 # Use local, generic signals to fill different parts of a question from the
@@ -78,6 +78,8 @@ def recover_published_passages(question, ranked, visible, language, *, instituti
         return ()
     normalized = canonical_policy_query(normalize(core), search=True)
     topical_terms = search_terms(normalized) - _STOP
+    operation_view = policy_operation_view(normalized) if language == "en" else normalized
+    operation_terms = search_terms(operation_view) - _STOP if operation_view != normalized else set()
     intents = academic_intents(normalized)
     primary = min(intents, key=lambda intent: re.search(intent.pattern, normalized).start(), default=None)
     facets = [(name, re.compile(signal)) for name, trigger, signal in _FACETS if re.search(trigger, normalized)]
@@ -101,6 +103,8 @@ def recover_published_passages(question, ranked, visible, language, *, instituti
         lower = normalize(text)
         matches = sum(bool(re.search(intent.pattern, lower)) for intent in intents)
         overlaps = len(topical_terms & search_terms(lower))
+        if operation_terms:
+            overlaps = max(overlaps, len(operation_terms & search_terms(policy_operation_view(lower))))
         if chunk.id not in direct_ids and not matches and overlaps < 2:
             if not (chunk.id in preferences and overlaps and re.search(DEFINITION_REQUEST, normalized)):
                 continue
@@ -120,7 +124,11 @@ def recover_published_passages(question, ranked, visible, language, *, instituti
     positioned = {(*_binding(row), row.full_manifest_position): row for row in visible
                   if row.full_manifest_position is not None and _binding(row)[:3] in docs}
 
+    instructions = instruction_positions(visible)
+
     def group_for(chunk):
+        if chunk.kind == "managed_instruction":
+            return linked_instruction_block(chunk, instructions)
         if chunk.full_manifest_position is None:
             return (chunk,)
         # A follow-on condition is part of its original rule. Never send just
