@@ -213,3 +213,111 @@ def test_new_topic_in_same_handbook_cannot_borrow_an_older_subject():
     query = "How do I apply for it?"
     assert pilot_chat.verified_conversation_query(store, "owned", query, recent, store.chunks) == (query, None)
     assert not is_conversational_followup("Is it possible to register for chemistry?")
+
+
+@pytest.mark.parametrize("question", [
+    "And the deadline?", "Where do I go?", "What about the required documents?",
+    "And for international students?", "And how do I apply?", "طيب الرسوم؟",
+    "Bagaimana dengan tarikh akhir?", "那需要什么材料呢？",
+])
+def test_followups_bind_after_social_and_unanswered_context(question):
+    turns = [{**turn(3, "Thank you!", 0), "status": "missing_evidence"},
+             {**turn(2, "Where do I go?", 0), "status": "unverified"}, turn(1, FIRST)]
+    store = Store(turns, [ref(AWARD, 1)])
+    rewritten, anchor = pilot_chat.verified_conversation_query(store, "owned", question, turns, store.chunks)
+    assert anchor == AWARD.id and "scholarship by country" in rewritten.lower()
+    assert store.archives == 1
+
+
+def test_followup_anchors_two_documents_only_if_both_support_the_same_subject():
+    matching = replace(AWARD, id="managed_notice", document_id="notice")
+    extra = replace(matching, translations=("Students must bring a laptop.",) * len(LANGUAGES))
+    for item, expected in ((matching, True), (extra, False)):
+        row = turn(1, FIRST, count=2)
+        store = Store([row], [ref(AWARD, 1), ref(item, 1)], chunks=(AWARD, item))
+        result = pilot_chat.verified_conversation_query(store, "owned", NEXT, [row], store.chunks)
+        assert bool(result[1]) == expected
+
+
+def test_standalone_failed_topic_is_not_skipped_to_an_earlier_policy():
+    latest = {**turn(2, "How do I get a campus parking sticker?", 0), "status": "missing_evidence"}
+    turns = [latest, turn(1, FIRST)]
+    store = Store(turns, [ref(AWARD, 1)])
+    assert pilot_chat.verified_conversation_query(store, "owned", NEXT, turns, store.chunks) == (NEXT, None)
+    assert store.archives == 0
+
+
+@pytest.mark.parametrize(("question", "language", "opening"), [
+    ("how are you ?", "en", "I’m doing well"),
+    ("كيف حالك؟", "ar", "بخير"),
+    ("Terima kasih", "ms", "Sama-sama"),
+    ("你好", "zh", "你好"),
+])
+def test_social_reply_needs_no_retrieval_or_provider(monkeypatch, question, language, opening):
+    store = Store([], [])
+    usage = Usage()
+    monkeypatch.setattr(pilot_chat, "select_evidence", lambda *a, **kw: pytest.fail("unexpected search"))
+    reply = pilot_chat.ask(store, usage, question, language=language,
+                          hosted_snapshot=([1], store.chunks, (store.chunks, None)))
+    assert reply["text"].startswith(opening) and reply["sources"] == []
+    assert usage.calls == []
+    assert usage.fields["p_question"] == question
+
+
+def test_greeting_does_not_hide_substantive_question(monkeypatch):
+    store = Store([], [])
+    searched = []
+    monkeypatch.setattr(pilot_chat, "select_evidence", lambda uni, vs, regs, q, *a, **kw: searched.append(q) or ())
+    result = pilot_chat.ask(store, Usage(), "Hi there! When is the final exam?",
+                            hosted_snapshot=([1], store.chunks, (store.chunks, None)))
+    assert searched == ["When is the final exam?"]
+    assert "exam timetable" in result["text"] and not result["sources"]
+
+
+def test_policy_paraphrases_are_bound_to_source_vocabulary():
+    from university_api.pilot_question_intent import policy_operation_view
+
+    passage = "Students must pay outstanding tuition fees in equal monthly instalments if a loan does not cover tuition."
+    for ask in ("Can I divide my tuition fee?", "Can I split the tuition fees?", "Can I pay my tuition in parts?"):
+        assert "instalment" in policy_operation_view(ask.lower())
+        assert "instalment" in published_intent(ask, [passage]).casefold()
+    assert not published_intent("Can I split the tuition fees?", ["Students must pay tuition on time."])
+
+
+@pytest.mark.parametrize(("subject", "topic", "subquestion"), [
+    ("recording studio access form", "The recording studio access form is available at the media desk.",
+     "Can I download it?"),
+    ("visitor parking permit", "Students can collect the visitor parking permit at the visitor office.",
+     "And the fees?"),
+    ("laboratory locker rental", "Requirements for laboratory locker rental appear on the campus portal.",
+     "What about the required documents?"),
+])
+def test_topic_is_cited_in_followup_for_unseen_publications(subject, topic, subquestion):
+    source = chunk("new", topic, title="Updated Campus Instructions")
+    root = turn(1, f"Hi, tell me about the {subject}.")
+    turns = [turn(3, "Hi, how do I apply?"),
+             {**turn(2, "Thanks so much", 0), "status": "missing_evidence"}, root]
+    store = Store(turns, [ref(source, 3), ref(source, 1)], chunks=(source,))
+    rewritten, anchor = pilot_chat.verified_conversation_query(store, "owned", subquestion, turns, store.chunks)
+    assert anchor == source.id and subject in rewritten.lower()
+
+
+def test_new_chat_with_unbound_ellipsis_asks_for_a_topic(monkeypatch):
+    store = Store([], [])
+    monkeypatch.setattr(pilot_chat, "select_evidence", lambda *a, **kw: pytest.fail("unbound search"))
+    result = pilot_chat.ask(store, Usage(), "Where do I go?",
+                            hosted_snapshot=([1], store.chunks, (store.chunks, None)))
+    assert result["text"].startswith("Which policy or service")
+    assert not result["sources"]
+
+
+@pytest.mark.parametrize(("prior", "passage", "resolved_subject"), [
+    ("How do I renew my visa?", "Renewal of a student pass requires a current passport.", "student pass"),
+    ("Who can take a course overload?", "Students who need approval for additional credit hours must contact the Registrar.",
+     "credit hours"),
+    ("Can I get a bursary?", "A student must meet the financial aid requirements before applying.", "financial aid"),
+])
+def test_common_terminology_resolves_to_the_unique_topic_in_the_citation(prior, passage, resolved_subject):
+    evidence = chunk("policy", passage)
+    question, anchor = resolve_verified_followup("And the deadline?", prior, [evidence])
+    assert anchor == evidence.id and resolved_subject in question.lower()

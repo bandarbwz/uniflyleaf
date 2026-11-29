@@ -23,14 +23,14 @@ def publish_file(send, key, rev, *, open_original):
     })
 
 
-def reviewed_image(send, name, png, text):
+def reviewed_image(send, name, png, text, *, targets=()):
     st, saved, _ = draft(send, name, kind="image", upload=original("image/png", png))
     assert st == 201, saved
     key = saved["id"]
     assert send_knowledge(send, f"/{key}/ocr-correction", body={
         "revision": 1, "page": 1, "text": text, "confirmed": True,
     })[0] == 200
-    assert confirm_scope(send, key, 2)[0] == 200
+    assert confirm_scope(send, key, 2, targets)[0] == 200
     assert transition(send, key, "submit", 3)[0] == 200
     assert transition(send, key, "approve", 4)[0] == 200
     return key
@@ -65,10 +65,17 @@ def test_image_contact_dialogue_original_history_and_zero_provider_dispatches(cl
     send, server = client
     db(f"delete from pilot_private.legacy_preview_tenants where university_id='{CITY}'")
     db(f"update public.pilot_universities set display_name='City University Malaysia' where id='{CITY}'")
+    from test_pilot_academic_postgres import confirm, create
+    faculty = create(send, "faculty", "Faculty of Information Technology")
+    programme = create(send, "programme", "Bachelor of Software Engineering", faculty)
+    intake = create(send, "intake", "FOIT QA", programme)
     png, text, email, phone = make_contact_image()
-    document = reviewed_image(send, TITLE, png, text)
+    document = reviewed_image(send, TITLE, png, text, targets=(faculty,))
     status, result, _ = publish_file(send, document, 5, open_original=True)
     assert status == 200, result
+    blocked_status, blocked, _ = chat(send, question="What is my HOP Izzad's email?")
+    assert blocked_status == 200 and not blocked["sources"] and email not in blocked["text"]
+    assert confirm(send, programme, intake)[0] == 200
     q = "i want the email of my HOP"
     st, first, _ = chat(send, question=q)
     assert st == 200 and "name" in first["text"] and first["sources"] == []
@@ -86,10 +93,14 @@ def test_image_contact_dialogue_original_history_and_zero_provider_dispatches(cl
     assert send(citation["image_url"], "city-admin")[0] == 404
     assert send(citation["image_url"], None)[0] == 401
     assert chat(send, key=key, question="My HOP is Izzad", conversation_id=conversation)[1]["text"] == answer["text"]
+    social_key = str(uuid4())
+    st, social, _ = chat(send, question="Thank you!", key=social_key, conversation_id=conversation)
+    assert st == 200 and social["text"].startswith("You’re welcome!") and social["sources"] == []
+    assert chat(send, question="Thank you!", key=social_key, conversation_id=conversation)[1]["text"] == social["text"]
     st, followup, _ = chat(send, question="And the phone?", conversation_id=conversation)
     assert st == 200 and phone in followup["text"] and email not in followup["text"]
     history = send(ROOT_ROUTE + CITY + "/conversations/" + conversation)[1]["turns"]
-    assert [item["answer"]["text"] for item in history][1:] == [answer["text"], followup["text"]]
+    assert [item["answer"]["text"] for item in history][1:] == [answer["text"], social["text"], followup["text"]]
     assert db("select count(*) from pilot_private.inference_dispatches") == "0"
     assert db("select count(*) from pilot_private.inference_requests where result_review='published_contact' and question_charged and not answer_credit") == "2"
     assert send_knowledge(send, f"/sources/{document}/1/download", body={"allow_download": False})[0] == 200

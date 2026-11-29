@@ -91,13 +91,30 @@ CASUAL = re.compile(
 )
 # Whole utterances only. An academic clause, campus team/club, venue or
 # event question must remain in the normal retrieval path.
-SOCIAL = re.compile(
-    r"(?:"
-    r"(?:(?:hello|hi|hey|good (?:morning|afternoon|evening))[\s,!.]+)?(?:how (?:are you(?: doing)?|is it going)|how['’]s it going)(?: today)?"
-    r"|"
-    r"(?:(?:هلا|مرحبا|اهلا(?: وسهلا)?|السلام عليكم|صباح الخير|مساء الخير)[\s،,!.]+)?كيف(?:ك| (?:الحال|حالك|احوالك|امورك|اخبارك))"
-    r")[\s.!?,؟،]*"
-)
+_SOCIAL = {
+    "check_in": re.compile(
+        r"(?:(?:hello|hi|hey|good (?:morning|afternoon|evening))[\s,!.]+)?"
+        r"(?:how (?:are you(?: doing)?|is it going)|how['’]s it going)(?: today)?"
+        r"|(?:(?:هلا|مرحبا|اهلا(?: وسهلا)?|السلام عليكم|صباح الخير|مساء الخير)[\s،,!.]+)?"
+        r"كيف(?:ك| (?:الحال|حالك|احوالك|امورك|اخبارك))|apa khabar|你好吗"
+    ),
+    "greeting": re.compile(
+        r"(?:hello|hi|hey)(?: there)?|good (?:morning|afternoon|evening)|"
+        r"(?:السلام عليكم|وعليكم السلام)(?: ورحمه الله(?: وبركاته)?)?|اهلا(?: وسهلا)?|مرحبا|هلا|"
+        r"selamat (?:pagi|petang|malam)|你好"
+    ),
+    "thanks": re.compile(
+        r"(?:thanks|thank you)(?: (?:very much|so much|a lot))?|(?:شكرا|يسلمو)(?: (?:لك|جزيلا))?|"
+        r"terima kasih|谢谢"
+    ),
+}
+
+def social_turn(question):
+    """Recognize complete small-talk turns, never an academic clause."""
+    value = normalize(question).strip().rstrip(" .!?,؟،。！？，")
+    return next((kind for kind, pattern in _SOCIAL.items() if pattern.fullmatch(value)), None)
+
+
 EXTERNAL_WINNER_PREDICTION = re.compile(
     r"(?:"
     r"who(?: do you (?:think|expect))? will win (?:the )?(?:(?:next|upcoming|[12][0-9]{3}) )?(?:fifa world cup|world cup|english premier league|premier league|uefa champions league|nba finals|super bowl)(?: (?:next year|this year|this season|[12][0-9]{3}))?"
@@ -117,7 +134,7 @@ WORD_RUN = re.compile(r"(\w{2,20})(?:\s+\1){4,}", re.I)
 def nonacademic(value):
     normalized = normalize(value)
     whole = normalized.strip()
-    return bool(CASUAL.fullmatch(whole) or SOCIAL.fullmatch(whole) or EXTERNAL_WINNER_PREDICTION.fullmatch(whole)
+    return bool(CASUAL.fullmatch(whole) or social_turn(whole) or EXTERNAL_WINNER_PREDICTION.fullmatch(whole)
                 or CONTROL.search(normalized) or WORD_RUN.fullmatch(whole))
 
 

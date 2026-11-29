@@ -24,7 +24,8 @@ from university_api.pilot_publications import (
 )
 from university_api.pilot_knowledge import KNOWLEDGE_ROUTES, handle_knowledge, send_file
 from university_api.pilot_knowledge_review import compare
-from university_api.pilot_intent import academic_intent, nonacademic, original_language
+from university_api.pilot_intent import academic_intent, nonacademic, original_language, social_turn
+from university_api.pilot_conversation import guidance_reply, social_reply, strip_social_opening
 from university_api.pilot_question_intent import (
     contextual_academic_query, is_conversational_followup, resolve_verified_followup, review_aspects,
 )
@@ -435,15 +436,28 @@ def hosted_index_snapshot(server, store):
     return state, (versions, registrations, result) if state == "ready" else None
 
 
+CONTEXT_LIMIT = 6
+
+
 def verified_conversation_query(store, conversation, question, turns, visible):
-    """Only current citations of the owned conversation can name a referent."""
-    if not turns or turns[0]["status"] != "answered":
-        return question, None
+    """Anchor a follow-up to the current citations of this owned conversation.
+
+    Greetings and a failed follow-up don't erase the topic. A new substantive
+    question, a pending academic access check or any stale citation does.
+    """
     recent = []
-    for row in turns[:4]:
+    for row in turns[:CONTEXT_LIMIT]:
+        if social_turn(row["question"]):
+            continue
         if row["status"] != "answered":
+            if row["status"] in {"missing_evidence", "unverified"} and is_conversational_followup(strip_social_opening(row["question"])):
+                continue
             break
         recent.append(row)
+        if not is_conversational_followup(strip_social_opening(row["question"])):
+            break  # A standalone question defines the earliest usable subject.
+    if not recent:
+        return question, None
     references = knowledge_archive(store, conversation, [row["turn"] for row in recent])["references"]
     citing_turns = {}
     for entry in references:
@@ -454,18 +468,16 @@ def verified_conversation_query(store, conversation, question, turns, visible):
             citing_turns.setdefault(entry["turn"], []).append(chunk)
     last = citing_turns.get(recent[0]["turn"], ())
     last_scope = {(chunk.document_id, chunk.version) for chunk in last}
-    if len(last_scope) != 1 or len(last) != recent[0].get("citation_count"):
+    if not last_scope or len(last) != recent[0].get("citation_count"):
         return question, None
     for row in recent:
         current = citing_turns.get(row["turn"], ())
         if (not current or len(current) != row.get("citation_count") or
                 {(chunk.document_id, chunk.version) for chunk in current} != last_scope):
             break
-        rewritten, anchor = resolve_verified_followup(question, row["question"], current)
+        rewritten, anchor = resolve_verified_followup(question, strip_social_opening(row["question"]), current)
         if anchor:
             return rewritten, anchor
-        if not is_conversational_followup(row["question"]):
-            break  # An intervening standalone question may have changed topics.
     return question, None
 
 
@@ -490,6 +502,7 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
     retrieval_started = perf_counter()
     owner_only = hosted_snapshot is not None or store.owner_publications_only()
     input_question = question
+    question = strip_social_opening(question)
     previous = ""
     origin = None
     reason = None
@@ -498,7 +511,7 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
     context_chunks = None
     material = None
     followup_anchor = None
-    followup_unresolved = False
+    followup_unresolved = owner_only and not conversation and is_conversational_followup(question)
     turns_for_followup = ()
     recent_for_local = ()
     allow_local = owner_only and live_run is None and hasattr(usage, "finish_local_publication")
@@ -513,9 +526,9 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
     if conversation:
         context = store.conversation(conversation)
         cursor = context["revision"]
-        turns = store.turns(conversation, limit=4)
+        turns = store.turns(conversation, limit=CONTEXT_LIMIT)
         latest = turns[0] if turns and turns[0]["turn"] == cursor else None
-        recent_for_local = turns[:2] if latest else ()
+        recent_for_local = [row for row in turns if not social_turn(row["question"])][:2] if latest else ()
         pending = latest if latest and latest["status"] == "academic_context_required" else None
         if latest and latest["status"] == "answered" and latest.get("clarification_origin_turn") and (
                 resume_context or clarification_reply(input_question, "student_audience")):
@@ -874,6 +887,10 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
         answer["text"] = contact_message
     elif followup_unresolved:
         answer["text"] = FOLLOWUP_PROMPT[LANGUAGES.index(language)]
+    elif ignored:
+        answer["text"] = social_reply(input_question, language) or answer["text"]
+    elif status in {"missing_evidence", "unverified"}:
+        answer["text"] = guidance_reply(question, language) or answer["text"]
     return {**answer, "conversation_id": conversation, "revision": saved["revision"], "review": review}
 
 
@@ -899,6 +916,10 @@ def replay_answer(store, grant):
                             and nonacademic(saved["question"]), reason=saved.get("clarification_reason"))
     if saved["status"] == "answered":
         answer["text"] = answer_snapshots(store, conversation, [turn]).get(str(turn), answer["text"])
+    elif saved["status"] in {"missing_evidence", "unverified"} and not refs:
+        answer["text"] = (social_reply(saved["question"], saved["language"])
+                          or (None if nonacademic(saved["question"]) else guidance_reply(saved["question"], saved["language"]))
+                          or answer["text"])
     return {**answer, "conversation_id": conversation, "revision": turn, "review": grant["review"]}
 
 
@@ -946,6 +967,10 @@ def history(store, conversation, before=None):
                 [(chunk.wording(row["language"]) if chunk else text, not chunk) for _,text,_,chunk in sources],
                 row["language"])
             answer["sources"] = [citation for _,_,citation,_ in sources]
+        elif status in {"missing_evidence", "unverified"} and not sources:
+            answer["text"] = (social_reply(row["question"], row["language"])
+                              or (None if nonacademic(row["question"]) else guidance_reply(row["question"], row["language"]))
+                              or answer["text"])
         elif status == "academic_context_required":
             if academic_context is None:
                 academic_context = store.rpc("pilot_academic_context", store.university)

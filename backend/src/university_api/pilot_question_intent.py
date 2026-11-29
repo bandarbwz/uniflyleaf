@@ -296,11 +296,23 @@ _CONTEXT_REFERENT = re.compile(
     r"\b(?:for it|for that|for them|about it|about that|to it|to them|with it|"
     r"does it(?! matter)|is it(?! (?:possible|okay|ok|legal|necessary|true|mandatory|advisable)\b)|"
     r"can it|are they|do they|it cost|it take|do that|"
-    r"(?:submit|send|collect|renew|use|complete|get|request|cancel|find|obtain) it|"
-    r"its (?:deadline|requirements?|fee|cost)|their (?:requirements?|fee)|"
+    r"(?:submit|send|collect|renew|use|complete|get|request|cancel|find|obtain|pay|download|bring|change|book|appeal) it|"
+    r"its (?:deadline|requirements?|fee|cost|conditions?|documents?|contact|form|location|date|rules?)|their (?:requirements?|fee|conditions?|documents?)|"
     r"that (?:rule|policy|procedure|source|instruction|programme|award|scholarship|form)|"
     r"this (?:rule|policy|procedure|instruction|programme|award|scholarship|form))\b"
     r"|(?<!\w)(?:عليها|عليه|لها|له|عنه|عنها|منها|منه|فيها|فيه|هذا الشرط|هذي التعليمات|هذا النموذج)(?!\w)",
+    re.I,
+)
+_CONTEXT_ELLIPSIS = re.compile(
+    r"^(?:and |so |then |what about |how about |and what about )?"
+    r"(?:the )?(?:deadline|time limit|processing time|required documents|documents|forms?|fees?|"
+    r"penalt(?:y|ies)|exceptions?|steps|requirements?|eligibility|contact details|office|location|"
+    r"for (?:international|local|full[ -]time|part[ -]time) students?)"
+    r"|^(?:(?:and|so|then) )?(?:how do i apply|where do i go|how much does it cost|"
+    r"what should i bring|what do i need to bring|how can i apply|what happens next)"
+    r"|^(?:طيب |و )?(?:الرسوم|الموعد|المستندات|الاوراق المطلوبه|الشروط|الخطوه التاليه|كيف اقدم|وين اروح)"
+    r"|^(?:dan |bagaimana dengan )?(?:tarikh akhir|dokumen|yuran|syarat)"
+    r"|^(?:那)?(?:截止日期|需要什么材料|需要哪些材料|费用|怎么申请)(?:呢)?",
     re.I,
 )
 _CONTEXT_OPENING = re.compile(r"^(?:(?:and|so|then|okay|ok)[, ]+|(?:طيب|يعني)\s+)", re.I)
@@ -321,6 +333,7 @@ def is_conversational_followup(question):
     first_clause = re.split(r"[.!?؟;؛]", value, maxsplit=1)[0]
     return bool(_REQUIREMENTS_FOLLOWUP.fullmatch(value)
                 or _CONTEXT_COMMAND.match(first_clause) and _CONTEXT_REFERENT.search(first_clause)
+                or _CONTEXT_ELLIPSIS.fullmatch(value.rstrip("?؟.!。？！ "))
                 or re.fullmatch(r"(?:and |so |then |و)?(?:when|why|how much|how long|متي|ليش|كم)[?؟.! ]*", value))
 
 
@@ -355,7 +368,21 @@ def _subject_from_verified_text(previous, text, title):
                     score = 3 * len(useful) + title_bonus + int(len(phrase) >= 15)
                     candidates[phrase] = max(candidates.get(phrase, 0), score)
     if not candidates:
-        return None
+        # Different surface names can describe the same grounded topic (for
+        # example, a common name and the designation in the cited policy).
+        # Use a shared intent only when its best approved phrase actually
+        # occurs together in the cited text, not merely in the student's message.
+        in_passage = {intent.key for intent in academic_intents(passage)}
+        shared = [intent for intent in academic_intents(prev) if intent.key in in_passage]
+        if len(shared) != 1:
+            return None
+        aliases = {" ".join(words) for words in shared[0].aliases if len(words) >= 2}
+        exact = {alias for alias in aliases if re.search(r"(?<!\w)" + re.escape(alias) + r"(?!\w)", passage)}
+        if not exact:
+            return None
+        size = max(len(alias.split()) for alias in exact)
+        longest = [alias for alias in exact if len(alias.split()) == size]
+        return longest[0] if len(longest) == 1 else None
     best = max(candidates.values())
     if len(winners := [p for p, score in candidates.items() if score == best]) != 1:
         return None
@@ -370,13 +397,14 @@ def resolve_verified_followup(question, previous, citations):
     """
     if not previous or not is_conversational_followup(question) or nonacademic(question):
         return question, None
-    # When the prior answer covered multiple different documents, a vague
-    # follow-up is not permission to assume which one the student means.
-    if len({(chunk.university_id, chunk.document_id, chunk.version) for chunk in citations}) != 1:
+    if len({chunk.university_id for chunk in citations}) != 1:
         return question, None
     matches = [(chunk.id, subject, chunk.document_id) for chunk in citations
                if (subject := _subject_from_verified_text(previous, chunk.wording("en"), chunk.title))]
-    if len({(subject, document) for _, subject, document in matches}) != 1:
+    # Multiple current documents can support the same subject. If one
+    # document is unbound or a different subject wins, ask rather than guess.
+    if (len({subject for _, subject, _ in matches}) != 1
+            or {document for _, _, document in matches} != {chunk.document_id for chunk in citations}):
         return question, None
     anchor, subject, _ = matches[0]
     # Keep legacy graduation framing for exact, already-supported follow-ups.
@@ -387,10 +415,10 @@ def resolve_verified_followup(question, previous, citations):
     if re.fullmatch(r"(?:when|why|how much|how long|متي|ليش|كم)[?؟.! ]*", normalized):
         return f"{subject}. {raw}", anchor
     if _PUBLIC_AWARD.fullmatch(subject):
-        raw = re.sub(r"\b(?:register|sign up) for (?:it|that|this scholarship)\b",
-                     f"apply for the {subject}", raw, count=1, flags=re.I)
-        if not _CONTEXT_REFERENT.search(normalize(raw)):
-            return raw, anchor
+        rewritten, changed = re.subn(r"\b(?:register|sign up) for (?:it|that|this scholarship)\b",
+                                     f"apply for the {subject}", raw, count=1, flags=re.I)
+        if changed and not _CONTEXT_REFERENT.search(normalize(rewritten)):
+            return rewritten, anchor
     # Explicit relation words are preserved. Leaving the anaphor intact in
     # the internal text is safe only when the context is separately anchored.
     def replace_reference(match):
@@ -431,6 +459,9 @@ _OPERATION_VIEWS = (
     # certificate with the particular orientation.
     (r"\bsafety training\b", r"\bsafety orientation\b", "safety orientation"),
     (r"\bend date\b", r"\bdeadline\b", "deadline"),
+    (r"\b(?:divide|split) (?:my |our |the |your )?(?:tuition(?: fees?)?|fees?|payments?)\b"
+     r"|\b(?:pay|payment) (?:my |our |the )?(?:tuition(?: fees?)?|fees?) in (?:parts|segments)\b",
+     r"\b(?:instalments?|installments?|payment plans?)\b", "fee instalment"),
 )
 _OPERATION_VIEWS = tuple((re.compile(left), re.compile(right), canonical)
                          for left, right, canonical in _OPERATION_VIEWS)

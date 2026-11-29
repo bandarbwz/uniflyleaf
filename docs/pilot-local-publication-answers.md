@@ -21,3 +21,9 @@ Previously published transcripts that omitted the contact information do not gai
 - The attachment is fetched only after checking the exact owned citation and original access permission. PDF citations open on the cited physical page. Images open directly when authorized and still offer the verified text as an alternative.
 
 On the hosted backend, one background comparison checks the complete authorized corpus. A changed corpus, draft revision or scope invalidates the result. Low-memory encoder batches preserve the lexical and semantic conflict checks, and the new source's search views are validated before publication. Student search warms the newly authorized index separately.
+
+## Student follow-ups
+
+In an owned chat, the backend checks up to six recent turns in one read and resolves a short follow-up using only current citations the student can still access. A greeting, thank-you, or unanswered follow-up does not interrupt that subject. A new standalone topic, an academic-access check, an ambiguous reference, or a changed source prevents reuse. When more than one document was cited, each must support the same named subject. The student's original text is still persisted unchanged. The application sends only grounded and screened information to the existing model calls and does not send raw history or make a model call to rewrite a question.
+
+Polite messages are answered locally and use the same wording when reloaded. If the university evidence cannot verify a rule, the assistant explains what it could not confirm and can point to an appropriate university office or current notice. It does not infer an exam date, payment entitlement, or other missing policy.
