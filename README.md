@@ -4,6 +4,8 @@
 
 [Visit Uni Flyleaf](https://uniflyleaf.vercel.app/landing/)
 
+![Uni Flyleaf landing page with the interactive service bookshelf](images/landing-page.png)
+
 University policies are often spread across handbooks, notices, and department instructions. Uni Flyleaf gives students one place to ask questions and gives staff a workspace to publish, review, and manage the sources behind the answers.
 
 ## Student chat
@@ -33,31 +35,13 @@ Staff can publish handbooks, images, and written instructions, define which stud
 | Different students have access to different policies. | Scope retrieval and source viewing by university, audience, and role. |
 | Provider calls can add latency and consume limited capacity. | Return exact, complete published evidence locally when it answers the question. Use the reviewed model path for other supported requests and report rate limits clearly. |
 
-## How it is built
+## How it’s built
 
-- **Web** — React, TypeScript, and Vercel
-- **Backend** — Python retrieval and answer orchestration on Render
-- **Data and access** — PostgreSQL and Supabase Auth
-- **Knowledge** — Hybrid retrieval, OCR for images, versioned sources, and page-level references
+- **Retrieval-augmented generation (RAG)** — Hybrid keyword and semantic retrieval, a reranker, and citations linked to the original source or PDF page.
+- **Document ingestion** — PDF text extraction, OCR for images, versioned publications, and review before sources enter the assistant’s knowledge base.
+- **Answer pipeline** — Python, Groq for generation, and Gemini for verification on the reviewed model path. Exact supporting passages can be returned locally when appropriate.
+- **Interface** — React and TypeScript for the student chat and admin workspace, plus a custom interactive bookshelf on the landing page.
+- **Data and access** — PostgreSQL, Supabase Auth, and source permissions scoped by university, student audience, and role.
+- **Hosting** — Vercel for the web interface and Render for the Python API.
 
 Uni Flyleaf was developed as a team project. This portfolio showcase contains the project overview and interface screenshots, not the production source tree, university documents, or user accounts.
-
-## Developer guide
-
-The active deployment code lives on `release/uniflyleaf-hackathon`. Use a clean checkout of that branch for production fixes instead of overwriting the separate historical `main` worktree. The live university workspaces require existing access.
-
-- [Pilot setup and deployment](docs/pilot-hosting-readiness.md)
-- [Project structure](PROJECT_STRUCTURE.md)
-- [Portfolio case study](docs/portfolio-case-study.md)
-- [Assessed NLP implementation and results](docs/nlp-results-v1.md)
-
-To check the hosted interface locally, use Python 3.12 and Node.js with npm. Build the production-targeted frontend with:
-
-```bash
-npm ci --prefix web/chat
-npm run build:pilot --prefix web/chat
-```
-
-For backend configuration, deployment gates, and pilot-specific verification, follow the hosting handoff above. The older single-university preview is not the multi-tenant pilot. Do not run hosted migrations to test a README or UI change.
-
-Original references and frozen experiment records are preserved. The generated dataset was derived from the handbook, not collected from real student messages. Keep local credentials, live capture files, generated bundles, and unsanitized documents out of any public mirror.
