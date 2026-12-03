@@ -1,0 +1,56 @@
+#landing-entry-reveal {
+  display: none;
+}
+
+@supports (clip-path: circle(0px at 50% 0)) and
+  ((mask-image: radial-gradient(transparent, black)) or
+    (-webkit-mask-image: radial-gradient(transparent, black))) {
+  @media (prefers-reduced-motion: no-preference) {
+    #landing-entry-reveal {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      pointer-events: none;
+      overflow: hidden;
+      /* Render before scripts, then release the view even if JavaScript fails. */
+      animation: uf-entry-reveal-life 1440ms step-end both;
+    }
+
+    #landing-entry-reveal .entry-mask,
+    #landing-entry-reveal .entry-blue,
+    #landing-entry-reveal .entry-light {
+      position: absolute;
+      inset: 0;
+    }
+
+    #landing-entry-reveal .entry-mask {
+      --entry-cut: radial-gradient(
+        circle at 50% 0,
+        transparent var(--entry-hole, 0px),
+        black calc(var(--entry-hole, 0px) + 1px)
+      );
+      background: #263c65;
+      -webkit-mask-image: var(--entry-cut);
+      mask-image: var(--entry-cut);
+    }
+
+    #landing-entry-reveal .entry-blue,
+    #landing-entry-reveal .entry-light {
+      clip-path: circle(0px at 50% 0);
+    }
+
+    #landing-entry-reveal .entry-blue {
+      background: #496e96;
+    }
+
+    #landing-entry-reveal .entry-light {
+      background: #bacfe5;
+    }
+  }
+}
+
+@keyframes uf-entry-reveal-life {
+  from { visibility: visible; }
+  to { visibility: hidden; }
+}

@@ -1,0 +1,16 @@
+{
+  "universities": [
+    {"id": "10000000-0000-4000-8000-000000000001", "slug": "city-university-test", "display_name": "City University (synthetic test)", "synthetic_policy": "A student may withdraw from a subject until day 14."},
+    {"id": "10000000-0000-4000-8000-000000000002", "slug": "meranti-technical-test", "display_name": "Meranti Technical University (fictional)", "synthetic_policy": "A student may withdraw from a subject until day 7."}
+  ],
+  "users": [
+    {"id": "20000000-0000-4000-8000-000000000001", "email": "city-admin@example.invalid", "tenant": 0, "role": "university_admin"},
+    {"id": "20000000-0000-4000-8000-000000000002", "email": "meranti-admin@example.invalid", "tenant": 1, "role": "university_admin"},
+    {"id": "20000000-0000-4000-8000-000000000003", "email": "city-student@example.invalid", "tenant": 0, "role": "student"},
+    {"id": "20000000-0000-4000-8000-000000000004", "email": "meranti-student@example.invalid", "tenant": 1, "role": "student"},
+    {"id": "20000000-0000-4000-8000-000000000005", "email": "candidate@example.invalid"},
+    {"id": "20000000-0000-4000-8000-000000000006", "email": "other-candidate@example.invalid"},
+    {"id": "20000000-0000-4000-8000-000000000007", "email": "unconfirmed@example.invalid", "confirmed": false},
+    {"id": "20000000-0000-4000-8000-000000000008", "email": "synthetic-anonymous@example.invalid", "anonymous": true, "tenant": 0, "role": "student"}
+  ]
+}

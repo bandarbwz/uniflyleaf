@@ -1,0 +1,58 @@
+{
+  "10000000-0000-4000-8000-000000000001": {
+    "name": "City University (synthetic test)",
+    "document_id": "31000000-0000-4000-8000-000000000001",
+    "version": 1,
+    "title": "City synthetic pilot handbook",
+    "chunks": [
+      {
+        "id": "41000000-0000-4000-8000-000000000001",
+        "page": 1, "topic": "withdrawal", "clause": "deadline", "risk": "deadline",
+        "text": {
+          "en": "Students may withdraw from a subject through teaching day 14 if their programme coordinator approves in writing.",
+          "ar": "يجوز للطلاب الانسحاب من مقرر حتى اليوم الدراسي 14 بشرط موافقة منسق البرنامج كتابةً.",
+          "ms": "Pelajar boleh menarik diri daripada subjek sehingga hari pengajaran ke-14 jika penyelaras program meluluskan secara bertulis.",
+          "zh": "经课程协调员书面批准，学生可在第14个教学日当天或之前退课。"
+        }
+      },
+      {
+        "id": "41000000-0000-4000-8000-000000000002",
+        "page": 2, "topic": "library", "clause": "location", "risk": "routine",
+        "text": {
+          "en": "The study library is in North Hall.",
+          "ar": "تقع مكتبة الدراسة في القاعة الشمالية.",
+          "ms": "Perpustakaan belajar terletak di Dewan Utara.",
+          "zh": "学习图书馆位于北大厅。"
+        }
+      }
+    ]
+  },
+  "10000000-0000-4000-8000-000000000002": {
+    "name": "Meranti Technical University (fictional)",
+    "document_id": "31000000-0000-4000-8000-000000000002",
+    "version": 1,
+    "title": "Meranti synthetic pilot handbook",
+    "chunks": [
+      {
+        "id": "42000000-0000-4000-8000-000000000001",
+        "page": 1, "topic": "withdrawal", "clause": "deadline", "risk": "deadline",
+        "text": {
+          "en": "Students may withdraw from a subject through teaching day 7 if their programme coordinator approves in writing.",
+          "ar": "يجوز للطلاب الانسحاب من مقرر حتى اليوم الدراسي 7 بشرط موافقة منسق البرنامج كتابةً.",
+          "ms": "Pelajar boleh menarik diri daripada subjek sehingga hari pengajaran ke-7 jika penyelaras program meluluskan secara bertulis.",
+          "zh": "经课程协调员书面批准，学生可在第7个教学日当天或之前退课。"
+        }
+      },
+      {
+        "id": "42000000-0000-4000-8000-000000000002",
+        "page": 2, "topic": "library", "clause": "location", "risk": "routine",
+        "text": {
+          "en": "The study library is in South Hall.",
+          "ar": "تقع مكتبة الدراسة في القاعة الجنوبية.",
+          "ms": "Perpustakaan belajar terletak di Dewan Selatan.",
+          "zh": "学习图书馆位于南大厅。"
+        }
+      }
+    ]
+  }
+}

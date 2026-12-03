@@ -1,0 +1,224 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "release/uniflyleaf-hackathon": false,
+      "public-review": false
+    }
+  },
+  "installCommand": "npm ci --prefix chat",
+  "buildCommand": "npm run build:pilot --prefix chat",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/landing/index.html"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://university-handbook-pilot.onrender.com/api/:path*"
+    },
+    {
+      "source": "/pilot/login",
+      "destination": "/pilot/hosted-assets/login.html"
+    },
+    {
+      "source": "/pilot/login/",
+      "destination": "/pilot/hosted-assets/login.html"
+    },
+    {
+      "source": "/pilot/register",
+      "destination": "/pilot/hosted-assets/register.html"
+    },
+    {
+      "source": "/pilot/register/",
+      "destination": "/pilot/hosted-assets/register.html"
+    },
+    {
+      "source": "/pilot/verify-registration",
+      "destination": "/pilot/hosted-assets/verify-registration.html"
+    },
+    {
+      "source": "/pilot/verify-registration/",
+      "destination": "/pilot/hosted-assets/verify-registration.html"
+    },
+    {
+      "source": "/pilot/recover",
+      "destination": "/pilot/hosted-assets/recover.html"
+    },
+    {
+      "source": "/pilot/recover/",
+      "destination": "/pilot/hosted-assets/recover.html"
+    },
+    {
+      "source": "/pilot/reset-password",
+      "destination": "/pilot/hosted-assets/reset-password.html"
+    },
+    {
+      "source": "/pilot/reset-password/",
+      "destination": "/pilot/hosted-assets/reset-password.html"
+    },
+    {
+      "source": "/pilot/admin",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
+      "source": "/pilot/admin/",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
+      "source": "/pilot/access",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
+      "source": "/pilot/access/",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
+      "source": "/pilot/apply",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
+      "source": "/pilot/apply/",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
+      "source": "/pilot/onboarding",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
+      "source": "/pilot/onboarding/",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
+      "source": "/pilot/platform",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
+      "source": "/pilot/platform/",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
+      "source": "/pilot/admin/invitation",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
+      "source": "/pilot/admin/invitation/",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
+      "source": "/pilot/join",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
+      "source": "/pilot/join/",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
+      "source": "/pilot/chat",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    },
+    {
+      "source": "/pilot/chat/",
+      "destination": "/pilot/hosted-assets/workspace.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/auth/:path*",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/chat/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/api/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/landing/library.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/landing/UniFlyleaf-Landing.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/pilot/:path*",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "university-student-assistant.vercel.app"
+        }
+      ],
+      "destination": "https://uniflyleaf.vercel.app/landing/",
+      "permanent": true
+    },
+    {
+      "source": "/landing/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "university-student-assistant.vercel.app"
+        }
+      ],
+      "destination": "https://uniflyleaf.vercel.app/landing/:path*",
+      "permanent": true
+    }
+  ]
+}

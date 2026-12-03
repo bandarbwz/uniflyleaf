@@ -1,0 +1,84 @@
+{
+  "calendar": [
+    "Which months are the normal academic semesters?",
+    "Please tell me the months when semesters begin"
+  ],
+  "entry": [
+    "What entry qualifications are needed for admission?"
+  ],
+  "apel": [
+    "Who is eligible to use APEL for admission?"
+  ],
+  "registration": [
+    "When do subjects need registration?",
+    "What is the penalty for late registration of subjects?"
+  ],
+  "add-drop": [
+    "When is adding or dropping subjects allowed?"
+  ],
+  "subject-withdrawal-conflict": [
+    "What is the deadline to withdraw from a subject?"
+  ],
+  "deferment": [
+    "What are the limits on deferment of studies?"
+  ],
+  "attendance": [
+    "What minimum attendance do students need?",
+    "What percentage of classes must I attend?"
+  ],
+  "renewal": [
+    "Where do I submit a student pass renewal application?",
+    "When should my student visa be renewed?"
+  ],
+  "programme-change": [
+    "Can international students change programme and transfer grades?"
+  ],
+  "graduation": [
+    "What is the credit requirement for graduation?"
+  ],
+  "probation": [
+    "What credit limit applies during academic probation?"
+  ],
+  "appeal": [
+    "How can I appeal the grade awarded in my final exam?"
+  ],
+  "exemption": [
+    "What documents are needed to apply for credit exemption?"
+  ],
+  "refund-conflict": [
+    "Can tuition fees be refunded?"
+  ],
+  "iep-fee": [
+    "What fee is charged for IEP?"
+  ],
+  "matric-card": [
+    "What is the cost to replace a stolen matric card?"
+  ],
+  "library": [
+    "When are borrowing privileges suspended at the library?"
+  ],
+  "hostel-visitors": [
+    "Are family visitors allowed overnight in the hostel?"
+  ],
+  "hostel-pets": [
+    "Are pets allowed in the hostel?"
+  ],
+  "hostel-curfew": [
+    "What time can I return to the hostel?"
+  ],
+  "hostel-complaint": [
+    "Where can I lodge a complaint about the hostel?"
+  ],
+  "hostel-exit": [
+    "Do students need an exit form to leave the hostel?"
+  ],
+  "hostel-utilities": [
+    "Who pays the water and electricity costs in the hostel?"
+  ],
+  "hostel-cleaning": [
+    "How often is hostel cleaning required?"
+  ],
+  "hostel-activities": [
+    "Is approval needed for a birthday activity in the hostel?"
+  ]
+}

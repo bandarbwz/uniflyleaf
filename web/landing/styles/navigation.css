@@ -1,0 +1,115 @@
+.account-actions {
+  position: fixed;
+  z-index: 20;
+  left: calc(3vw + clamp(82px, 9vw, 136px) + 16px);
+  top: 17px;
+  display: flex;
+  gap: 6px;
+}
+.account-actions .auth {
+  border: 1px solid #91a6bd;
+  border-radius: 99px;
+  background: #edf4fc;
+  color: #263c65;
+  padding: 8px 13px;
+  font: 500 14px/1.3 "Inter Tight", system-ui;
+}
+.account-actions .demo-link {
+  text-decoration: none;
+  white-space: nowrap;
+}
+.account-actions button {
+  white-space: nowrap;
+}
+.account-actions .signup {
+  background: #263c65;
+  color: white;
+}
+.reading .account-actions {
+  visibility: hidden;
+}
+.glassnav .links {
+  gap: 3px;
+}
+.glassnav .links a {
+  padding: 7px 11px;
+  border-radius: 99px;
+  transition:
+    background 0.16s,
+    color 0.16s,
+    box-shadow 0.16s;
+}
+.glassnav .links a[aria-current="location"] {
+  background: #dbe7f3;
+}
+.glassnav .links a:is(:hover, :focus-visible) {
+  background: #fcfdff;
+  box-shadow: 0 1px 7px #496e963d;
+  color: #192e50;
+}
+@media (max-width: 980px) {
+  .account-actions {
+    left: 12px;
+    top: 16px;
+  }
+  .home {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .account-actions .auth {
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 400px) {
+  .home {
+    left: 60%;
+  }
+}
+.glassnav .links .compact-demo {
+  display: none;
+}
+@media (max-width: 387px) {
+  .account-actions .auth {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 374px) {
+  .account-actions .demo-link {
+    display: none;
+  }
+  .glassnav .links .compact-demo {
+    display: block;
+  }
+}
+#how .num {
+  -webkit-text-stroke: 1px rgba(104, 136, 173, 0.48);
+  color: transparent;
+}
+#about .about-card::after,
+#how .step::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    155px circle at var(--x, 50%) var(--y, 50%),
+    #739cc8 0%,
+    #a6bed4 46%,
+    transparent 100%
+  );
+  mask:
+    linear-gradient(white, white) content-box,
+    linear-gradient(white, white);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+@media (hover: hover) {
+  #about .tilt-slot:hover .about-card::after,
+  #how .tilt-slot:hover .step::after {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "environment": "staging",
+  "supabaseUrl": "https://<STAGING_PROJECT_REF>.supabase.co",
+  "publishableKey": "<STAGING_PUBLIC_PUBLISHABLE_KEY>",
+  "apiOrigin": "https://<STAGING_BACKEND_HOST>",
+  "siteOrigin": "https://<STAGING_FRONTEND_HOST>",
+  "allowedOrigins": [
+    "https://<STAGING_FRONTEND_HOST>"
+  ],
+  "authRedirectUrls": [
+    "https://<STAGING_FRONTEND_HOST>/auth/",
+    "https://<STAGING_FRONTEND_HOST>/auth/?flow=recovery"
+  ],
+  "storageKey": "sb-<STAGING_PROJECT_REF>-auth-token"
+}

@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: university-handbook-pilot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-render.txt && python work/prepare-hybrid-v3.py
+    startCommand: python -m university_api.serve_chat --host 0.0.0.0 --pilot-only
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.12"
+      - key: PYTHONPATH
+        value: backend/src
+      - key: HANDBOOK_RUNTIME
+        value: onnx
+      - key: TOKENIZERS_PARALLELISM
+        value: "false"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: PILOT_HOSTED_ENABLED
+        sync: false
+      - key: PILOT_HOSTED_ORIGIN
+        sync: false
+      - key: PILOT_SUPABASE_PROJECT_REF
+        sync: false
+      - key: PILOT_RUNTIME_MODE
+        sync: false
+      - key: PILOT_ALLOW_LIVE_PROVIDERS
+        sync: false
+      - key: PILOT_GROQ_MODEL
+        sync: false
+      - key: PILOT_GEMINI_MODEL
+        sync: false
+      - key: PILOT_USAGE_WORKER_SECRET
+        sync: false
+      - key: PILOT_KNOWLEDGE_UPLOAD_SECRET
+        sync: false
+      - key: PILOT_TENANT_CHAT_ENABLED
+        sync: false
+      - key: PILOT_MEMBERSHIPS_ENABLED
+        sync: false
+      - key: PILOT_PUBLICATIONS_ENABLED
+        sync: false

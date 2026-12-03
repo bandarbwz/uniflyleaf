@@ -1,0 +1,9 @@
+:is(button:not(:disabled),a[href],summary,[role="button"]){cursor:pointer}
+
+
+:is(button:not(:disabled),a[href],summary):active {scale:.975}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes uf-enter {from{opacity:.12}to{opacity:1}}
+  body {animation:uf-enter .52s ease-out}
+}
+:where(a,button):focus:not(:focus-visible){outline:none}

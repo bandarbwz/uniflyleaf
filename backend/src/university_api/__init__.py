@@ -1,0 +1,1 @@
+"""University Assistant application backend."""

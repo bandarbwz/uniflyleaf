@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head><meta name="robots" content="noindex,nofollow,noarchive">
+    <link rel="stylesheet" href="../../appearance.css"><meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reset Password · UniFlyleaf</title>
+    <link rel="stylesheet" href="../auth.css" />
+    <script src="../motion.js" defer></script>
+    <script type="module" src="../account.js"></script>
+  </head>
+  <body data-page="reset">
+
+    <main class="shell">
+      <section class="left">
+        <img class="logo" src="../assets/uniflyleaf-logo.png" alt="UniFlyleaf" />
+        <div id="form-area"></div>
+      </section>
+      <aside class="visual" aria-label="Student information">
+        <svg
+          class="waves"
+          viewBox="0 0 700 820"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient
+              id="sky"
+              x2=".8"
+              y2="1"
+              gradientUnits="objectBoundingBox"
+            >
+              <stop stop-color="#81aade" />
+              <stop offset=".55" stop-color="#edf4fc" />
+              <stop offset="1" stop-color="#85addc" />
+            </linearGradient>
+            <linearGradient id="blue" x1="0" y1="1" x2="1" y2=".2">
+              <stop stop-color="#edf4fc" />
+              <stop offset=".48" stop-color="#94bae7" />
+              <stop offset="1" stop-color="#4c75a5" />
+            </linearGradient>
+            <linearGradient id="mist">
+              <stop stop-color="#edf4fc" />
+              <stop offset=".65" stop-color="#a8c9ed" />
+              <stop offset="1" stop-color="#b8d2f3" />
+            </linearGradient>
+          </defs>
+          <rect width="700" height="820" fill="url(#sky)" />
+          <g class="layer far">
+            <path
+              d="M-90 800 Q110 480 264 257 Q350 111 505 -65 L780 -60 V900 H-90Z"
+              fill="url(#mist)"
+            />
+          </g>
+          <g class="layer mid">
+            <path
+              d="M-90 830 Q203 287 750 62 L795 900 H-90Z"
+              fill="url(#blue)"
+              stroke="#edf4fc"
+            />
+          </g>
+          <g class="layer near">
+            <path
+              d="M-80 803 Q350 292 765 283 L770 900 H-80Z"
+              fill="url(#mist)"
+            />
+            <path
+              d="M-85 848 Q330 467 756 433 L790 900 H-85Z"
+              fill="url(#blue)"
+              stroke="#edf4fc"
+            />
+          </g>
+        </svg>
+        <div class="info">
+          <span id="card-icon"></span>
+          <div>
+            <strong id="card-title"></strong>
+            <p id="card-copy"></p>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>
