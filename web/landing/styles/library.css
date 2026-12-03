@@ -164,7 +164,7 @@ nav {
   top: calc(var(--cy) - var(--H) / 2 - 50px);
   height: calc(var(--H) + 100px);
   perspective: 1400px;
-  touch-action: none;
+  touch-action: pan-y pinch-zoom;
   z-index: 10;
 }
 .stage,
@@ -469,7 +469,7 @@ header {
   display: none;
 }
 body:has(#detail[hidden]) {
-  touch-action: none;
+  touch-action: pan-y pinch-zoom;
 }
 
 .bookAction {

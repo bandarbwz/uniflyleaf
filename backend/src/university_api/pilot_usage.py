@@ -203,6 +203,13 @@ class PilotUsage:
         self.reservation = None
         return result
 
+    def finish_local_evidence(self, *, conversation, cursor, question, language, chunks):
+        result = self.call("finish_local_evidence", p_id=self.reservation, p_conversation=conversation,
+                           p_expected=cursor, p_question=question, p_language=language,
+                           p_sources=[chunk.id for chunk in chunks])
+        self.reservation = None
+        return result
+
     def fail(self, code):
         if self.reservation is not None:
             try:

@@ -170,7 +170,8 @@ def test_verifier_http_failure_has_fixed_code_and_keeps_body_private(monkeypatch
     from urllib.error import HTTPError
     from university_api.gemini_review import GeminiReview, ProviderFailure
 
-    monkeypatch.setenv("PILOT_GEMINI_MODEL", "gemini-2.5-flash")
+    from university_api.pilot_provider_policy import GEMINI_35_FLASH_LITE
+    monkeypatch.setenv("PILOT_GEMINI_MODEL", GEMINI_35_FLASH_LITE)
 
     class Rejected:
         def open(self, request, *, timeout):

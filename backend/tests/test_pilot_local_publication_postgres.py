@@ -147,3 +147,31 @@ def test_unapproved_for_model_image_can_still_supply_an_exact_student_answer(nat
     assert response["sources"][0]["image_url"].endswith("/image")
     assert not observed and db("select count(*) from pilot_private.inference_dispatches") == "0"
     assert balance(db, period)["consumed"] == 0
+
+
+def test_mixed_image_and_instruction_answer_has_both_current_citations(native_app, db, monkeypatch):
+    from test_pilot_application_postgres import attest, wire_runtime
+    from test_pilot_exact_evidence import ASK, NOTICE, RULE
+    from test_pilot_knowledge_publication_postgres import publish, reviewed
+    send, server, _ = native_app
+    monkeypatch.setenv("PILOT_EXACT_SOURCE_REPLIES", "true")
+    out = BytesIO()
+    Image.new("RGB", (128, 96), "white").save(out, format="PNG")
+    first = reviewed_image(send, NOTICE.title, out.getvalue(), NOTICE.wording("en"))
+    assert publish_file(send, first, 5, open_original=True)[0] == 200
+    second = reviewed(send, RULE.title, text=RULE.wording("en"))
+    assert publish(send, second)[0] == 200
+    runtime, wire = wire_runtime(server, RULE.wording("en"))
+    attest(db, runtime)
+    code, answer, _ = chat(send, question=ASK)
+    assert code == 200, answer
+    assert answer["status"] == "answered" and answer["review"] == "published_evidence", answer
+    assert "media desk" in answer["text"] and "3 working days" in answer["text"]
+    assert {source["document_id"] for source in answer["sources"]} == {first,second}
+    image = next(s for s in answer["sources"] if s["document_id"] == first)
+    assert send(image["image_url"])[1] == out.getvalue()
+    assert send(image["image_url"],"meranti")[0] == 403
+    code, followup, _ = chat(send, question="And the processing time?", conversation_id=answer["conversation_id"])
+    assert code == 200 and followup["status"] == "answered", followup
+    assert "3 working days" in followup["text"] and followup["sources"][0]["document_id"] == second
+    assert not wire and db("select count(*) from pilot_private.inference_dispatches") == "0"

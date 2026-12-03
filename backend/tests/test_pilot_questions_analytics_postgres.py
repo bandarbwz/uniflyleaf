@@ -203,7 +203,11 @@ def test_social_and_named_external_predictions_do_not_create_knowledge_gaps(clie
     for question in excluded:
         status, response, _ = chat(send, question=question, language="en")
         assert status == 200 and response["status"] == "missing_evidence"
-        assert "questions about your university" in response["text"] and response["sources"] == []
+        assert response["sources"] == []
+        if question in excluded[:2]:
+            assert "I’m doing well" in response["text"]
+        else:
+            assert "questions about your university" in response["text"]
     assert seen == []
     assert chat(send, question=retained[1], language="en")[1]["status"] == "missing_evidence"
     _, result, _ = analytics(send)

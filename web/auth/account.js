@@ -1,3 +1,4 @@
+import { signInEmail } from "./sign-in-identity.js";
 import { icon } from "./fields.js";
 import { wireDigits } from "./otp.js";
 import { verifyAuthCallback } from "./callback.js";
@@ -190,7 +191,8 @@ async function render() {
   form.onsubmit = (event) => {
     event.preventDefault();
     perform(async () => {
-      const email = get("email")?.value.trim();
+      const submitted = get("email")?.value.trim();
+      const email = route === "signin" ? signInEmail(submitted, Boolean(pilotHosted)) : submitted;
       if (email) sessionStorage.setItem(emailKey, email);
       if (route === "signin") {
         if (!pilotHosted) sessionStorage.removeItem("uniflyleaf.export.oauth");

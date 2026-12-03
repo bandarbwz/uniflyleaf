@@ -337,13 +337,13 @@ def is_conversational_followup(question):
                 or re.fullmatch(r"(?:and |so |then |و)?(?:when|why|how much|how long|متي|ليش|كم)[?؟.! ]*", value))
 
 
-def _subject_from_verified_text(previous, text, title):
+def _verified_subject_candidates(previous, text, title):
     prev = normalize(previous)
     passage = normalize(text)
     # Published designations win over nearby incidental fee or date nouns.
     awards = {item[0] for item in _PUBLIC_AWARD.finditer(passage) if item[0] in prev}
     if awards:
-        return next(iter(awards)) if len(awards) == 1 else None
+        return {award: 100 for award in awards}
     # Pick an exact, ordered phrase already present in both the cited source
     # and the local previous question, rather than guessing from keywords.
     candidates = {}
@@ -367,26 +367,16 @@ def _subject_from_verified_text(previous, text, title):
                 if len(useful) >= 2:
                     score = 3 * len(useful) + title_bonus + int(len(phrase) >= 15)
                     candidates[phrase] = max(candidates.get(phrase, 0), score)
-    if not candidates:
-        # Different surface names can describe the same grounded topic (for
-        # example, a common name and the designation in the cited policy).
-        # Use a shared intent only when its best approved phrase actually
-        # occurs together in the cited text, not merely in the student's message.
-        in_passage = {intent.key for intent in academic_intents(passage)}
-        shared = [intent for intent in academic_intents(prev) if intent.key in in_passage]
-        if len(shared) != 1:
-            return None
-        aliases = {" ".join(words) for words in shared[0].aliases if len(words) >= 2}
-        exact = {alias for alias in aliases if re.search(r"(?<!\w)" + re.escape(alias) + r"(?!\w)", passage)}
-        if not exact:
-            return None
-        size = max(len(alias.split()) for alias in exact)
-        longest = [alias for alias in exact if len(alias.split()) == size]
-        return longest[0] if len(longest) == 1 else None
-    best = max(candidates.values())
-    if len(winners := [p for p, score in candidates.items() if score == best]) != 1:
-        return None
-    return winners[0]
+    if candidates:
+        return candidates
+    # A local synonym is usable only if it appears together in the source.
+    in_passage = {intent.key for intent in academic_intents(passage)}
+    shared = [intent for intent in academic_intents(prev) if intent.key in in_passage]
+    if len(shared) != 1:
+        return {}
+    aliases = {" ".join(words) for words in shared[0].aliases if len(words) >= 2}
+    return {alias: len(alias.split()) for alias in aliases
+            if re.search(r"(?<!\w)" + re.escape(alias) + r"(?!\w)", passage)}
 
 
 def resolve_verified_followup(question, previous, citations):
@@ -399,14 +389,26 @@ def resolve_verified_followup(question, previous, citations):
         return question, None
     if len({chunk.university_id for chunk in citations}) != 1:
         return question, None
-    matches = [(chunk.id, subject, chunk.document_id) for chunk in citations
-               if (subject := _subject_from_verified_text(previous, chunk.wording("en"), chunk.title))]
-    # Multiple current documents can support the same subject. If one
-    # document is unbound or a different subject wins, ask rather than guess.
-    if (len({subject for _, subject, _ in matches}) != 1
-            or {document for _, _, document in matches} != {chunk.document_id for chunk in citations}):
+    by_document = {}
+    for chunk in citations:
+        values = by_document.setdefault(chunk.document_id, {})
+        for subject, score in _verified_subject_candidates(previous, chunk.wording("en"), chunk.title).items():
+            if subject not in values or values[subject][0] < score:
+                values[subject] = score, chunk.id
+    documents = tuple(by_document.values())
+    # Agree on one subject across all cited documents. This also allows one
+    # document to say "return equipment" and another "equipment requests"
+    # without forcing an unrelated multi-topic conversation into one policy.
+    common = set.intersection(*(set(values) for values in documents))
+    if not common:
         return question, None
-    anchor, subject, _ = matches[0]
+    scores = {subject: min(values[subject][0] for values in documents) for subject in common}
+    best = max(scores.values())
+    winners = [subject for subject, score in scores.items() if score == best]
+    if len(winners) != 1:
+        return question, None
+    subject = winners[0]
+    anchor = documents[0][subject][1]
     # Keep legacy graduation framing for exact, already-supported follow-ups.
     if _REQUIREMENTS_FOLLOWUP.fullmatch(normalize(question).strip()):
         return f"{subject}. {question}", anchor

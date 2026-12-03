@@ -1,5 +1,7 @@
 # UniFlyleaf
 
+[UniFlyleaf portfolio case study](docs/portfolio-case-study.md) · [Live landing page](https://uniflyleaf.vercel.app/landing/)
+
 UniFlyleaf is a student-led handbook assistant built alongside a university NLP group assignment. The current handbook collection is City University Malaysia. The chat combines hybrid retrieval and reranking with grounded answers, follow-up questions and page-level citations.
 
 The local release candidate includes the interactive handbook landing page, email and Google sign-in, saved conversations, settings, feedback, student quotas, conversation management and an original-PDF viewer. A feature-gated guest trial provides one attempt per anonymous identity. The guest flow has local test coverage and awaits live verification.

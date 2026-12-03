@@ -362,6 +362,15 @@ function Student({session,signOut,onSwitch,universities,chooseUniversity}:{
  const [providerMode,setProviderMode]=useState<unknown>();
  const [indexState,setIndexState]=useState<"ready"|"preparing"|"unavailable">("ready");
  const [indexCheck,setIndexCheck]=useState(0);
+ const [retryUntil,setRetryUntil]=useState(0),[retrySeconds,setRetrySeconds]=useState(0);
+ useEffect(()=>{
+  if(!retryUntil)return;
+  const tick=()=>{const left=Math.max(0,Math.ceil((retryUntil-Date.now())/1000));
+   setRetrySeconds(left);if(!left)setRetryUntil(0)};
+  tick();
+  const timer=setInterval(tick,1000);
+  return()=>clearInterval(timer);
+ },[retryUntil]);
  useEffect(()=>{
   if(!hostedSession)return;
   let mounted=true,timer:ReturnType<typeof setTimeout>|undefined,tries=0;
@@ -440,7 +449,7 @@ function Student({session,signOut,onSwitch,universities,chooseUniversity}:{
    void show(citations,0,{automatic:true});
  }
  async function send(resume=false){
-  if(busy||indexState==="preparing"||(!resume&&!question.trim()))return;
+  if(busy||Date.now()<retryUntil||indexState==="preparing"||(!resume&&!question.trim()))return;
   const submittedSelection=++selection.current;
   const text=resume?"Continue after updating my academic profile":question.trim();setQuestion("");setBusy(true);setPending(text);setError("");clearReference();
   const freshReferenceRequest=referenceRequest.current;
@@ -478,10 +487,12 @@ function Student({session,signOut,onSwitch,universities,chooseUniversity}:{
    const code=err instanceof PilotRequestError?err.code:undefined;
    const noEvidence=["provider_disclosure_withheld","candidate_disclosure_withheld","provider_input_limit"].includes(code??"");
    const preparing=code==="index_preparing"||code==="index_unavailable";
+   const cooling=err instanceof PilotRequestError&&code==="dispatch_rate"&&err.retryAfter;
+   if(cooling){setRetrySeconds(cooling);setRetryUntil(Date.now()+1000*cooling);}
    if(preparing){setIndexState(code==="index_preparing"?"preparing":"unavailable");setIndexCheck(n=>n+1);}
    const temporary=["provider_configuration","provider_timeout","provider_output","provider_unavailable","required_review_unavailable",
     "inference_failed","inference_disabled","capacity_busy","dispatch_rate","groq_budget","gemini_budget","unavailable"].includes(code??"");
-   setError(preparing?"":
+   setError(preparing||cooling?"":
     noEvidence&&providerMode==="live"?"I couldn’t confirm that from the university sources I can use right now.":
     temporary||noEvidence?"I couldn’t finish that answer just now. Your question is still here so you can try again.":(err as Error).message);
    if(!resume)setQuestion(text);
@@ -563,8 +574,9 @@ function Student({session,signOut,onSwitch,universities,chooseUniversity}:{
    university:session.university_id,chooseUniversity:id=>{
     const chosen=universities.find(university=>university.id===id);
     if(chosen&&id!==session.university_id)chooseUniversity(chosen);
-   },error,sendPaused:indexState==="preparing",
-   status:indexState==="preparing"?"Preparing your university sources. You can write your question while they load.":
+   },error,sendPaused:indexState==="preparing"||retrySeconds>0,
+   status:retrySeconds>0?`The AI is temporarily at capacity. Your question is saved here. Try again in ${retrySeconds}s.`:
+    indexState==="preparing"?"Preparing your university sources. You can write your question while they load.":
     indexState==="unavailable"?"University sources are temporarily unavailable. You can try again.":"",
    retry:()=>void refresh()}}
   reference={reference?<StudentReference selection={reference} university={brandedName} close={closeReference}

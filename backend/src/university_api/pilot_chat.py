@@ -29,6 +29,7 @@ from university_api.pilot_conversation import guidance_reply, social_reply, stri
 from university_api.pilot_question_intent import (
     contextual_academic_query, is_conversational_followup, resolve_verified_followup, review_aspects,
 )
+from university_api.pilot_exact_evidence import exact_policy_packet
 from university_api.pilot_answer_contract import inspect_answer_draft, reviewed_answer
 from university_api.pilot_policy_evidence import requirements_evidence
 from university_api.pilot_evidence_recovery import complete_passage_context, recover_published_passages
@@ -496,6 +497,18 @@ def settle_local_publication(store, usage, chunk, field, language, question, con
             "conversation_id": conversation, "revision": saved["revision"]}
 
 
+def settle_local_evidence(store, usage, chunks, language, question, conversation, cursor,
+                          versions, registrations):
+    store.authorize_current(versions, registrations)
+    with stage("persistence"):
+        saved = usage.finish_local_evidence(conversation=conversation, cursor=cursor, question=question,
+                                            language=language, chunks=chunks)
+    answer = current_answer(store, "answered", language, chunks, conversation, saved["revision"],
+                            settled_references=saved["references"])
+    return {**answer, "text": saved["answer"], "review": saved["review"],
+            "conversation_id": conversation, "revision": saved["revision"]}
+
+
 def ask(store, usage, question, language=None, conversation=None, *, providers=None, timings=None,
         resume_context=False, live_run=None, application_runtime=None, hosted_snapshot=None):
     timings = {} if timings is None else timings
@@ -663,6 +676,26 @@ def ask(store, usage, question, language=None, conversation=None, *, providers=N
         live = application_runtime is not None or os.getenv("PILOT_PROVIDER_MODE", "mock") == "live"
         semantic = application_runtime is not None or getattr(live_run, "manifest_format", 1) == 2
         indexed = prepared[0] if prepared is not None else {}
+        # A closed, exact policy passage can answer without consuming either
+        # provider's rate budget. Ambiguous/generated replies still use review.
+        if (allow_local and application_runtime is not None and hasattr(usage, "finish_local_evidence")
+                and (hosted_snapshot is not None or os.getenv("PILOT_EXACT_SOURCE_REPLIES") == "true")
+                and language == "en" and not contains_conflict(evidence)):
+            corpus = indexed or scoped_chunks(store.university, versions, registrations, published,
+                                              store.managed_material(versions), owner_publications_only=True)
+            scope = requirements_evidence(question, evidence, corpus.values(), language)
+            packet = (scope.chunks if scope is not None else exact_policy_packet(
+                question, tuple(dict.fromkeys((*evidence, *recovery_candidates))), corpus.values(), language,
+                institution=getattr(store, "university_display_name", None)))
+            if packet and not contains_conflict(packet):
+                try:
+                    return settle_local_evidence(store, usage, packet, language, input_question, conversation,
+                                                 cursor, versions, registrations)
+                except UsageError as exc:
+                    # Old databases may not yet have the additive RPC. Keep the
+                    # protected reviewed path working until the migration lands.
+                    if exc.code not in {"inference_failed", "invalid_input"}:
+                        raise
         if live:
             # The approval can never make the intentionally preserved V1 preview an egress path.
             if not owner_only or not usage.commercial:
@@ -1367,7 +1400,8 @@ def route_pilot_chat(handler):
             raise not_found()
     except PilotError as exc:
         retry = getattr(exc, "retry_after", None)
-        handler.send_json(exc.status, {"code": exc.code, "error": str(exc), "sources": []},
+        handler.send_json(exc.status, {"code": exc.code, "error": str(exc), "sources": [],
+                                       **({"retry_after": retry} if retry else {})},
                           headers={"Retry-After": str(retry)} if retry else None)
     except ProviderFailure as exc:
         send_provider_failure(handler, exc)

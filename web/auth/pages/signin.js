@@ -1,4 +1,4 @@
-import { email, field, primary, google } from "../fields.js";
+import { field, primary, google } from "../fields.js";
 export const details = [
   "Welcome",
   "Access your account and continue your journey with us.",
@@ -7,7 +7,7 @@ export const details = [
   "user",
 ];
 export const fields =
-  email +
+  field("email", "Email or City username", "Enter your email or City username", "text", "username") +
   field("password", "Password", "Enter your password", "password") +
   '<div class="row"><label class="check"><input type="checkbox">Keep me signed in</label><a href="../reset-password/">Reset password</a></div>' +
   primary("Sign In") +

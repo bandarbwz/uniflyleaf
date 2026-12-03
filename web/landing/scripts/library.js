@@ -452,35 +452,34 @@ window.onkeydown = (e) => {
   if (e.key === "Enter" && !e.target.closest("button")) openDetail();
 };
 $("#shelf").onpointerdown = (e) => {
+  if (!e.isPrimary || e.button !== 0) return;
   dragged = false;
-  drag = { x: e.clientX, t: T };
+  drag = { x: e.clientX, y: e.clientY, t: T, id: e.pointerId, axis: null };
 };
 window.onpointermove = (e) => {
   mx = e.clientX;
   my = e.clientY;
-  if (drag && (dragged || Math.abs(mx - drag.x) > 5)) {
+  if (!drag || drag.id !== e.pointerId) return;
+  const dx = mx - drag.x, dy = my - drag.y;
+  if (!drag.axis && Math.max(Math.abs(dx), Math.abs(dy)) >= 7)
+    drag.axis = Math.abs(dx) > Math.abs(dy) ? "horizontal" : "vertical";
+  if (drag.axis === "horizontal") {
     dragged = true;
-    T = drag.t - (mx - drag.x) / (w + g);
-  }
+    T = drag.t - dx / (w + g);
+  } else if (drag.axis === "vertical") dragged = true;
 };
-window.onpointerup = window.onpointercancel = () => {
-  if (drag) T = Math.round(T);
+window.onpointerup = window.onpointercancel = (event) => {
+  if (drag?.id !== event.pointerId) return;
+  if (drag.axis === "horizontal") T = Math.round(T);
   drag = null;
 };
 window.addEventListener(
   "wheel",
   (e) => {
     if (opened || e.ctrlKey) return;
-    if (Math.abs(e.deltaY) >= Math.abs(e.deltaX) && !e.shiftKey) {
-      e.preventDefault();
-      parent.scrollBy({
-        top:
-          e.deltaY *
-          (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? parent.innerHeight : 1),
-        behavior: "instant",
-      });
-      return;
-    }
+    // Let the browser chain vertical scrolling to the host iframe parent.
+    // Replaying wheel/touch deltas drops native trackpad and touch momentum.
+    if (Math.abs(e.deltaY) >= Math.abs(e.deltaX) && !e.shiftKey) return;
     e.preventDefault();
     T +=
       ((Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) /
@@ -517,47 +516,10 @@ new IntersectionObserver(([entry]) => {
 document.addEventListener("visibilitychange", resetShelfDwell);
 reduce.addEventListener("change", resetShelfDwell);
 
-let gesture = null;
 requestAnimationFrame(draw);
-window.addEventListener(
-  "touchstart",
-  (e) => {
-    if (opened || e.touches.length !== 1) {
-      gesture = null;
-      return;
-    }
-    const t = e.touches[0];
-    gesture = { x: t.screenX, y: t.screenY, lastY: t.screenY, axis: null };
-  },
-  { passive: true },
-);
-window.addEventListener(
-  "touchmove",
-  (e) => {
-    if (opened || !gesture || e.touches.length !== 1) return;
-    const t = e.touches[0],
-      dx = t.screenX - gesture.x,
-      dy = t.screenY - gesture.y;
-    if (!gesture.axis && Math.max(Math.abs(dx), Math.abs(dy)) >= 5)
-      gesture.axis = Math.abs(dy) >= Math.abs(dx) ? "vertical" : "horizontal";
-    if (gesture.axis === "vertical") {
-      if (e.cancelable) e.preventDefault();
-      if (drag) {
-        T = drag.t;
-        drag = null;
-      }
-      dragged = true;
-      parent.scrollBy({ top: gesture.lastY - t.screenY, behavior: "instant" });
-      gesture.lastY = t.screenY;
-    }
-  },
-  { passive: false },
-);
-window.addEventListener("touchend", () => (gesture = null));
-window.addEventListener("touchcancel", () => (gesture = null));
 window.addEventListener("keydown", (e) => {
   if (
-    !opened &&
+    !opened && parent !== window &&
     ["PageDown", "ArrowDown", "PageUp", "ArrowUp"].includes(e.key)
   ) {
     e.preventDefault();

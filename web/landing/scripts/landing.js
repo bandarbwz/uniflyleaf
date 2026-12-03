@@ -23,18 +23,28 @@ document.addEventListener("keydown", (e) => {
   }
 });
 const sectionLinks = [...bar.querySelectorAll('.links a[href^="#"]')];
+const trackedSections = sectionLinks.map((link) => {
+  const target = document.querySelector(link.hash);
+  return [link, target?.closest("section") || target];
+}).filter(([, target]) => target);
+let activeSection, scrollFrame = 0;
 function markSection() {
+  scrollFrame = 0;
   const line = Math.min(innerHeight * 0.38, 240);
-  for (const link of sectionLinks) {
-    const target = document.querySelector(link.hash);
-    const bounds = (target.closest("section") || target).getBoundingClientRect();
-    if (bounds.top <= line && bounds.bottom > line)
-      link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
-  }
+  const next = trackedSections.find(([, target]) => {
+    const {top, bottom} = target.getBoundingClientRect();
+    return top <= line && bottom > line;
+  })?.[0];
+  if (next === activeSection) return;
+  activeSection?.removeAttribute("aria-current");
+  next?.setAttribute("aria-current", "location");
+  activeSection = next;
 }
-window.addEventListener("scroll", markSection, { passive: true });
-window.addEventListener("resize", markSection);
+function scheduleSection() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(markSection);
+}
+window.addEventListener("scroll", scheduleSection, { passive: true });
+window.addEventListener("resize", scheduleSection);
 markSection();
 let lastY = window.scrollY,
   lastTime = performance.now(),
@@ -260,7 +270,6 @@ reserveShelfSpace();
       "pointerup",
       "click",
       "keydown",
-      "wheel",
     ])
       doc.addEventListener(event, followShelf, { passive: true });
     followShelf();
