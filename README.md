@@ -4,6 +4,8 @@
 
 [Visit Uni Flyleaf](https://uniflyleaf.vercel.app/landing/)
 
+![Uni Flyleaf landing page with the interactive service bookshelf](images/landing-page.png)
+
 University policies are often spread across handbooks, notices, and department instructions. Uni Flyleaf gives students one place to ask questions and gives staff a workspace to publish, review, and manage the sources behind the answers.
 
 ## Student chat
@@ -33,26 +35,13 @@ Staff can publish handbooks, images, and written instructions, define which stud
 | Different students have access to different policies. | Scope retrieval and source viewing by university, audience, and role. |
 | Provider calls can add latency and consume limited capacity. | Return exact, complete published evidence locally when it answers the question. Use the reviewed model path for other supported requests and report rate limits clearly. |
 
-## How it is built
+## How it’s built
 
-- **Web** — React, TypeScript, and Vercel
-- **Backend** — Python retrieval and answer orchestration on Render
-- **Data and access** — PostgreSQL and Supabase Auth
-- **Knowledge** — Hybrid retrieval, OCR for images, versioned sources, and page-level references
+- **Retrieval-augmented generation (RAG)** — Hybrid keyword and semantic retrieval, a reranker, and citations linked to the original source or PDF page.
+- **Document ingestion** — PDF text extraction, OCR for images, versioned publications, and review before sources enter the assistant’s knowledge base.
+- **Answer pipeline** — Python, Groq for generation, and Gemini for verification on the reviewed model path. Exact supporting passages can be returned locally when appropriate.
+- **Interface** — React and TypeScript for the student chat and admin workspace, plus a custom interactive bookshelf on the landing page.
+- **Data and access** — PostgreSQL, Supabase Auth, and source permissions scoped by university, student audience, and role.
+- **Hosting** — Vercel for the web interface and Render for the Python API.
 
 Uni Flyleaf was developed as a team project. This repository contains the Pilot application source, database migrations, selected tests, and demo screenshots. It excludes university documents, student accounts, and the archived course-assignment corpus.
-
-
-## Run the Pilot frontend
-
-Use Node.js and npm. Run these commands from the repository root.
-
-```sh
-npm ci --prefix web/chat
-npm run build:pilot --prefix web/chat
-python3 -m http.server 8199 --bind 127.0.0.1 --directory web
-```
-
-Open `http://127.0.0.1:8199/landing/` for the landing page. The authenticated workspaces require a configured Supabase project and backend. They do not ship with sample logins or production data.
-
-For the hosted backend, use Python 3.12, `requirements-render.txt`, `work/prepare-hybrid-v3.py`, and `python -m university_api.serve_chat --pilot-only` with `PYTHONPATH=backend/src`. Private publications and provider configuration must come from your own deployment. Use `supabase/migrations/` with a test project to rehearse schema changes. Never commit server secrets or private source files.
