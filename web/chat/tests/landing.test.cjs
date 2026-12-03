@@ -115,3 +115,53 @@ test('five university FAQs preserve the original toggles and answer relationship
   }
  }finally{app.close()}
 });
+
+function setupShelf(){
+ const html=readFileSync(resolve(root,'web/landing/library.html'),'utf8');
+ const dom=new JSDOM(html,{url:'http://localhost/landing/library.html',pretendToBeVisual:true});
+ const {window:win}=dom,{document:doc}=win;
+ Object.defineProperty(doc,'fonts',{value:{ready:Promise.resolve()}});
+ Object.defineProperty(win.HTMLElement.prototype,'offsetHeight',{get(){return 360}});
+ win.HTMLElement.prototype.getBoundingClientRect=()=>({left:0,top:0,width:320,height:360,right:320,bottom:360});
+ win.HTMLElement.prototype.getAnimations=()=>[];
+ win.HTMLElement.prototype.animate=()=>({});
+ const frames=[], reduced={matches:false,addEventListener(){}};
+ const context=vm.createContext({
+  window:win,document:doc,parent:win,innerWidth:1440,innerHeight:900,Image:win.Image,performance,
+  matchMedia:()=>reduced,requestAnimationFrame:callback=>frames.push(callback),setTimeout,clearTimeout,
+  ResizeObserver:class{observe(){}},
+  IntersectionObserver:class{constructor(cb){this.cb=cb}observe(target){this.cb([{target,intersectionRatio:1}])}},
+ });
+ vm.runInContext(readFileSync(resolve(root,'web/landing/scripts/library.js'),'utf8'),context);
+ return {win,doc,value:()=>vm.runInContext('T',context),reduced,
+  frame:ms=>{assert.equal(frames.length,1,'animation loop must remain alive');frames.shift()(ms)},
+  close:()=>win.close()};
+}
+
+test('book shelf remains animated, advances after three seconds, and responds to both arrows',()=>{
+ const shelf=setupShelf();
+ try{
+  const start=shelf.value();
+  shelf.frame(100);shelf.frame(3099);assert.equal(shelf.value(),start);
+  shelf.frame(3100);assert.equal(shelf.value(),start+1);
+  shelf.doc.querySelector('#prev').click();assert.equal(shelf.value(),start);
+  shelf.frame(3116);
+  shelf.doc.querySelector('#next').click();assert.equal(shelf.value(),start+1);
+  shelf.frame(3132);
+ }finally{shelf.close()}
+});
+
+test('book shelf pauses on hover and lets vertical wheel scrolling stay native',()=>{
+ const shelf=setupShelf();
+ try{
+  const start=shelf.value(), element=shelf.doc.querySelector('#shelf');
+  const pointer=(type)=>{const event=new shelf.win.Event(type);Object.defineProperty(event,'pointerType',{value:'mouse'});return event};
+  element.dispatchEvent(pointer('pointerenter'));
+  shelf.frame(100);shelf.frame(4100);assert.equal(shelf.value(),start);
+  const scroll=new shelf.win.WheelEvent('wheel',{deltaY:200,cancelable:true});
+  shelf.win.dispatchEvent(scroll);assert.equal(scroll.defaultPrevented,false);
+  element.dispatchEvent(pointer('pointerleave'));
+  shelf.frame(4200);shelf.frame(7199);assert.equal(shelf.value(),start);
+  shelf.frame(7200);assert.equal(shelf.value(),start+1);
+ }finally{shelf.close()}
+});

@@ -204,7 +204,7 @@ function caption(f, dir) {
       );
   });
 }
-const BOOK_HOLD_MS = 4_000;
+const BOOK_HOLD_MS = 3_000;
 const shelf = $("#shelf");
 const shelfControls = "#play, #prev, #next";
 const hoveredShelfParts = new Set();
@@ -227,7 +227,6 @@ function advanceShelfAtRest(now) {
     opened ||
     closing ||
     drag ||
-    gesture ||
     !Number.isInteger(T) ||
     Math.abs(T - s) >= 0.005
   ) {
