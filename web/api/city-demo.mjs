@@ -1,7 +1,8 @@
 import {get, put, del} from "@vercel/blob";
 import {cityDemo} from "../_server/city-demo-service.mjs";
 
-const token=process.env.UNIFLYLEAF_DEMO_BLOB_TOKEN;
+// The project has a dedicated private Blob store for this demo. No City credentials are used.
+const token=process.env.BLOB_READ_WRITE_TOKEN;
 const store=token ? {
   async get(path,{fresh=false}={}) {
     const result=await get(path,{access:"private",token,useCache:!fresh});

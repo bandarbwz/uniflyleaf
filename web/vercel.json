@@ -5,7 +5,7 @@
     }
   },
   "installCommand": "npm ci && npm ci --prefix chat",
-  "buildCommand": "npm run build:pilot --prefix chat",
+  "buildCommand": "node _server/seed-city-demo.mjs && npm run build:pilot --prefix chat",
   "rewrites": [
     {
       "source": "/",
