@@ -17,11 +17,11 @@ test('landing exposes complete SEO metadata before JavaScript and one canonical 
  const image=new URL(value('meta[property="og:image"]'));assert.equal(image.host,'uniflyleaf.vercel.app');assert.ok(existsSync(resolve(web,'.'+image.pathname)));
  assert.ok(read('favicon.svg').includes('viewBox="0 0 64 64"'));
 });
-test('approved visible copy is preserved while Arabic brand metadata and existing links remain',()=>{
+test('approved visible copy is preserved including the new demo link and Arabic brand metadata',()=>{
  assert.equal(doc.querySelector('[lang="ar"][dir="rtl"]'),null);
  assert.ok(doc.querySelector('script[type="application/ld+json"]').textContent.includes('يوني فلاي ليف'));
  assert.deepEqual([...doc.querySelector('main').children].filter(x=>x.tagName==='SECTION').map(x=>x.id),['how','experience','about','comparison','faq']);
- assert.equal(doc.querySelector('.hero-trial').getAttribute('href'),'mailto:dev.bandar.k@gmail.com?subject=UniFlyleaf%20Demo%20Request');
+ assert.equal(doc.querySelector('.hero-trial').getAttribute('href'),'/demo/');
  const normalized=doc.querySelector('#about .lead').textContent.replace(/\s+/g,' ').trim();
  assert.equal(normalized,'Built for university teams. Designed to give students answers they can verify.');
  assert.match(doc.querySelector('#faq').textContent,/How does our university get started/);
@@ -40,7 +40,13 @@ test('sitemap lists only the final public URL and private routes receive noindex
  const robots=read('robots.txt');assert.match(robots,/Sitemap: https:\/\/uniflyleaf.vercel.app\/sitemap.xml/);assert.match(robots,/Disallow: \/api\//);assert.ok(!robots.includes('Disallow: /\n'));
  for(const source of ['/auth/:path*','/chat/:path*','/api/:path*','/landing/library.html','/landing/UniFlyleaf-Landing.html'])assert.ok(config.headers.find(x=>x.source===source)?.headers.some(x=>x.key==='X-Robots-Tag'&&x.value.includes('noindex')));
  assert.ok(config.headers.find(x=>x.source==='/auth/:path*').headers.some(x=>x.key==='Referrer-Policy'&&x.value==='no-referrer'));
- assert.equal(config.rewrites.find(x=>x.source==='/api/:path*').destination,'https://university-handbook-pilot.onrender.com/api/:path*');
+ const proxy=config.rewrites.find(x=>x.destination==='https://university-handbook-pilot.onrender.com/api/:path*');
+ assert.ok(proxy?.source.startsWith('/api/:path('));
+ const match=new RegExp('^/api/'+proxy.source.slice('/api/:path'.length)+'$');
+ assert.ok(match.test('/api/pilot/contexts'));
+ assert.ok(match.test('/api/pilot/universities/example'));
+ assert.ok(!match.test('/api/city-demo'));
+ assert.ok(!match.test('/api/city-demo/'));
  assert.ok(config.redirects.every(x=>x.permanent&&x.has[0].value==='university-student-assistant.vercel.app'&&!x.source.includes('auth')));
 });
 test('auth and chat directory pages carry HTML noindex independently of platform headers',()=>{
