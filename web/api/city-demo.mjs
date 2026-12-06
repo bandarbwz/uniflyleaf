@@ -1,5 +1,6 @@
 import {get, put, del} from "@vercel/blob";
 import {cityDemo} from "../_server/city-demo-service.mjs";
+import {nodeHandler} from "../_server/city-demo-node.mjs";
 
 // The project has a dedicated private Blob store for this demo. No City credentials are used.
 const token=process.env.BLOB_READ_WRITE_TOKEN;
@@ -16,4 +17,4 @@ const store=token ? {
   },
   async remove(path) {return del(path,{token});},
 } : null;
-export default cityDemo(store);
+export default nodeHandler(cityDemo(store));

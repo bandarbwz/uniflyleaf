@@ -57,3 +57,18 @@ test("two browser clients can read demo draft sources before and after publicati
   assert.equal((await request("",{action:"remove",id:source.id})).status,200);
   assert.deepEqual((await student()).sources,[]);
 });
+
+test("standalone Vercel Node requests preserve the relative path, body and response", async () => {
+  const {PassThrough}=require("node:stream");
+  const {nodeHandler}=await import("../../_server/city-demo-node.mjs");
+  const handle=nodeHandler(async req=>Response.json({path:new URL(req.url).pathname,url:req.url,data:await req.json()}));
+  const request={url:"/api/city-demo?view=owner",method:"POST",body:{action:"save"},
+    headers:{host:"uniflyleaf.vercel.app",origin:"https://uniflyleaf.vercel.app","content-type":"application/json"}};
+  const response=new PassThrough();
+  const chunks=[];
+  response.on("data",part=>chunks.push(part));
+  response.setHeader=()=>{};
+  await handle(request,response);
+  assert.equal(response.statusCode,200);
+  assert.deepEqual(JSON.parse(Buffer.concat(chunks)),{path:"/api/city-demo",url:"https://uniflyleaf.vercel.app/api/city-demo?view=owner",data:{action:"save"}});
+});
