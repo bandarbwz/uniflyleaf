@@ -32,7 +32,7 @@ function showRole(next, {focus = true} = {}) {
   $("current-role").textContent = roleNames[role];
   $("workspace-title").textContent = role === "owner" ? "Knowledge Base" : "Student workspace";
   $("workspace-lede").textContent = role === "owner"
-    ? "Make a change here and switch to Student to see what your demo has published."
+    ? "Make a change here and switch to Student to see the same files, including demo drafts."
     : "Search demo sources and inspect the original material yourself.";
   notice(loading ? "Loading the City University sources…" : originalsMissing
     ? "City originals aren’t configured for this preview."
@@ -55,17 +55,17 @@ function render() {
   const sources = listSources(seed, changes);
   for (const audience of ["owner", "student"]) {
     const root = $(audience+"-sources");
-    const rows = sources.filter(source => audience === "owner" || source.status === "published");
+    const rows = sources.filter(source => source.status === "published" || source.status === "draft");
     root.replaceChildren();
     if (!rows.length) root.append(make("p", loading ? "Loading sources…" : "No sources available.", "empty"));
     for (const source of rows) {
       const row = make("div", "", "source-row"), label = make("div"), actions = make("div", "", "source-actions");
-      label.append(make("strong",source.title),make("small", source.kind+" · "+source.status[0].toUpperCase()+source.status.slice(1)));
+      label.append(make("strong",source.title),make("small", source.kind+" · "+(source.status === "draft" ? "Demo draft" : "Published")));
       actions.append(button(source.mime ? "Open original" : "Read", ()=>openOriginal(source)));
       if (audience === "owner") {
         if (!source.seed) {
           actions.append(button("Edit",()=>openEditor(source)));
-          actions.append(button(source.status === "published" ? "Unpublish" : "Publish",()=>void flip(source)));
+          actions.append(button(source.status === "published" ? "Move to draft" : "Publish",()=>void flip(source)));
           actions.append(button("Remove",()=>void remove(source)));
         }
       }
@@ -131,7 +131,7 @@ async function flip(source) {
   try {
     const status=source.status==="published" ? "draft" : "published";
     await mutation({action:"status",id:source.id,status});
-    notice(status==="published" ? "Published to the Student demo." : "Unpublished from the Student demo.");
+    notice(status==="published" ? "Published to the Student demo." : "Moved to draft. Students can still see it in this demo.");
   } catch(e) {changeOwnerNotice(e);}
 }
 async function remove(source) {
@@ -219,7 +219,7 @@ async function persistEditor(status) {
     } else if (!body) throw Error("Add the instruction text before saving.");
     await mutation({action:"save",id:replacing?.id || null,title,status,mime,notes,body,pages,attachment});
     $("source-editor").close();
-    notice(status === "published" ? "Source added to the Student demo." : "Draft saved. Only the Owner demo lists draft files.");
+    notice(status === "published" ? "Source added to the Student demo." : "Draft saved. Students can open it and find it in demo search.");
   } catch(e) {feedback.textContent = e instanceof Error ? e.message : "The source could not be saved.";}
   finally {draftButton.disabled = publishButton.disabled = false;}
 }
@@ -237,11 +237,11 @@ $("ask-form").addEventListener("submit",async event=>{
   if (role!=="student") return;
   const matches = findEvidence(text,listSources(seed,changes));
   if (!matches.length) {
-    answer.append(make("p","I didn’t find a close match in the published demo sources. Try naming a policy or open the relevant handbook from Published sources.","empty"));
+    answer.append(make("p","I didn’t find a close match in the demo sources. Try naming a policy or open a handbook from Demo sources.","empty"));
   }
   for (const match of matches) {
     const section = make("div","","evidence");
-    section.append(make("p",match.text),button(match.source.title+(match.page ? " · PDF p. "+match.page : ""),()=>openOriginal(match.source,match.page)));
+    section.append(make("p",match.text),button(match.source.title+(match.source.status === "draft" ? " · Demo draft" : "")+(match.page ? " · PDF p. "+match.page : ""),()=>openOriginal(match.source,match.page)));
     answer.append(section);
   }
   root.append(answer);root.scrollTop = root.scrollHeight;

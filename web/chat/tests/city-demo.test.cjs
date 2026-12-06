@@ -3,13 +3,13 @@ const assert = require("node:assert/strict");
 const {File} = require("node:buffer");
 const model = import("../../demo/demo-store.mjs");
 
-test("admin draft and unpublish changes never become student search results", async () => {
+test("demo drafts are searchable regardless of publication status", async () => {
   const {findEvidence, listSources} = await model;
   const base = [{id:"pdf",title:"CityU Handbook",status:"published",pages:[{page:7,text:"A full-time student is expected to take between twelve and eighteen credit hours during the regular semester."}]}];
   const changes = [{id:"draft",title:"New printing policy",status:"draft",pages:[{page:null,text:"The library will print blue banners within three working days."}]}];
   assert.equal(findEvidence("How many credit hours?",listSources(base,changes))[0].page,7);
-  assert.deepEqual(findEvidence("How long to print blue banners?",listSources(base,changes)),[]);
-  assert.deepEqual(findEvidence("How many credit hours?",listSources(base,[{id:"pdf",status:"draft"}])),[]);
+  assert.equal(findEvidence("How long to print blue banners?",listSources(base,changes))[0].source.id,"draft");
+  assert.equal(findEvidence("How many credit hours?",listSources(base,[{id:"pdf",status:"draft"}]))[0].page,7);
   assert.equal(findEvidence("How long to print blue banners?",listSources(base,[{...changes[0],status:"published"}]))[0].source.id,"draft");
 });
 
@@ -20,7 +20,7 @@ test("upload signature rejects an HTML file masquerading as an image", async () 
   await assert.rejects(fileType(new File(["<script>"],"fake.png",{type:"image/png"})),/valid PDF/);
 });
 
-test("two browser clients share published uploads, while a draft stays off the Student API", async () => {
+test("two browser clients can read demo draft sources before and after publication", async () => {
   const {cityDemo}=await import("../../_server/city-demo-service.mjs");
   const blobs=new Map();
   const store={
@@ -46,8 +46,8 @@ test("two browser clients share published uploads, while a draft stays off the S
   assert.equal(upload.status,200);
   const {source}=await upload.json();
   const student = () => request("?view=student").then(r=>r.json());
-  assert.deepEqual((await student()).sources,[]);
-  assert.equal((await request("?id="+source.id+"&view=student")).status,404);
+  assert.equal((await student()).sources[0].status,"draft");
+  assert.match(await (await request("?id="+source.id+"&view=student")).text(),/four working days/);
   assert.equal((await request("",{action:"status",id:source.id,status:"published"})).status,200);
   const [published]=(await student()).sources;
   const {findEvidence}=await model;

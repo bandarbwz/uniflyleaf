@@ -18,7 +18,7 @@
   <section id="roles" class="intro" aria-labelledby="demo-title">
     <p class="eyebrow"><i aria-hidden="true"></i> Interactive demo</p>
     <h1 id="demo-title">Explore the<br>City University demo</h1>
-    <p class="lede">Try the university workspace as an owner or see the same published sources the way a student does.</p>
+    <p class="lede">Try the university workspace as an owner or see the same demo sources the way a student does.</p>
     <div class="role-grid">
       <article class="role-card">
         <div class="role-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M9 10v9M6 7.5h.01M9 7.5h.01"/></svg></div>
@@ -33,7 +33,7 @@
         <button class="action secondary" type="button" data-enter="student">Open Student demo <span aria-hidden="true">↗</span></button>
       </article>
     </div>
-    <p class="isolated">Files published by the Owner appear in the Student demo. City University’s live accounts and source files aren’t changed.</p>
+    <p class="isolated">Files added by the Owner, including demo drafts, appear in the Student demo. City University’s live accounts and source files aren’t changed.</p>
   </section>
   <section id="workspace" hidden aria-labelledby="workspace-title">
     <div class="workspace-head">
@@ -48,11 +48,11 @@
     <div id="student" hidden class="student-grid">
       <section class="panel chat" aria-labelledby="chat-title">
         <div class="panel-head"><div><h2 id="chat-title">Student assistant</h2><p>Local source search · no live AI calls</p></div></div>
-        <div class="chat-body" id="chat-results" aria-live="polite"><p class="empty">Ask a question to see relevant sections from the published demo sources.</p></div>
+        <div class="chat-body" id="chat-results" aria-live="polite"><p class="empty">Ask a question to see relevant sections from the demo sources.</p></div>
         <form id="ask-form"><label class="sr-only" for="question">Your question</label><input id="question" required maxlength="300" placeholder="Ask about credit hours, exams, or fees…"><button class="action" type="submit">Ask</button></form>
       </section>
-      <section class="panel" aria-label="Published sources">
-        <div class="panel-head"><div><h2>Published sources</h2><p>Open the documents available in this demo.</p></div></div>
+      <section class="panel" aria-label="Demo sources">
+        <div class="panel-head"><div><h2>Demo sources</h2><p>Open the documents available in this demo.</p></div></div>
         <div id="student-sources" class="source-list"></div>
       </section>
     </div>

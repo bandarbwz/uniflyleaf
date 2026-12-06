@@ -12,7 +12,7 @@ const reply = (value, status=200) => Response.json(value,{status,headers:noCache
 const problem = (msg,status=400) => reply({error:msg},status);
 const text = (value,length) => typeof value === "string" ? value.trim().slice(0,length) : "";
 const validStatus = value => value === "draft" || value === "published";
-const visible = (record,view) => record.status === "published" || view === "owner";
+const visible = record => validStatus(record.status);
 const empty = () => ({records:[],windowStart:0,writes:0});
 
 function invalid(message,status=400) {return Object.assign(new Error(message),{publicStatus:status});}
@@ -71,12 +71,12 @@ export function cityDemo(store,{now=Date.now}={}) {
         const {state}=await loadIndex(store,now());
         const id=url.searchParams.get("id");
         if (id) {
-          const record=uuid.test(id) && state.records.find(r=>r.id===id && visible(r,view));
+          const record=uuid.test(id) && state.records.find(r=>r.id===id && visible(r));
           if (!record?.blobPath) return problem("Source unavailable.",404);
           const image=record.mime==="image/jpeg" || record.mime==="image/png";
           return readStream(await store.get(record.blobPath),basenameFor(record.mime),image,record.mime);
         }
-        return reply({sources:state.records.filter(r=>visible(r,view)).map(r=>available(r,view))});
+        return reply({sources:state.records.filter(r=>visible(r)).map(r=>available(r,view))});
       }
 
       if (request.headers.get("origin")!==url.origin || !(request.headers.get("content-type")||"").startsWith("application/json"))

@@ -33,7 +33,7 @@ export function findEvidence(question, sources) {
   const terms = [...new Set(tokens(question))].slice(0, 18);
   if (!terms.length) return [];
   const found = [];
-  for (const source of sources.filter(item => item.status === "published")) {
+  for (const source of sources.filter(item => item.status === "published" || item.status === "draft")) {
     for (const page of source.pages || []) {
       const words = String(page.text).replace(/\s+/g, " ").trim().split(" ");
       if (words.join("").length < 22) continue;
