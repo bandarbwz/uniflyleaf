@@ -2,5 +2,10 @@
   "name": "uniflyleaf-web",
   "private": true,
   "type": "commonjs",
-  "dependencies": {"@vercel/blob": "2.8.0"}
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  },
+  "overrides": {
+    "zod": "4.6.6"
+  }
 }
