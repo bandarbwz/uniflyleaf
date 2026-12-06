@@ -34,3 +34,8 @@ node_modules/
 
 # Generated hosted Pilot bundle; builds reuse the maintained templates and TSX.
 /web/pilot/
+
+# City demo originals and local shared storage are never committed.
+/web/demo/vendor/
+/web/demo-data/
+/web/node_modules/

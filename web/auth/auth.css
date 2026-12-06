@@ -428,3 +428,6 @@ button,
   from { opacity: .25; translate: 0 8px; }
   to { opacity: 1; translate: 0 0; }
 }
+
+.demo-signin-link{margin-block:24px 0;text-align:center;font-size:.9rem;color:#3c5576}
+.demo-signin-link a{font-weight:650;text-decoration:underline;text-underline-offset:.2em}

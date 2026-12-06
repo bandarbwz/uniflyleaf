@@ -15,9 +15,9 @@ function setup(reduce=true){
 test('landing contains the requested hero, five real product previews and approved comparison',()=>{
  const app=setup();try{const {doc}=app;assert.equal(doc.querySelector('.hero-intro h1').firstChild.textContent.trim(),'Smarter Knowledge');
  assert.equal(doc.querySelector('.hero-intro h1 span').textContent,'Better Student Support');
- assert.deepEqual([...doc.querySelector('.account-actions').children].map(item=>item.textContent.trim()),['Login','Request a Demo','Get Started']);
- assert.equal(doc.querySelector('.hero-trial').textContent.trim(),'Request a Demo');
- assert.equal(doc.querySelector('.hero-trial').getAttribute('href'),'mailto:dev.bandar.k@gmail.com?subject=UniFlyleaf%20Demo%20Request');
+ assert.deepEqual([...doc.querySelector('.account-actions').children].map(item=>item.textContent.trim()),['Login','Try Demo','Get Started']);
+ assert.equal(doc.querySelector('.hero-trial').textContent.trim(),'Try Demo');
+ assert.equal(doc.querySelector('.hero-trial').getAttribute('href'),'/demo/');
  for(const selector of ['.account-actions .demo-link','.glassnav .compact-demo'])assert.equal(doc.querySelector(selector).getAttribute('href'),doc.querySelector('.hero-trial').getAttribute('href'));
  assert.equal(doc.querySelectorAll('#feature-student .feature-card').length,5);assert.equal(doc.querySelectorAll('#feature-student .feature-dots button').length,5);assert.ok(doc.querySelector('a[href="#comparison"]'));
  const expected=['Policy Governance','Page Citations','Knowledge Gaps','Student Eligibility','AI Credits & Limits'];

@@ -9,7 +9,7 @@ const universityLinks = [
   { label: "How It Works", href: "#how" },
   { label: "Explore the Platform", href: "#experience" },
   { label: "University FAQs", href: "#faq" },
-  { label: "Request a Demo", href: demoLink.href },
+  { label: "Try Demo", href: demoLink.href },
 ];
 const logo = document.querySelector<HTMLImageElement>(".home img")!.src;
 const profiles=[
@@ -45,7 +45,7 @@ function LandingEnding() {
       </svg>
       <img className="uf-watermark" src={logo} alt="UniFlyleaf"/>
       <h2 id="uf-invitation">Bring trusted student support to your university</h2>
-      <GlassmorphismCta onClick={() => demoLink.click()}>Request a Demo</GlassmorphismCta>
+      <GlassmorphismCta onClick={() => demoLink.click()}>Try Demo</GlassmorphismCta>
     </section>
     <footer className="uf-footer"><div className="uf-columns">
       <div><h3>Contact Us</h3><p>Get in touch with our team for support or inquiries.</p>

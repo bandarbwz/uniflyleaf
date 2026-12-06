@@ -1,0 +1,18 @@
+import {get, put, del} from "@vercel/blob";
+import {cityDemo} from "../_server/city-demo-service.mjs";
+
+const token=process.env.UNIFLYLEAF_DEMO_BLOB_TOKEN;
+const store=token ? {
+  async get(path,{fresh=false}={}) {
+    const result=await get(path,{access:"private",token,useCache:!fresh});
+    if (!result || result.statusCode!==200) return null;
+    return {stream:result.stream,etag:result.blob.etag,contentType:result.blob.contentType,size:result.blob.size};
+  },
+  async put(path,body,{contentType,etag,ttlDays}={}) {
+    return put(path,body,{access:"private",token,contentType,addRandomSuffix:false,
+      allowOverwrite:typeof etag==="string", ...(typeof etag==="string" ? {ifMatch:etag} : {}),
+      ...(ttlDays ? {ttlDays}:{}),cacheControlMaxAge:60});
+  },
+  async remove(path) {return del(path,{token});},
+} : null;
+export default cityDemo(store);

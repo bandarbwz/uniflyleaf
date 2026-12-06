@@ -19,7 +19,10 @@ function replaceOnce(template, text, next) {
 }
 
 async function main() {
-  await Promise.all([mkdir(hosted, {recursive:true}), mkdir(preview, {recursive:true})]);
+  const demoVendor = join(root, "demo", "vendor");
+  const buildDemo = await readFile(join(root,"demo","index.html")).then(()=>true,()=>false);
+  await Promise.all([mkdir(hosted, {recursive:true}), mkdir(preview, {recursive:true}),
+    ...(buildDemo ? [mkdir(demoVendor,{recursive:true})] : [])]);
   let shell = await readFile(join(sources, "index.html"), "utf8");
   shell = replaceOnce(shell, 'src="/pilot/pilot.js"', 'src="/auth/pilot-hosted-workspace.js"');
   shell = replaceOnce(shell, "<title>UniFlyleaf · Local pilot</title>", "<title>UniFlyleaf · University workspace</title>");
@@ -33,6 +36,10 @@ async function main() {
       '../assets/uniflyleaf-logo.png':'/auth/assets/uniflyleaf-logo.png',
     })) page = replaceOnce(page, original, replacement);
     await writeFile(join(hosted, path + ".html"), page);
+  }
+  if (buildDemo) {
+    const pdfBuild = join(__dirname, "node_modules", "pdfjs-dist", "build");
+    await Promise.all(["pdf.mjs", "pdf.worker.mjs"].map(name => copyFile(join(pdfBuild,name),join(demoVendor,name))));
   }
   await Promise.all([
     buildPilotOcr(__dirname, pilot),
