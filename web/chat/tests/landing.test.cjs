@@ -29,6 +29,19 @@ test('landing contains the requested hero, five real product previews and approv
  assert.ok(doc.querySelector('#about .about-card'));assert.equal(doc.querySelector('#request'),null);assert.equal(doc.querySelectorAll('#how .step').length,3);
  }finally{app.close()}
 });
+test('university Login and Try Demo are independent links',()=>{
+ const app=setup();try{
+  const login=app.doc.querySelector('.account-actions .login-link');
+  assert.equal(login.tagName,'A');assert.equal(login.getAttribute('href'),'/pilot/login/');
+  assert.equal(app.doc.querySelector('.account-actions .demo-link').getAttribute('href'),'/demo/');
+  const gate=readFileSync(resolve(root,'web/landing/scripts/account-gate.js'),'utf8'), context={window:{},location:{assign:value=>{context.destination=value}}};
+  vm.runInNewContext(gate,context);
+  context.window.accountAction('login');assert.equal(context.destination,'/pilot/login/');
+  const signIn=new JSDOM(readFileSync(resolve(root,'web/auth/sign-in/index.html'),'utf8'));
+  assert.equal(signIn.window.document.querySelector('.demo-signin-link a').getAttribute('href'),'/demo/');
+  signIn.window.close();
+ }finally{app.close();}
+});
 test('all carousel dots, arrows, side-card activation and keyboard navigation work',()=>{
  const app=setup();try{const{doc,win}=app;assert.equal(app.active(),'Clear Answers');
  doc.querySelector('.feature-next').click();assert.equal(app.active(),'Direct Handbook References');doc.querySelector('.feature-prev').click();assert.equal(app.active(),'Clear Answers');

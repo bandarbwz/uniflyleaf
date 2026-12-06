@@ -1,5 +1,5 @@
-// Both public entry points use the unified university application.
+// Login and university applications use the unified pilot account routes.
 window.accountAction = (intent) => {
-  if (intent === "login") location.assign("/demo/?entry=login");
+  if (intent === "login") location.assign("/pilot/login/");
   if (intent === "apply") location.assign("/pilot/apply/");
 };
