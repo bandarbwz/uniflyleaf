@@ -2,6 +2,8 @@ import {randomUUID} from "node:crypto";
 
 const prefix = "city-demo-v1/";
 const indexPath = prefix + "shared/index.json";
+const activityPath = prefix + "shared/activity.json";
+const eventKinds=new Set(["owner_opened","student_opened","answered","insufficient_evidence","source_saved","source_published","source_removed","announcement_saved","catalog_updated","branding_updated","settings_updated"]);
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const seedName = /^(?:city-(?:local|international)\.pdf|(?:examination-rechecking|foit-add-drop|foit-heads-of-programme|mobile-app-competition)\.(?:png|jpeg))$/;
 const limit = 2 * 1024 * 1024;
@@ -11,8 +13,8 @@ const noCache = {"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","
 const reply = (value, status=200) => Response.json(value,{status,headers:noCache});
 const problem = (msg,status=400) => reply({error:msg},status);
 const text = (value,length) => typeof value === "string" ? value.trim().slice(0,length) : "";
-const validStatus = value => value === "draft" || value === "published";
-const visible = record => validStatus(record.status);
+const validStatus=value=>["draft","in_review","approved","published","withdrawn"].includes(value);
+const visible=(record,view)=>validStatus(record.status)&&(view==="owner"||record.status!=="withdrawn");
 const empty = () => ({records:[],windowStart:0,writes:0});
 
 function invalid(message,status=400) {return Object.assign(new Error(message),{publicStatus:status});}
@@ -53,6 +55,34 @@ async function loadIndex(store, current) {
 }
 function basenameFor(mime) {return {"application/pdf":"source.pdf","image/jpeg":"source.jpeg","image/png":"source.png","text/plain":"source.txt"}[mime];}
 
+async function activitySnapshot(store,time) {
+  const stored=await store.get(activityPath,{fresh:true});
+  if (!stored) return {etag:null,events:[],windowStart:time,writes:0};
+  const saved=await new Response(stored.stream).json();
+  return {etag:stored.etag,events:saved.events.filter(item=>time-item.at<7*86_400_000),
+    windowStart:saved.windowStart,writes:saved.writes};
+}
+async function recordEvent(store,body,time) {
+  if (!uuid.test(body.visitor) || !eventKinds.has(body.event))
+    return problem("Invalid demo activity.");
+  for (let attempt=0;attempt<3;attempt++) {
+    const prev=await activitySnapshot(store,time);
+    const current=time-prev.windowStart<600_000;
+    if (current&&prev.writes>=90) return reply({logged:false});
+    if (["owner_opened","student_opened"].includes(body.event)&&prev.events.some(event=>
+      event.visitor===body.visitor&&event.event===body.event&&time-event.at<3_600_000)) return reply({logged:true});
+    const events=[{id:randomUUID(),visitor:body.visitor,event:body.event,at:time},...prev.events].slice(0,160);
+    try {
+      await store.put(activityPath,JSON.stringify({events,windowStart:current?prev.windowStart:time,writes:current?prev.writes+1:1}),
+        {contentType:"application/json",etag:prev.etag,ttlDays:7});
+      return reply({logged:true});
+    } catch(err) {
+      if(err?.name!=="BlobPreconditionFailedError"&&!err?.conflict&&!/blob already exists/i.test(err?.message||"")) throw err;
+    }
+  }
+  return reply({logged:false});
+}
+
 export function cityDemo(store,{now=Date.now}={}) {
   return async request=>{
     const url=new URL(request.url);
@@ -61,6 +91,7 @@ export function cityDemo(store,{now=Date.now}={}) {
     let prepared=null;
     try {
       if (request.method==="GET") {
+        if (url.searchParams.has("activity")) return reply({events:(await activitySnapshot(store,now())).events});
         const seed=url.searchParams.get("seed");
         if (seed) {
           if (seed==="manifest") return readStream(await store.get(prefix+"seed/manifest.json"));
@@ -71,12 +102,12 @@ export function cityDemo(store,{now=Date.now}={}) {
         const {state}=await loadIndex(store,now());
         const id=url.searchParams.get("id");
         if (id) {
-          const record=uuid.test(id) && state.records.find(r=>r.id===id && visible(r));
+          const record=uuid.test(id) && state.records.find(r=>r.id===id && visible(r,view));
           if (!record?.blobPath) return problem("Source unavailable.",404);
           const image=record.mime==="image/jpeg" || record.mime==="image/png";
           return readStream(await store.get(record.blobPath),basenameFor(record.mime),image,record.mime);
         }
-        return reply({sources:state.records.filter(r=>visible(r)).map(r=>available(r,view))});
+        return reply({sources:state.records.filter(r=>visible(r,view)).map(r=>available(r,view))});
       }
 
       if (request.headers.get("origin")!==url.origin || !(request.headers.get("content-type")||"").startsWith("application/json"))
@@ -87,6 +118,7 @@ export function cityDemo(store,{now=Date.now}={}) {
       if (input.length>3_800_000) return problem("Upload is too large.",413);
       let body;
       try {body=JSON.parse(input);} catch {return problem("Invalid demo request.");}
+      if (body&&typeof body==="object"&&body.action==="activity") return await recordEvent(store,body,now());
       if (!body || typeof body!=="object" || !["save","status","remove"].includes(body.action)) return problem("Unknown demo action.");
 
       const {etag,state}=await loadIndex(store,now());

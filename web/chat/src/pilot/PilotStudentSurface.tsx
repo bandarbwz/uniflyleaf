@@ -67,7 +67,7 @@ export function PilotStudentSurface({name,image,mode,palette,setMode,composer,on
     aria-expanded={mobile} onClick={()=>setMobile(!mobile)}>{device?"Chats":<Menu/>}</button>
    <span className="student-header-name" title={name}>{name}</span>
    <div className="student-mobile-brand">{device?<BrandIdentity name={name} logo={image}/>:<span>{name}</span>}</div>
-   {onSwitch&&<button onClick={onSwitch}>Switch workspace</button>}
+   {onSwitch&&<button onClick={onSwitch}>{location.pathname.startsWith("/demo/")?"Switch demo role":"Switch workspace"}</button>}
   </header>
   <ChatArea className="center">
    {conversation??<div className="welcome">

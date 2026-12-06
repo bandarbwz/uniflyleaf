@@ -28,7 +28,10 @@ interface HostedPilotSession {
   accessToken():Promise<string|null>;
   signOut():Promise<void>;
 }
-const hostedSession=(window as Window&{uniflyleafHostedPilot?:HostedPilotSession}).uniflyleafHostedPilot;
+type DemoPilot = {id:string;university:string;visitor:string;fetch(url:string|URL,options:RequestInit):Promise<Response>};
+const publicRole=location.pathname.match(/^\/demo\/(owner|student)\/?$/)?.[1];
+const demoPilot=publicRole?(window as Window&{uniflyleafDemoPilot?:DemoPilot}).uniflyleafDemoPilot:undefined;
+const hostedSession=publicRole?undefined:(window as Window&{uniflyleafHostedPilot?:HostedPilotSession}).uniflyleafHostedPilot;
 const identityKey = "uniflyleaf-pilot-identity";
 const contextKey = "uniflyleaf-pilot-context";
 type Session = {token:string; name:string; role:"student"|"university_admin"; university_id:string; university:string; onboarding_status?:string|null};
@@ -42,6 +45,10 @@ const timeMYT = (value:string) => new Intl.DateTimeFormat("en-MY", {
 const rootFor = (session:Session) => "/api/pilot/universities/"+session.university_id;
 
 async function pilotFetch(url:string|URL, options:RequestInit) {
+ if(publicRole){
+  if(!demoPilot)throw Error("The demo workspace is unavailable.");
+  return demoPilot.fetch(url,options);
+ }
  if(!hostedSession)return fetch(url,options);
  const target=new URL(url,location.origin);
  if(target.origin!==location.origin||!target.pathname.startsWith("/api/pilot/")) throw new Error("Request unavailable.");
@@ -147,7 +154,7 @@ function Admin({session,signOut,onSwitch,onStudent}:{session:Session;signOut:()=
    const link=event.target instanceof Element?event.target.closest("a[href]"):null;
    if(link instanceof HTMLAnchorElement&&!link.target&&!link.hasAttribute("download")){
     const next=new URL(link.href);
-    if(next.origin===location.origin&&!next.hash&&["/pilot/admin/","/pilot/onboarding/"].includes(next.pathname)
+    if(next.origin===location.origin&&!next.hash&&["/pilot/admin/","/pilot/onboarding/","/demo/owner/"].includes(next.pathname)
       &&next.pathname+next.search!==route&&!leaveKnowledge()){
      event.preventDefault();return;
     }
@@ -164,7 +171,7 @@ function Admin({session,signOut,onSwitch,onStudent}:{session:Session;signOut:()=
    const link=event.target instanceof Element?event.target.closest("a[href]"):null;
    if(link instanceof HTMLAnchorElement&&!link.target&&!link.hasAttribute("download")){
     const next=new URL(link.href);
-    if(next.origin===location.origin&&!next.hash&&["/pilot/admin/","/pilot/onboarding/"].includes(next.pathname)
+    if(next.origin===location.origin&&!next.hash&&["/pilot/admin/","/pilot/onboarding/","/demo/owner/"].includes(next.pathname)
       &&next.pathname+next.search!==route&&!leaveAcademic()){
      event.preventDefault();return;
     }
@@ -180,7 +187,7 @@ function Admin({session,signOut,onSwitch,onStudent}:{session:Session;signOut:()=
    const link=event.target instanceof Element?event.target.closest("a[href]"):null;
    if(link instanceof HTMLAnchorElement&&!link.target&&!link.hasAttribute("download")){
     const next=new URL(link.href);
-    if(next.origin===location.origin&&!next.hash&&["/pilot/admin/","/pilot/onboarding/"].includes(next.pathname)
+    if(next.origin===location.origin&&!next.hash&&["/pilot/admin/","/pilot/onboarding/","/demo/owner/"].includes(next.pathname)
       &&next.pathname+next.search!==route&&!leaveAnnouncements()){
      event.preventDefault();return;
     }
@@ -199,7 +206,7 @@ function Admin({session,signOut,onSwitch,onStudent}:{session:Session;signOut:()=
    const link=event.target instanceof Element?event.target.closest("a[href]"):null;
    if(link instanceof HTMLAnchorElement&&!link.target&&!link.hasAttribute("download")){
     const next=new URL(link.href);
-    if(next.origin===location.origin&&!next.hash&&["/pilot/admin/","/pilot/onboarding/"].includes(next.pathname)
+    if(next.origin===location.origin&&!next.hash&&["/pilot/admin/","/pilot/onboarding/","/demo/owner/"].includes(next.pathname)
       &&next.pathname+next.search!==route&&!leaveManagement()){
      event.preventDefault();return;
     }
@@ -285,7 +292,7 @@ function Admin({session,signOut,onSwitch,onStudent}:{session:Session;signOut:()=
    <div className={workspaceStyle?"admin-page":"admin-page pilot-sheet"} data-admin-workspace={workspaceStyle}
     key={route+"|"+(access?[access.owner,...access.permissions].join(","):"locked")}>
    <div className="admin-titlebar">
-    {canOpen&&(view==="overview"||analytics)&&<span>University Admin</span>}
+    {canOpen&&(view==="overview"||analytics)&&<span>{publicRole?"University Admin · Demo":"University Admin"}</span>}
     <h1 ref={heading} tabIndex={-1}>{canOpen&&module?universityModules[module]:"University Administration"}</h1>
     {canOpen&&module&&<p>{descriptions[module]}</p>}
    </div>
@@ -321,7 +328,7 @@ function Admin({session,signOut,onSwitch,onStudent}:{session:Session;signOut:()=
         </section>}</>
     : <DashboardOverview load={loadOverview}
         catalog={access&&allowsModule(access,"academic-catalog")?loadCatalogCount:undefined}
-        showStudents={!!access&&allowsModule(access,"students")}/>}
+        showStudents={!!access&&allowsModule(access,"students")} refreshOnFocus={!!publicRole}/>}
    </div>
   </main>
  </UniversityAdminShell>
@@ -568,7 +575,7 @@ function Student({session,signOut,onSwitch,universities,chooseUniversity}:{
     </section>:undefined}
   extras={<StudentAnnouncements request={announcementRequest} poster={announcementPoster}/>}
   composer={{demo:false,value:question,change:setQuestion,send:()=>void send(),busy,
-   options:{model:providerModeLabel(providerMode),universities:universities.length?universities.map(university=>({
+   options:{model:publicRole?"Demo · Source search":providerModeLabel(providerMode),universities:universities.length?universities.map(university=>({
     id:university.id,name:university.id===session.university_id?brandedName:university.name
    })):[{id:session.university_id,name:brandedName}]},
    university:session.university_id,chooseUniversity:id=>{
@@ -691,4 +698,13 @@ function App(){
   <Admin key={context.id} session={session} signOut={signOut} onSwitch={onSwitch}
    onStudent={studentContext?()=>select(studentContext):undefined}/>;
 }
-createRoot(document.getElementById("pilot-root")!).render(<App/>);
+function DemoApp(){
+ if(!demoPilot)return <p role="alert">The demo workspace is unavailable.</p>;
+ const leave=()=>location.assign("/demo/");
+ const session:Session={token:"demo-only",name:publicRole==="owner"?"Demo Owner":demoPilot.visitor,
+  university_id:demoPilot.id,university:demoPilot.university,onboarding_status:"activated",
+  role:publicRole==="owner"?"university_admin":"student"};
+ return publicRole==="owner"?<Admin session={session} signOut={leave} onSwitch={leave} onStudent={()=>location.assign("/demo/student/")}/>:
+  <Student session={session} signOut={leave} onSwitch={leave} universities={[]} chooseUniversity={()=>{}}/>;
+}
+createRoot(document.getElementById("pilot-root")!).render(publicRole?<DemoApp/>:<App/>);

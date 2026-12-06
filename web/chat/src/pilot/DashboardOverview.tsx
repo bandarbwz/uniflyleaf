@@ -1,3 +1,4 @@
+import {adminHref} from "./UniversityAdminShell";
 import {useEffect, useState, type ReactNode} from "react";
 import {ArrowRight, BookOpen, ChartNoAxesColumn, CircleCheck, CircleHelp, Database, Layers, Users} from "lucide-react";
 import {CommercialDetails, type CommercialSeats, type SubscriptionSummary} from "./UniversityCommercialSummary";
@@ -57,7 +58,7 @@ function Shortcut({students = false, value}: {students?: boolean; value?: number
         <p><strong><AnimatedNumber value={value}/></strong><span>
           {students ? value === 1 ? "Active student" : "Active students" : value === 1 ? "Catalog entry" : "Catalog entries"}
         </span></p>}
-      <a className="admin-pill" href={"/pilot/admin/?view=" + (students ? "students" : "academic-catalog")}>
+      <a className="admin-pill" href={adminHref(students ? "students" : "academic-catalog")}>
         {students ? "View Students" : "Manage Catalog"}<ArrowRight aria-hidden="true"/>
       </a>
     </div>
@@ -76,14 +77,21 @@ function OverviewLoading() {
   </div>;
 }
 
-export function DashboardOverview({load, catalog, showStudents}: {
-  load: () => Promise<Overview>; catalog?: (signal: AbortSignal) => Promise<number>; showStudents?: boolean;
+export function DashboardOverview({load, catalog, showStudents, refreshOnFocus = false}: {
+  load: () => Promise<Overview>; catalog?: (signal: AbortSignal) => Promise<number>; showStudents?: boolean; refreshOnFocus?: boolean;
 }) {
   const cardMotion = useAdminCardMotion<HTMLDivElement>();
   const [snapshot, setSnapshot] = useState<Overview | null>(null);
   const [catalogCount, setCatalogCount] = useState<number>();
   const [failure, setFailure] = useState("");
   const [attempt, setAttempt] = useState(0);
+  useEffect(()=>{
+    if(!refreshOnFocus)return;
+    const refresh=()=>{if(!document.hidden)setAttempt(value=>value+1);};
+    const interval=window.setInterval(refresh,30_000);
+    window.addEventListener("focus",refresh);
+    return()=>{window.clearInterval(interval);window.removeEventListener("focus",refresh);};
+  },[refreshOnFocus]);
   useEffect(() => {
     let current = true;
     load().then(data => {

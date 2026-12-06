@@ -1,3 +1,4 @@
+import {adminHref} from "./UniversityAdminShell";
 import {useEffect, useState, type ReactNode} from "react";
 import {ArrowUpRight, ChartNoAxesColumn, CircleCheck, CircleHelp, FileText, Layers, MessageSquare, Users} from "lucide-react";
 import {AnimatedNumber,TrendIndicator} from "./AdminOverviewCharts";
@@ -120,7 +121,7 @@ export function QuestionsAnalytics({load,createDraft,loadMemberships}:{
  }
  function draftAction(record:QuestionRecord){
   const draft=record.draft_id||drafts[record.id];
-  if(draft)return <a className="admin-pill" href={"/pilot/admin/?view=knowledge&draft="+encodeURIComponent(draft)}>Open Knowledge Base draft</a>;
+  if(draft)return <a className="admin-pill" href={adminHref("knowledge")+"&draft="+encodeURIComponent(draft)}>Open Knowledge Base draft</a>;
   if(!data?.can_create_draft||!["missing_knowledge","insufficient_evidence"].includes(record.status))return null;
   return <button type="button" className="admin-pill" disabled={!!draftBusy} onClick={()=>void saveDraft(record)}>
    {draftBusy===record.id?"Saving…":"Add Missing Knowledge"}

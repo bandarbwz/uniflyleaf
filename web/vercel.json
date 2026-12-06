@@ -16,6 +16,22 @@
       "destination": "https://university-handbook-pilot.onrender.com/api/:path*"
     },
     {
+      "source": "/demo/owner",
+      "destination": "/pilot/hosted-assets/demo-workspace.html"
+    },
+    {
+      "source": "/demo/owner/",
+      "destination": "/pilot/hosted-assets/demo-workspace.html"
+    },
+    {
+      "source": "/demo/student",
+      "destination": "/pilot/hosted-assets/demo-workspace.html"
+    },
+    {
+      "source": "/demo/student/",
+      "destination": "/pilot/hosted-assets/demo-workspace.html"
+    },
+    {
       "source": "/pilot/login",
       "destination": "/pilot/hosted-assets/login.html"
     },

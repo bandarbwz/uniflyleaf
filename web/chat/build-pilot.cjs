@@ -38,6 +38,10 @@ async function main() {
     await writeFile(join(hosted, path + ".html"), page);
   }
   if (buildDemo) {
+    const demoShell=replaceOnce(shell,'src="/auth/pilot-hosted-workspace.js"','src="/demo/workspace-entry.mjs"')
+      .replace('<title>UniFlyleaf · University workspace</title>',
+        '<meta name="robots" content="noindex,nofollow,noarchive"><title>City University demo · UniFlyleaf</title>');
+    await writeFile(join(hosted,"demo-workspace.html"),demoShell);
     const pdfBuild = join(__dirname, "node_modules", "pdfjs-dist", "build");
     await Promise.all(["pdf.mjs", "pdf.worker.mjs"].map(name => copyFile(join(pdfBuild,name),join(demoVendor,name))));
   }

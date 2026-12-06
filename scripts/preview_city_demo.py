@@ -103,6 +103,8 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_header("Location", "/landing/")
             self.end_headers()
             return None
+        if path in ("/demo/owner/", "/demo/student/"):
+            self.path = "/pilot/hosted-assets/demo-workspace.html"
         if path in ("/pilot/login", "/pilot/login/"):
             self.send_response(302)
             self.send_header("Location", "/auth/sign-in/")

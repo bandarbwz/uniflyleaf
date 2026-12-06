@@ -13,6 +13,7 @@ const navigation = {
 const dock = ["overview", "questions-analytics", "knowledge", "academic-catalog"] as const;
 
 export function adminHref(view: AdminModule) {
+  if (/^\/demo\/owner\/?$/.test(location.pathname)) return "/demo/owner/"+(view==="overview"?"":"?view="+view);
   if (view === "overview") return "/pilot/admin/";
   if (view === "onboarding") return "/pilot/onboarding/";
   return "/pilot/admin/?view=" + view;
@@ -48,7 +49,7 @@ export function useAdminNavigation() {
     const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
     if (!(link instanceof HTMLAnchorElement) || link.target || link.hasAttribute("download")) return;
     const url = new URL(link.href);
-    if (url.origin !== location.origin || url.hash || !["/pilot/admin/", "/pilot/onboarding/"].includes(url.pathname)) return;
+    if (url.origin !== location.origin || url.hash || !["/pilot/admin/", "/pilot/onboarding/", "/demo/owner/"].includes(url.pathname)) return;
     const next = url.pathname + url.search;
     event.preventDefault();
     if (next === route) return;
@@ -209,7 +210,7 @@ function Profile({name, owner, signOut, onSwitch, onStudent}: {
       <ChevronDown className="admin-chevron" aria-hidden="true"/>
     </button>
     <div id={panel} className="admin-glass admin-profile-panel" data-open={open} aria-hidden={!open} inert={!open}>
-      {onSwitch && <button type="button" onClick={onSwitch}>Switch workspace</button>}
+      {onSwitch && <button type="button" onClick={onSwitch}>{location.pathname.startsWith("/demo/")?"Switch demo role":"Switch workspace"}</button>}
       {onStudent && <button type="button" onClick={onStudent}>Open student chat</button>}
       <button type="button" onClick={signOut}><LogOut aria-hidden="true"/>Sign out</button>
     </div>
