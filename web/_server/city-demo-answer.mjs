@@ -208,6 +208,23 @@ export function createGroqDemoProvider(apiKey,{send=fetch}={}){
   };
 }
 const refFor=(hit,quote)=>({id:hit.source.id,page:hit.page,quote});
+const numbers={zero:"0",one:"1",two:"2",three:"3",four:"4",five:"5",six:"6",seven:"7",eight:"8",nine:"9",ten:"10",twelve:"12",fifteen:"15",thirty:"30"};
+const normalizedQuote=text=>(String(text).normalize("NFKC").toLowerCase().match(/[\p{L}\p{N}]+/gu)||[])
+  .map(word=>numbers[word]||word).join(" ");
+function groundedQuote(hit,excerpt,quote){
+  if(quote.length>=12&&excerpt.includes(quote)&&hit.quote.includes(quote))return quote;
+  const a=normalizedQuote(excerpt), b=normalizedQuote(quote);
+  if(b.length<12||!a)return null;
+  if(a.includes(b))return hit.quote;
+  const anchors=unique(words(quote).filter(w=>!["omitted","redacted"].includes(w)));
+  const sourceWords=new Set(words(excerpt));
+  // An abbreviated provider quote may contain ellipses or normalize punctuation.
+  // Validate anchors and numbers, then display the exact server excerpt instead.
+  const sourceNumbers=new Set(a.match(/\b\d+\b/g)||[]);
+  if((b.match(/\b\d+\b/g)||[]).some(n=>!sourceNumbers.has(n)))return null;
+  if(anchors.length>=4&&anchors.filter(t=>sourceWords.has(t)).length>=Math.ceil(anchors.length*.85))return hit.quote;
+  return null;
+}
 export async function answerDemoQuestion({question,history=[],sources,directory=[],provider=null,reserve=async()=>true}){
   const previous=last(history);
   const contact=lookupDirectory(question,previous,sources,directory);
@@ -228,14 +245,16 @@ export async function answerDemoQuestion({question,history=[],sources,directory=
         const refs=Array.isArray(generated?.citations)?generated.citations.slice(0,8).flatMap(row=>{
           const hit=evidence[row?.index-1], excerpt=indexed[row?.index-1]?.excerpt;
           const quote=fold(row?.quote||"");
-          if(!Number.isInteger(row?.index)||!hit||quote.length<16||!excerpt.includes(quote)||!hit.quote.includes(quote))return [];
-          return [refFor(hit,quote)];
+          if(!Number.isInteger(row?.index)||!hit)return [];
+          const grounded=groundedQuote(hit,excerpt,quote);
+          return grounded?[refFor(hit,grounded)]:[];
         }):[];
         const status=generated?.status;
         if(statusValues.includes(status)&&text&&text.length<=2100&&(!["answered","partial"].includes(status)||refs.length)){
           const uniqRefs=refs.filter((row,i)=>refs.findIndex(x=>x.id===row.id&&x.page===row.page)===i);
           return {status,mode:"live",text,refs:uniqRefs};
         }
+        console.info("City demo answer validation",JSON.stringify({status,candidates:evidence.length,declared:Array.isArray(generated?.citations)?generated.citations.length:-1,accepted:refs.length}));
         availability="invalid_reply";
       }else availability="daily_limit";
     }catch {availability="provider_unavailable";}

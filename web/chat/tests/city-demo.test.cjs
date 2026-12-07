@@ -156,7 +156,7 @@ test("live demo retrieves unrelated topics and follow-ups, rejects fabricated re
       const exam=evidence.find(x=>x.page===20&&x.excerpt.includes("ID card"));
       assert.ok(visa && exam,"The model needs evidence for both unrelated parts.");
       return {status:"answered",text:"Apply three months before expiry and bring your student ID to the exam.",citations:[
-        {index:visa.index,quote:"at least 3 months before your student pass expires"},
+        {index:visa.index,quote:"at least three months before your student pass expires"},
         {index:exam.index,quote:"bring your student ID card to enter the examination hall"},
       ]};
     }});
