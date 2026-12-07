@@ -195,7 +195,8 @@ export function createDemoPilot({role,fetcher=fetch,storage=sessionStorage,origi
     if(Object.values(state.conversations).reduce((n,items)=>n+items.length,0)>=100)
       return error("This demo has reached its conversation history limit.",429);
     const [result,sources]=await Promise.all([
-      post({action:"ask",question,visitor,history:turns.slice(-3).map(turn=>turn.question)}),library(),
+      post({action:"ask",question,visitor,history:turns.slice(-3).map(turn=>turn.question),
+        prior_refs:(turns.at(-1)?.answer.sources||[]).slice(0,5).map(source=>({id:source.document_id,page:source.pdf_page}))}),library(),
     ]);
     const citations=result.refs.flatMap(ref=>{
       const source=sources.find(item=>item.id===ref.id);

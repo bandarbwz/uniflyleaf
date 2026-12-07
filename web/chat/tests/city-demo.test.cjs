@@ -222,3 +222,23 @@ test("owner analytics uses dates the production chart accepts, with Malaysia dat
   assert.deepEqual(result.activity,[{date:"2026-12-07",received:2,answered:1}]);
   assert.deepEqual(demoAnalytics(events,new URLSearchParams("status=knowledge_gap&q=insufficient"),now).records.map(x=>x.id),["b"]);
 });
+
+test("follow-ups lift the previous citation without forcing it onto a new topic", async () => {
+  const {retrieveDemoEvidence}=await import("../../_server/city-demo-answer.mjs");
+  const sources=[
+    {id:"city-international.pdf",title:"International Student Handbook",status:"published",mime:"application/pdf",pages:[
+      {page:20,text:"Contact the chief invigilator if you need help to enter the examination hall. Bring an official photo ID to the exam."},
+      {page:34,text:"Contact the registrar to submit a leave application before the semester starts."},
+    ]},
+    {id:"local-procedure",title:"Campus banners",status:"draft",pages:[{page:null,text:
+      "The campus print desk prepares blue banners in four working days. To place an order, contact the print desk at the North Library information counter."}]},
+  ];
+  const context={previous:"How long does the campus print desk take to print blue banners?",priorRefs:[{id:"local-procedure",page:null}]};
+  const follow=retrieveDemoEvidence("Who should I contact for that?",sources,context);
+  assert.equal(follow[0].source.id,"local-procedure");
+  assert.match(follow[0].quote,/North Library/);
+  assert.equal(follow[0].previousEvidence,true);
+  const unrelated=retrieveDemoEvidence("What can I do to enter the exam?",sources,context);
+  assert.equal(unrelated[0].page,20);
+  assert.equal(Boolean(unrelated[0].previousEvidence),false);
+});

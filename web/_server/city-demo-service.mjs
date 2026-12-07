@@ -153,9 +153,12 @@ export function cityDemo(store,{now=Date.now,provider=null,directory=[],loadSeed
         if(input.length>7500||typeof body.visitor!=="string"||!uuid.test(body.visitor)||typeof body.question!=="string"
           ||!body.question.trim()||body.question.length>1200) return problem("Enter a demo question.");
         const history=Array.isArray(body.history)?body.history.slice(-3).map(h=>text(h,550)).filter(Boolean):[];
+        const priorRefs=Array.isArray(body.prior_refs)?body.prior_refs.slice(0,5).flatMap(ref=>
+          ref&&typeof ref.id==="string"&&ref.id.length<=90&&
+          (ref.page===null||(Number.isInteger(ref.page)&&ref.page>0&&ref.page<=100))?[{id:ref.id,page:ref.page}]:[]):[];
         const [manifest,snapshot]=await Promise.all([seeds(),loadIndex(store,now())]);
         const sources=[...manifest,...snapshot.state.records.filter(r=>visible(r,"student"))];
-        return reply(await answerDemoQuestion({question:body.question,history,sources,provider,directory:contacts,
+        return reply(await answerDemoQuestion({question:body.question,history,priorRefs,sources,provider,directory:contacts,
           reserve:()=>reserveProviderAttempt(store,body.visitor,now())}));
       }
       if (body&&typeof body==="object"&&body.action==="activity") return await recordEvent(store,body,now());
