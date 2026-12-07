@@ -31,7 +31,7 @@ const subquestions=q=>q.split(/\?\s*|\band (?:what|when|where|how|will|can|do|do
 const cleanQuestion=q=>q.replace(/(?:^|[.!?]\s*)(?:please\s+)?(?:cite|include|provide|give|show|mention)\b[^.!?]*(?:page|reference|sources?|handbook)[^.!?]*/gi," ").trim();
 const isFollowup=(q,previous)=>previous&&(/^(?:and |what about |how about |then |why\W*$|what next\W*$)/i.test(q)
   || /\b(?:it|that one|them|the same|that programme|that scholarship)\b/i.test(q)&&words(q).length<9
-  || words(q).length<=2&&/^(?:where|when|what|how|which|who)\b/i.test(q));
+  || /^(?:where|when|what|how|which|who)(?: (?:exactly|else|next|now|much|many))?[?!. ]*$/i.test(q));
 const hasTime=t=>/\b(?:within|between|before|after|at least|no later than|until|up to)\s+(?:the\s+)?(?:first|last|[\d]+|one|two|three|four|five|six|seven|eight|nine|ten|[a-z]+\s+(?:days?|weeks?|months?))\b/i.test(t)
  || /\b(?:\d+(?::\d{2}|\s+(?:minutes?|hours?|days?|weeks?|months?))|deadline)\b/i.test(t);
 const hasAction=t=>/\b(?:submit|apply|complete|forward|provide|bring|enter|report|contact|register|go to|fill out)\b/i.test(t);
@@ -84,6 +84,7 @@ export function retrieveDemoEvidence(question,sources,{previous,limit=11}={}){
   const {records,df}=corpus;
   const follow=isFollowup(q,previous);
   const prior=follow?termsFor(cleanQuestion(previous),df).slice(0,10):[];
+  const priorTopic=prior.find(t=>["scholarship","visa","exam","attendance","accommodation","refund"].includes(t));
   const localOnly=/\blocal (?:student|handbook)|malaysian student/i.test(q);
   const international=localOnly?false:true;
   const groups=[];
@@ -97,6 +98,7 @@ export function retrieveDemoEvidence(question,sources,{previous,limit=11}={}){
     const action=/\b(?:how (?:can|do|to)|what (?:can|should|do) i|procedure|steps)\b/i.test(part);
     const negRefund=/\bnon[- ]?refundable|\bnot refundable/i.test(part);
     const timeAsked=time&&!/\b(?:refund(?:able)?|withdraw)\b/i.test(part);
+    const semesterTiming=time&&/\b(?:semester|term)\b/i.test(part);
     const extra=visa?["visa","pass",...(renew?["renew"]:[])]:[];
     const primarySet=new Set([...primary,...extra].filter(t=>df.has(t)));
     if(!primarySet.size&&!prior.length)continue;
@@ -118,15 +120,19 @@ export function retrieveDemoEvidence(question,sources,{previous,limit=11}={}){
       if(!follow&&!visa&&new Set([...exact,...title]).size<need)continue;
       if(negRefund&&/\b(?:local (?:student|application)|re-marking|remarking)\b/i.test(x.quote)&&!localOnly)continue;
       if(follow&&prior.length&&!before.length&&exact.length<2)continue;
+      if(follow&&priorTopic&&!x.pageTerms.has(priorTopic)&&!x.title.has(priorTopic))continue;
       const weight=t=>2+Math.log(1+(records.length+1)/(df.get(t)||1));
       const pairs=[...primarySet].slice(0,14);
       let score=exact.reduce((n,t)=>n+weight(t),0)+title.reduce((n,t)=>n+weight(t)*.55,0)
         +nearby.length*.36+before.length*1.35;
       for(let i=0;i<pairs.length-1;i++)if(x.near.includes(pairs[i]+" "+pairs[i+1]))score+=1.6;
       if(timeAsked&&hasTime(x.quote))score+=5.5;
+      if(semesterTiming&&/\b(?:first|second|opening)\b.{0,25}\bweeks?\b.{0,36}\b(?:semester|term)\b/i.test(x.quote))score+=10;
       if(action&&hasAction(x.quote))score+=4.5;
       if(action&&follow&&hasAction(x.quote)&&prior.some(t=>x.terms.has(t)||x.pageTerms.has(t)))score+=3;
-      if(negRefund&&/\b(?:non[- ]?refundable|not be entitled to any refund|no refund)\b/i.test(x.quote))score+=8;
+      if(negRefund&&/\b(?:non[- ]?refundable|not be entitled to any refund|no refund)\b/i.test(x.quote)){
+        score+=8;if(/\bwithdraw/i.test(x.quote))score+=10;
+      }
       if(visa&&renew&&x.terms.has("renew")&&hasTime(x.quote))score+=2;
       if(image(x.source)&&title.length>=2)score+=1.2;
       if(id==="city-international.pdf"&&!localOnly)score+=0.8;

@@ -147,6 +147,9 @@ test("live demo retrieves unrelated topics and follow-ups, rejects fabricated re
   const fallback=await answerDemoQuestion({question:"When can I renew visa",sources});
   assert.equal(fallback.refs[0].page,18);
   assert.match(fallback.text,/3 months/);
+  const switched=await answerDemoQuestion({question:"What can I do to jin the exam?",history:["When can I renew visa?"],sources});
+  assert.equal(switched.refs[0].page,20,"A short but explicit topic change must not carry the visa constraint.");
+  assert.doesNotMatch(switched.text,/visa/i);
   const compound=await answerDemoQuestion({question:"When can I renew my visa? And what must I bring to enter the exam?",sources,
     provider:async ({sources:evidence})=>{
       const visa=evidence.find(x=>x.page===18);
