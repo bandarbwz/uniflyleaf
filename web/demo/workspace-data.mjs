@@ -140,6 +140,11 @@ export function demoManagement({name,tail,method,body,state,events,write,event})
       const id=crypto.randomUUID();state.adminInvites.push({id,status:"pending",email:"owner-invite@city-demo.example",created_at:NOW(),expires_at:DATE(7)});
       write();event("settings_updated");return json({local_delivery_code:"DEMO-ONLY"});
     }
+    if(tail==="/invitation-preview"){
+      const pending=state.adminInvites.find(x=>x.status==="pending");
+      if(body.code!=="DEMO-ONLY"||!pending)return error("Create a demo administrator invitation first.",404);
+      pending.status="accepted";write();event("settings_updated");return json({accepted:true});
+    }
     if(tail.startsWith("/invitations/")){
       const row=state.adminInvites.find(x=>x.id===tail.split("/")[2]);if(!row)return error("Demo invitation was not found.",404);
       if(body.action==="revoke")row.status="revoked";write();return json({local_delivery_code:"DEMO-ONLY"});

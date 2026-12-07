@@ -1,4 +1,4 @@
-import {findEvidence,MAX_BYTES} from "./demo-store.mjs";
+import {MAX_BYTES} from "./demo-store.mjs";
 import {CAMPUS,NOW,visitorName,initialState,usage,json,error,knowledgePermissions,
   demoDashboard,demoAnalytics,demoAudit,demoManagement} from "./workspace-data.mjs";
 
@@ -193,21 +193,21 @@ export function createDemoPilot({role,fetcher=fetch,storage=sessionStorage,origi
     const turns=state.conversations[conversation_id]||[];
     if(Object.values(state.conversations).reduce((n,items)=>n+items.length,0)>=100)
       return error("This demo has reached its conversation history limit.",429);
-    const sources=await library(), prior=turns.at(-1);
-    const follow=prior && (/\b(it|that|they|those|them|this|also|then)\b/i.test(question)||question.split(/\s+/).length<5);
-    const referenced=follow&&prior.answer.sources?.map(item=>item.document_id)||[];
-    const focused=sources.filter(item=>referenced.includes(item.id));
-    const augmented=follow?question+" "+prior.question:question;
-    const hits=(focused.length&&findEvidence(augmented,focused).length?findEvidence(augmented,focused):findEvidence(augmented,sources));
-    const citations=hits.map(hit=>citation(hit.source,hit.page,hit.text));
-    const greeting=/^(?:hi|hello|hey|good morning|good evening)[!. ]*$/i.test(question);
-    const text=greeting ? "Hi! Ask me about City University and I’ll point you to the relevant handbook page, notice, or demo instruction." :
-      hits.length?hits.map(hit=>hit.text.trim()).join("\n\n"):
-      "I couldn’t find an answer in the demo sources. Try naming the policy or document, or ask a more specific question.";
-    const status=greeting?"nonacademic":hits.length?"answered":"insufficient_evidence";
-    const answer={text,status,sources:citations,conversation_id,revision:turns.length+1};
+    const [result,sources]=await Promise.all([
+      post({action:"ask",question,visitor,history:turns.slice(-3).map(turn=>turn.question)}),library(),
+    ]);
+    const citations=result.refs.flatMap(ref=>{
+      const source=sources.find(item=>item.id===ref.id);
+      return source?[citation(source,ref.page,ref.quote)]:[];
+    });
+    const status=result.status;
+    const notices={daily_limit:"Live AI reached its demo limit. The following comes directly from the available sources.",
+      provider_unavailable:"Live AI is temporarily unavailable. The following uses source search.",
+      invalid_reply:"Live AI couldn’t verify an answer. The following uses source search."};
+    const notice=notices[result.availability];
+    const answer={text:(notice?notice+"\n\n":"")+result.text,status,sources:citations,conversation_id,revision:turns.length+1};
     turns.push({turn:answer.revision,question,answer});state.conversations[conversation_id]=turns;write();
-    if(!greeting)event(status);return json(answer);
+    if(status!=="nonacademic")event(citations.length&&["answered","partial"].includes(status)?"answered":"insufficient_evidence");return json(answer);
   }
   async function announcements(overhang,method,body,admin) {
     const tail=overhang.split("/").filter(Boolean);
@@ -272,11 +272,16 @@ export function createDemoPilot({role,fetcher=fetch,storage=sessionStorage,origi
         const [_,name,tail=""]=management;
         return demoManagement({name,tail,method,body,state,events:name==="students"||name==="settings"?await events():[],write,event});
       }
+      if(path==="/onboarding"&&role==="owner"&&method==="GET")return json({status:"activated",current_stage:4,
+        requirements:{branding:true,knowledge:true,student_registration:true},capacity:{available:100},verified_domains:[]});
       if(path==="/admin/usage")return json({daily_attempts:0,daily_limit:100,rolling_attempts:0,rolling_limit:3000});
       if(path==="/academic-context")return json({state:"confirmed",university:CAMPUS,faculty_name:"Faculty of Information Technology",
         programme_name:"Bachelor of Information Technology",intake_name:"Demo intake",student_audience:"international",additional:[]});
       if(path==="/chat-readiness")return json({index:"ready"});
-      if(path==="/usage")return json({remaining:null,student_limits:usage(state),provider_mode:"demo"});
+      if(path==="/usage"){
+        const provider=await requestJSON(store+"?ai=1").catch(()=>({provider_mode:"demo"}));
+        return json({remaining:null,student_limits:usage(state),provider_mode:provider.provider_mode});
+      }
       if(path==="/conversations")return json({conversations:Object.entries(state.conversations).reverse().map(([id,turns])=>({id,updated_at:NOW(),opening_question:turns[0]?.question}))});
       const conversation=path.match(/^\/conversations\/([^/]+)(\/delete)?$/);
       if(conversation){

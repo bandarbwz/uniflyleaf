@@ -1,4 +1,5 @@
 import {randomUUID} from "node:crypto";
+import {answerDemoQuestion,officialDirectory} from "./city-demo-answer.mjs";
 
 const prefix = "city-demo-v1/";
 const indexPath = prefix + "shared/index.json";
@@ -83,7 +84,36 @@ async function recordEvent(store,body,time) {
   return reply({logged:false});
 }
 
-export function cityDemo(store,{now=Date.now}={}) {
+const quotaPath=prefix+"shared/live-ai-budget.json";
+const demoDay=time=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kuala_Lumpur",year:"numeric",month:"2-digit",day:"2-digit"}).format(time);
+async function reserveProviderAttempt(store,visitor,time) {
+  const day=demoDay(time);
+  for(let tries=0;tries<4;tries++){
+    const blob=await store.get(quotaPath,{fresh:true});
+    const old=blob?await new Response(blob.stream).json():null;
+    const today=old?.day===day?old:{day,total:0,visitors:{},recent:[]};
+    const recent=today.recent.filter(t=>time-t<60_000);
+    // Reserve before the provider call. Keep the shared Groq account available to City.
+    if(today.total>=100||recent.length>=5||(today.visitors[visitor]||0)>=10)return false;
+    const next={day,total:today.total+1,visitors:{...today.visitors,[visitor]:(today.visitors[visitor]||0)+1},recent:[...recent,time]};
+    try{
+      await store.put(quotaPath,JSON.stringify(next),{contentType:"application/json",etag:blob?.etag??null,ttlDays:2});
+      return true;
+    }catch(e){
+      if(e?.name!=="BlobPreconditionFailedError"&&!e?.conflict&&!/blob already exists/i.test(e?.message||""))throw e;
+    }
+  }
+  return false;
+}
+
+export function cityDemo(store,{now=Date.now,provider=null,directory=[],loadSeeds=null}={}) {
+  let approved;
+  const readSeeds=loadSeeds||async function(){
+    const row=await store.get(prefix+"seed/manifest.json");
+    return row?new Response(row.stream).json():[];
+  };
+  const seeds=()=>approved ||= Promise.resolve().then(readSeeds).catch(e=>{approved=null;throw e;});
+  const contacts=officialDirectory(directory);
   return async request=>{
     const url=new URL(request.url);
     if (!["GET","POST"].includes(request.method)) return problem("Method unavailable.",405);
@@ -91,6 +121,7 @@ export function cityDemo(store,{now=Date.now}={}) {
     let prepared=null;
     try {
       if (request.method==="GET") {
+        if (url.searchParams.has("ai")) return reply({provider_mode:provider?"live":"demo"});
         if (url.searchParams.has("activity")) return reply({events:(await activitySnapshot(store,now())).events});
         const seed=url.searchParams.get("seed");
         if (seed) {
@@ -118,6 +149,15 @@ export function cityDemo(store,{now=Date.now}={}) {
       if (input.length>3_800_000) return problem("Upload is too large.",413);
       let body;
       try {body=JSON.parse(input);} catch {return problem("Invalid demo request.");}
+      if (body?.action==="ask") {
+        if(input.length>7500||typeof body.visitor!=="string"||!uuid.test(body.visitor)||typeof body.question!=="string"
+          ||!body.question.trim()||body.question.length>1200) return problem("Enter a demo question.");
+        const history=Array.isArray(body.history)?body.history.slice(-3).map(h=>text(h,550)).filter(Boolean):[];
+        const [manifest,snapshot]=await Promise.all([seeds(),loadIndex(store,now())]);
+        const sources=[...manifest,...snapshot.state.records.filter(r=>visible(r,"student"))];
+        return reply(await answerDemoQuestion({question:body.question,history,sources,provider,directory:contacts,
+          reserve:()=>reserveProviderAttempt(store,body.visitor,now())}));
+      }
       if (body&&typeof body==="object"&&body.action==="activity") return await recordEvent(store,body,now());
       if (!body || typeof body!=="object" || !["save","status","remove"].includes(body.action)) return problem("Unknown demo action.");
 

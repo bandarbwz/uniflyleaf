@@ -7,7 +7,7 @@ import {ClarificationContinuation,ownedActiveChat,rememberActiveChat,type Clarif
 import {PilotStudentSurface,StudentReference,studentCitationLabel,type StudentAcademicProfile,type StudentCitation,type StudentReferenceSelection} from "./PilotStudentSurface";
 import {usePresentedUniversityLogo} from "./UniversityLogoPresentation";
 import {DashboardOverview, type Overview} from "./DashboardOverview";
-import {UniversityAdminShell, useAdminNavigation} from "./UniversityAdminShell";
+import {adminHref, UniversityAdminShell, useAdminNavigation} from "./UniversityAdminShell";
 import {QuestionsAnalytics, type Analytics} from "./QuestionsAnalytics";
 import {KnowledgeBase} from "./KnowledgeBase";
 import {AcademicCatalog} from "./AcademicCatalog";
@@ -315,11 +315,11 @@ function Admin({session,signOut,onSwitch,onStudent}:{session:Session;signOut:()=
     : branding ? <BrandingTheme presentation="admin" key={root} root={root} request={brandingRequest}
        loadLogo={brandingLogo} leaveGuard={managementLeave}/>
     : audit ? <AuditHistory key={root} request={auditRequest}/>
-    : onboarding ? <UniversitySetup root={root} request={setupRequest} asset={brandingLogo}
+    : onboarding ? <UniversitySetup adminHref={adminHref} root={root} request={setupRequest} asset={brandingLogo}
         renderStage={stage=>stage===1?<BrandingTheme root={root} request={brandingRequest} loadLogo={brandingLogo}/>:
           stage===2?<KnowledgeBase request={knowledgeRequest} attachment={knowledgeAttachment} academicRequest={academicRequest}/>:
           <StudentsManagement request={studentsRequest} template={downloadTemplate}/>}/>
-    : settings ? <UniversitySettings request={settingsRequest} onChange={refreshAccess}
+    : settings ? <UniversitySettings request={settingsRequest} onChange={refreshAccess} adminHref={adminHref} demo={publicRole==="owner"}
        publishedName={brand?.display_name} leaveGuard={managementLeave}/>
     : usageView ? <>{usageError&&<p className="pilot-notice" role="alert">{usageError}</p>}
         {usage&&<section className="pilot-stats" aria-label="University AI usage">
@@ -575,7 +575,7 @@ function Student({session,signOut,onSwitch,universities,chooseUniversity}:{
     </section>:undefined}
   extras={<StudentAnnouncements request={announcementRequest} poster={announcementPoster}/>}
   composer={{demo:false,value:question,change:setQuestion,send:()=>void send(),busy,
-   options:{model:publicRole?"Demo · Source search":providerModeLabel(providerMode),universities:universities.length?universities.map(university=>({
+   options:{model:publicRole&&providerMode==="demo"?"Demo · Source search":providerModeLabel(providerMode),universities:universities.length?universities.map(university=>({
     id:university.id,name:university.id===session.university_id?brandedName:university.name
    })):[{id:session.university_id,name:brandedName}]},
    university:session.university_id,chooseUniversity:id=>{

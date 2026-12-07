@@ -1,5 +1,6 @@
 import {get, put, del} from "@vercel/blob";
 import {cityDemo} from "../_server/city-demo-service.mjs";
+import {createGroqDemoProvider} from "../_server/city-demo-answer.mjs";
 import {nodeHandler} from "../_server/city-demo-node.mjs";
 
 // The project has a dedicated private Blob store for this demo. No City credentials are used.
@@ -17,4 +18,7 @@ const store=token ? {
   },
   async remove(path) {return del(path,{token});},
 } : null;
-export default nodeHandler(cityDemo(store));
+const provider=createGroqDemoProvider(process.env.CITY_DEMO_GROQ_API_KEY);
+let directory=[];
+try { directory=JSON.parse(process.env.CITY_DEMO_FOIT_DIRECTORY||"[]"); } catch {}
+export default nodeHandler(cityDemo(store,{provider,directory}));

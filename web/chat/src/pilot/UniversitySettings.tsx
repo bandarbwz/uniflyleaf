@@ -111,8 +111,9 @@ function PermissionEditor({member, catalog, save, busy, markDirty}: {
   </div>;
 }
 
-export function UniversitySettings({request, onChange, leaveGuard, publishedName}: {
+export function UniversitySettings({request, onChange, leaveGuard, publishedName, adminHref, demo = false}: {
   request: SettingsRequest; onChange: ()=>void; leaveGuard?:{current:(()=>boolean)|null}; publishedName?:string;
+  adminHref:(view:AdminModule)=>string; demo?:boolean;
 }) {
   const [data,setData]=useState<SettingsData|null>(null);
   const [query,setQuery]=useState("");
@@ -254,14 +255,14 @@ export function UniversitySettings({request, onChange, leaveGuard, publishedName
         <Facts rows={[...(publishedName&&publishedName!==university.name?[["Published display name",publishedName] as [string,string]]:[]),
           ["Registered university name",university.name],["Tenant identifier",university.slug],
           ["University status",text(university.status)],["Timezone",university.timezone]]}/>
-        <a className="admin-pill qa-choice" href="/pilot/admin/?view=branding">Manage Branding &amp; Theme<ChevronRight aria-hidden="true"/></a>
+        <a className="admin-pill qa-choice" href={adminHref("branding")}>Manage Branding &amp; Theme<ChevronRight aria-hidden="true"/></a>
       </section>
       <section className="admin-glass uadmin-surface">
         <h2 className="uadmin-heading"><ListFilter aria-hidden="true"/>Registration Settings</h2>
         <Facts rows={[["Individual invitations",yes(registration.individual)],["CSV invitations",yes(registration.bulk)],
           ["Domain registration",yes(registration.domain)],["Approval",registration.automatic?"Automatic for eligible students":"Manual"],
           ["Enabled verified domains",registration.domains.filter(item=>item.enabled).length]]}/>
-        <a className="admin-pill qa-choice" href="/pilot/admin/?view=students">Manage student registration<ChevronRight aria-hidden="true"/></a>
+        <a className="admin-pill qa-choice" href={adminHref("students")}>Manage student registration<ChevronRight aria-hidden="true"/></a>
       </section>
     </div>
     <section className="admin-glass uadmin-surface uadmin-team" aria-labelledby={teamId}>
@@ -283,7 +284,9 @@ export function UniversitySettings({request, onChange, leaveGuard, publishedName
           <input className="qa-input" readOnly value={code} onFocus={event=>event.currentTarget.select()}/>
         </label>
         <div className="uadmin-row-actions">
-          <a className="admin-pill qa-choice" href="/pilot/admin/invitation/">Open administrator invitation acceptance</a>
+          {demo ? <button className="admin-pill qa-choice" disabled={busy} onClick={()=>void run(async()=>{
+            await request("/invitation-preview",{code});setNotice("Demo invitation accepted. No real account or email was changed.");
+          })}>Try accepting the demo invitation</button> : <a className="admin-pill qa-choice" href="/pilot/admin/invitation/">Open administrator invitation acceptance</a>}
           <button className="admin-pill qa-choice" onClick={()=>setCode("")}>Hide code</button>
         </div>
       </div>}

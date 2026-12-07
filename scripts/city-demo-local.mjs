@@ -1,9 +1,15 @@
 import {createServer} from "node:http";
 import {Readable} from "node:stream";
 import {randomUUID} from "node:crypto";
+import {readFile} from "node:fs/promises";
+import {createGroqDemoProvider} from "../web/_server/city-demo-answer.mjs";
 import {cityDemo} from "../web/_server/city-demo-service.mjs";
 
 const objects=new Map();
+const manifestPath=process.argv[2];
+const provider=createGroqDemoProvider(process.env.CITY_DEMO_GROQ_API_KEY);
+const directoryPath=process.env.CITY_DEMO_FOIT_PATH;
+const directory=directoryPath?JSON.parse(await readFile(directoryPath,"utf8")):[];
 const demo=cityDemo({
   async get(path) {
     const item=objects.get(path);
@@ -18,7 +24,7 @@ const demo=cityDemo({
     objects.set(path,{body:Buffer.from(value),etag:randomUUID(),contentType,expires:Date.now()+ttlDays*86_400_000});
   },
   async remove(path) {objects.delete(path);}
-});
+},{provider,directory,loadSeeds:async()=>manifestPath?JSON.parse(await readFile(manifestPath,"utf8")):[]});
 
 const server=createServer(async (req,res)=>{
   try {

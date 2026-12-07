@@ -123,3 +123,88 @@ test("official demo workspace adapter reuses shared drafts, emits anonymous anal
   assert.ok(events.every(x=>!Object.hasOwn(x,"question")&&!Object.hasOwn(x,"email")));
   assert.ok(traces.length>0);
 });
+
+test("live demo retrieves unrelated topics and follow-ups, rejects fabricated references, and keeps contact lookup local", async () => {
+  const {answerDemoQuestion}=await import("../../_server/city-demo-answer.mjs");
+  const pdf={id:"city-international.pdf",title:"International Student Handbook",status:"published",mime:"application/pdf",pages:[
+    {page:18,text:"Submit your student pass renewal application to the Visa Unit at least 3 months before your student pass expires."},
+    {page:20,text:"You must bring your student ID card to enter the examination hall. Students arriving within 30 minutes of the start may enter. However, no additional time will be given to these students."},
+    {page:40,text:"All applicants must complete the Scholarship Application Form."},
+    {page:41,text:"Scholarship by Country only covers tuition. The registration fee is excluded."},
+  ]};
+  const photo={id:"foit-heads-of-programme.jpeg",title:"Heads of Programme",status:"published",mime:"image/jpeg",
+    pages:[{page:null,text:"The poster lists heads of programme for FOIT."}]};
+  const source={id:"new-draft",title:"Campus ceramics kiln access",status:"draft",mime:"application/pdf",pages:[
+    {page:3,text:"The ceramics kiln may only be used after booking a two-hour supervision slot. Ask the studio coordinator to book a slot."},
+  ]};
+  const sources=[pdf,photo,source];
+  const directory=[{name:"Example Izzad",programme:"Example Engineering",email:"example.izzad@city.edu.my",phone:"012-1234567"}];
+  const contact=await answerDemoQuestion({question:"can you give me the HOP number his name is Izaad",directory,sources,
+    provider:()=>assert.fail("No contact lookup should be sent to Groq")});
+  assert.equal(contact.mode,"local");
+  assert.equal(contact.refs[0].id,photo.id);
+  assert.match(contact.text,/012-1234567/);
+  const fallback=await answerDemoQuestion({question:"When can I renew visa",sources});
+  assert.equal(fallback.refs[0].page,18);
+  assert.match(fallback.text,/3 months/);
+  const compound=await answerDemoQuestion({question:"When can I renew my visa? And what must I bring to enter the exam?",sources,
+    provider:async ({sources:evidence})=>{
+      const visa=evidence.find(x=>x.page===18);
+      const exam=evidence.find(x=>x.page===20&&x.excerpt.includes("ID card"));
+      assert.ok(visa && exam,"The model needs evidence for both unrelated parts.");
+      return {status:"answered",text:"Apply three months before expiry and bring your student ID to the exam.",citations:[
+        {index:visa.index,quote:"at least 3 months before your student pass expires"},
+        {index:exam.index,quote:"bring your student ID card to enter the examination hall"},
+      ]};
+    }});
+  assert.equal(compound.mode,"live");
+  assert.deepEqual(compound.refs.map(x=>x.page),[18,20]);
+  const follow=await answerDemoQuestion({question:"What do I have to book for it?",history:["Can I use the ceramics kiln?"],sources,
+    provider:async ({recent_questions,sources:evidence})=>{
+      assert.match(recent_questions[0],/ceramics kiln/);
+      const selected=evidence.find(x=>x.page===3&&x.excerpt.includes("supervision slot"));
+      assert.ok(selected);
+      return {status:"answered",text:"Book a supervised two-hour slot.",citations:[{index:selected.index,quote:"after booking a two-hour supervision slot"}]};
+    }});
+  assert.equal(follow.mode,"live");
+  assert.equal(follow.refs[0].id,"new-draft");
+  const fake=await answerDemoQuestion({question:"When can I renew visa",sources,
+    provider:async ()=>({status:"answered",text:"Next Tuesday",citations:[{index:1,quote:"any made up source that is not in the PDF"}]})});
+  assert.equal(fake.mode,"search");
+  assert.equal(fake.availability,"invalid_reply");
+  assert.doesNotMatch(fake.text,/Next Tuesday/);
+  const missing=await answerDemoQuestion({question:"When can the final exam start?",sources});
+  assert.equal(missing.status,"insufficient_evidence");
+  assert.match(missing.text,/Which semester/);
+  assert.equal(missing.refs.length,0);
+});
+
+test("configured public AI enforces its global burst limit and resets at Malaysia midnight", async () => {
+  const {cityDemo}=await import("../../_server/city-demo-service.mjs");
+  const {randomUUID}=require("node:crypto");
+  let time=Date.parse("2026-12-07T15:59:40Z");
+  let calls=0;
+  const values=new Map();
+  const service=cityDemo({
+    get:async path=>{const value=values.get(path);return value&&{etag:value.etag,stream:new Response(value.body).body};},
+    put:async(path,body)=>values.set(path,{etag:randomUUID(),body}),
+  },{
+    now:()=>time,loadSeeds:async()=>[],
+    provider:async packet=>{
+      calls++;
+      assert.doesNotMatch(JSON.stringify(packet),/someone@city\.edu\.my|012-1234567/);
+      return {status:"insufficient_evidence",text:"Which campus is this for?",citations:[]};
+    },
+  });
+  const origin="https://demo.example";
+  const ask=visitor=>service(new Request(origin+"/api/city-demo",{method:"POST",headers:{origin,"content-type":"application/json"},
+    body:JSON.stringify({action:"ask",question:"Where is the aid office? my email is someone@city.edu.my and 012-1234567",visitor})})).then(r=>r.json());
+  assert.equal((await (await service(new Request(origin+"/api/city-demo?ai=1"))).json()).provider_mode,"live");
+  const visitor=randomUUID();
+  for(let i=0;i<5;i++)assert.equal((await ask(visitor)).mode,"live");
+  assert.equal((await ask(randomUUID())).availability,"daily_limit");
+  assert.equal(calls,5);
+  time+=31_000;
+  assert.equal((await ask(visitor)).mode,"live");
+  assert.equal(calls,6);
+});

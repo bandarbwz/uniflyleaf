@@ -156,7 +156,8 @@ function OwnerPreview({root,request,asset,initial}:{root:string;request:Request;
  </PilotThemeFrame>;
 }
 
-export function UniversitySetup({root,request,asset,renderStage}:{root:string;request:Request;
+export function UniversitySetup({root,request,asset,renderStage,adminHref}:{root:string;request:Request;
+ adminHref:(view:"overview"|"academic-catalog")=>string;
  asset:(path:string,signal:AbortSignal)=>Promise<Blob>;renderStage:(stage:number)=>ReactNode}){
  const [setup,setSetup]=useState<SetupStatus|null>(null);
  const [domain,setDomain]=useState("");
@@ -195,7 +196,7 @@ export function UniversitySetup({root,request,asset,renderStage}:{root:string;re
    {notice&&<p role="status">{notice}</p>}
    {error&&<p role="alert" className="pilot-notice">{error}</p>}
    <button className="pilot-control" disabled={busy} onClick={()=>void run(refresh)}>Refresh setup</button>
-   {setup.status==="activated"&&<a href="/pilot/admin/">Open university administration</a>}
+   {setup.status==="activated"&&<a href={adminHref("overview")}>Open university administration</a>}
    {setup.status==="awaiting_final_activation"&&<p>The platform must activate the university before students can use it.</p>}
    {setup.status==="setup_in_progress"&&<nav className="pilot-row" aria-label="Setup stages">
     {stages.map((stage,index)=><button className="pilot-control" aria-pressed={index+1===current}
@@ -210,7 +211,7 @@ export function UniversitySetup({root,request,asset,renderStage}:{root:string;re
    {current===2&&<section className="pilot-overview-panel">
     <h2>Academic Catalog</h2>
     <p>University-wide knowledge does not need catalogue entries. For knowledge limited to a faculty, programme, or intake, set up an active faculty, programme, and intake before submitting.</p>
-    <a className="pilot-control" href="/pilot/admin/?view=academic-catalog">Open Academic Catalog</a>
+    <a className="pilot-control" href={adminHref("academic-catalog")}>Open Academic Catalog</a>
    </section>}
    {current<4&&<Fragment key={current+":"+(current===3?setup.verified_domains.map(row=>row.domain).join(","):"")}>
     {renderStage(current)}

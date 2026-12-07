@@ -5,6 +5,7 @@ import argparse
 import json
 import re
 import subprocess
+import tempfile
 from http.client import HTTPConnection
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -168,16 +169,23 @@ def main():
         if not module.is_file():
             raise FileNotFoundError("Install the existing web/chat dependencies or point --pdfjs at pdfjs-dist/build.")
         files["/demo/vendor/" + filename] = module.resolve()
-    worker = subprocess.Popen(["node", str(ROOT / "scripts/city-demo-local.mjs")], stdout=subprocess.PIPE, text=True)
-    try:
-        port = int(worker.stdout.readline().strip())
-        with ThreadingHTTPServer(("127.0.0.1", args.port), partial(Handler, manifest=manifest, files=files, service_port=port)) as server:
-            print(f"City demo: http://localhost:{args.port}/demo/ · {count} originals · loopback only", flush=True)
-            server.serve_forever()
-    finally:
-        if worker.poll() is None:
-            worker.terminate()
-            worker.wait(timeout=5)
+    with tempfile.NamedTemporaryFile(prefix="city-demo-manifest-") as seed:
+        seed.write(manifest)
+        seed.flush()
+        worker = subprocess.Popen(
+            ["node", str(ROOT / "scripts/city-demo-local.mjs"), seed.name],
+            stdout=subprocess.PIPE, text=True,
+        )
+        try:
+            port = int(worker.stdout.readline().strip())
+            with ThreadingHTTPServer(("127.0.0.1", args.port), partial(Handler, manifest=manifest, files=files, service_port=port)) as server:
+                print(f"City demo: http://localhost:{args.port}/demo/ · {count} originals · loopback only", flush=True)
+                server.serve_forever()
+        finally:
+            if worker.poll() is None:
+                worker.terminate()
+                worker.wait(timeout=5)
+
 
 
 if __name__ == "__main__":
