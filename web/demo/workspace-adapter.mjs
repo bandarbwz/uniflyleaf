@@ -181,8 +181,9 @@ export function createDemoPilot({role,fetcher=fetch,storage=sessionStorage,origi
     const address=root+"/demo-references/"+encodeURIComponent(source.id)+(page?"?page="+page:"");
     const asset=root+"/demo-originals/"+encodeURIComponent(source.id);
     const label=source.status==="draft"?source.title+" · Demo draft":source.title;
+    const pdf=kindOf(source)==="pdf";
     return {id:source.id+(page?":"+page:""),document_id:source.id,title:label,
-      quote:excerpt,source_url:address,kind:kindOf(source),version:1,pdf_page:page,
+      quote:excerpt,source_url:address,kind:kindOf(source),version:1,pdf_page:pdf?page:null,
       ...(source.original&&kindOf(source)==="pdf"?{pdf_url:asset}:{}),
       ...(source.original&&kindOf(source)==="image"?{image_url:asset}:{})};
   }
