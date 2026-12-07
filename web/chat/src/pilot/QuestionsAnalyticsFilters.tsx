@@ -10,7 +10,10 @@ const longDay = new Intl.DateTimeFormat("en-MY",{year:"numeric",month:"long",day
 const reportToday = new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Kuala_Lumpur",year:"numeric",month:"2-digit",day:"2-digit"});
 const utc = (day:string) => new Date(day+"T00:00:00Z");
 const iso = (date:Date) => date.toISOString().slice(0,10);
-export const formatDay = (day:string, label=dayLabel) => label.format(utc(day));
+export const formatDay = (day:string, label=dayLabel) => {
+ const date=utc(String(day??"").slice(0,10));
+ return Number.isFinite(date.getTime())?label.format(date):"—";
+};
 const moveDay = (day:string, delta:number) => {const date=utc(day);date.setUTCDate(date.getUTCDate()+delta);return iso(date);};
 const moveMonth = (day:string, delta:number) => {const date=utc(day.slice(0,7)+"-01");date.setUTCMonth(date.getUTCMonth()+delta);return iso(date);};
 type DateRange = Pick<AnalyticsFilters,"from"|"to">;

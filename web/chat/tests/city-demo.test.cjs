@@ -211,3 +211,14 @@ test("configured public AI enforces its global burst limit and resets at Malaysi
   assert.equal((await ask(visitor)).mode,"live");
   assert.equal(calls,6);
 });
+
+test("owner analytics uses dates the production chart accepts, with Malaysia date filters and buckets", async () => {
+  const {demoAnalytics}=await import("../../demo/workspace-data.mjs");
+  const events=[{id:"a",visitor:"aaaaaaaa",event:"answered",at:Date.parse("2026-12-07T16:30Z")},
+    {id:"b",visitor:"bbbbbbbb",event:"insufficient_evidence",at:Date.parse("2026-12-07T14:30Z")}];
+  const now=Date.parse("2026-12-08T04:00Z");
+  const result=demoAnalytics(events,new URLSearchParams("from=2026-12-07&to=2026-12-08&bucket=week"),now);
+  assert.deepEqual(result.records.map(x=>x.date),["2026-12-08","2026-12-07"]);
+  assert.deepEqual(result.activity,[{date:"2026-12-07",received:2,answered:1}]);
+  assert.deepEqual(demoAnalytics(events,new URLSearchParams("status=knowledge_gap&q=insufficient"),now).records.map(x=>x.id),["b"]);
+});

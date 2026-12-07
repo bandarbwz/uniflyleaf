@@ -48,20 +48,52 @@ export function demoDashboard(events,sources) {
       in_review:sources.filter(s=>s.status==="in_review").length,approved:sources.filter(s=>s.status==="approved").length},
     recent_activity:events.slice(0,6).map(x=>({category:"demo",label:visitorName(x.visitor)+" · "+(action[x.event]||"Used the demo"),at:new Date(x.at).toISOString()}))};
 }
-export function demoAnalytics(events,query) {
-  const from=query.get("from")||DATE(-6),to=query.get("to")||DATE(),bucket=query.get("bucket")||"day";
-  const subset=events.filter(x=>["answered","insufficient_evidence"].includes(x.event));
+const malaysiaDate=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Kuala_Lumpur",year:"numeric",month:"2-digit",day:"2-digit"});
+const dayMs=86_400_000;
+const isoDay=date=>date.toISOString().slice(0,10);
+const asDate=day=>new Date(day+"T00:00:00Z");
+const dateParam=value=>typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(asDate(value).getTime());
+function bucketKey(day,bucket){
+  if(bucket==="month")return day.slice(0,7)+"-01";
+  if(bucket==="week"){
+    const date=asDate(day);date.setUTCDate(date.getUTCDate()-((date.getUTCDay()+6)%7));return isoDay(date);
+  }
+  return day;
+}
+export function demoAnalytics(events,query,now=Date.now()) {
+  const today=malaysiaDate.format(now);
+  const to=dateParam(query.get("to"))&&query.get("to")<=today?query.get("to"):today;
+  const last=asDate(to).getTime();
+  const requested=query.get("from");
+  const from=dateParam(requested)&&requested<=to&&asDate(requested).getTime()>=last-365*dayMs?requested:isoDay(new Date(last-29*dayMs));
+  const bucket=["day","week","month"].includes(query.get("bucket"))?query.get("bucket"):"day";
+  const subset=events.flatMap(x=>{
+    if(!["answered","insufficient_evidence"].includes(x.event)||!Number.isFinite(x.at))return [];
+    const date=malaysiaDate.format(x.at);
+    return date>=from&&date<=to?[{...x,date}]:[];
+  });
   const counts=questionCounts(subset);
-  const records=subset.map(x=>({id:x.id,date:new Date(x.at).toISOString(),status:x.event,draft_id:null,
+  const records=subset.map(x=>({id:x.id,date:x.date,status:x.event,draft_id:null,
      topic:"Knowledge Base",summary:visitorName(x.visitor)+" · "+action[x.event]}));
-  const status=query.get("status")||"all";
+  const status=query.get("status")||"all", search=(query.get("q")||"").trim().slice(0,80).toLowerCase();
   const filtered=records.filter(r=>(status==="all"||(status==="knowledge_gap"?r.status==="insufficient_evidence":r.status===status))&&
-    r.date.slice(0,10)>=from&&r.date.slice(0,10)<=to);
-  const activity=Array.from({length:7},(_,i)=>{const date=DATE(i-6);const c=questionCounts(subset.filter(x=>new Date(x.at).toISOString().startsWith(date)));
-    return {date,received:c.received,answered:c.answered};});
+    (!search||[r.date,r.status.replaceAll("_"," "),r.topic,r.summary].join(" ").toLowerCase().includes(search)));
+  const periods=new Map();
+  for(let at=asDate(from).getTime();at<=last;at+=dayMs){
+    const day=bucketKey(isoDay(new Date(at)),bucket);
+    if(!periods.has(day))periods.set(day,{date:day,received:0,answered:0});
+  }
+  for(const r of records){
+    const point=periods.get(bucketKey(r.date,bucket));
+    point.received++;if(r.status==="answered")point.answered++;
+  }
+  const after=query.get("after");
+  const start=after?filtered.findIndex(x=>x.id===after)+1:0;
+  const page=filtered.slice(start,start+25);
   return {period:{from,to,bucket},counts,outcomes:{answered:counts.answered,insufficient_evidence:counts.insufficient_evidence},
-    activity,records:filtered,attention:filtered.filter(x=>x.status!=="answered"),topics:counts.received?[{label:"Knowledge Base",count:counts.received}]:[],
-    languages:[],next_cursor:null,can_create_draft:true};
+    activity:[...periods.values()],records:page,attention:records.filter(x=>x.status!=="answered").slice(0,10),
+    topics:counts.received?[{label:"Knowledge Base",count:counts.received}]:[],
+    languages:[],next_cursor:filtered.length>start+25?page.at(-1).id:null,can_create_draft:true};
 }
 export function demoAudit(events,tail) {
   const records=events.map(x=>({id:x.id,original_id:x.id,source:"Public demo",occurred_at:new Date(x.at).toISOString(),action:x.event,
