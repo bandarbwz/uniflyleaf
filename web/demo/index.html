@@ -13,25 +13,27 @@
 <body>
 <header class="top">
   <a class="brand" href="/landing/" aria-label="UniFlyleaf home"><img src="/landing/assets/uniflyleaf-logo.png" alt="UniFlyleaf" width="138"></a>
+  <a class="back subtle" href="/landing/">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
+    Back to Home
+  </a>
 </header>
 <main id="main">
   <section id="roles" class="intro" aria-labelledby="demo-title">
-    <p class="eyebrow"><i aria-hidden="true"></i> Interactive demo</p>
     <h1 id="demo-title">Explore the<br>City University demo</h1>
-    <p class="lede">Try the university workspace as an owner or see the same demo sources the way a student does.</p>
     <div class="role-grid">
-      <article class="role-card">
+      <a class="role-card" href="/demo/owner/" data-enter="owner" aria-labelledby="owner-action" aria-describedby="owner-description">
         <div class="role-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M9 10v9M6 7.5h.01M9 7.5h.01"/></svg></div>
-        <h2>Owner</h2><p>Open CityU originals, upload new files, and manage what students see.</p>
+        <h2>Owner</h2><p id="owner-description">Open CityU originals, upload new files, and manage what students see.</p>
         <dl class="credentials"><div><dt>Demo email</dt><dd>owner@city-demo.example</dd></div><div><dt>Demo password</dt><dd>CityDemo-Owner</dd></div></dl>
-        <a class="action" href="/demo/owner/" data-enter="owner">Open Owner demo <span aria-hidden="true">↗</span></a>
-      </article>
-      <article class="role-card">
+        <span class="action" id="owner-action">Open Owner demo <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="role-card" href="/demo/student/" data-enter="student" aria-labelledby="student-action" aria-describedby="student-description">
         <div class="role-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v12H9l-4 4v-4H3zM7 9h10M7 13h7"/></svg></div>
-        <h2>Student</h2><p>Ask a question and open the PDF page, image, or instruction behind the result.</p>
+        <h2>Student</h2><p id="student-description">Ask a question and open the PDF page, image, or instruction behind the result.</p>
         <dl class="credentials"><div><dt>Demo email</dt><dd>student@city-demo.example</dd></div><div><dt>Demo password</dt><dd>CityDemo-Student</dd></div></dl>
-        <a class="action secondary" href="/demo/student/" data-enter="student">Open Student demo <span aria-hidden="true">↗</span></a>
-      </article>
+        <span class="action secondary" id="student-action">Open Student demo <span aria-hidden="true">↗</span></span>
+      </a>
     </div>
     <p class="isolated">Files added by the Owner, including demo drafts, appear in the Student demo. City University’s live accounts and source files aren’t changed.</p>
   </section>
