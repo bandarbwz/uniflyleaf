@@ -1,94 +1,28 @@
-@font-face {
-  font-family: Inter Tight;
-  src: url(/auth/assets/inter-tight.woff) format("woff");
-  font-weight: 100 900;
-  font-display: swap;
+/* The login stylesheet owns the shell, colours, typography, fields and motion. */
+.demo-brand { display: inline-block; }
+#form-area > h1 { letter-spacing: -.018em; text-wrap: balance; }
+#form-area > .intro { margin-bottom: 22px; }
+.demo-role-picker { margin: 0 0 14px; padding: 0; border: 0; min-width: 0; }
+.demo-role-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.demo-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100svh;
+.demo-role-options label { font-weight: 550; }
+.demo-role-options input:checked + label {
   background: var(--access-canvas);
+  border-color: var(--access-copy);
   color: var(--access-ink);
-  font: 400 15px/1.45 "Inter Tight", system-ui, sans-serif;
+  font-weight: 650;
 }
-h1, h2, p, dl, dd { margin: 0; }
-a:focus-visible { outline: 2px solid #345f91; outline-offset: 3px; }
-
-.top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  width: min(100%, 1160px);
-  margin: auto;
-  padding: 24px clamp(18px, 4vw, 44px);
-}
-.brand { display: block; }
-.brand img { display: block; width: clamp(128px, 12vw, 178px); height: auto; }
-.account-actions.demo-top-actions { position: static; }
-.demo-top-actions .back { display: inline-block; }
-.demo-top-actions .back:hover { background: #fcfdff; }
-
-main { padding: clamp(32px, 6vh, 64px) 24px 52px; }
-.intro { max-width: 852px; margin: auto; }
-h1 {
-  font-size: clamp(30px, 4.8vw, 54px);
-  font-weight: 530;
-  line-height: 1.13;
-  letter-spacing: -.017em;
-}
-.role-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 2.4vw, 28px);
-  margin: clamp(24px, 4vh, 34px) 0 18px;
-}
-.role-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-  padding: clamp(22px, 3vw, 34px);
-  color: inherit;
-  text-decoration: none;
-  transition: transform 150ms ease;
-}
-.role-card h2 { font-size: 26px; font-weight: 550; line-height: 1.15; }
-.role-card p, .isolated { color: var(--access-copy); }
-.role-card p { line-height: 1.45; }
-.credentials { display: grid; gap: 12px; margin-top: auto; padding-top: 8px; }
-.credentials div { display: grid; gap: 6px; min-width: 0; }
-.credentials dt { font-weight: 550; }
-.credentials dd {
-  display: flex;
-  align-items: center;
-  font-weight: 400;
-  color: var(--access-ink);
-  overflow-wrap: anywhere;
-}
-.role-card .action {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 5px;
-  padding: 0 12px;
-  text-align: center;
-}
-.role-card:focus-visible .action { background: var(--access-primary-hover); box-shadow: var(--access-primary-focus); }
-.isolated { font-size: 14px; line-height: 1.45; }
-
-@media (hover: hover) and (pointer: fine) {
-  .role-card:hover { transform: translateY(-4px); }
-  .role-card:hover .action { background: var(--access-primary-hover); box-shadow: var(--access-primary-focus); }
-  .role-card:active { transform: translateY(-1px) scale(.99); }
-}
-@media (max-width: 640px) {
-  main { padding: 28px 18px 36px; }
-  .role-grid { grid-template-columns: minmax(0, 1fr); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .role-card { transition: none; }
-  .role-card:hover, .role-card:active { transform: none; }
-}
+.demo-role-options input:focus-visible + label { outline: 2px solid #345f91; outline-offset: 2px; }
+.demo-fields { display: grid; gap: 14px; }
+.demo-enter { display: grid; place-items: center; color: white; padding: 8px 12px; text-align: center; }
+.demo-enter:hover { text-decoration: none; }
+.shell:has(#role-owner:checked) [data-demo-role="student"],
+.shell:not(:has(#role-owner:checked)) [data-demo-role="owner"] { display: none; }

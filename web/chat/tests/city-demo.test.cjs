@@ -242,3 +242,22 @@ test("follow-ups lift the previous citation without forcing it onto a new topic"
   assert.equal(unrelated[0].page,20);
   assert.equal(Boolean(unrelated[0].previousEvidence),false);
 });
+
+test("demo uses the original sign-in shell and waves, with both roles inside one card", () => {
+  const {JSDOM}=require("jsdom");
+  const {readFileSync}=require("node:fs");
+  const get=path=>new JSDOM(readFileSync(require("node:path").resolve(__dirname,path),"utf8")).window.document;
+  const login=get("../../auth/sign-in/index.html"), demo=get("../../demo/index.html");
+  assert.equal(demo.querySelectorAll("main.shell").length,1);
+  const shell=demo.querySelector("main.shell");
+  assert.ok(shell.querySelector(".left #form-area"));
+  assert.equal(shell.querySelector(".visual .waves").outerHTML,login.querySelector(".visual .waves").outerHTML);
+  assert.ok(demo.querySelector('link[href="/auth/auth.css"]'));
+  assert.ok(demo.querySelector('script[src="/auth/motion.js"]'));
+  assert.equal(demo.querySelector('script[src$="/account.js"]'),null);
+  for(const role of ["owner","student"]){
+    assert.ok(shell.querySelector('label[for="role-'+role+'"]'));
+    assert.equal(shell.querySelector('[data-enter="'+role+'"]').getAttribute("href"),"/demo/"+role+"/");
+  }
+  assert.equal(shell.querySelector(".demo-home").getAttribute("href"),"/landing/");
+});
