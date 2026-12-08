@@ -7,32 +7,31 @@
 <meta name="referrer" content="no-referrer">
 <title>City University demo · UniFlyleaf</title>
 <link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/auth/access-ui.css">
+<link rel="stylesheet" href="/landing/styles/navigation.css">
 <link rel="stylesheet" href="/demo/demo.css">
 <script type="module" src="/demo/demo.mjs"></script>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="/landing/" aria-label="UniFlyleaf home"><img src="/landing/assets/uniflyleaf-logo.png" alt="UniFlyleaf" width="138"></a>
-  <a class="back subtle" href="/landing/">
-    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
-    Back to Home
-  </a>
+  <nav class="account-actions demo-top-actions" aria-label="Demo navigation">
+    <a class="back auth login-link" href="/landing/">Back to Home</a>
+  </nav>
 </header>
 <main id="main">
   <section id="roles" class="intro" aria-labelledby="demo-title">
     <h1 id="demo-title">Explore the<br>City University demo</h1>
     <div class="role-grid">
-      <a class="role-card" href="/demo/owner/" data-enter="owner" aria-labelledby="owner-action" aria-describedby="owner-description">
-        <div class="role-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M9 10v9M6 7.5h.01M9 7.5h.01"/></svg></div>
+      <a class="role-card access-surface" href="/demo/owner/" data-enter="owner" aria-labelledby="owner-action" aria-describedby="owner-description">
         <h2>Owner</h2><p id="owner-description">Open CityU originals, upload new files, and manage what students see.</p>
-        <dl class="credentials"><div><dt>Demo email</dt><dd>owner@city-demo.example</dd></div><div><dt>Demo password</dt><dd>CityDemo-Owner</dd></div></dl>
-        <span class="action" id="owner-action">Open Owner demo <span aria-hidden="true">↗</span></span>
+        <dl class="credentials"><div><dt>Demo email</dt><dd class="access-field">owner@city-demo.example</dd></div><div><dt>Demo password</dt><dd class="access-field">CityDemo-Owner</dd></div></dl>
+        <span class="action access-primary" id="owner-action">Open Owner demo</span>
       </a>
-      <a class="role-card" href="/demo/student/" data-enter="student" aria-labelledby="student-action" aria-describedby="student-description">
-        <div class="role-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v12H9l-4 4v-4H3zM7 9h10M7 13h7"/></svg></div>
+      <a class="role-card access-surface" href="/demo/student/" data-enter="student" aria-labelledby="student-action" aria-describedby="student-description">
         <h2>Student</h2><p id="student-description">Ask a question and open the PDF page, image, or instruction behind the result.</p>
-        <dl class="credentials"><div><dt>Demo email</dt><dd>student@city-demo.example</dd></div><div><dt>Demo password</dt><dd>CityDemo-Student</dd></div></dl>
-        <span class="action secondary" id="student-action">Open Student demo <span aria-hidden="true">↗</span></span>
+        <dl class="credentials"><div><dt>Demo email</dt><dd class="access-field">student@city-demo.example</dd></div><div><dt>Demo password</dt><dd class="access-field">CityDemo-Student</dd></div></dl>
+        <span class="action access-primary" id="student-action">Open Student demo</span>
       </a>
     </div>
     <p class="isolated">Files added by the Owner, including demo drafts, appear in the Student demo. City University’s live accounts and source files aren’t changed.</p>

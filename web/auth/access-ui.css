@@ -1,0 +1,41 @@
+:root {
+  --access-canvas: #edf4fc;
+  --access-ink: #193153;
+  --access-copy: #4c75a5;
+  --access-surface: #fff;
+  --access-surface-radius: 30px;
+  --access-surface-shadow: 0 14px 44px #4c75a519;
+  --access-field: #fbfdff;
+  --access-field-border: #abc4e0;
+  --access-control-radius: 14px;
+  --access-control-height: 44px;
+  --access-primary: #1b345a;
+  --access-primary-hover: #345780;
+  --access-primary-focus: 0 0 0 2px #a8c9ed, 0 4px 12px #19315325;
+}
+
+.shell,
+.access-surface {
+  background: var(--access-surface);
+  border-radius: var(--access-surface-radius);
+  box-shadow: var(--access-surface-shadow);
+}
+
+.entry input,
+.otp input,
+.access-field {
+  background: var(--access-field);
+  border: 1px solid var(--access-field-border);
+  border-radius: var(--access-control-radius);
+  height: var(--access-control-height);
+  padding: 0 16px;
+}
+
+.primary,
+.access-primary {
+  background: var(--access-primary);
+  color: white;
+  font-weight: 600;
+  border-radius: var(--access-control-radius);
+  min-height: var(--access-control-height);
+}
